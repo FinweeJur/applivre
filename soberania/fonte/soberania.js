@@ -867,4 +867,69 @@
   renderReposIa();
 
   render();
+
+  /* ═══ NAVEGAÇÃO INTERNA POR FETCH ═══
+     Contorna a falha de navegação HTTP/2 do domínio (ERR_HTTP2_PROTOCOL_ERROR):
+     as páginas do projeto são buscadas por fetch e trocadas no mesmo documento. */
+  (function navegacaoLocal() {
+    if (!window.history || !window.fetch || !window.DOMParser) return;
+    var carregando = false;
+    function ehInterna(url) {
+      try {
+        var u = new URL(url, location.href);
+        return u.origin === location.origin && (u.pathname === '/soberania' || u.pathname === '/soberania/' || u.pathname.indexOf('/soberania/') === 0);
+      } catch (e) { return false; }
+    }
+    function carregar(destino, empilhar, hash) {
+      if (carregando) return;
+      carregando = true;
+      var u;
+      try { u = new URL(destino, location.href); } catch (e) { carregando = false; location.href = destino; return; }
+      fetch(u.pathname + u.search, { headers: { 'Accept': 'text/html' }, cache: 'no-cache' })
+        .then(function (resposta) {
+          if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+          return resposta.text();
+        })
+        .then(function (html) {
+          if (empilhar) {
+            try { history.pushState({ soberania: true }, '', u.pathname + u.search + u.hash); } catch (e) { /* ignorado */ }
+          }
+          document.open();
+          document.write(html);
+          document.close();
+          var destinoHash = hash || u.hash;
+          window.setTimeout(function () {
+            if (destinoHash) {
+              var id = destinoHash.charAt(0) === '#' ? destinoHash.slice(1) : destinoHash;
+              var alvo = null;
+              try { alvo = document.getElementById(decodeURIComponent(id)); } catch (e) { alvo = document.getElementById(id); }
+              if (alvo) { alvo.scrollIntoView(); return; }
+            }
+            window.scrollTo(0, 0);
+          }, 50);
+        })
+        .catch(function () {
+          /* fallback: navegação normal do navegador */
+          location.href = destino;
+        })
+        .then(function () { carregando = false; });
+    }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (!ehInterna(u.href)) return;
+      if (u.pathname === location.pathname && u.search === location.search) return; /* âncora na mesma página */
+      e.preventDefault();
+      carregar(u.href, true, u.hash);
+    });
+    window.addEventListener('popstate', function () {
+      if (!ehInterna(location.href)) return;
+      carregar(location.href, false, location.hash);
+    });
+  })();
 })();
