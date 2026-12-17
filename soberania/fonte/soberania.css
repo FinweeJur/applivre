@@ -50,7 +50,7 @@ html[data-contraste="alto"] {
 *, *::before, *::after { box-sizing: border-box; }
 
 html {
-  font-size: calc(100% * var(--escala-texto));
+  font-size: calc(106.25% * var(--escala-texto));
   scroll-behavior: smooth;
   scroll-padding-top: 11rem;
   -webkit-text-size-adjust: 100%;
@@ -121,7 +121,7 @@ ul, ol { padding: 0; }
 .pular:focus { top: 1rem; }
 
 /* Barra de acessibilidade */
-.barra-a11y .wrap { max-width: 1280px; }
+.barra-a11y .wrap { max-width: none; padding-inline: .5rem; }
 .barra-a11y {
   position: sticky;
   top: 0;
@@ -140,11 +140,13 @@ html[data-contraste="alto"] .barra-a11y {
   flex-wrap: nowrap;
   overflow-x: auto;
   align-items: center;
-  gap: .3rem .5rem;
-  padding-block: .3rem;
+  gap: .25rem .45rem;
+  padding-block: .25rem;
+  padding-inline: 0;
   scrollbar-width: thin;
 }
 .barra-a11y__rotulo {
+  white-space: nowrap;
   font-family: var(--fonte-mono);
   font-size: .75rem;
   font-weight: 600;
@@ -156,9 +158,10 @@ html[data-contraste="alto"] .barra-a11y {
 html[data-contraste="alto"] .barra-a11y__rotulo { color: #FFFF00; }
 .barra-a11y__botoes {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
   align-items: center;
-  gap: .35rem;
+  gap: .25rem;
 }
 .barra-a11y button {
   display: inline-flex;
@@ -167,7 +170,9 @@ html[data-contraste="alto"] .barra-a11y__rotulo { color: #FFFF00; }
   gap: .3rem;
   min-height: 34px;
   min-width: 34px;
-  padding: .25rem .55rem;
+  padding: .25rem .48rem;
+  white-space: nowrap;
+  flex: none;
   border: 1px solid currentColor;
   border-radius: 0;
   background: transparent;
