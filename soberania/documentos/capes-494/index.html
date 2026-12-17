@@ -2176,15 +2176,15 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 <nav class="temas-nav" aria-label="Temas da Soberania Tecnológica">
   <div class="wrap temas-nav__inner">
       <a href="/soberania/">Visão geral</a>
-      <a href="/soberania/eixos/politicas-ia/">Eixo 1 · IA</a>
-      <a href="/soberania/eixos/infraestrutura/">Eixo 2 · Infraestrutura</a>
-      <a href="/soberania/eixos/universidades/">Eixo 3 · Universidades</a>
-      <a href="/soberania/#documentos" aria-current="page">Leis e documentos</a>
+      <a href="/soberania/eixos/politicas-ia/">Políticas de IA</a>
+      <a href="/soberania/eixos/infraestrutura/">Infraestrutura</a>
+      <a href="/soberania/eixos/educacao-publica/">Tecnologia da educação pública</a>
+      <a href="/soberania/#documentos" aria-current="page">Normas e projetos de lei</a>
   </div>
 </nav>
 
 <main id="conteudo" class="wrap principal principal--waico" tabindex="-1">
-  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Leis e documentos</a> <span aria-hidden="true">/</span> Documento normativo · Portaria CAPES nº 494/2026</p>
+  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Normas e projetos de lei</a> <span aria-hidden="true">/</span> Documento normativo · Portaria CAPES nº 494/2026</p>
 
   <header class="pagina-hero">
     <p class="selo"><span class="pulso" aria-hidden="true"></span> Documento · página própria</p>
@@ -2245,7 +2245,7 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
       </div>
     </section>
 
-  <p class="nota-fonte">Resumo fiel à notícia oficial da CAPES e referências do PDF da portaria. Consulte o PDF oficial para o texto integral, artigos e eventuais atualizações. <a class="link-ref" href="/soberania/#documentos">Voltar a Leis e documentos</a>.</p>
+  <p class="nota-fonte">Resumo fiel à notícia oficial da CAPES e referências do PDF da portaria. Consulte o PDF oficial para o texto integral, artigos e eventuais atualizações. <a class="link-ref" href="/soberania/#documentos">Voltar a Normas e projetos de lei</a>.</p>
 </main>
 
 <footer class="rodape">
@@ -3132,6 +3132,71 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
   renderReposIa();
 
   render();
+
+  /* ═══ NAVEGAÇÃO INTERNA POR FETCH ═══
+     Contorna a falha de navegação HTTP/2 do domínio (ERR_HTTP2_PROTOCOL_ERROR):
+     as páginas do projeto são buscadas por fetch e trocadas no mesmo documento. */
+  (function navegacaoLocal() {
+    if (!window.history || !window.fetch || !window.DOMParser) return;
+    var carregando = false;
+    function ehInterna(url) {
+      try {
+        var u = new URL(url, location.href);
+        return u.origin === location.origin && (u.pathname === '/soberania' || u.pathname === '/soberania/' || u.pathname.indexOf('/soberania/') === 0);
+      } catch (e) { return false; }
+    }
+    function carregar(destino, empilhar, hash) {
+      if (carregando) return;
+      carregando = true;
+      var u;
+      try { u = new URL(destino, location.href); } catch (e) { carregando = false; location.href = destino; return; }
+      fetch(u.pathname + u.search, { headers: { 'Accept': 'text/html' }, cache: 'no-cache' })
+        .then(function (resposta) {
+          if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+          return resposta.text();
+        })
+        .then(function (html) {
+          if (empilhar) {
+            try { history.pushState({ soberania: true }, '', u.pathname + u.search + u.hash); } catch (e) { /* ignorado */ }
+          }
+          document.open();
+          document.write(html);
+          document.close();
+          var destinoHash = hash || u.hash;
+          window.setTimeout(function () {
+            if (destinoHash) {
+              var id = destinoHash.charAt(0) === '#' ? destinoHash.slice(1) : destinoHash;
+              var alvo = null;
+              try { alvo = document.getElementById(decodeURIComponent(id)); } catch (e) { alvo = document.getElementById(id); }
+              if (alvo) { alvo.scrollIntoView(); return; }
+            }
+            window.scrollTo(0, 0);
+          }, 50);
+        })
+        .catch(function () {
+          /* fallback: navegação normal do navegador */
+          location.href = destino;
+        })
+        .then(function () { carregando = false; });
+    }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (!ehInterna(u.href)) return;
+      if (u.pathname === location.pathname && u.search === location.search) return; /* âncora na mesma página */
+      e.preventDefault();
+      carregar(u.href, true, u.hash);
+    });
+    window.addEventListener('popstate', function () {
+      if (!ehInterna(location.href)) return;
+      carregar(location.href, false, location.hash);
+    });
+  })();
 })();
 
 </script>

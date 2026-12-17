@@ -2,7 +2,7 @@ export const EIXOS = [
   {
     slug: 'politicas-ia',
     navKey: 'eixo1',
-    kicker: 'Eixo 1 · Políticas públicas de IA',
+    kicker: 'Políticas públicas de IA',
     titulo: 'Políticas Públicas de IA',
     subtitulo: 'Do PBIA à WAICO: plano, capacidade computacional, regulação, financiamento e cooperação internacional — com links para cada fonte oficial.',
     meta: ['Atualizado em 17/12/2026', 'Fontes oficiais e páginas próprias'],
@@ -111,7 +111,7 @@ export const EIXOS = [
   {
     slug: 'infraestrutura',
     navKey: 'eixo2',
-    kicker: 'Eixo 2 · Infraestrutura e aquisições',
+    kicker: 'Infraestrutura e aquisições',
     titulo: 'Infraestrutura, aquisições e conectividade',
     subtitulo: 'Não é só comprar computador: supercomputação, data centers, nuvem, semicondutores e cabos submarinos entram na conta da soberania digital. Cada item aponta para uma página específica.',
     meta: ['Atualizado em 17/12/2026', 'Cada frase com fonte própria'],
@@ -218,11 +218,11 @@ export const EIXOS = [
     ]
   },
   {
-    slug: 'universidades',
+    slug: 'educacao-publica',
     navKey: 'eixo3',
-    kicker: 'Eixo 3 · Tecnologia universitária',
-    titulo: 'Tecnologia universitária e ciência aberta',
-    subtitulo: 'Modelos em português, hardware livre, saúde, genômica e software científico produzidos em universidades e institutos públicos brasileiros.',
+    kicker: 'Tecnologia da educação pública',
+    titulo: 'Tecnologia da Educação Pública',
+    subtitulo: 'Modelos em português, hardware livre, saúde, genômica e software científico produzidos em universidades, institutos federais e redes públicas de ensino brasileiras.',
     meta: ['Atualizado em 17/12/2026', 'Exemplos categorizados'],
     categorias: [
       {

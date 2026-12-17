@@ -45,10 +45,10 @@ function escrever(saida, html) {
 
 const TEMAS = [
   ['visao', '/soberania/', 'Visão geral'],
-  ['eixo1', '/soberania/eixos/politicas-ia/', 'Eixo 1 · IA'],
-  ['eixo2', '/soberania/eixos/infraestrutura/', 'Eixo 2 · Infraestrutura'],
-  ['eixo3', '/soberania/eixos/universidades/', 'Eixo 3 · Universidades'],
-  ['leis', '/soberania/#documentos', 'Leis e documentos']
+  ['eixo1', '/soberania/eixos/politicas-ia/', 'Políticas de IA'],
+  ['eixo2', '/soberania/eixos/infraestrutura/', 'Infraestrutura'],
+  ['eixo3', '/soberania/eixos/educacao-publica/', 'Tecnologia da educação pública'],
+  ['leis', '/soberania/#documentos', 'Normas e projetos de lei']
 ];
 
 function navTemas(ativo) {
@@ -187,7 +187,7 @@ function renderEixo(e) {
     </section>`;
   }).join('\n\n  ');
 
-  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> Eixos temáticos <span aria-hidden="true">/</span> ${esc(e.titulo)}</p>
+  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> Temas <span aria-hidden="true">/</span> ${esc(e.titulo)}</p>
 
   <header class="pagina-hero">
     <p class="selo"><span class="pulso" aria-hidden="true"></span> Eixo temático</p>
@@ -233,7 +233,7 @@ function renderDoc(d) {
     </section>`;
   }).join('\n\n  ');
 
-  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Leis e documentos</a> <span aria-hidden="true">/</span> ${esc(d.kicker)}</p>
+  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Normas e projetos de lei</a> <span aria-hidden="true">/</span> ${esc(d.kicker)}</p>
 
   <header class="pagina-hero">
     <p class="selo"><span class="pulso" aria-hidden="true"></span> Documento · página própria</p>
@@ -263,7 +263,7 @@ function renderDoc(d) {
 
   ${secoes}
 
-  <p class="nota-fonte">${esc(d.nota)} <a class="link-ref" href="/soberania/#documentos">Voltar a Leis e documentos</a>.</p>`;
+  <p class="nota-fonte">${esc(d.nota)} <a class="link-ref" href="/soberania/#documentos">Voltar a Normas e projetos de lei</a>.</p>`;
 
   return paginaShell({
     titulo: d.titulo,

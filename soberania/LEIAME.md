@@ -12,8 +12,8 @@ Página estática servida em `https://applivre.pages.dev/soberania/`.
 - `fonte/waico-modelo.html` — modelo da subpágina `waico/index.html` (Acordo WAICO: texto integral em português, transcrição fiel da MSC 878/2026 / Câmara dos Deputados, com links oficiais e acessibilidade).
 - `fonte/paginas-dados.mjs` — dados das páginas por eixo e por documento (links, textos, categorias, linha do tempo).
 - `fonte/gerar.mjs` — gera `index.html`, `waico/index.html`, as páginas de cada eixo (`eixos/*/index.html`) e de cada documento (`documentos/*/index.html`), com CSS e JS embutidos.
-- `temas-nav` em todas as páginas: botões para Visão geral, Eixo 1 · IA, Eixo 2 · Infraestrutura, Eixo 3 · Universidades e Leis e documentos.
-- Páginas próprias: `/soberania/eixos/politicas-ia/`, `/soberania/eixos/infraestrutura/`, `/soberania/eixos/universidades/`, `/soberania/documentos/pl-2338/`, `/soberania/documentos/capes-494/`, `/soberania/documentos/cnpq-3004/`, `/soberania/documentos/mec-ia/` e `/soberania/waico/`.
+- `temas-nav` em todas as páginas: botões para Visão geral, Políticas de IA, Infraestrutura, Tecnologia da educação pública e Normas e projetos de lei.
+- Páginas próprias: `/soberania/eixos/politicas-ia/`, `/soberania/eixos/infraestrutura/`, `/soberania/eixos/educacao-publica/`, `/soberania/documentos/pl-2338/`, `/soberania/documentos/capes-494/`, `/soberania/documentos/cnpq-3004/`, `/soberania/documentos/mec-ia/` e `/soberania/waico/`.
 - O cartão do Eixo 2 no painel tem um botão “Fonte ↗” em cada frase, apontando para a página específica; os cartões de documentos e o PL 2338/2023 têm sanfona (`details/summary`) e página própria.
 
 Para editar: mexa em `fonte/` e rode
