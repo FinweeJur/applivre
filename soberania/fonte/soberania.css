@@ -1726,6 +1726,39 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
 .repo__tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .35rem; }
 .tag--int { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
+/* Botões de fonte por frase (Eixo 2) e ações de painel */
+.painel__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-top: .25rem;
+}
+.painel__acoes .btn-link { margin-top: 0; }
+.btn-fonte {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  margin-left: .15rem;
+  padding: .1rem .45rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo-seguro);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+.btn-fonte:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+.painel__lista--links li { line-height: 1.65; }
+.lei-destaque .doc__acoes { margin-top: 1rem; }
+
 /* WAICO — cartão expandível e subpágina oficial */
 .doc--destaque { border-left: 6px solid var(--amarelo); }
 .doc__acoes {
@@ -1908,6 +1941,76 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
 .artigo__lista li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
 .artigo p.artigo__fe { margin-top: .85rem; font-weight: 600; color: var(--ink); }
 
+/* Navegação por temas (navbar das páginas Soberania) */
+.temas-nav {
+  border-bottom: 1px solid var(--ink);
+  background: var(--superficie);
+}
+.temas-nav__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .5rem;
+  padding-block: .6rem;
+}
+.temas-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  line-height: 1.3;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color .15s ease, color .15s ease;
+}
+.temas-nav a:hover {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+}
+.temas-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--amarelo);
+}
+html[data-contraste="alto"] .temas-nav a[aria-current="page"] {
+  background: #FFFFFF;
+  color: #000000;
+  box-shadow: 3px 3px 0 #FFFF00;
+}
+
+/* Cabeçalho de páginas internas (eixos e documentos) */
+.pagina-hero .selo { margin-bottom: .85rem; }
+.pagina-hero__titulo {
+  margin-top: .35rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.ia-card h3,
+.ia-card h4 {
+  font-family: var(--fonte-pixel);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.ia-card h3 .link-ref,
+.ia-card h4 .link-ref { text-decoration-thickness: 2px; }
+.ia-card p a.link-ref { text-decoration-thickness: 2px; }
+
 /* Leitura fácil: Atkinson/Verdana, espaçamento ampliado, linha curta */
 html[data-leitura="facil"] body {
   font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
@@ -1927,10 +2030,12 @@ html[data-leitura="facil"] .painel__titulo,
 html[data-leitura="facil"] .doc h3,
 html[data-leitura="facil"] .passo h3,
 html[data-leitura="facil"] .lei-destaque__titulo,
+html[data-leitura="facil"] .ia-card h3,
 html[data-leitura="facil"] .ia-card h4,
 html[data-leitura="facil"] .repo__titulo,
 html[data-leitura="facil"] .declaracao h4,
 html[data-leitura="facil"] .waico__titulo,
+html[data-leitura="facil"] .pagina-hero__titulo,
 html[data-leitura="facil"] .waico__resumo h3,
 html[data-leitura="facil"] .artigo h3,
 html[data-leitura="facil"] .card__titulo {

@@ -10,7 +10,11 @@ Página estática servida em `https://applivre.pages.dev/soberania/`.
 - `fonte/soberania.js` — busca e filtros do catálogo, barra de acessibilidade, leitura em voz alta, VLibras sob demanda e efeito ímã (`data-magnet`).
 - `fonte/dados.js` — os 89 projetos do catálogo original (nome, descrição, categoria, tags, status, linguagem, estrelas, livre, acessível, URL).
 - `fonte/waico-modelo.html` — modelo da subpágina `waico/index.html` (Acordo WAICO: texto integral em português, transcrição fiel da MSC 878/2026 / Câmara dos Deputados, com links oficiais e acessibilidade).
-- `fonte/gerar.mjs` — gera `index.html` e `waico/index.html` a partir dos arquivos acima, com CSS e JS embutidos.
+- `fonte/paginas-dados.mjs` — dados das páginas por eixo e por documento (links, textos, categorias, linha do tempo).
+- `fonte/gerar.mjs` — gera `index.html`, `waico/index.html`, as páginas de cada eixo (`eixos/*/index.html`) e de cada documento (`documentos/*/index.html`), com CSS e JS embutidos.
+- `temas-nav` em todas as páginas: botões para Visão geral, Eixo 1 · IA, Eixo 2 · Infraestrutura, Eixo 3 · Universidades e Leis e documentos.
+- Páginas próprias: `/soberania/eixos/politicas-ia/`, `/soberania/eixos/infraestrutura/`, `/soberania/eixos/universidades/`, `/soberania/documentos/pl-2338/`, `/soberania/documentos/capes-494/`, `/soberania/documentos/cnpq-3004/`, `/soberania/documentos/mec-ia/` e `/soberania/waico/`.
+- O cartão do Eixo 2 no painel tem um botão “Fonte ↗” em cada frase, apontando para a página específica; os cartões de documentos e o PL 2338/2023 têm sanfona (`details/summary`) e página própria.
 
 Para editar: mexa em `fonte/` e rode
 
