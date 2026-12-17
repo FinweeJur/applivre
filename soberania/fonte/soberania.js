@@ -21,6 +21,20 @@
     window.setTimeout(function () { el.textContent = msg; }, 40);
   }
 
+  /* Altura real da barra de acessibilidade para posicionar o topo fixo logo abaixo. */
+  function ajustarAlturaBarra() {
+    var barra = document.querySelector('.barra-a11y');
+    if (!barra) return;
+    var altura = Math.ceil(barra.getBoundingClientRect().height);
+    if (altura > 0) raiz.style.setProperty('--altura-barra', altura + 'px');
+  }
+  ajustarAlturaBarra();
+  window.addEventListener('resize', ajustarAlturaBarra);
+  if (window.ResizeObserver) {
+    var barraObs = document.querySelector('.barra-a11y');
+    if (barraObs) new ResizeObserver(ajustarAlturaBarra).observe(barraObs);
+  }
+
   var mediaMovimento = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   var mediaPonteiro = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
 
@@ -877,7 +891,10 @@
     function ehInterna(url) {
       try {
         var u = new URL(url, location.href);
-        return u.origin === location.origin && (u.pathname === '/soberania' || u.pathname === '/soberania/' || u.pathname.indexOf('/soberania/') === 0);
+        if (u.origin !== location.origin) return false;
+        if (u.pathname === '/soberania' || u.pathname === '/soberania/' || u.pathname.indexOf('/soberania/') === 0) return true;
+        /* Rotas gerais do AppLivre (SPA em página única): também carregadas por fetch. */
+        return u.pathname === '/' || u.pathname === '/catalogo' || u.pathname === '/kit' || u.pathname === '/usos';
       } catch (e) { return false; }
     }
     function carregar(destino, empilhar, hash) {

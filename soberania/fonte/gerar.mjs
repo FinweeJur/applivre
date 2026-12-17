@@ -123,6 +123,7 @@ ${PREF_SCRIPT}
 
 ${BARRA_A11Y}
 
+<div class="topo-fixo">
 <header class="cabecalho">
   <div class="wrap cabecalho__inner">
     <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
@@ -137,6 +138,7 @@ ${BARRA_A11Y}
 </header>
 
 ${navTemas(ativo)}
+</div>
 
 <main id="conteudo" class="wrap principal principal--waico" tabindex="-1">
 ${conteudo}
