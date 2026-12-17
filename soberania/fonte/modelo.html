@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Soberania Tecnológica BR — catálogo vivo de repositórios, políticas públicas, aquisições e tecnologia universitária brasileira, com prioridade para software livre, acessibilidade e soberania digital. Página integrada ao AppLivre.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Soberania Tecnológica BR — AppLivre</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
+<script>
+/* Aplica preferências salvas antes da primeira pintura para evitar piscar o tema. */
+(function () {
+  try {
+    var r = document.documentElement;
+    var t = localStorage.getItem('applivre-soberania:tema');
+    if (t !== 'claro' && t !== 'escuro') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    }
+    r.setAttribute('data-tema', t);
+    if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
+    if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
+    if (localStorage.getItem('applivre-soberania:movimento') === 'off') r.setAttribute('data-movimento', 'off');
+    var e = parseFloat(localStorage.getItem('applivre-soberania:escala'));
+    if (e >= 0.9 && e <= 1.5) r.style.setProperty('--escala-texto', String(e));
+  } catch (err) { /* sem armazenamento local: segue o padrão */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/soberania/soberania.css?v=20261217">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap barra-a11y__inner">
+    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
+    <div class="barra-a11y__botoes">
+      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
+      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
+      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
+      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
+      <button type="button" id="btn-parar" hidden>Parar leitura</button>
+      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
+      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
+      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
+    </div>
+  </div>
+</aside>
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/soberania/" aria-current="page">Soberania</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo" class="wrap principal" tabindex="-1">
+
+  <noscript>
+    <p class="aviso-noscript"><strong>JavaScript está desligado.</strong> Os painéis, documentos e referências continuam disponíveis abaixo, mas a busca e os filtros do catálogo não funcionam sem JavaScript.</p>
+  </noscript>
+
+  <!-- CAPA -->
+  <section class="hero" aria-labelledby="hero-titulo">
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> Catálogo nº 002 — Edição digital</p>
+    <h1 id="hero-titulo" class="hero__titulo">Soberania<br> <span class="destaque">Tecnológica</span><br> BR</h1>
+    <p class="hero__linha">Catálogo vivo de repositórios, políticas públicas, aquisições e tecnologia universitária brasileira — com prioridade para códigos abertos que podem ser usados, modificados e redistribuídos, e acessibilidade como princípio estruturante.</p>
+    <div class="hero__acoes">
+      <a class="btn btn--primario" href="#catalogo" data-magnet>Explorar o catálogo <span aria-hidden="true">→</span></a>
+      <a class="btn btn--contorno" href="#documentos" data-magnet>Documentos normativos</a>
+      <span class="hero__contagem"><strong id="total-projetos">89</strong> projetos catalogados</span>
+    </div>
+    <ul class="selos" aria-label="Princípios do catálogo">
+      <li class="selo-tag selo-tag--forte">Software livre</li>
+      <li class="selo-tag">Acessibilidade</li>
+      <li class="selo-tag">Soberania digital</li>
+    </ul>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__trilha" id="marquee-trilha">
+        <div class="marquee__grupo">
+          <span class="marquee__item">VLibras <i>◆</i></span>
+          <span class="marquee__item">Querido Diário <i>◆</i></span>
+          <span class="marquee__item">Serenata de Amor <i>◆</i></span>
+          <span class="marquee__item">BrasilAPI <i>◆</i></span>
+          <span class="marquee__item">i-Educar <i>◆</i></span>
+          <span class="marquee__item">Tainacan <i>◆</i></span>
+          <span class="marquee__item">Governo aberto <i>◆</i></span>
+          <span class="marquee__item">Tecnologia popular <i>◆</i></span>
+          <span class="marquee__item">Software público <i>◆</i></span>
+          <span class="marquee__item">Universidade livre <i>◆</i></span>
+        </div>
+        <div class="marquee__grupo">
+          <span class="marquee__item">VLibras <i>◆</i></span>
+          <span class="marquee__item">Querido Diário <i>◆</i></span>
+          <span class="marquee__item">Serenata de Amor <i>◆</i></span>
+          <span class="marquee__item">BrasilAPI <i>◆</i></span>
+          <span class="marquee__item">i-Educar <i>◆</i></span>
+          <span class="marquee__item">Tainacan <i>◆</i></span>
+          <span class="marquee__item">Governo aberto <i>◆</i></span>
+          <span class="marquee__item">Tecnologia popular <i>◆</i></span>
+          <span class="marquee__item">Software público <i>◆</i></span>
+          <span class="marquee__item">Universidade livre <i>◆</i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DADOS DO ACERVO -->
+  <section class="secao" aria-labelledby="acervo-titulo">
+    <div class="kicker-linha">
+      <h2 class="kicker" id="acervo-titulo">Dados do acervo</h2>
+      <span class="kicker-linha__risco" aria-hidden="true"></span>
+    </div>
+    <dl class="stats">
+      <div class="stat"><dt>Projetos catalogados</dt><dd id="stat-total">89</dd></div>
+      <div class="stat"><dt>Softwares livres</dt><dd id="stat-livres">57</dd></div>
+      <div class="stat"><dt>Acessíveis</dt><dd id="stat-acessiveis">3</dd></div>
+      <div class="stat"><dt>Categorias</dt><dd id="stat-categorias">13</dd></div>
+    </dl>
+  </section>
+
+  <!-- PAINÉIS TEMÁTICOS -->
+  <section class="secao" id="paineis" aria-labelledby="paineis-titulo">
+    <div class="secao__topo">
+      <div>
+        <span class="kicker">Políticas, aquisições e universidades</span>
+        <h2 class="titulo-secao" id="paineis-titulo">Painéis temáticos</h2>
+      </div>
+    </div>
+    <p class="secao__introducao">Três frentes que definem a infraestrutura tecnológica do país. Cada tópico aponta para a fonte oficial; links externos abrem em nova aba.</p>
+
+    <div class="paineis">
+      <article class="painel" aria-labelledby="painel-ia">
+        <span class="painel__num">Eixo 01</span>
+        <h3 class="painel__titulo" id="painel-ia">Políticas Públicas de IA</h3>
+        <ul class="painel__lista">
+          <li><strong><a class="link-ref" href="https://www.gov.br/planalto/pt-br" target="_blank" rel="noopener noreferrer">PBIA (2024–2028)</a>:</strong> R$ 23 bilhões em quatro anos, em cinco eixos: infraestrutura, difusão e capacitação, regulação e governança, inovação e aplicações.</li>
+          <li><strong>Supercomputador de IA:</strong> edital de ~R$ 1 bilhão para máquina de 7.200 petaflops no RN, com contrapartidas de transferência de tecnologia; compra adiada para 2027.</li>
+          <li><strong>Nuvem Brasileira:</strong> parceria público-privada para armazenamento e processamento de dados no país.</li>
+          <li><strong>RISC-V e transparência algorítmica:</strong> participação brasileira em chips de arquitetura aberta e Centro Nacional de Transparência Algorítmica.</li>
+          <li><strong>Fundo de IA:</strong> BNDES e Finep selecionaram a Monashees para gerir R$ 500 milhões previstos no PBIA.</li>
+        </ul>
+        <p class="painel__fontes">Fontes:
+          <a class="link-ref" href="https://www.gov.br/planalto/pt-br" target="_blank" rel="noopener noreferrer">gov.br/planalto</a>,
+          <a class="link-ref" href="https://www.gov.br/gestao/pt-br" target="_blank" rel="noopener noreferrer">gov.br/gestao</a>,
+          <a class="link-ref" href="https://agenciabrasil.ebc.com.br" target="_blank" rel="noopener noreferrer">Agência Brasil</a>,
+          <a class="link-ref" href="https://www.bndes.gov.br" target="_blank" rel="noopener noreferrer">BNDES</a>,
+          <a class="link-ref" href="https://dplnews.com" target="_blank" rel="noopener noreferrer">DPL News</a>.
+        </p>
+      </article>
+
+      <article class="painel" aria-labelledby="painel-compra">
+        <span class="painel__num">Eixo 02</span>
+        <h3 class="painel__titulo" id="painel-compra">Aquisição de Computadores</h3>
+        <ul class="painel__lista">
+          <li><strong><a class="link-ref" href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer">Ministério da Cultura</a>:</strong> contrato para 958 estações de trabalho desktop (CPU, monitor, teclado, mouse).</li>
+          <li><strong><a class="link-ref" href="https://www.agenciasp.sp.gov.br" target="_blank" rel="noopener noreferrer">São Paulo</a>:</strong> R$ 150 milhões para 200 mil tablets na rede estadual; R$ 465,9 milhões investidos em notebooks, tablets e Educatrons.</li>
+          <li><strong>Correios:</strong> negociação de até 63 mil computadores por R$ 538 milhões.</li>
+          <li><strong>HPC e servidores:</strong> contratos do STF (Dell) e do MPF para servidores de alto desempenho.</li>
+          <li><strong>Supercomputador LNCC:</strong> aquisição de quase R$ 1 bilhão, com edital revisado.</li>
+        </ul>
+        <p class="painel__fontes">Fontes:
+          <a class="link-ref" href="https://www.in.gov.br" target="_blank" rel="noopener noreferrer">Diário Oficial da União</a>,
+          <a class="link-ref" href="https://www.gov.br/cultura/pt-br" target="_blank" rel="noopener noreferrer">gov.br/cultura</a>,
+          <a class="link-ref" href="https://www.agenciasp.sp.gov.br" target="_blank" rel="noopener noreferrer">Agência SP</a>,
+          <a class="link-ref" href="https://timesbrasil.com.br" target="_blank" rel="noopener noreferrer">Times Brasil/CNBC</a>,
+          <a class="link-ref" href="https://dplnews.com" target="_blank" rel="noopener noreferrer">DPL News</a>.
+        </p>
+      </article>
+
+      <article class="painel" aria-labelledby="painel-uni">
+        <span class="painel__num">Eixo 03</span>
+        <h3 class="painel__titulo" id="painel-uni">Tecnologia Universitária</h3>
+        <ul class="painel__lista">
+          <li><strong><a class="link-ref" href="https://embrapii.org.br" target="_blank" rel="noopener noreferrer">Ceia Lumi (UFG/Embrapii)</a>:</strong> LLM open source de 4 bilhões de parâmetros para português, adaptado à realidade brasileira.</li>
+          <li><strong><a class="link-ref" href="https://www.ctdr.ufpb.br" target="_blank" rel="noopener noreferrer">Nexus (UFPB, UFABC, USP)</a>:</strong> plataforma de código aberto para aquisição multicanal de sinais, baixo custo e reprodutibilidade.</li>
+          <li><strong><a class="link-ref" href="https://github.com/alex-ranieri/viper" target="_blank" rel="noopener noreferrer">VIPER (Instituto Butantan)</a>:</strong> pipeline de vigilância genômica para dengue, Covid-19 e Influenza, disponível no GitHub.</li>
+          <li><strong><a class="link-ref" href="https://github.com" target="_blank" rel="noopener noreferrer">PELICAN (IQ-USP)</a>:</strong> ferramenta de IA que encontra ~98% dos genes de bacteriófagos, liberada gratuitamente no GitHub.</li>
+          <li><strong><a class="link-ref" href="https://zenodo.org" target="_blank" rel="noopener noreferrer">Observatório da Chapada do Araripe</a>:</strong> software científico em R no Zenodo, com análise espacial e rastreabilidade de versões.</li>
+        </ul>
+        <p class="painel__fontes">Fontes:
+          <a class="link-ref" href="https://embrapii.org.br" target="_blank" rel="noopener noreferrer">Embrapii</a>,
+          <a class="link-ref" href="https://www.ufpb.br" target="_blank" rel="noopener noreferrer">UFPB</a>,
+          <a class="link-ref" href="https://butantan.gov.br" target="_blank" rel="noopener noreferrer">Butantan</a>,
+          <a class="link-ref" href="https://agencia.fapesp.br" target="_blank" rel="noopener noreferrer">Agência FAPESP</a>,
+          <a class="link-ref" href="https://zenodo.org" target="_blank" rel="noopener noreferrer">Zenodo</a>.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- DOCUMENTOS NORMATIVOS -->
+  <section class="secao" id="documentos" aria-labelledby="docs-titulo">
+    <span class="kicker">Marcos de 2026</span>
+    <h2 class="titulo-secao" id="docs-titulo">Documentos normativos recentes</h2>
+    <p class="secao__introducao">Portarias, pareceres e acordos que orientam o uso de inteligência artificial no Estado, na ciência e na educação. Consulte sempre o Diário Oficial e o portal do órgão para a versão vigente.</p>
+
+    <div class="documentos">
+      <article class="doc" data-magnet aria-labelledby="doc-capes">
+        <span class="doc__tipo">Portaria CAPES nº 494/2026</span>
+        <h3 id="doc-capes">Diretrizes para uso de IA na pós-graduação e pesquisa</h3>
+        <p>Estabelece limites, recomendações e vedações para uso de inteligência artificial na produção científica e na formação de mestres e doutores, preservando a autonomia intelectual, a integridade científica e a responsabilidade humana, com ênfase na soberania cognitiva.</p>
+        <a class="btn-link" href="https://www.gov.br/capes/pt-br/assuntos/noticias/capes-publica-portaria-com-diretrizes-para-o-uso-da-inteligencia-artificial-na-pos-graduacao-e-em-pesquisas" target="_blank" rel="noopener noreferrer">Ler notícia oficial <span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
+      </article>
+
+      <article class="doc" data-magnet aria-labelledby="doc-cnpq">
+        <span class="doc__tipo">Portaria CNPq nº 3.004/2026</span>
+        <h3 id="doc-cnpq">Diretrizes para IA Generativa (IAG) e Preditiva (IAP)</h3>
+        <p>Institui regras para uso de modelos de IA generativa e preditiva na pesquisa apoiada pelo CNPq. Pesquisadores são integralmente responsáveis pelo conteúdo produzido com auxílio de IAG, com supervisão humana e proteção de dados.</p>
+        <a class="btn-link" href="https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026" target="_blank" rel="noopener noreferrer">Acessar portaria no DOU <span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
+      </article>
+
+      <article class="doc" data-magnet aria-labelledby="doc-mec">
+        <span class="doc__tipo">MEC / CNE — Parecer homologado em 2026</span>
+        <h3 id="doc-mec">Diretrizes para uso de IA na educação brasileira</h3>
+        <p>Marco nacional para todos os níveis e modalidades de ensino. A IA deve ampliar capacidades humanas sem substituir a mediação pedagógica, com proteção de crianças, privacidade de dados, combate a práticas discriminatórias e formação docente.</p>
+        <a class="btn-link" href="https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-estabelece-diretrizes-para-uso-responsavel-da-ia-na-educacao" target="_blank" rel="noopener noreferrer">Ler notícia do MEC <span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
+      </article>
+
+      <article class="doc" data-magnet aria-labelledby="doc-waico">
+        <span class="doc__tipo">WAICO — Acordo constitutivo (Xangai, 2026)</span>
+        <h3 id="doc-waico">Brasil entre os 29 países fundadores</h3>
+        <p>O Brasil assinou o acordo de criação da World AI Cooperation Organization, organização intergovernamental liderada pela China com sede em Xangai, como forma de ampliar a cooperação internacional e a participação de países em desenvolvimento na construção de normas sobre IA.</p>
+        <a class="btn-link" href="https://dplnews.com/china-impulsa-organizacion-mundial-de-cooperacion-en-ia-con-respaldo-de-america-latina/" target="_blank" rel="noopener noreferrer">Ler cobertura internacional <span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
+      </article>
+    </div>
+  </section>
+
+  <!-- REFERÊNCIAS -->
+  <section class="secao" id="referencias" aria-labelledby="ref-titulo">
+    <span class="kicker">Horizonte político</span>
+    <h2 class="titulo-secao" id="ref-titulo">Autonomia tecnológica e soberania digital</h2>
+    <div class="bloco">
+      <p>Esta página se inspira na atuação de <a class="link-ref" href="https://travahacker.com.br/" target="_blank" rel="noopener noreferrer">Veronyka “Travahacker” Gimenes</a> e do <a class="link-ref" href="https://codigonaobinario.org/" target="_blank" rel="noopener noreferrer">Código Não Binário</a>, que articulam tecnologia, direitos humanos e cultura digital a partir de um princípio estruturante: soberania digital não se dissocia de tecnologia popular, software livre e justiça social. Veronyka defende que o avanço dos modelos de pesos abertos e das soluções de código aberto é o caminho mais promissor para a soberania digital, contra a dependência de infraestruturas proprietárias das big techs.</p>
+      <ul class="pills" aria-label="Referências e conceitos relacionados">
+        <li><a class="pill" href="https://travahacker.com.br/" target="_blank" rel="noopener noreferrer">Veronyka “Travahacker” Gimenes</a></li>
+        <li><a class="pill" href="https://codigonaobinario.org/" target="_blank" rel="noopener noreferrer">Código Não Binário</a></li>
+        <li><a class="pill" href="https://github.com/travahacker" target="_blank" rel="noopener noreferrer">Travahacker no GitHub</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/wiki/Tecnologia_social" target="_blank" rel="noopener noreferrer">Tecnologia popular</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/w/index.php?search=soberania+tecnol%C3%B3gica" target="_blank" rel="noopener noreferrer">Autonomia tecnológica</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/wiki/Soberania_digital" target="_blank" rel="noopener noreferrer">Soberania digital</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ACESSIBILIDADE -->
+  <section class="secao" id="acessibilidade" aria-labelledby="acess-titulo">
+    <span class="kicker">Compromisso</span>
+    <h2 class="titulo-secao" id="acess-titulo">Acessibilidade como princípio estruturante</h2>
+    <div class="bloco bloco--acess">
+      <ul class="dimensoes">
+        <li><strong>Atitudinal:</strong> percepção do outro sem preconceitos, estigmas ou discriminações; priorização real de recursos para inclusão. Base na <a class="link-ref" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Lei Brasileira de Inclusão (Lei 13.146/2015)</a>.</li>
+        <li><strong>Comunicacional:</strong> Libras, legendas, audiodescrição, braille, linguagem simples e comunicação alternativa — com apoio do <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">VLibras</a> e das recomendações do <a class="link-ref" href="https://emag.governoeletronico.gov.br/" target="_blank" rel="noopener noreferrer">eMAG</a>.</li>
+        <li><strong>De interface:</strong> navegação por teclado, foco visível, ARIA quando necessário, contraste adequado e compatibilidade com leitores de tela, seguindo a <a class="link-ref" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">WCAG 2.2</a>.</li>
+        <li><strong>Visual:</strong> alto contraste, ajuste de fonte, redimensionamento sem perda de conteúdo e contraste mínimo de 4,5:1, em linha com a <a class="link-ref" href="https://www.abnt.org.br/" target="_blank" rel="noopener noreferrer">ABNT NBR 17225</a>.</li>
+        <li><strong>Auditiva:</strong> tradução em Libras pelo <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">VLibras Widget</a>, legendas e alternativas textuais para conteúdo em áudio. O widget é carregado sob demanda pelo botão “Ativar VLibras” na barra de acessibilidade — a tradução automática tem limitações e não substitui intérpretes humanos.</li>
+      </ul>
+
+      <div class="declaracao">
+        <h3>Declaração de acessibilidade</h3>
+        <p>Esta página foi construída com HTML, CSS e JavaScript próprios, sem framework, seguindo as diretrizes WCAG 2.2 nível AA, a ABNT NBR 17225 e o eMAG. Tudo funciona por teclado, com foco visível; o layout reflui em telas de 320 px e suporta zoom de 200%; temas claro, escuro e alto contraste, leitura fácil, pausa de animações e leitura em voz alta ficam na barra superior. A leitura em voz alta lê o texto editorial das seções — os cartões do catálogo são lidos normalmente na navegação, sem entrar na fila automática.</p>
+        <p>Encontrou uma barreira de acesso? Registre uma issue em <a class="link-ref" href="https://github.com/FinweeJur/applivre/issues" target="_blank" rel="noopener noreferrer">github.com/FinweeJur/applivre/issues</a> para que possamos corrigir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ÉTICA -->
+  <section class="secao" id="etica" aria-labelledby="etica-titulo">
+    <span class="kicker">Conformidade</span>
+    <h2 class="titulo-secao" id="etica-titulo">Ética, privacidade e LGPD</h2>
+    <div class="bloco">
+      <ul class="lista-etica">
+        <li><strong>Sem rastreamento:</strong> esta página não usa cookies, analytics, pixels ou qualquer forma de coleta de dados pessoais.</li>
+        <li><strong>LGPD (<a class="link-ref" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018</a>):</strong> nenhum dado do visitante é coletado, armazenado ou compartilhado. Não há formulários nem login.</li>
+        <li><strong>Requisições externas:</strong> as fontes tipográficas vêm do Google Fonts; o script oficial do VLibras, hospedado em <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">vlibras.gov.br</a> (Governo Federal), só é carregado quando você clica em “Ativar VLibras”. O restante é local. Nenhuma preferência de acessibilidade sai do seu navegador.</li>
+        <li><strong>Atribuição:</strong> cada projeto aponta para sua fonte oficial (GitHub, portal institucional ou site do mantenedor).</li>
+        <li><strong>Licenças:</strong> a tag “Software Livre” indica código aberto disponível; a <a class="link-ref" href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a> permite apropriação proprietária, enquanto <a class="link-ref" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL</a> e <a class="link-ref" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL</a> preservam o comum. Verifique a licença antes de reutilizar.</li>
+        <li><strong>Sem dark patterns:</strong> nenhum botão enganoso, urgência artificial, assinatura forçada ou coleta disfarçada.</li>
+        <li><strong>Revisão crítica visível:</strong> os limites e incertezas dos dados estão declarados logo abaixo, não escondidos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REVISÃO CRÍTICA -->
+  <section class="secao" id="revisao" aria-labelledby="revisao-titulo">
+    <div class="critica">
+      <span class="critica__selo">Leia antes de usar</span>
+      <h2 class="titulo-secao" id="revisao-titulo">Revisão crítica</h2>
+      <ol class="critica__lista">
+        <li><strong>“Soberania”, “acessibilidade” e “software livre” não são selos auditados.</strong> São princípios de curadoria. Cada projeto precisa ser verificado individualmente: licença, governança, manutenção ativa, segurança e comunidade.</li>
+        <li><strong>Projetos da Sementeira/FinweeJur:</strong> muitos estão em desenvolvimento ou são protótipos. A fonte primária é o site do mantenedor; os dados aqui foram extraídos manualmente e podem mudar.</li>
+        <li><strong>Projetos institucionais (Receita Federal, Anatel, PEN/SEI):</strong> são reais, mas parte dos módulos é privada ou restrita a gestores habilitados. O código público é uma fração do que existe internamente.</li>
+        <li><strong>Projetos independentes de “IA soberana”</strong> (Aurora, AtlasKronos, BR Sovereign LLM): READMEs ambiciosos, implementações verificáveis ainda demonstrativas ou de pesquisa. Leia o código antes de citar como tecnologia soberana operacional.</li>
+        <li><strong>Estrelas do GitHub</strong> medem popularidade, não qualidade, maturidade ou segurança. Use como sinal secundário.</li>
+        <li><strong>Documentos normativos:</strong> portarias e diretrizes são reais e recentes, mas estão em implementação. Consulte o Diário Oficial e os portais oficiais para a versão vigente.</li>
+        <li><strong>WAICO:</strong> a adesão brasileira é fato, mas a organização ainda está em constituição e o acordo não foi ratificado pelo Congresso Nacional. Trate como opção em aberto, não como política consolidada.</li>
+        <li><strong>VLibras:</strong> ferramenta real e gratuita, mas a tradução automática tem limitações. Para conteúdos complexos, combine com intérpretes humanos e legendas.</li>
+        <li><strong>Curadoria viva:</strong> o ecossistema muda rápido. Revalide links, status e licenças periodicamente.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- CATÁLOGO -->
+  <section class="secao" id="catalogo" aria-labelledby="catalogo-titulo">
+    <span class="kicker">Busca e filtros</span>
+    <h2 class="titulo-secao" id="catalogo-titulo">Catálogo de projetos</h2>
+    <p class="secao__introducao">Filtre por categoria, busque por nome, descrição, tag ou linguagem. Todos os links levam à fonte oficial e abrem em nova aba.</p>
+
+    <form class="controles" id="form-busca" role="search" aria-labelledby="busca-rotulo" data-no-fala>
+      <div class="campo campo--busca">
+        <label for="busca" id="busca-rotulo">Buscar no catálogo</label>
+        <input type="search" id="busca" name="busca" placeholder="Ex.: VLibras, Java, transparência" autocomplete="off" aria-describedby="busca-dica">
+        <p class="campo__dica" id="busca-dica">A busca acontece no seu navegador; nada é enviado para servidores.</p>
+      </div>
+      <div class="campo campo--ordem">
+        <label for="ordenar">Ordenar por</label>
+        <select id="ordenar" name="ordenar">
+          <option value="relevancia">Livre + acessível primeiro</option>
+          <option value="nome">Nome (A–Z)</option>
+          <option value="estrelas">Estrelas no GitHub (maior)</option>
+          <option value="status">Status (no ar primeiro)</option>
+        </select>
+      </div>
+      <div class="toggles" role="group" aria-label="Filtros rápidos">
+        <label class="toggle"><input type="checkbox" id="filtro-livre"> Somente software livre</label>
+        <label class="toggle"><input type="checkbox" id="filtro-acessivel"> Somente acessíveis</label>
+        <button type="button" class="btn-limpar" data-limpar hidden>Limpar filtros</button>
+      </div>
+    </form>
+
+    <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria" data-no-fala></div>
+
+    <p class="resultado" role="status" aria-live="polite" aria-atomic="true">
+      <span><strong id="contagem">89</strong> projetos encontrados <span id="filtros-ativos" class="filtros-ativos"></span></span>
+    </p>
+
+    <div class="grade" id="grade" data-no-fala></div>
+    <div class="vazio" id="vazio" hidden>
+      <p>Nenhum projeto encontrado com os filtros atuais. Tente limpar a busca ou trocar de categoria.</p>
+      <button type="button" class="btn btn--primario" data-limpar data-magnet>Limpar filtros</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__conteudo">
+      <span class="kicker">Transparência</span>
+      <h2 class="titulo-secao">Fontes e metodologia</h2>
+      <p>Dados coletados a partir de buscas no <a class="link-ref" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>, portais institucionais (<a class="link-ref" href="https://www.gov.br" target="_blank" rel="noopener noreferrer">gov.br</a>, <a class="link-ref" href="https://www.gov.br/receitafederal/pt-br" target="_blank" rel="noopener noreferrer">Receita Federal</a>, <a class="link-ref" href="https://www.gov.br/anatel/pt-br" target="_blank" rel="noopener noreferrer">Anatel</a>, <a class="link-ref" href="https://www.gov.br/gestao/pt-br" target="_blank" rel="noopener noreferrer">PEN/SEI</a>, <a class="link-ref" href="https://www.gov.br/capes/pt-br" target="_blank" rel="noopener noreferrer">CAPES</a>, <a class="link-ref" href="https://www.gov.br/cnpq/pt-br" target="_blank" rel="noopener noreferrer">CNPq</a>, <a class="link-ref" href="https://www.gov.br/mec/pt-br" target="_blank" rel="noopener noreferrer">MEC</a>, <a class="link-ref" href="https://embrapii.org.br" target="_blank" rel="noopener noreferrer">Embrapii</a>, <a class="link-ref" href="https://butantan.gov.br" target="_blank" rel="noopener noreferrer">Butantan</a>, <a class="link-ref" href="https://fiocruz.br" target="_blank" rel="noopener noreferrer">Fiocruz</a>, <a class="link-ref" href="https://www.ufpb.br" target="_blank" rel="noopener noreferrer">UFPB</a>, <a class="link-ref" href="https://www.usp.br" target="_blank" rel="noopener noreferrer">USP</a>, <a class="link-ref" href="https://www.ufg.br" target="_blank" rel="noopener noreferrer">UFG</a>, <a class="link-ref" href="https://www.ufmg.br" target="_blank" rel="noopener noreferrer">UFMG</a>, <a class="link-ref" href="https://www.unb.br" target="_blank" rel="noopener noreferrer">UnB</a>), portais de projetos (<a class="link-ref" href="https://sementeiraprojetos.com.br" target="_blank" rel="noopener noreferrer">Sementeira</a>, <a class="link-ref" href="https://controlepopular.com.br" target="_blank" rel="noopener noreferrer">Controle Popular</a>, <a class="link-ref" href="https://applivre.pages.dev" target="_blank" rel="noopener noreferrer">AppLivre</a>) e cobertura jornalística especializada (<a class="link-ref" href="https://agenciabrasil.ebc.com.br" target="_blank" rel="noopener noreferrer">Agência Brasil</a>, <a class="link-ref" href="https://dplnews.com" target="_blank" rel="noopener noreferrer">DPL News</a>, <a class="link-ref" href="https://agencia.fapesp.br" target="_blank" rel="noopener noreferrer">Agência FAPESP</a>, <a class="link-ref" href="https://timesbrasil.com.br" target="_blank" rel="noopener noreferrer">Times Brasil/CNBC</a>).</p>
+      <p>Esta página é um ponto de partida, não exaustiva. Não há coleta de dados, cookies ou rastreamento. As fontes tipográficas vêm do Google Fonts; o script oficial do VLibras só é carregado quando você clica em “Ativar VLibras”. Links externos abrem em nova aba.</p>
+      <p>Contribuições, correções e sugestões de novos projetos são bem-vindas — mantenha a atribuição e verifique as licenças antes de reutilizar. Envie correções pelas <a class="link-ref" href="https://github.com/FinweeJur/applivre/issues" target="_blank" rel="noopener noreferrer">issues do AppLivre</a>.</p>
+    </div>
+    <div class="rodape__base">
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português.</p>
+      <nav aria-label="Navegação do rodapé">
+        <a href="/">Início</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="#conteudo">Voltar ao topo</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/soberania/dados.js?v=20261217"></script>
+<script src="/soberania/soberania.js?v=20261217"></script>
+</body>
+</html>

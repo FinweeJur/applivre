@@ -4,10 +4,18 @@ Página estática servida em `https://applivre.pages.dev/soberania/`.
 
 ## Arquivos
 
-- `index.html` — conteúdo, semântica e textos.
-- `soberania.css` — design system do AppLivre (creme `#FFF5EE`, tinta `#111`, amarelo `#FFD400`, bordas duras, sombra 4 px), temas claro/escuro, alto contraste, leitura fácil e movimento reduzido.
-- `soberania.js` — busca e filtros do catálogo, barra de acessibilidade, leitura em voz alta, VLibras sob demanda e efeito ímã (`data-magnet`).
-- `dados.js` — os 89 projetos do catálogo original (nome, descrição, categoria, tags, status, linguagem, estrelas, livre, acessível, URL).
+- `index.html` — **página final autocontida**: CSS, dados dos 89 projetos e JavaScript embutidos no próprio HTML. Só depende de uma requisição (o HTML) e do Google Fonts; assim continua estilizada e funcional mesmo quando o navegador/rede bloqueia sub-recursos do domínio (erro `ERR_HTTP2_PROTOCOL_ERROR`).
+- `fonte/modelo.html` — modelo editável com as tags externas.
+- `fonte/soberania.css` — design system do AppLivre (creme `#FFF5EE`, tinta `#111`, amarelo `#FFD400`, bordas duras, sombra 4 px), temas claro/escuro, alto contraste, leitura fácil e movimento reduzido.
+- `fonte/soberania.js` — busca e filtros do catálogo, barra de acessibilidade, leitura em voz alta, VLibras sob demanda e efeito ímã (`data-magnet`).
+- `fonte/dados.js` — os 89 projetos do catálogo original (nome, descrição, categoria, tags, status, linguagem, estrelas, livre, acessível, URL).
+- `fonte/gerar.mjs` — gera `index.html` a partir dos arquivos acima.
+
+Para editar: mexa em `fonte/` e rode
+
+```bash
+node soberania/fonte/gerar.mjs
+```
 
 ## Acessibilidade
 

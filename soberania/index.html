@@ -30,7 +30,1316 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/soberania/soberania.css?v=20261217">
+<style>
+/* Soberania Tecnológica BR — design system AppLivre
+   Creme #FFF5EE · tinta #111 · amarelo #FFD400 · bordas duras · sombra 4px
+   Fontes: Silkscreen (títulos), Archivo (corpo), Instrument Serif (linha de apoio),
+   IBM Plex Mono (rótulos). Temas claro/escuro, alto contraste e leitura fácil. */
+
+:root {
+  --bg: #FFF5EE;
+  --ink: #111111;
+  --superficie: #FFFFFF;
+  --texto-suave: #453F39;
+  --amarelo: #FFD400;
+  --amarelo-seguro: #FFD400;
+  --sombra: #111111;
+  --foco: #0044CC;
+  --fonte-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-pixel: 'Silkscreen', 'Courier New', monospace;
+  --fonte-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  --escala-texto: 1;
+}
+
+html[data-tema="escuro"] {
+  --bg: #141210;
+  --ink: #FFF5EE;
+  --superficie: #1D1A17;
+  --texto-suave: #D9D0C6;
+  --sombra: #FFF5EE;
+  --foco: #FFD400;
+}
+
+html[data-leitura="facil"]:not([data-contraste="alto"]) {
+  --bg: #FFFBF2;
+  --ink: #111111;
+  --superficie: #FFF8EA;
+  --texto-suave: #3B352F;
+  --sombra: #111111;
+  --foco: #0044CC;
+}
+
+html[data-contraste="alto"] {
+  --bg: #000000;
+  --ink: #FFFFFF;
+  --superficie: #000000;
+  --texto-suave: #FFFFFF;
+  --amarelo: #FFFF00;
+  --sombra: #FFFFFF;
+  --foco: #00FFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: calc(100% * var(--escala-texto));
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; }
+[hidden] { display: none !important; }
+
+::selection { background: var(--amarelo); color: #111111; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* Pular para o conteúdo */
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 3000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .65rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.pular:focus { top: 1rem; }
+
+/* Barra de acessibilidade */
+.barra-a11y {
+  background: #111111;
+  color: #FFF5EE;
+  border-bottom: 1px solid #111111;
+  z-index: 1000;
+}
+html[data-contraste="alto"] .barra-a11y {
+  background: #000000;
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+@media (min-width: 900px) {
+  .barra-a11y { position: sticky; top: 0; }
+}
+.barra-a11y__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .75rem;
+  padding-block: .45rem;
+}
+.barra-a11y__rotulo {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #FFD400;
+  flex: none;
+}
+html[data-contraste="alto"] .barra-a11y__rotulo { color: #FFFF00; }
+.barra-a11y__botoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+.barra-a11y button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .35rem .65rem;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  transition: background-color .15s ease, color .15s ease;
+}
+.barra-a11y button:hover {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+}
+.barra-a11y button[aria-pressed="true"] {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+  font-weight: 600;
+}
+.barra-a11y button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+.barra-a11y :focus-visible {
+  outline: 3px solid #FFD400;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #111111;
+}
+.barra-a11y__escala {
+  min-width: 3.1rem;
+  text-align: center;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.barra-a11y__nota {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.3;
+}
+
+/* Cabeçalho AppLivre */
+.cabecalho {
+  border-bottom: 1px solid var(--ink);
+  background: var(--bg);
+}
+.cabecalho__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding-block: 1rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--fonte-pixel);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid var(--ink);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.nav a:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+.nav a[aria-current="page"] {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .cabecalho__inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* Conteúdo principal */
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+.principal:focus { outline: none; }
+@media (max-width: 640px) {
+  .principal { gap: 3.5rem; padding-top: 1.75rem; padding-bottom: 3rem; }
+}
+
+.aviso-noscript {
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--amarelo);
+  background: var(--superficie);
+  padding: 1rem 1.25rem;
+  font-size: .9rem;
+}
+
+/* Capa */
+.hero { position: relative; }
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ink);
+  padding: .35rem .65rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.pulso {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.pulso::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--amarelo);
+  animation: pulsar 2.2s ease-out infinite;
+}
+@keyframes pulsar {
+  0% { transform: scale(.7); opacity: .9; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+.hero__titulo {
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 9vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.destaque {
+  display: inline-block;
+  background: var(--amarelo);
+  color: #111111;
+  padding: 0 .08em;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+html[data-contraste="alto"] .destaque { outline: 2px solid #FFFFFF; }
+
+.hero__linha {
+  margin-top: 1.5rem;
+  max-width: 38rem;
+  font-family: var(--fonte-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+  line-height: 1.5;
+}
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-top: 2rem;
+}
+.hero__contagem {
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.hero__contagem strong { color: var(--ink); }
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+.selo-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .7rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.selo-tag--forte { background: var(--ink); color: var(--bg); }
+
+/* Faixa rolante */
+.marquee {
+  position: relative;
+  margin-top: 3rem;
+  padding-block: .75rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  overflow: hidden;
+}
+.marquee__trilha {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee__trilha,
+.marquee:focus-within .marquee__trilha { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee__grupo { display: flex; align-items: center; }
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marquee__item i { font-style: normal; color: var(--amarelo); }
+
+/* Botões */
+.btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 48px;
+  padding: .75rem 1.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+  will-change: transform;
+}
+.btn--primario {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.btn--contorno {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.btn:hover {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  box-shadow: 6px 6px 0 var(--sombra);
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+}
+.btn:active {
+  transform: translate3d(calc(var(--mag-x) + 2px), calc(var(--mag-y) + 2px), 0);
+  box-shadow: none;
+}
+
+/* Títulos de seção */
+.secao { min-width: 0; }
+.kicker {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.kicker-linha {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.kicker-linha .kicker { flex: none; margin: 0; }
+.kicker-linha__risco { flex: 1; height: 1px; background: var(--ink); opacity: .25; }
+.titulo-secao {
+  margin-top: .3rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.4vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+.secao__introducao {
+  margin-top: .85rem;
+  max-width: 46rem;
+  font-size: .9375rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.secao__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+}
+
+/* Links editoriais */
+.link-ref {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo-seguro);
+  text-underline-offset: 3px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.link-ref:hover {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  text-decoration-color: #111111;
+}
+html[data-contraste="alto"] .link-ref { text-decoration-color: var(--ink); }
+
+/* Dados do acervo */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+}
+@media (min-width: 768px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  background: var(--bg);
+  padding: 1.15rem 1rem;
+  min-width: 0;
+}
+.stat dt {
+  order: 2;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.stat dd {
+  order: 1;
+  font-family: var(--fonte-mono);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Painéis temáticos */
+.paineis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+@media (min-width: 900px) {
+  .paineis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.painel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-width: 0;
+  padding: 1.4rem 1.2rem 1.2rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.painel::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  height: 7px;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.painel:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--sombra); }
+.painel__num {
+  margin-top: .25rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.painel__titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.painel__lista {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  list-style: none;
+}
+.painel__lista li {
+  position: relative;
+  padding-left: 1.05rem;
+  font-size: .875rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+  max-width: 65ch;
+}
+.painel__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: .4rem;
+  height: .4rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.painel__lista strong { color: var(--ink); font-weight: 600; }
+.painel__fontes {
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.painel__fontes .link-ref { text-underline-offset: 2px; }
+
+/* Documentos normativos */
+.documentos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+@media (min-width: 768px) {
+  .documentos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.doc {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  min-width: 0;
+  padding: 1.3rem 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease;
+  will-change: transform;
+}
+.doc:hover {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  box-shadow: 6px 6px 0 var(--sombra);
+}
+.doc__tipo {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.doc h3 {
+  font-family: var(--fonte-pixel);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.doc p {
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+  max-width: 65ch;
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  min-height: 44px;
+  margin-top: auto;
+  padding: .4rem 0;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo-seguro);
+  text-underline-offset: 4px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.btn-link:hover { background: var(--amarelo-seguro); color: #111111; text-decoration-color: #111111; }
+.btn-link span[aria-hidden] { transition: transform .18s ease; }
+.btn-link:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* Blocos (referências, acessibilidade, ética) */
+.bloco {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.bloco > p {
+  max-width: 70ch;
+  font-size: .95rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+.bloco > p + p { margin-top: .85rem; }
+.bloco > p strong { color: var(--ink); }
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.pill:hover {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 3px 3px 0 var(--amarelo);
+  transform: translate(-1px, -1px);
+}
+
+.dimensoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  list-style: none;
+}
+@media (min-width: 680px) {
+  .dimensoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.dimensoes li {
+  position: relative;
+  padding: .9rem 1rem .9rem 2.3rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-size: .875rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+  min-width: 0;
+}
+.dimensoes li::before {
+  content: "";
+  position: absolute;
+  left: .9rem;
+  top: 1.2rem;
+  width: .55rem;
+  height: .55rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.dimensoes strong { color: var(--ink); }
+
+.declaracao {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+.declaracao h3 {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.declaracao p {
+  margin-top: .75rem;
+  max-width: 75ch;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+
+.lista-etica {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  list-style: none;
+}
+.lista-etica li {
+  position: relative;
+  padding-left: 1.05rem;
+  max-width: 75ch;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+.lista-etica li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .65em;
+  width: .4rem;
+  height: .4rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.lista-etica strong { color: var(--ink); }
+
+/* Revisão crítica */
+.critica {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--ink);
+  border-left: 8px solid var(--amarelo);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.critica__selo {
+  display: inline-block;
+  margin-bottom: .6rem;
+  padding: .2rem .55rem;
+  border: 1px solid #111111;
+  background: var(--amarelo);
+  color: #111111;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.critica__lista {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  margin-top: 1.25rem;
+  padding-left: 1.6rem;
+}
+.critica__lista li {
+  max-width: 75ch;
+  font-size: .875rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+.critica__lista li::marker {
+  font-family: var(--fonte-mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+.critica__lista strong { color: var(--ink); }
+
+/* Catálogo: controles */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  min-width: 0;
+}
+.campo--busca { flex: 1 1 22rem; }
+.campo--ordem { flex: 0 1 15rem; }
+.campo label {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.campo input[type="search"],
+.campo select {
+  width: 100%;
+  min-height: 44px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-sans);
+  font-size: .9rem;
+}
+.campo input[type="search"]::placeholder { color: #6B625A; opacity: 1; }
+html[data-tema="escuro"] .campo input[type="search"]::placeholder { color: #A79C90; }
+.campo__dica {
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  flex: 1 1 100%;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  padding: .4rem .75rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--amarelo);
+}
+.btn-limpar {
+  min-height: 44px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn-limpar:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+.chip {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1.35;
+  text-align: left;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+  will-change: transform;
+}
+.chip:hover {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+}
+.chip[aria-pressed="true"] {
+  border-width: 2px;
+  padding: calc(.4rem - 1px) calc(.85rem - 1px);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--amarelo);
+}
+
+.resultado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .75rem;
+  margin: 1.25rem 0 .75rem;
+  font-size: .875rem;
+  color: var(--texto-suave);
+}
+.resultado strong {
+  font-family: var(--fonte-mono);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.filtros-ativos {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+/* Grade de cartões */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
+  gap: 1rem;
+  margin-top: .5rem;
+}
+.card {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+  will-change: transform;
+}
+.card:hover,
+.card:focus-within {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 6px 6px 0 var(--amarelo);
+}
+.card__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .5rem;
+}
+.card__cat {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.card__titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.card__link { color: inherit; text-decoration: none; }
+.card:hover .card__link,
+.card:focus-within .card__link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo);
+  text-underline-offset: 4px;
+}
+/* O link do título cobre o cartão inteiro sem esconder o foco. */
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card__link:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 4px;
+  background: var(--amarelo);
+  color: #111111;
+}
+.card__desc {
+  font-size: .85rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.card:hover .card__desc,
+.card:focus-within .card__desc { color: var(--bg); }
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  align-content: flex-start;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .45rem;
+  border: 1px solid currentColor;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  letter-spacing: .01em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.tag--forte {
+  background: var(--amarelo);
+  color: #111111;
+  border-color: #111111;
+  font-weight: 600;
+}
+.tag--acess {
+  border-width: 2px;
+  font-weight: 600;
+}
+.card__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .75rem;
+  margin-top: auto;
+  padding-top: .65rem;
+  border-top: 1px solid currentColor;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+.card__lang { margin-right: auto; }
+.card__estrelas { white-space: nowrap; }
+.card__abrir {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.vazio {
+  margin-top: 1rem;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--ink);
+  text-align: center;
+  font-size: .95rem;
+  color: var(--texto-suave);
+}
+.vazio p { max-width: 40rem; margin: 0 auto; }
+.vazio .btn { margin-top: 1rem; }
+
+/* Rodapé */
+.rodape {
+  margin-top: 4rem;
+  border-top: 1px solid var(--ink);
+  background: var(--bg);
+}
+.rodape__conteudo { padding-top: 2.5rem; padding-bottom: 2rem; }
+.rodape__conteudo p {
+  margin-top: 1rem;
+  max-width: 78ch;
+  font-size: .875rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+.rodape__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+}
+.rodape__base p { margin: 0; color: var(--ink); }
+.rodape__base nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.rodape__base a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rodape__base a:hover { background: var(--amarelo-seguro); color: #111111; }
+
+/* Leitura fácil: Atkinson/Verdana, espaçamento ampliado, linha curta */
+html[data-leitura="facil"] body {
+  font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
+  letter-spacing: .04em;
+  word-spacing: .12em;
+  line-height: 1.8;
+}
+html[data-leitura="facil"] .hero__linha {
+  font-family: Verdana, Tahoma, sans-serif;
+  font-style: normal;
+}
+html[data-leitura="facil"] .hero__titulo,
+html[data-leitura="facil"] .titulo-secao,
+html[data-leitura="facil"] .painel__titulo,
+html[data-leitura="facil"] .doc h3,
+html[data-leitura="facil"] .declaracao h3,
+html[data-leitura="facil"] .card__titulo {
+  font-family: Verdana, Tahoma, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+}
+html[data-leitura="facil"] .hero__titulo { font-size: clamp(1.8rem, 6vw, 3.4rem); }
+html[data-leitura="facil"] .titulo-secao { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+html[data-leitura="facil"] .principal p,
+html[data-leitura="facil"] .principal li,
+html[data-leitura="facil"] .rodape p { max-width: 65ch; }
+html[data-leitura="facil"] .painel__lista li,
+html[data-leitura="facil"] .doc p,
+html[data-leitura="facil"] .card__desc,
+html[data-leitura="facil"] .critica__lista li { line-height: 1.8; }
+html[data-leitura="facil"] .card:hover,
+html[data-leitura="facil"] .card:focus-within {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-leitura="facil"] .card:hover .card__desc,
+html[data-leitura="facil"] .card:focus-within .card__desc { color: var(--texto-suave); }
+
+/* Movimento reduzido / animações pausadas */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee__trilha { animation: none !important; transform: none !important; }
+}
+html[data-movimento="off"] { scroll-behavior: auto; }
+html[data-movimento="off"] *,
+html[data-movimento="off"] *::before,
+html[data-movimento="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-movimento="off"] .marquee__trilha { transform: none !important; }
+html[data-movimento="off"] .pulso::after { display: none; }
+html[data-movimento="off"] .btn,
+html[data-movimento="off"] .chip,
+html[data-movimento="off"] .card,
+html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
+
+/* Forced colors (Windows alto contraste do sistema) */
+@media (forced-colors: active) {
+  .btn, .doc, .painel, .card, .bloco, .critica, .controles, .tag, .pill, .chip, .barra-a11y button {
+    border: 1px solid ButtonText;
+  }
+  .btn--primario { background: ButtonText; color: ButtonFace; }
+  .pulso { background: Highlight; forced-color-adjust: none; }
+  .destaque { background: Highlight; color: HighlightText; box-shadow: none; forced-color-adjust: none; }
+}
+
+@media print {
+  .barra-a11y, .marquee, .pular, .controles, .chips, .grade, .vazio { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card, .doc, .bloco, .critica, .painel { box-shadow: none; break-inside: avoid; }
+}
+
+</style>
 </head>
 <body>
 
@@ -379,7 +1688,724 @@
   </div>
 </footer>
 
-<script src="/soberania/dados.js?v=20261217"></script>
-<script src="/soberania/soberania.js?v=20261217"></script>
+<script>
+/* Catálogo Soberania Tecnológica BR — dados extraídos da página original (curadoria FinweeJur).
+   Cada item: nome, descrição, categoria, tags, status, linguagem, estrelas, livre, acessível, url. */
+window.PROJETOS = [
+  // ═══ ACESSIBILIDADE ═══
+  {nome:"VLibras (Suíte)",desc:"Conjunto de ferramentas de código aberto que traduz conteúdos digitais (texto, áudio e vídeo) para Libras. Plugin, Widget, desktop e mobile, com apoio da RNP.",cat:"Acessibilidade",tags:["Libras","tradutor","código aberto","RNP"],status:"No ar",lang:"JavaScript/Unity",estrelas:null,livre:true,acessivel:true,url:"https://vlibras.gov.br"},
+  {nome:"eMAG (Modelo de Acessibilidade em Governo Eletrônico)",desc:"Recomendações e barra de acessibilidade padrão do Governo Federal: alto contraste, aumento de fonte e teclas de atalho.",cat:"Acessibilidade",tags:["eMAG","governo","WCAG","barra de acessibilidade"],status:"No ar",lang:"HTML/CSS",estrelas:null,livre:true,acessivel:true,url:"https://emag.governoeletronico.gov.br"},
+  {nome:"Retace (IFRS)",desc:"Repositório de Tecnologia Assistiva no Contexto Educacional: dezenas de recursos gratuitos e testados em contexto escolar, organizados por categoria.",cat:"Acessibilidade",tags:["tecnologia assistiva","educação","IFRS","gratuito"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:true,url:"https://retace.ifrs.edu.br"},
+
+  // ═══ SOFTWARE PÚBLICO ═══
+  {nome:"Receita Federal · Calculadora RTC (regime regular)",desc:"Calculadora de tributos da Reforma Tributária em Java, licença MIT. Código-fonte oficial no GitHub.",cat:"Software Público",tags:["Java","MIT","Receita Federal","tributos"],status:"No ar",lang:"Java",estrelas:1434,livre:true,acessivel:false,url:"https://github.com/ReceitaFederal/calculadora-rtc-regime-regular"},
+  {nome:"Receita Federal · Calculadora RTC (Simples Nacional)",desc:"Calculadora de tributos do Simples Nacional, em Java, MIT.",cat:"Software Público",tags:["Java","MIT","Simples Nacional","Receita Federal"],status:"No ar",lang:"Java",estrelas:955,livre:true,acessivel:false,url:"https://github.com/ReceitaFederal/calculadora-rtc-simples-nacional"},
+  {nome:"Receita Federal · Gerador DANFSe",desc:"Gerador do Documento Auxiliar da Nota Fiscal de Serviço Eletrônica em Go, MIT.",cat:"Software Público",tags:["Go","MIT","DANFSe","nota fiscal"],status:"No ar",lang:"Go",estrelas:771,livre:true,acessivel:false,url:"https://github.com/ReceitaFederal/calculadora-rtc-gerador-danfse"},
+  {nome:"GovHub BR",desc:"Plataforma open source para integrar e disponibilizar dados governamentais: pipelines dbt, modelagem analítica, dashboards Superset. Iniciativa do Ipea e parceiros.",cat:"Software Público",tags:["dados abertos","dbt","Superset","governo"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/GovHub-br"},
+  {nome:"Querido Diário",desc:"Diários oficiais municipais acessíveis a todos: API, frontend e pipeline. Código MIT, dados CC-BY. Iniciativa da Open Knowledge Brasil.",cat:"Software Público",tags:["MIT","diários oficiais","OKBR","API"],status:"No ar",lang:"Python/Django",estrelas:null,livre:true,acessivel:false,url:"https://github.com/okfn-brasil/querido-diario"},
+  {nome:"i-Educar",desc:"Maior software livre de gestão escolar do Brasil: secretarias, professores e gestores com informações em tempo real. PHP, GPL.",cat:"Software Público",tags:["PHP","GPL","gestão escolar","software público"],status:"No ar",lang:"PHP",estrelas:663,livre:true,acessivel:false,url:"https://github.com/portabilis/i-educar"},
+  {nome:"Anatel · Módulos SEI",desc:"Módulos para o Sistema Eletrônico de Informações mantidos pela Anatel: peticionamento, relacionamento institucional, pesquisa pública. GPL-3.0.",cat:"Software Público",tags:["SEI","GPL-3.0","Anatel","módulos"],status:"No ar",lang:"PHP/Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/anatelgovbr"},
+  {nome:"PEN · SEI (Processo Eletrônico Nacional)",desc:"Sistema Eletrônico de Informações desenvolvido pelo TRF4 e cedido ao PEN. Repositório no GitHub (pengovbr/sei) com releases; alguns módulos são privados.",cat:"Software Público",tags:["SEI","PEN","TRF4","processo eletrônico"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/pengovbr"},
+
+  // ═══ UNIVERSIDADE ═══
+  {nome:"Ceia Lumi (UFG/Embrapii)",desc:"LLM open source de 4 bilhões de parâmetros para português, adaptado à realidade brasileira. Pode ser fine-tunado por empresas com dados próprios.",cat:"Universidade",tags:["LLM","open source","UFG","Embrapii","português"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://embrapii.org.br"},
+  {nome:"Nexus (UFPB, UFABC, USP)",desc:"Plataforma de código aberto para aquisição multicanal de sinais: registrador de dados modular e reprogramável de baixo custo para laboratórios e ensino.",cat:"Universidade",tags:["open source","hardware livre","UFPB","instrumentação"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://www.ctdr.ufpb.br"},
+  {nome:"VIPER (Instituto Butantan)",desc:"Pipeline de código aberto para vigilância genômica de dengue, Covid-19 e Influenza. Interface gráfica no Windows via WSL.",cat:"Universidade",tags:["open source","genômica","Butantan","saúde"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/alex-ranieri/viper"},
+  {nome:"PELICAN (IQ-USP)",desc:"Ferramenta de IA que encontra ~98% dos genes de bacteriófagos. Liberada gratuitamente no GitHub para qualquer laboratório do mundo.",cat:"Universidade",tags:["IA","open source","USP","bacteriófagos"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com"},
+  {nome:"Observatório da Chapada do Araripe",desc:"Software científico em R com análise espacial, publicado no Zenodo com rastreabilidade de versões e citação acadêmica.",cat:"Universidade",tags:["R","Zenodo","ciência aberta","análise espacial"],status:"No ar",lang:"R",estrelas:null,livre:true,acessivel:false,url:"https://zenodo.org"},
+
+  // ═══ TRANSPARÊNCIA E CÍVICO ═══
+  {nome:"Controle Popular (FinweeJur)",desc:"Portal independente de fiscalização cidadã — ONSA. Código sob AGPL-3.0-or-later, API pública JSON sem autenticação.",cat:"Transparência e Cívico",tags:["AGPL","API pública","cívico","FinweeJur"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/FinweeJur/controle-popular"},
+  {nome:"Controle Popular · Cidades",desc:"Portal cívico que centraliza dinheiro público de seis cidades: contratos, licitações, diários oficiais, repasses federais.",cat:"Transparência e Cívico",tags:["transparência","API pública","dados abertos","cívico"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
+  {nome:"Controle Popular · Congresso",desc:"Monitora projetos de lei por tema e bancada, com análise garantista × reducionista e gera ofício pronto para enviar ao parlamentar.",cat:"Transparência e Cívico",tags:["legislativo","IA auditável","dados abertos"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
+  {nome:"Controle Popular · Judiciário",desc:"Mapeia nomeações e aposentadorias nos tribunais brasileiros: calendário, vagas em aberto, perfis dos indicados.",cat:"Transparência e Cívico",tags:["judiciário","cívico","dados abertos"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
+  {nome:"Controle Popular · Paraopeba",desc:"Acompanha a reparação de Brumadinho mês a mês: auditoria FGV/AECOM, perícia UFMG, execução do Acordo, repasses por município.",cat:"Transparência e Cívico",tags:["reparação","Paraopeba","dados públicos"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
+  {nome:"Controle Popular · Ambiental",desc:"Pauta ambiental e mineral de MG: COPAM, licenciamento, barragens, legislação unificada, Acordo de Mariana, observatório Vale S.A.",cat:"Transparência e Cívico",tags:["ambiental","MG","mineração","dados abertos"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
+  {nome:"Acervo Soberania Tecnológica",desc:"Arquitetura curatorial e ciência aberta para relacionar tecnologias, políticas públicas e territórios. Interface pública publicada.",cat:"Transparência e Cívico",tags:["ciência aberta","curadoria","políticas públicas"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/takwaratec/acervo-soberania-tecnologica"},
+  {nome:"Serenata de Amor",desc:"Robô que usa inteligência artificial para auditar gastos públicos e combater a corrupção.",cat:"Transparência e Cívico",tags:["IA","transparência","gastos públicos","controle social"],status:"No ar",lang:"Python",estrelas:4632,livre:true,acessivel:false,url:"https://github.com/okfn-brasil/serenata-de-amor"},
+
+  // ═══ DADOS PÚBLICOS E GEOESPACIAL ═══
+  {nome:"Terras Devolutas",desc:"Mapa 3D de terra pública subaproveitada em Minas Gerais: terras indígenas, barragens, mineração (SIGMINE), vazio cadastral.",cat:"Dados Públicos e Geoespacial",tags:["geoespacial","MG","dados abertos","SIGMINE"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Acervo Paraopeba",desc:"Memória documental do rompimento da barragem: fontes oficiais, linha do tempo, chatbot RAG que só cita o que está na base.",cat:"Dados Públicos e Geoespacial",tags:["memória","RAG","Paraopeba","dados abertos"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Controle Popular · Função Social da Terra",desc:"Globo 3D com vazio cadastral do CAR, terras indígenas, territórios quilombolas, barragens, mineração e 387 UCs.",cat:"Dados Públicos e Geoespacial",tags:["geoespacial","CAR","quilombolas","UCs"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
+  {nome:"BrasilAPI",desc:"API experimental com endpoints de baixa latência para dados públicos brasileiros: CEP, bancos, CVM, clima, feriados e mais.",cat:"Dados Públicos e Geoespacial",tags:["API","dados públicos","CEP","CNPJ","clima"],status:"No ar",lang:"TypeScript",estrelas:11727,livre:true,acessivel:false,url:"https://github.com/BrasilAPI/BrasilAPI"},
+  {nome:"Brasil.IO",desc:"Backend e scripts para coleta e organização de dados abertos brasileiros em formato legível por máquina.",cat:"Dados Públicos e Geoespacial",tags:["dados abertos","ETL","transparência","Python"],status:"No ar",lang:"Python",estrelas:938,livre:true,acessivel:false,url:"https://github.com/turicas/brasil.io"},
+  {nome:"Base dos Dados",desc:"Catálogo gratuito de bases de dados públicas brasileiras prontas para análise, com curadoria e documentação.",cat:"Dados Públicos e Geoespacial",tags:["dados públicos","catálogo","análise","BigQuery"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/basedosdados"},
+  {nome:"DadosAbertosBrasil (R)",desc:"Pacote R para acesso a dados abertos e APIs do governo brasileiro (IBGE, etc.).",cat:"Dados Públicos e Geoespacial",tags:["R","IBGE","dados abertos","estatísticas"],status:"No ar",lang:"R",estrelas:null,livre:true,acessivel:false,url:"https://github.com/GusFurtado/DadosAbertosBrasil"},
+
+  // ═══ DIREITO E CÍVICO ═══
+  {nome:"Foz Juris",desc:"Gestão jurídica local-first: protocolos com prazo, anexos criptografados AES-256, histórico imutável. Roda no computador do usuário, sem nuvem.",cat:"Direito e Cívico",tags:["local-first","LGPD","desktop","criptografia"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Vaire",desc:"Cinco agentes de IA para acompanhar ações coletivas (ACP/ADPF): coletam, analisam e redigem, sempre com gate humano antes de publicar.",cat:"Direito e Cívico",tags:["IA","jurídico","gate humano","Paraopeba"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Despacho",desc:"App desktop offline (Qt nativo) para advocacia: protocolos, processos e tarefas com histórico em cadeia SHA-256.",cat:"Direito e Cívico",tags:["offline","desktop","Qt","hash-chain"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Sementeira (reparação)",desc:"Transforma uma ideia em projeto comunitário completo do Anexo I.1 para atingidos por Brumadinho: importação de planilhas, conformidade Ofícios 45/46. 100% offline.",cat:"Direito e Cívico",tags:["reparação","Paraopeba","offline","conformidade"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"LgpdKit / laravel-lgpd",desc:"Conjunto de pacotes Laravel para conformidade com a LGPD: declaração de colunas com dados pessoais, exportação, retenção, painéis admin. MIT.",cat:"Direito e Cívico",tags:["LGPD","Laravel","PHP","privacidade"],status:"No ar",lang:"PHP",estrelas:null,livre:true,acessivel:false,url:"https://github.com/jeffersongoncalves/laravel-lgpd"},
+  {nome:"OWASP Belo Horizonte",desc:"Capítulo local da OWASP dedicado a melhorar a segurança de software na região de Belo Horizonte.",cat:"Direito e Cívico",tags:["OWASP","segurança de aplicações","comunidade"],status:"No ar",lang:"HTML",estrelas:null,livre:true,acessivel:false,url:"https://github.com/OWASP/www-chapter-belo-horizonte"},
+
+  // ═══ IA E AUTOMAÇÃO ═══
+  {nome:"Cutia",desc:"Workspace de IA e automação que roda na sua máquina: chat, agentes, pesquisa profunda, tradução PT-BR, OCR de notas fiscais. Self-hosted.",cat:"IA e Automação",tags:["IA local","self-hosted","Ollama","automação"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"llm-br",desc:"Camada Python local-first que padroniza a IA dos projetos FinweeJur: Ollama por padrão, DeepSeek, Maritaca (Sabiá) e Claude com chave.",cat:"IA e Automação",tags:["Python","LLM","local-first","multi-provedor"],status:"Em desenvolvimento",lang:"Python",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Lattes Agent",desc:"Assistente de chat que atualiza o Currículo Lattes por conversa: modo orientação ou edição direta na Plataforma, importa artigo por DOI.",cat:"IA e Automação",tags:["Lattes","CNPq","automação","IA"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Hermes Desktop",desc:"App Electron para conversar com agente de IA local (Ollama) ou na nuvem: memória de sessão, chaves criptografadas AES-256-GCM.",cat:"IA e Automação",tags:["desktop","Electron","agente IA","privacidade"],status:"Em desenvolvimento",lang:"JavaScript",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Aurora Sovereign Intelligence",desc:"Protótipo Python modular com exemplos de processamento de dados, agentes, análise de risco, memória e módulos de blockchain.",cat:"IA e Automação",tags:["Python","protótipo","blockchain","soberania declarada"],status:"Protótipo",lang:"Python",estrelas:null,livre:false,acessivel:false,url:"https://github.com/felipetjmg1-bit/Aurora-Sovereign-Intelligence"},
+  {nome:"AtlasKronos",desc:"Assistente de IA '100% offline' para Android, baseado em Qwen2.5-0.5B via llama.cpp. Pesquisa ativa.",cat:"IA e Automação",tags:["Android","offline","Qwen","llama.cpp"],status:"Pesquisa ativa",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://github.com/Kronos1027/AtlasKronos"},
+  {nome:"BR Sovereign LLM (research)",desc:"Protocolo e pipeline para treinar modelos de linguagem em português do Brasil a partir do zero, em infraestrutura local ou nacional.",cat:"IA e Automação",tags:["LLM","PT-BR","Slurm","pesquisa"],status:"Pesquisa",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://huggingface.co/guicybercode/br-sovereign-llm-research"},
+  {nome:"fklearn",desc:"Biblioteca de machine learning do Nubank para validação e treinamento de modelos em produção.",cat:"IA e Automação",tags:["machine learning","Nubank","produção","Python"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/nubank/fklearn"},
+  {nome:"Orch-Mind",desc:"Plataforma de IA federada, descentralizada e gratuita feita no Brasil, sem servidores centralizados.",cat:"IA e Automação",tags:["IA federada","descentralização","privacidade","gratuito"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/orch-mind"},
+  {nome:"ZucaSeek",desc:"IA brasileira com personalidade calorosa e conhecimento cultural do Brasil, integrando TinyLLaMA local e Gemini remoto.",cat:"IA e Automação",tags:["IA","chat","cultura brasileira","TinyLLaMA"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/djavu77/ZucaSeek"},
+
+  // ═══ FERRAMENTAS E UTILITÁRIOS ═══
+  {nome:"OSINT BR",desc:"Orquestrador CLI de 31 coletores OSINT (código aberto e APIs gratuitas) para investigar pessoa, empresa, domínio, e-mail, arquivo, voo, navio e coordenada.",cat:"Ferramentas e Utilitários",tags:["OSINT","CLI","dados públicos","investigação"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"OSINT Brazuca",desc:"Repositório que reúne fontes, sites e técnicas de OSINT no contexto brasileiro para investigação e inteligência.",cat:"Ferramentas e Utilitários",tags:["OSINT","investigação","inteligência","fontes abertas"],status:"No ar",lang:"Markdown",estrelas:2889,livre:true,acessivel:false,url:"https://github.com/osintbrazuca/osint-brazuca"},
+  {nome:"YGG",desc:"Gestão completa de escritório: growth, financeiro, cotações (RFQ), ordens de serviço, patrimônio e mensageria, com copiloto de IA local via Ollama.",cat:"Ferramentas e Utilitários",tags:["ERP","Django","Ollama","local-first"],status:"Em desenvolvimento",lang:"Python/Django",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"OpenOSC Harness",desc:"Conformidade MROSC (Lei 13.019) para terceiro setor: prevenção de glosas, CNDs, formulários offline com GPS (Kobo), OCR de notas fiscais.",cat:"Ferramentas e Utilitários",tags:["MROSC","terceiro setor","OCR","offline"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"AppLivre",desc:"Catálogo público em português de mais de 300 ferramentas gratuitas e open source, explicadas em três níveis: leigo, curioso e técnico.",cat:"Ferramentas e Utilitários",tags:["catálogo","open source","PT-BR","curadoria"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://applivre.pages.dev"},
+  {nome:"De Olho no Lance",desc:"Rastreador de leilões públicos brasileiros: veículos, terrenos, imóveis, sucata. Junta Receita Federal, PNCP, Detran; simula custo total.",cat:"Ferramentas e Utilitários",tags:["leilões","dados públicos","Receita Federal","PNCP"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Clareira",desc:"Visor único da Floresta de Apps: janela Electron com registry de apps, supervisor de processos, carrossel de commits do Git e mural de pendências. 100% local.",cat:"Ferramentas e Utilitários",tags:["desktop","Electron","supervisor","local"],status:"Em desenvolvimento",lang:"JavaScript",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"LASER UAV System (LUS)",desc:"Sistema de código aberto para implantação de drones autônomos em pesquisas, desenvolvido pelo LASER/UFPB. Plataforma adaptável por outros grupos.",cat:"Ferramentas e Utilitários",tags:["drones","UFPB","robótica","código aberto"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://www.ci.ufpb.br"},
+  {nome:"brhttp",desc:"Servidor web estático e proxy reverso escrito em Go, com LiveReload nativo e automação via webhooks.",cat:"Ferramentas e Utilitários",tags:["Go","servidor web","proxy","HTTPS","soberania"],status:"No ar",lang:"Go",estrelas:null,livre:true,acessivel:false,url:"https://github.com/henriquetourinho/brhttp"},
+  {nome:"Urbanize",desc:"Plataforma para mapeamento e acompanhamento de obras públicas, com visualização em tempo real para cidadãos e gestores.",cat:"Ferramentas e Utilitários",tags:["cidades","obras públicas","mapeamento","transparência"],status:"No ar",lang:"TypeScript",estrelas:null,livre:true,acessivel:false,url:"https://github.com/unb-mds/2024-2-Urbanize"},
+  {nome:"HardInfo",desc:"Utilitário para exibir informações detalhadas de hardware e sistema, com interface gráfica.",cat:"Ferramentas e Utilitários",tags:["hardware","sistema","C","GTK"],status:"No ar",lang:"C",estrelas:null,livre:true,acessivel:false,url:"https://github.com/lpereira/hardinfo"},
+  {nome:"py2rs",desc:"Guia para quem quer migrar de Python para Rust, com exemplos comparativos.",cat:"Ferramentas e Utilitários",tags:["Rust","Python","migração","aprendizado"],status:"No ar",lang:"Rust",estrelas:null,livre:true,acessivel:false,url:"https://github.com/rochacbruno/py2rs"},
+  {nome:"Corneta",desc:"Ferramenta de linha de comando para automatizar tarefas de desenvolvimento, escrita em Rust e TypeScript.",cat:"Ferramentas e Utilitários",tags:["CLI","Rust","TypeScript","automação"],status:"No ar",lang:"Rust / TypeScript",estrelas:null,livre:true,acessivel:false,url:"https://github.com/pitroldev/corneta"},
+  {nome:"Bancos Brasileiros",desc:"Biblioteca C# com informações e utilitários para bancos brasileiros.",cat:"Ferramentas e Utilitários",tags:["C#","bancos","finanças","Brasil"],status:"No ar",lang:"C#",estrelas:null,livre:true,acessivel:false,url:"https://github.com/GuiBranco/BancosBrasileiros"},
+  {nome:"Smart Grids ANEEL Analytics",desc:"Pipeline de dados automatizado para análise de smart grids e regulação da ANEEL.",cat:"Ferramentas e Utilitários",tags:["energia","ANEEL","dados","pipeline"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/SolangeMeireles/smart-grids-aneel-analytics"},
+  {nome:"BR-Phishing-Feed",desc:"Feed de domínios potencialmente maliciosos registrados com escopo de vítimas no Brasil, filtrados em tempo real.",cat:"Ferramentas e Utilitários",tags:["phishing","feed","certificados","proteção"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/pcanossa/BR-Phishing-Feed"},
+  {nome:"FydelisSec Toolkit",desc:"Ecossistema de ferramentas de segurança, auditoria e pentest escritas integralmente em Rust, criado na Bahia.",cat:"Ferramentas e Utilitários",tags:["Rust","pentest","auditoria","segurança"],status:"No ar",lang:"Rust",estrelas:null,livre:true,acessivel:false,url:"https://github.com/fydelis2025/Pentest"},
+
+  // ═══ EDUCAÇÃO E CULTURA ═══
+  {nome:"Jogo da Reparação",desc:"Jogo educativo de 12 semanas sobre as regras da reparação de Brumadinho: cenário fictício, mentora que traduz juridiquês.",cat:"Educação e Cultura",tags:["educativo","Paraopeba","gamificação"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Acervo HTML",desc:"Peças autocontidas de comunicação: decks de pitch, painel de cobertura midiática da Paraopeba, pesquisa de mestrado sobre lítio do Jequitinhonha.",cat:"Educação e Cultura",tags:["acervo","HTML","comunicação","pesquisa"],status:"Em desenvolvimento",lang:"HTML",estrelas:null,livre:true,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Coletânea Artivismo",desc:"Catálogo offline de cartazes políticos de esquerda e artivismo: raspa Chinese Posters, Internet Archive, OSPAAAL.",cat:"Educação e Cultura",tags:["acervo","offline","cultura política","artivismo"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Experimenta Turismo",desc:"Guia de turismo cultural de Belo Horizonte: atrações, agenda, roteiros temáticos e mapa. Protótipo validado; versão final em Next.js + Supabase.",cat:"Educação e Cultura",tags:["turismo","BH","Next.js"],status:"Conceito",lang:"JavaScript",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Universidade Brasileira Livre (UBL)",desc:"Comunidade sem fins lucrativos com currículos de código aberto inspirados na OSSU: educação de alta qualidade independente de condição socioeconômica.",cat:"Educação e Cultura",tags:["educação","currículo aberto","comunidade","OSSU"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/Universidade-Brasileira-Livre"},
+  {nome:"PHP4Noobs",desc:"Tutorial de PHP para iniciantes, em português, mantido pela comunidade brasileira.",cat:"Educação e Cultura",tags:["PHP","tutorial","iniciantes","português"],status:"No ar",lang:"PHP",estrelas:null,livre:true,acessivel:false,url:"https://github.com/DanielHe4rt/php4noobs"},
+  {nome:"Java4Noobs",desc:"Guia de Java para iniciantes em português, com exemplos práticos.",cat:"Educação e Cultura",tags:["Java","tutorial","iniciantes","português"],status:"No ar",lang:"Java",estrelas:null,livre:true,acessivel:false,url:"https://github.com/paulorievrs/java4noobs"},
+  {nome:"Kotlin4Noobs",desc:"Tutorial de Kotlin para iniciantes em português.",cat:"Educação e Cultura",tags:["Kotlin","tutorial","iniciantes","português"],status:"No ar",lang:"Kotlin",estrelas:null,livre:true,acessivel:false,url:"https://github.com/gustavofreze/kotlin4noobs"},
+
+  // ═══ CULTURA E TERRITÓRIO ═══
+  {nome:"Agitprop",desc:"Planejador offline de campanhas de base: rotas a pé, dados eleitorais por bairro, gestão de equipe, índice de potencial de expansão (IPEE).",cat:"Cultura e Território",tags:["offline","mapa","eleitoral","base"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+  {nome:"Produção Eventos",desc:"App instalável offline para produção cultural: tarefas por criticidade, distribuição por aptidão, chat em português, exporta PDF/Word/Excel no dispositivo.",cat:"Cultura e Território",tags:["PWA","offline","cultura","gestão"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://sementeiraprojetos.com.br"},
+
+  // ═══ SAÚDE E BEM-ESTAR ═══
+  {nome:"Painel Saúde Fiocruz",desc:"Solução de software da Fiocruz que fornece feedback de desempenho aos profissionais da Atenção Primária à Saúde usando dados locais do e-SUS APS.",cat:"Saúde e Bem-Estar",tags:["Fiocruz","saúde","APS","dados locais"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://ideiasus.fiocruz.br"},
+  {nome:"Medscriba",desc:"Assistente de anamnese pré-consulta por voz em português brasileiro: backend FastAPI, frontend React, código-fonte e experimentos publicados. UnB.",cat:"Saúde e Bem-Estar",tags:["saúde","voz","FastAPI","UnB"],status:"Pesquisa",lang:"Python/React",estrelas:null,livre:false,acessivel:false,url:"https://zenodo.org"},
+  {nome:"Kneelsa (UFMG)",desc:"Inteligência artificial para auxiliar no diagnóstico de osteoartrite de joelho a partir de radiografias. Código disponível em repositório aberto.",cat:"Saúde e Bem-Estar",tags:["IA","saúde","radiologia","UFMG"],status:"Pesquisa",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://www.medicina.ufmg.br"},
+  {nome:"OpenPEC",desc:"Arquitetura de referência para prontuário eletrônico do cidadão em software livre, alinhada à estratégia e-SUS AB e ao SISAB.",cat:"Saúde e Bem-Estar",tags:["saúde","prontuário","e-SUS","software livre"],status:"Em desenvolvimento",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/openpec/OpenPEC"},
+  {nome:"e-SUS PEC (contêineres)",desc:"Repositórios comunitários para instalação do e-SUS PEC APS em Docker Linux: prontuário eletrônico cidadão, deploy reproduzível.",cat:"Saúde e Bem-Estar",tags:["Docker","e-SUS","saúde","PEC"],status:"No ar",lang:"Shell",estrelas:21,livre:true,acessivel:false,url:"https://github.com/filiperochalopes/esus-pec-docker"},
+  {nome:"ExtractSUS",desc:"Ferramenta para extração e tratamento de dados do SUS, com código aberto no GitHub e Code Ocean.",cat:"Saúde e Bem-Estar",tags:["SUS","extração de dados","saúde pública","ciência aberta"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/extractsus"},
+  {nome:"RiscoMaterno-BR",desc:"Dataset municipal integrado de indicadores de pré-natal, mortalidade materna e infraestrutura obstétrica no Brasil.",cat:"Saúde e Bem-Estar",tags:["saúde materna","dados abertos","indicadores","Brasil"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/andrezacfalcao/riscomaterno-br"},
+
+  // ═══ GOVERNO E INFRAESTRUTURA PÚBLICA ═══
+  {nome:"NTXA — Infraestrutura Soberana",desc:"Infraestrutura de segurança digital descentralizada em 4 continentes, com foco em privacidade, soberania digital e defesa de minorias e ativistas.",cat:"Governo e Infraestrutura Pública",tags:["infraestrutura","privacidade","descentralização","ativismo"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://wiki.debian.org/henriquetourinho"},
+  {nome:"Rede Blockchain Brasil (RBB)",desc:"Rede blockchain de interesse público com governança e infraestrutura para aplicações públicas no Brasil.",cat:"Governo e Infraestrutura Pública",tags:["blockchain","governo","interesse público","Hyperledger"],status:"No ar",lang:"Shell",estrelas:null,livre:true,acessivel:false,url:"https://github.com/RBBNet"},
+  {nome:"Rede Mapas",desc:"Consórcio brasileiro de cartografias colaborativas e abertas, com soluções para mapeamento e gestão de territórios.",cat:"Governo e Infraestrutura Pública",tags:["cartografia","mapeamento colaborativo","governança","AGPL"],status:"No ar",lang:"PHP",estrelas:null,livre:true,acessivel:false,url:"https://github.com/RedeMapas"},
+  {nome:"Tainacan",desc:"Repositório digital para acervos e coleções, desenvolvido no Brasil e usado por instituições culturais.",cat:"Governo e Infraestrutura Pública",tags:["acervos","cultura","repositório digital","WordPress"],status:"No ar",lang:"PHP",estrelas:null,livre:true,acessivel:false,url:"https://github.com/tainacan/tainacan"},
+  {nome:"PloneGov-BR",desc:"Comunidade brasileira de Plone para governo, fomentando software livre e colaboração entre instituições.",cat:"Governo e Infraestrutura Pública",tags:["Plone","governo","CMS","software livre"],status:"No ar",lang:"Python",estrelas:null,livre:true,acessivel:false,url:"https://github.com/PloneGov-BR"},
+  {nome:"Dados Gov BR Kit",desc:"Kit de implementação do Plano de Dados Abertos para órgãos e entidades da administração pública federal.",cat:"Governo e Infraestrutura Pública",tags:["governo aberto","dados abertos","políticas públicas"],status:"No ar",lang:"Markdown",estrelas:null,livre:true,acessivel:false,url:"https://github.com/dadosgovbr/kit"},
+
+  // ═══ COMUNIDADE / LISTAS ═══
+  {nome:"awesome-made-by-brazilians",desc:"Coletânea de projetos open source incríveis feitos por desenvolvedores brasileiros.",cat:"Comunidade / Listas",tags:["awesome","lista","open source","brasileiros"],status:"No ar",lang:"Markdown",estrelas:1895,livre:true,acessivel:false,url:"https://github.com/felipefialho/awesome-made-by-brazilians"},
+  {nome:"Open-source BR",desc:"Espaço para divulgação de projetos open-source brasileiros, organizados por linguagem e nível.",cat:"Comunidade / Listas",tags:["lista","open source","Brasil","comunidade"],status:"No ar",lang:"Markdown",estrelas:742,livre:true,acessivel:false,url:"https://github.com/backend-br/opensource-br"}
+];
+
+/* Soberania Tecnológica BR — interações da página integrada ao AppLivre.
+   Sem dependências externas. Acessibilidade, busca/filtros, magnet, leitura em voz alta e VLibras sob demanda. */
+(function () {
+  'use strict';
+
+  var raiz = document.documentElement;
+  var CHAVE = 'applivre-soberania:';
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  function ler(chave) {
+    try { return window.localStorage.getItem(CHAVE + chave); } catch (e) { return null; }
+  }
+  function guardar(chave, valor) {
+    try { window.localStorage.setItem(CHAVE + chave, String(valor)); } catch (e) { /* modo privado */ }
+  }
+  function anunciar(msg) {
+    var el = $('#aviso-a11y');
+    if (!el) return;
+    el.textContent = '';
+    window.setTimeout(function () { el.textContent = msg; }, 40);
+  }
+
+  var mediaMovimento = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var mediaPonteiro = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+
+  /* ═══ MAGNET ═══ */
+  var magnetAtual = null;
+  var rafMagnet = 0;
+  var ultimoX = 0;
+  var ultimoY = 0;
+
+  function movimentoPermitido() {
+    return !mediaMovimento.matches && raiz.getAttribute('data-movimento') !== 'off';
+  }
+  function limparMagnet(el) {
+    if (!el) return;
+    el.style.removeProperty('--mag-x');
+    el.style.removeProperty('--mag-y');
+  }
+  function resetMagnet() {
+    if (magnetAtual) { limparMagnet(magnetAtual); magnetAtual = null; }
+    if (rafMagnet) { window.cancelAnimationFrame(rafMagnet); rafMagnet = 0; }
+  }
+  function aplicarMagnet() {
+    rafMagnet = 0;
+    if (!magnetAtual) return;
+    var r = magnetAtual.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var magX = parseFloat(magnetAtual.style.getPropertyValue('--mag-x')) || 0;
+    var magY = parseFloat(magnetAtual.style.getPropertyValue('--mag-y')) || 0;
+    var centroX = r.left - magX + r.width / 2;
+    var centroY = r.top - magY + r.height / 2;
+    var forca = 5;
+    var dx = ((ultimoX - centroX) / (r.width / 2)) * forca;
+    var dy = ((ultimoY - centroY) / (r.height / 2)) * forca;
+    dx = Math.max(-forca, Math.min(forca, dx));
+    dy = Math.max(-forca, Math.min(forca, dy));
+    magnetAtual.style.setProperty('--mag-x', dx.toFixed(2) + 'px');
+    magnetAtual.style.setProperty('--mag-y', dy.toFixed(2) + 'px');
+  }
+  function aoMoverPonteiro(e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (!mediaPonteiro.matches || !movimentoPermitido()) { resetMagnet(); return; }
+    var alvo = e.target && e.target.closest ? e.target.closest('[data-magnet]') : null;
+    if (alvo !== magnetAtual) {
+      limparMagnet(magnetAtual);
+      magnetAtual = alvo;
+    }
+    if (!magnetAtual) return;
+    ultimoX = e.clientX;
+    ultimoY = e.clientY;
+    if (!rafMagnet) rafMagnet = window.requestAnimationFrame(aplicarMagnet);
+  }
+  document.addEventListener('pointermove', aoMoverPonteiro, { passive: true });
+  document.addEventListener('pointercancel', resetMagnet);
+  window.addEventListener('blur', resetMagnet);
+  window.addEventListener('scroll', function () {
+    if (magnetAtual) { limparMagnet(magnetAtual); magnetAtual = null; }
+  }, { passive: true });
+
+  /* ═══ BARRA DE ACESSIBILIDADE ═══ */
+  var MIN_ESCALA = 0.9;
+  var MAX_ESCALA = 1.5;
+  var PASSO_ESCALA = 0.1;
+  var btnMais = $('#btn-fonte-mais');
+  var btnMenos = $('#btn-fonte-menos');
+  var saidaEscala = $('#escala-valor');
+  var escala = parseFloat(ler('escala'));
+  if (!(escala >= MIN_ESCALA && escala <= MAX_ESCALA)) escala = 1;
+
+  function aplicarEscala(anunciarMudanca) {
+    escala = Math.round(escala * 100) / 100;
+    raiz.style.setProperty('--escala-texto', String(escala));
+    if (saidaEscala) saidaEscala.textContent = Math.round(escala * 100) + '%';
+    if (btnMenos) btnMenos.disabled = escala <= MIN_ESCALA + 0.001;
+    if (btnMais) btnMais.disabled = escala >= MAX_ESCALA - 0.001;
+    guardar('escala', escala);
+    if (anunciarMudanca) anunciar('Tamanho do texto: ' + Math.round(escala * 100) + '%');
+  }
+  if (btnMais) btnMais.addEventListener('click', function () {
+    escala = Math.min(MAX_ESCALA, Math.round((escala + PASSO_ESCALA) * 100) / 100);
+    aplicarEscala(true);
+  });
+  if (btnMenos) btnMenos.addEventListener('click', function () {
+    escala = Math.max(MIN_ESCALA, Math.round((escala - PASSO_ESCALA) * 100) / 100);
+    aplicarEscala(true);
+  });
+  aplicarEscala(false);
+
+  var btnTema = $('#btn-tema');
+  function temaAtual() { return raiz.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro'; }
+  function aplicarTema(tema, avisar, persistir) {
+    if (tema !== 'escuro') tema = 'claro';
+    raiz.setAttribute('data-tema', tema);
+    if (btnTema) btnTema.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
+    if (persistir) guardar('tema', tema);
+    if (avisar) anunciar(tema === 'escuro' ? 'Tema escuro ativado' : 'Tema claro ativado');
+  }
+  if (btnTema) btnTema.addEventListener('click', function () {
+    aplicarTema(temaAtual() === 'escuro' ? 'claro' : 'escuro', true, true);
+  });
+  aplicarTema(temaAtual(), false, false);
+
+  var btnContraste = $('#btn-contraste');
+  function aplicarContraste(alto, avisar, persistir) {
+    if (alto) raiz.setAttribute('data-contraste', 'alto');
+    else raiz.removeAttribute('data-contraste');
+    if (btnContraste) btnContraste.setAttribute('aria-pressed', alto ? 'true' : 'false');
+    if (persistir) guardar('contraste', alto ? '1' : '0');
+    if (avisar) anunciar(alto ? 'Alto contraste ativado' : 'Alto contraste desativado');
+  }
+  if (btnContraste) btnContraste.addEventListener('click', function () {
+    aplicarContraste(raiz.getAttribute('data-contraste') !== 'alto', true, true);
+  });
+  aplicarContraste(raiz.getAttribute('data-contraste') === 'alto', false, false);
+
+  var btnLeitura = $('#btn-leitura');
+  function aplicarLeitura(ligada, avisar, persistir) {
+    if (ligada) raiz.setAttribute('data-leitura', 'facil');
+    else raiz.removeAttribute('data-leitura');
+    if (btnLeitura) btnLeitura.setAttribute('aria-pressed', ligada ? 'true' : 'false');
+    if (persistir) guardar('leitura', ligada ? '1' : '0');
+    if (avisar) anunciar(ligada ? 'Leitura fácil ativada' : 'Leitura fácil desativada');
+  }
+  if (btnLeitura) btnLeitura.addEventListener('click', function () {
+    aplicarLeitura(raiz.getAttribute('data-leitura') !== 'facil', true, true);
+  });
+  aplicarLeitura(raiz.getAttribute('data-leitura') === 'facil', false, false);
+
+  var btnMovimento = $('#btn-movimento');
+  function sincronizarBotaoMovimento() {
+    if (!btnMovimento) return;
+    if (mediaMovimento.matches) {
+      btnMovimento.disabled = true;
+      btnMovimento.setAttribute('aria-pressed', 'true');
+      btnMovimento.title = 'Seu sistema pede menos movimento; as animações estão desligadas.';
+    } else {
+      btnMovimento.disabled = false;
+      btnMovimento.removeAttribute('title');
+      btnMovimento.setAttribute('aria-pressed', raiz.getAttribute('data-movimento') === 'off' ? 'true' : 'false');
+    }
+  }
+  function aplicarMovimento(pausar, avisar, persistir) {
+    if (pausar) raiz.setAttribute('data-movimento', 'off');
+    else raiz.removeAttribute('data-movimento');
+    if (persistir) guardar('movimento', pausar ? 'off' : 'on');
+    sincronizarBotaoMovimento();
+    if (pausar || mediaMovimento.matches) resetMagnet();
+    if (avisar) anunciar(pausar ? 'Animações pausadas' : 'Animações ativadas');
+  }
+  if (btnMovimento) btnMovimento.addEventListener('click', function () {
+    if (mediaMovimento.matches) return;
+    aplicarMovimento(raiz.getAttribute('data-movimento') !== 'off', true, true);
+  });
+  if (mediaMovimento.addEventListener) {
+    mediaMovimento.addEventListener('change', function () {
+      sincronizarBotaoMovimento();
+      if (mediaMovimento.matches) resetMagnet();
+    });
+  }
+  sincronizarBotaoMovimento();
+
+  /* ═══ OUVIR PÁGINA ═══ */
+  var btnOuvir = $('#btn-ouvir');
+  var btnParar = $('#btn-parar');
+  var notaVoz = $('#nota-voz');
+  var sintese = (window.speechSynthesis && window.SpeechSynthesisUtterance) ? window.speechSynthesis : null;
+  var estadoFala = 'parado'; /* parado | falando | pausado */
+  var geracaoFala = 0;
+
+  function atualizarBotoesFala() {
+    if (btnOuvir) {
+      btnOuvir.setAttribute('aria-pressed', estadoFala === 'falando' ? 'true' : 'false');
+      btnOuvir.textContent = estadoFala === 'falando' ? 'Pausar leitura' : (estadoFala === 'pausado' ? 'Retomar leitura' : 'Ouvir página');
+    }
+    if (btnParar) btnParar.hidden = estadoFala === 'parado';
+  }
+  if (!sintese) {
+    if (btnOuvir) btnOuvir.hidden = true;
+    if (btnParar) btnParar.hidden = true;
+    if (notaVoz) notaVoz.hidden = false;
+  } else {
+    atualizarBotoesFala();
+  }
+
+  function coletarTextoParaFala() {
+    var main = $('#conteudo');
+    if (!main) return '';
+    var blocos = [];
+    var seletores = 'h1, h2, h3, p, li';
+    $$(seletores, main).forEach(function (el) {
+      if (el.closest('[data-no-fala]')) return;
+      if (el.closest('.sr-only, [hidden], [aria-hidden="true"]')) return;
+      if (el.querySelector(seletores)) return; /* evita repetir texto aninhado */
+      if (el.closest('.grade')) return;
+      var txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt) blocos.push(txt);
+    });
+    return blocos.join('. ');
+  }
+
+  function pararFala(avisarMudanca) {
+    geracaoFala += 1;
+    if (sintese) {
+      try { sintese.cancel(); } catch (e) { /* ignorado */ }
+    }
+    estadoFala = 'parado';
+    atualizarBotoesFala();
+    if (avisarMudanca) anunciar('Leitura interrompida');
+  }
+
+  function ouvirPagina() {
+    if (!sintese) return;
+    if (estadoFala === 'falando') {
+      try { sintese.pause(); } catch (e) { /* alguns navegadores ignoram */ }
+      estadoFala = 'pausado';
+      atualizarBotoesFala();
+      anunciar('Leitura pausada');
+      return;
+    }
+    if (estadoFala === 'pausado') {
+      try { sintese.resume(); } catch (e) { /* ignorado */ }
+      estadoFala = 'falando';
+      atualizarBotoesFala();
+      anunciar('Leitura retomada');
+      return;
+    }
+    var texto = coletarTextoParaFala();
+    if (!texto) { anunciar('Nenhum texto disponível para leitura.'); return; }
+
+    pararFala(false);
+    geracaoFala += 1;
+    var minhaGeracao = geracaoFala;
+    estadoFala = 'falando';
+
+    /* Divide em blocos de até ~240 caracteres para evitar falhas em textos longos. */
+    var frases = texto.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [texto];
+    var partes = [];
+    var atual = '';
+    frases.forEach(function (frase) {
+      if (atual && (atual + frase).length > 240) {
+        partes.push(atual.trim());
+        atual = '';
+      }
+      atual += frase;
+    });
+    if (atual.trim()) partes.push(atual.trim());
+
+    partes.forEach(function (parte, indice) {
+      var fala = new SpeechSynthesisUtterance(parte);
+      fala.lang = 'pt-BR';
+      fala.rate = 1;
+      fala.pitch = 1;
+      fala.onend = function () {
+        if (minhaGeracao !== geracaoFala) return;
+        if (indice === partes.length - 1 && estadoFala === 'falando') {
+          estadoFala = 'parado';
+          atualizarBotoesFala();
+          anunciar('Leitura concluída');
+        }
+      };
+      fala.onerror = function (ev) {
+        if (minhaGeracao !== geracaoFala) return;
+        var erro = ev && ev.error ? ev.error : '';
+        if (erro === 'interrupted' || erro === 'canceled') return;
+        estadoFala = 'parado';
+        atualizarBotoesFala();
+        anunciar('Não foi possível concluir a leitura em voz alta.');
+      };
+      sintese.speak(fala);
+    });
+
+    atualizarBotoesFala();
+    anunciar('Iniciando a leitura da página.');
+  }
+
+  if (sintese && btnOuvir) btnOuvir.addEventListener('click', ouvirPagina);
+  if (sintese && btnParar) btnParar.addEventListener('click', function () { pararFala(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && estadoFala !== 'parado') pararFala(false);
+  });
+  window.addEventListener('pagehide', function () {
+    if (estadoFala !== 'parado') pararFala(false);
+  });
+
+  /* ═══ VLIBRAS SOB DEMANDA ═══ */
+  var btnLibras = $('#btn-libras');
+  var vlibrasCarregando = false;
+  function falhaVlibras() {
+    vlibrasCarregando = false;
+    if (!btnLibras) return;
+    btnLibras.disabled = false;
+    btnLibras.setAttribute('aria-pressed', 'false');
+    btnLibras.textContent = 'Ativar VLibras';
+    anunciar('Não foi possível carregar o VLibras. Verifique a conexão com a internet.');
+  }
+  if (btnLibras) btnLibras.addEventListener('click', function () {
+    if (vlibrasCarregando) return;
+    vlibrasCarregando = true;
+    btnLibras.disabled = true;
+    btnLibras.setAttribute('aria-pressed', 'true');
+    btnLibras.textContent = 'Carregando VLibras…';
+    anunciar('Carregando o widget VLibras.');
+
+    var container = document.createElement('div');
+    container.setAttribute('vw', '');
+    container.className = 'enabled';
+    container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+    document.body.appendChild(container);
+
+    var script = document.createElement('script');
+    script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+    script.async = true;
+    script.onload = function () {
+      try {
+        if (window.VLibras && window.VLibras.Widget) {
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+          if (btnLibras) btnLibras.textContent = 'VLibras ativo';
+          anunciar('VLibras carregado. O widget aparece no canto da tela e não substitui intérpretes humanos.');
+        } else {
+          falhaVlibras();
+        }
+      } catch (e) { falhaVlibras(); }
+    };
+    script.onerror = falhaVlibras;
+    document.body.appendChild(script);
+  });
+
+  /* ═══ CATÁLOGO ═══ */
+  var dados = Array.isArray(window.PROJETOS) ? window.PROJETOS.slice() : [];
+  var busca = $('#busca');
+  var ordenar = $('#ordenar');
+  var filtroLivre = $('#filtro-livre');
+  var filtroAcessivel = $('#filtro-acessivel');
+  var chipsEl = $('#chips');
+  var gradeEl = $('#grade');
+  var vazioEl = $('#vazio');
+  var contagemEl = $('#contagem');
+  var filtrosAtivosEl = $('#filtros-ativos');
+  var formBusca = $('#form-busca');
+
+  function normalizar(s) {
+    return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+  function pontuacao(p) { return (p.livre ? 4 : 0) + (p.acessivel ? 2 : 0); }
+  function formatarNumero(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+
+  /* Estatísticas do acervo */
+  if (dados.length) {
+    var categoriasUnicas = [];
+    dados.forEach(function (p) { if (categoriasUnicas.indexOf(p.cat) === -1) categoriasUnicas.push(p.cat); });
+    var totais = {
+      total: dados.length,
+      livres: dados.filter(function (p) { return !!p.livre; }).length,
+      acessiveis: dados.filter(function (p) { return !!p.acessivel; }).length,
+      categorias: categoriasUnicas.length
+    };
+    var campos = {
+      'total-projetos': totais.total,
+      'stat-total': totais.total,
+      'stat-livres': totais.livres,
+      'stat-acessiveis': totais.acessiveis,
+      'stat-categorias': totais.categorias
+    };
+    Object.keys(campos).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.textContent = formatarNumero(campos[id]);
+    });
+  }
+
+  var CATEGORIAS = [];
+  dados.forEach(function (p) {
+    if (p.cat && CATEGORIAS.indexOf(p.cat) === -1) CATEGORIAS.push(p.cat);
+  });
+  CATEGORIAS.sort(function (a, b) { return a.localeCompare(b, 'pt-BR'); });
+
+  var categoriaAtiva = 'Todas';
+
+  function criarChip(rotulo, valor) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chip';
+    b.textContent = rotulo;
+    b.setAttribute('data-magnet', '');
+    b.setAttribute('data-categoria', valor);
+    b.setAttribute('aria-pressed', valor === categoriaAtiva ? 'true' : 'false');
+    return b;
+  }
+
+  if (chipsEl) {
+    chipsEl.textContent = '';
+    chipsEl.appendChild(criarChip('Todas', 'Todas'));
+    CATEGORIAS.forEach(function (c) { chipsEl.appendChild(criarChip(c, c)); });
+
+    chipsEl.addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip || !chipsEl.contains(chip)) return;
+      var valor = chip.getAttribute('data-categoria') || 'Todas';
+      if (valor === categoriaAtiva) return;
+      categoriaAtiva = valor;
+      $$('.chip', chipsEl).forEach(function (c) {
+        c.setAttribute('aria-pressed', c.getAttribute('data-categoria') === categoriaAtiva ? 'true' : 'false');
+      });
+      render();
+    });
+  }
+
+  function criarTag(texto, classe) {
+    var s = document.createElement('span');
+    s.className = 'tag' + (classe ? ' ' + classe : '');
+    s.textContent = texto;
+    return s;
+  }
+
+  function criarCartao(p) {
+    var card = document.createElement('article');
+    card.className = 'card';
+    card.setAttribute('data-magnet', '');
+
+    var topo = document.createElement('div');
+    topo.className = 'card__topo';
+    var cat = document.createElement('span');
+    cat.className = 'card__cat';
+    cat.textContent = p.cat || 'Projeto';
+    topo.appendChild(cat);
+    var status = criarTag(p.status || 'Sem status', 'tag--status');
+    topo.appendChild(status);
+    card.appendChild(topo);
+
+    var h3 = document.createElement('h3');
+    h3.className = 'card__titulo';
+    var a = document.createElement('a');
+    a.className = 'card__link';
+    a.href = p.url || '#';
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = p.nome || 'Projeto sem nome';
+    a.setAttribute('aria-label', 'Abrir ' + (p.nome || 'projeto') + ' (site externo, abre em nova aba)');
+    h3.appendChild(a);
+    card.appendChild(h3);
+
+    var desc = document.createElement('p');
+    desc.className = 'card__desc';
+    desc.textContent = p.desc || '';
+    card.appendChild(desc);
+
+    var tags = document.createElement('div');
+    tags.className = 'card__tags';
+    if (p.livre) tags.appendChild(criarTag('Software livre', 'tag--forte'));
+    if (p.acessivel) tags.appendChild(criarTag('Acessível', 'tag--acess'));
+    (Array.isArray(p.tags) ? p.tags : []).forEach(function (t) {
+      tags.appendChild(criarTag(t));
+    });
+    card.appendChild(tags);
+
+    var rodape = document.createElement('div');
+    rodape.className = 'card__rodape';
+    var lang = document.createElement('span');
+    lang.className = 'card__lang';
+    lang.textContent = p.lang && p.lang !== '—' ? p.lang : 'Linguagem —';
+    rodape.appendChild(lang);
+    if (p.estrelas) {
+      var estrelas = document.createElement('span');
+      estrelas.className = 'card__estrelas';
+      estrelas.textContent = '★ ' + formatarNumero(p.estrelas);
+      estrelas.setAttribute('aria-label', formatarNumero(p.estrelas) + ' estrelas no GitHub');
+      rodape.appendChild(estrelas);
+    }
+    var abrir = document.createElement('span');
+    abrir.className = 'card__abrir';
+    abrir.setAttribute('aria-hidden', 'true');
+    abrir.textContent = 'Abrir ↗';
+    rodape.appendChild(abrir);
+    card.appendChild(rodape);
+
+    return card;
+  }
+
+  function render() {
+    if (!gradeEl) return;
+
+    var q = normalizar(busca ? busca.value.trim() : '');
+    var apenasLivre = !!(filtroLivre && filtroLivre.checked);
+    var apenasAcessivel = !!(filtroAcessivel && filtroAcessivel.checked);
+    var ordem = ordenar ? ordenar.value : 'relevancia';
+
+    var lista = dados.filter(function (p) {
+      if (categoriaAtiva !== 'Todas' && p.cat !== categoriaAtiva) return false;
+      if (apenasLivre && !p.livre) return false;
+      if (apenasAcessivel && !p.acessivel) return false;
+      if (!q) return true;
+      var alvo = normalizar([p.nome, p.desc, p.cat, (p.tags || []).join(' '), p.lang || ''].join(' '));
+      return q.split(/\s+/).every(function (termo) { return alvo.indexOf(termo) !== -1; });
+    });
+
+    if (ordem === 'nome') {
+      lista.sort(function (a, b) { return String(a.nome).localeCompare(String(b.nome), 'pt-BR'); });
+    } else if (ordem === 'estrelas') {
+      lista.sort(function (a, b) { return (b.estrelas || 0) - (a.estrelas || 0); });
+    } else if (ordem === 'status') {
+      var pesos = { 'No ar': 0, 'Em desenvolvimento': 1, 'Pesquisa': 2, 'Pesquisa ativa': 2, 'Protótipo': 3, 'Conceito': 4 };
+      lista.sort(function (a, b) {
+        var pa = Object.prototype.hasOwnProperty.call(pesos, a.status) ? pesos[a.status] : 9;
+        var pb = Object.prototype.hasOwnProperty.call(pesos, b.status) ? pesos[b.status] : 9;
+        return pa - pb;
+      });
+    } else {
+      lista.sort(function (a, b) {
+        var sa = pontuacao(a), sb = pontuacao(b);
+        if (sb !== sa) return sb - sa;
+        var ea = a.estrelas || 0, eb = b.estrelas || 0;
+        if (eb !== ea) return eb - ea;
+        return String(a.nome).localeCompare(String(b.nome), 'pt-BR');
+      });
+    }
+
+    gradeEl.textContent = '';
+    var frag = document.createDocumentFragment();
+    lista.forEach(function (p) { frag.appendChild(criarCartao(p)); });
+    gradeEl.appendChild(frag);
+
+    var vazio = lista.length === 0;
+    gradeEl.hidden = vazio;
+    if (vazioEl) vazioEl.hidden = !vazio;
+    if (contagemEl) contagemEl.textContent = formatarNumero(lista.length);
+
+    var partes = [];
+    if (categoriaAtiva !== 'Todas') partes.push('categoria: ' + categoriaAtiva);
+    if (apenasLivre) partes.push('somente software livre');
+    if (apenasAcessivel) partes.push('somente acessíveis');
+    if (q) partes.push('busca: “' + (busca ? busca.value.trim() : '') + '”');
+    if (filtrosAtivosEl) filtrosAtivosEl.textContent = partes.length ? ' · ' + partes.join(' · ') : '';
+
+    var temFiltro = !!(q || categoriaAtiva !== 'Todas' || apenasLivre || apenasAcessivel);
+    $$('[data-limpar]').forEach(function (b) {
+      if (b.closest('.vazio')) return;
+      b.hidden = !temFiltro;
+    });
+  }
+
+  function limparFiltros() {
+    if (busca) busca.value = '';
+    if (ordenar) ordenar.value = 'relevancia';
+    if (filtroLivre) filtroLivre.checked = false;
+    if (filtroAcessivel) filtroAcessivel.checked = false;
+    categoriaAtiva = 'Todas';
+    if (chipsEl) {
+      $$('.chip', chipsEl).forEach(function (c) {
+        c.setAttribute('aria-pressed', c.getAttribute('data-categoria') === 'Todas' ? 'true' : 'false');
+      });
+    }
+    render();
+    anunciar('Filtros limpos.');
+    if (busca) busca.focus();
+  }
+
+  if (busca) busca.addEventListener('input', render);
+  if (ordenar) ordenar.addEventListener('change', render);
+  if (filtroLivre) filtroLivre.addEventListener('change', render);
+  if (filtroAcessivel) filtroAcessivel.addEventListener('change', render);
+  if (formBusca) formBusca.addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  if (busca) busca.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && busca.value) {
+      busca.value = '';
+      render();
+      anunciar('Busca limpa.');
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var alvo = e.target && e.target.closest ? e.target.closest('[data-limpar]') : null;
+    if (alvo) limparFiltros();
+  });
+
+  render();
+})();
+
+</script>
+
 </body>
 </html>
