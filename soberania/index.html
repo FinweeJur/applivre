@@ -1759,6 +1759,188 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
 .repo__tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .35rem; }
 .tag--int { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
+/* WAICO — cartão expandível e subpágina oficial */
+.doc--destaque { border-left: 6px solid var(--amarelo); }
+.doc__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.1rem;
+  margin-top: auto;
+}
+.doc__acoes .btn-link { margin-top: 0; }
+.doc__sanfona { border-top: 1px solid var(--ink); }
+.doc__sanfona summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+  padding: .5rem 0;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+.doc__sanfona summary::-webkit-details-marker { display: none; }
+.doc__sanfona summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1rem;
+  line-height: 1;
+}
+.doc__sanfona[open] summary::after { content: "−"; }
+.doc__sanfona-corpo p {
+  margin-top: .55rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.doc__sanfona-corpo p strong { color: var(--ink); }
+
+.principal--waico { gap: 2.5rem; padding-top: 2rem; }
+.waico__trilha {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.6;
+  letter-spacing: .02em;
+  color: var(--texto-suave);
+}
+.waico__trilha .link-ref { display: inline-flex; align-items: center; min-height: 44px; }
+.waico__cabecalho .selo { margin-bottom: 1rem; }
+.waico__titulo {
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.waico__titulo .destaque { margin-top: .25rem; }
+.waico__linha {
+  margin-top: 1.25rem;
+  max-width: 46rem;
+  font-family: var(--fonte-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+}
+.waico__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+.waico__fonte {
+  padding: 1.25rem 1.25rem 1.15rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.waico__fonte .subtitulo-bloco { margin-top: 0; }
+.waico__fonte p {
+  margin-top: .75rem;
+  max-width: 82ch;
+  font-size: .875rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+.waico__fonte strong { color: var(--ink); }
+.waico__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin-top: .75rem;
+  list-style: none;
+}
+.waico__resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
+  margin-top: 1.25rem;
+}
+.waico__resumo article {
+  min-width: 0;
+  padding: .95rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+.waico__resumo h3 {
+  margin-bottom: .4rem;
+  font-family: var(--fonte-pixel);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.waico__resumo p { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.waico__indice {
+  padding: 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.waico__indice ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: .15rem 1rem;
+  margin-top: .85rem;
+  padding-left: 1.5rem;
+}
+.waico__indice li { font-size: .85rem; line-height: 1.5; }
+.waico__indice li a { display: inline-flex; align-items: center; min-height: 44px; }
+.waico__indice li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
+.waico__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 78ch;
+}
+.waico__preambulo {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--amarelo);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.waico__preambulo p { font-size: .9rem; line-height: 1.75; color: var(--texto-suave); }
+.waico__preambulo p + p { margin-top: .6rem; }
+.artigo {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--ink);
+  scroll-margin-top: 7rem;
+}
+.artigo h3 {
+  margin-bottom: .55rem;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.artigo p { font-size: .9rem; line-height: 1.75; color: var(--texto-suave); }
+.artigo p + p { margin-top: .5rem; }
+.artigo__lista {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin: .5rem 0 0;
+  padding-left: 1.7rem;
+  list-style-type: lower-alpha;
+}
+.artigo__lista li { font-size: .9rem; line-height: 1.7; color: var(--texto-suave); }
+.artigo__lista li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
+.artigo p.artigo__fe { margin-top: .85rem; font-weight: 600; color: var(--ink); }
+
 /* Leitura fácil: Atkinson/Verdana, espaçamento ampliado, linha curta */
 html[data-leitura="facil"] body {
   font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
@@ -1781,6 +1963,9 @@ html[data-leitura="facil"] .lei-destaque__titulo,
 html[data-leitura="facil"] .ia-card h4,
 html[data-leitura="facil"] .repo__titulo,
 html[data-leitura="facil"] .declaracao h4,
+html[data-leitura="facil"] .waico__titulo,
+html[data-leitura="facil"] .waico__resumo h3,
+html[data-leitura="facil"] .artigo h3,
 html[data-leitura="facil"] .card__titulo {
   font-family: Verdana, Tahoma, sans-serif;
   letter-spacing: 0;
@@ -2059,11 +2244,23 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
         <a class="btn-link" href="https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-estabelece-diretrizes-para-uso-responsavel-da-ia-na-educacao" target="_blank" rel="noopener noreferrer">Ler notícia do MEC <span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
       </article>
 
-      <article class="doc" data-magnet aria-labelledby="doc-waico">
-        <span class="doc__tipo">WAICO — Acordo constitutivo (Xangai, 2026)</span>
-        <h3 id="doc-waico">Brasil entre os 29 países fundadores</h3>
-        <p>O Brasil assinou o acordo de criação da World AI Cooperation Organization, organização intergovernamental liderada pela China com sede em Xangai, como forma de ampliar a cooperação internacional e a participação de países em desenvolvimento na construção de normas sobre IA.</p>
-        <a class="btn-link" href="https://dplnews.com/china-impulsa-organizacion-mundial-de-cooperacion-en-ia-con-respaldo-de-america-latina/" target="_blank" rel="noopener noreferrer">Ler cobertura internacional <span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
+      <article class="doc doc--destaque" data-magnet aria-labelledby="doc-waico">
+        <span class="doc__tipo">WAICO — Acordo constitutivo (Xangai, 16/07/2026)</span>
+        <h3 id="doc-waico">Brasil entre os 29 países fundadores — texto oficial na íntegra</h3>
+        <p>O Brasil assinou em 16/07/2026 o Acordo sobre a Criação da Organização Mundial de Cooperação em Inteligência Artificial (WAICO), organismo intergovernamental independente com sede em Xangai, Conselho e Secretariado, dedicado exclusivamente ao domínio civil da IA. Em 26/11/2026 o texto foi enviado ao Congresso pela Mensagem (MSC) 878/2026; ainda depende de aprovação do Congresso e promulgação.</p>
+        <div class="doc__acoes">
+          <a class="btn-link" href="/soberania/waico/">Ler o texto oficial na íntegra <span aria-hidden="true">→</span></a>
+          <a class="btn-link" href="https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3205991&amp;filename=MSC%20878/2026" target="_blank" rel="noopener noreferrer">PDF oficial na Câmara (MSC 878/2026)<span class="sr-only"> (abre em nova aba)</span></a>
+        </div>
+        <details class="doc__sanfona">
+          <summary>Ver estrutura do acordo (18 artigos) e tramitação</summary>
+          <div class="doc__sanfona-corpo">
+            <p><strong>Estrutura:</strong> preâmbulo e 18 artigos — Constituição; Objetivos; Funções; Princípios Fundamentais; Estrutura; Conselho; Processo de tomada de decisões; Secretariado; Financiamento; Adesão; Observadores; Privilégios e imunidades; Resolução de litígios; Assinatura e Adesão; Entrada em vigor; Alterações; Denúncia; Depositário.</p>
+            <p><strong>Pontos-chave:</strong> funções restritas ao domínio civil; sede em Xangai; Conselho com todos os Estados-Membros e sessão plenária anual; decisões por consenso e, se necessário, maioria de 2/3 dos presentes e votantes; cada Estado um voto; Secretário-Geral e dois Adjuntos com mandato de três anos; financiamento por contribuições anuais e voluntárias; vigência após o terceiro instrumento de ratificação; depositário: China.</p>
+            <p><strong>Tramitação:</strong> MSC 878/2026, apresentada em 26/11/2026; relator Dep. Fausto Pinato (UNIÃO-SP); urgência aprovada em 16/12/2026 (REQ 4572/2026); aguardando deliberação no Plenário. Impacto estimado: R$ 4,908 milhões/ano (2027–2029) para o MCTI.</p>
+            <p><a class="link-ref" href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2660332" target="_blank" rel="noopener noreferrer">Ficha de tramitação na Câmara</a> · <a class="link-ref" href="https://www.gov.br/mcti/pt-br/acompanhe-o-mcti/noticias/2026/07-10-julho-outubro/agenda-digital-inteligencia-artificial-fundacao-da-waico-proposta-de-nota-a-imprensa-conjunta-mre-mcti-e-mgi" target="_blank" rel="noopener noreferrer">Nota conjunta MRE/MCTI/MGI</a> · <a class="link-ref" href="https://english.www.gov.cn/news/202607/17/content_WS6a59a226c6d00ca5f9a0c432.html" target="_blank" rel="noopener noreferrer">Comunicado do governo chinês</a></p>
+          </div>
+        </details>
       </article>
     </div>
   </section>
@@ -2372,7 +2569,7 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
         <li><strong>Projetos independentes de “IA soberana”</strong> (Aurora, AtlasKronos, BR Sovereign LLM): READMEs ambiciosos, implementações verificáveis ainda demonstrativas ou de pesquisa. Leia o código antes de citar como tecnologia soberana operacional.</li>
         <li><strong>Estrelas do GitHub</strong> medem popularidade, não qualidade, maturidade ou segurança. Use como sinal secundário.</li>
         <li><strong>Documentos normativos:</strong> portarias e diretrizes são reais e recentes, mas estão em implementação. Consulte o Diário Oficial e os portais oficiais para a versão vigente.</li>
-        <li><strong>WAICO:</strong> a adesão brasileira é fato, mas a organização ainda está em constituição e o acordo não foi ratificado pelo Congresso Nacional. Trate como opção em aberto, não como política consolidada.</li>
+        <li><strong>WAICO:</strong> a adesão brasileira é fato, mas a organização ainda está em constituição e o acordo ainda não foi aprovado pelo Congresso Nacional (MSC 878/2026, em tramitação). O texto oficial está transcrito na <a class="link-ref" href="/soberania/waico/">página do Acordo WAICO</a>; trate como opção em aberto, não como política consolidada.</li>
         <li><strong>VLibras:</strong> ferramenta real e gratuita, mas a tradução automática tem limitações. Para conteúdos complexos, combine com intérpretes humanos e legendas.</li>
         <li><strong>Curadoria viva:</strong> o ecossistema muda rápido. Revalide links, status e licenças periodicamente.</li>
       </ol>
@@ -3394,6 +3591,5 @@ window.PROJETOS = [
 })();
 
 </script>
-
 </body>
 </html>

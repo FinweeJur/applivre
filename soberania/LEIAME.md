@@ -9,7 +9,8 @@ Página estática servida em `https://applivre.pages.dev/soberania/`.
 - `fonte/soberania.css` — design system do AppLivre (creme `#FFF5EE`, tinta `#111`, amarelo `#FFD400`, bordas duras, sombra 4 px), temas claro/escuro, alto contraste, leitura fácil e movimento reduzido.
 - `fonte/soberania.js` — busca e filtros do catálogo, barra de acessibilidade, leitura em voz alta, VLibras sob demanda e efeito ímã (`data-magnet`).
 - `fonte/dados.js` — os 89 projetos do catálogo original (nome, descrição, categoria, tags, status, linguagem, estrelas, livre, acessível, URL).
-- `fonte/gerar.mjs` — gera `index.html` a partir dos arquivos acima.
+- `fonte/waico-modelo.html` — modelo da subpágina `waico/index.html` (Acordo WAICO: texto integral em português, transcrição fiel da MSC 878/2026 / Câmara dos Deputados, com links oficiais e acessibilidade).
+- `fonte/gerar.mjs` — gera `index.html` e `waico/index.html` a partir dos arquivos acima, com CSS e JS embutidos.
 
 Para editar: mexa em `fonte/` e rode
 
