@@ -48,7 +48,8 @@ const TEMAS = [
   ['eixo1', '/soberania/eixos/politicas-ia/', 'Políticas de IA'],
   ['eixo2', '/soberania/eixos/infraestrutura/', 'Infraestrutura'],
   ['eixo3', '/soberania/eixos/educacao-publica/', 'Tecnologia da educação pública'],
-  ['leis', '/soberania/#documentos', 'Normas e projetos de lei']
+  ['leis', '/soberania/#documentos', 'Normas e projetos de lei'],
+  ['sobre', '/soberania/sobre/', 'Sobre o portal']
 ];
 
 function navTemas(ativo) {
@@ -149,6 +150,7 @@ ${conteudo}
         <a href="/">Início</a>
         <a href="/catalogo">Catálogo</a>
         <a href="/soberania/">Soberania</a>
+        <a href="/soberania/sobre/">Sobre o portal</a>
         <a href="#conteudo">Voltar ao topo</a>
       </nav>
     </div>
@@ -283,6 +285,7 @@ function renderDoc(d) {
 // Páginas principais existentes
 montar({ modelo: 'modelo.html', saida: 'index.html', incluirDados: true });
 montar({ modelo: 'waico-modelo.html', saida: 'waico/index.html', incluirDados: false });
+montar({ modelo: 'sobre-modelo.html', saida: 'sobre/index.html', incluirDados: false });
 
 // Páginas dos eixos temáticos
 for (const e of EIXOS) {

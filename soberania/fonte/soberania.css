@@ -1387,6 +1387,7 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
 }
 .principio > .bloco,
 .principio > .critica { margin-top: 1rem; }
+.declaracao h3,
 .declaracao h4 {
   margin: 0;
   font-family: var(--fonte-pixel);

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Sobre o portal Soberania Tecnológica BR: horizonte político, compromisso com acessibilidade, conformidade com a LGPD e revisão crítica dos dados.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Sobre o portal — Soberania Tecnológica BR — AppLivre</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
+<script>
+/* Aplica preferências salvas antes da primeira pintura para evitar piscar o tema. */
+(function () {
+  try {
+    var r = document.documentElement;
+    var t = localStorage.getItem('applivre-soberania:tema');
+    if (t !== 'claro' && t !== 'escuro') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    }
+    r.setAttribute('data-tema', t);
+    if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
+    if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
+    if (localStorage.getItem('applivre-soberania:movimento') === 'off') r.setAttribute('data-movimento', 'off');
+    var e = parseFloat(localStorage.getItem('applivre-soberania:escala'));
+    if (e >= 0.9 && e <= 1.5) r.style.setProperty('--escala-texto', String(e));
+  } catch (err) { /* sem armazenamento local: segue o padrão */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/soberania/soberania.css?v=20261217">
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap barra-a11y__inner">
+    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
+    <div class="barra-a11y__botoes">
+      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
+      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
+      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
+      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
+      <button type="button" id="btn-parar" hidden>Parar leitura</button>
+      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
+      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
+      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
+    </div>
+  </div>
+</aside>
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/soberania/" aria-current="page">Soberania</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="temas-nav" aria-label="Temas da Soberania Tecnológica">
+  <div class="wrap temas-nav__inner">
+    <a href="/soberania/">Visão geral</a>
+    <a href="/soberania/eixos/politicas-ia/">Políticas de IA</a>
+    <a href="/soberania/eixos/infraestrutura/">Infraestrutura</a>
+    <a href="/soberania/eixos/educacao-publica/">Tecnologia da educação pública</a>
+    <a href="/soberania/#documentos">Normas e projetos de lei</a>
+    <a href="/soberania/sobre/" aria-current="page">Sobre o portal</a>
+  </div>
+</nav>
+
+<main id="conteudo" class="wrap principal principal--waico" tabindex="-1">
+
+  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> Sobre o portal</p>
+
+  <header class="pagina-hero">
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> Sobre o portal</p>
+    <span class="kicker">Princípios, conformidade e revisão crítica</span>
+    <h1 class="pagina-hero__titulo">Sobre o portal</h1>
+    <p class="waico__linha">Horizonte político, compromisso com acessibilidade, conformidade com a LGPD e revisão crítica dos dados — reunidos nesta página própria, antes do rodapé.</p>
+  </header>
+
+<section class="principio" id="referencias" aria-labelledby="ref-titulo">
+    <span class="kicker">Horizonte político</span>
+    <h2 class="titulo-bloco" id="ref-titulo">Autonomia tecnológica e soberania digital</h2>
+    <div class="bloco">
+      <p>Esta página se inspira na atuação de <a class="link-ref" href="https://travahacker.com.br/" target="_blank" rel="noopener noreferrer">Veronyka “Travahacker” Gimenes</a> e do <a class="link-ref" href="https://codigonaobinario.org/" target="_blank" rel="noopener noreferrer">Código Não Binário</a>, que articulam tecnologia, direitos humanos e cultura digital a partir de um princípio estruturante: soberania digital não se dissocia de tecnologia popular, software livre e justiça social. Veronyka defende que o avanço dos modelos de pesos abertos e das soluções de código aberto é o caminho mais promissor para a soberania digital, contra a dependência de infraestruturas proprietárias das big techs.</p>
+      <ul class="pills" aria-label="Referências e conceitos relacionados">
+        <li><a class="pill" href="https://travahacker.com.br/" target="_blank" rel="noopener noreferrer">Veronyka “Travahacker” Gimenes</a></li>
+        <li><a class="pill" href="https://codigonaobinario.org/" target="_blank" rel="noopener noreferrer">Código Não Binário</a></li>
+        <li><a class="pill" href="https://github.com/travahacker" target="_blank" rel="noopener noreferrer">Travahacker no GitHub</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/wiki/Tecnologia_social" target="_blank" rel="noopener noreferrer">Tecnologia popular</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/w/index.php?search=soberania+tecnol%C3%B3gica" target="_blank" rel="noopener noreferrer">Autonomia tecnológica</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/wiki/Soberania_digital" target="_blank" rel="noopener noreferrer">Soberania digital</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="principio" id="acessibilidade" aria-labelledby="acess-titulo">
+    <span class="kicker">Compromisso</span>
+    <h2 class="titulo-bloco" id="acess-titulo">Acessibilidade como princípio estruturante</h2>
+    <div class="bloco bloco--acess">
+      <ul class="dimensoes">
+        <li><strong>Atitudinal:</strong> percepção do outro sem preconceitos, estigmas ou discriminações; priorização real de recursos para inclusão. Base na <a class="link-ref" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Lei Brasileira de Inclusão (Lei 13.146/2015)</a>.</li>
+        <li><strong>Comunicacional:</strong> Libras, legendas, audiodescrição, braille, linguagem simples e comunicação alternativa — com apoio do <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">VLibras</a> e das recomendações do <a class="link-ref" href="https://emag.governoeletronico.gov.br/" target="_blank" rel="noopener noreferrer">eMAG</a>.</li>
+        <li><strong>De interface:</strong> navegação por teclado, foco visível, ARIA quando necessário, contraste adequado e compatibilidade com leitores de tela, seguindo a <a class="link-ref" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">WCAG 2.2</a>.</li>
+        <li><strong>Visual:</strong> alto contraste, ajuste de fonte, redimensionamento sem perda de conteúdo e contraste mínimo de 4,5:1, em linha com a <a class="link-ref" href="https://www.abnt.org.br/" target="_blank" rel="noopener noreferrer">ABNT NBR 17225</a>.</li>
+        <li><strong>Auditiva:</strong> tradução em Libras pelo <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">VLibras Widget</a>, legendas e alternativas textuais para conteúdo em áudio. O widget é carregado sob demanda pelo botão “Ativar VLibras” na barra de acessibilidade — a tradução automática tem limitações e não substitui intérpretes humanos.</li>
+      </ul>
+
+      <div class="declaracao">
+        <h3>Declaração de acessibilidade</h3>
+        <p>Esta página foi construída com HTML, CSS e JavaScript próprios, sem framework, seguindo as diretrizes WCAG 2.2 nível AA, a ABNT NBR 17225 e o eMAG. Tudo funciona por teclado, com foco visível; o layout reflui em telas de 320 px e suporta zoom de 200%; temas claro, escuro e alto contraste, leitura fácil, pausa de animações e leitura em voz alta ficam na barra superior. A leitura em voz alta lê o texto editorial das seções — os cartões do catálogo são lidos normalmente na navegação, sem entrar na fila automática.</p>
+        <p>Encontrou uma barreira de acesso? Registre uma issue em <a class="link-ref" href="https://github.com/FinweeJur/applivre/issues" target="_blank" rel="noopener noreferrer">github.com/FinweeJur/applivre/issues</a> para que possamos corrigir.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="principio" id="etica" aria-labelledby="etica-titulo">
+    <span class="kicker">Conformidade</span>
+    <h2 class="titulo-bloco" id="etica-titulo">Ética, privacidade e LGPD</h2>
+    <div class="bloco">
+      <ul class="lista-etica">
+        <li><strong>Sem rastreamento:</strong> esta página não usa cookies, analytics, pixels ou qualquer forma de coleta de dados pessoais.</li>
+        <li><strong>LGPD (<a class="link-ref" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018</a>):</strong> nenhum dado do visitante é coletado, armazenado ou compartilhado. Não há formulários nem login.</li>
+        <li><strong>Requisições externas:</strong> as fontes tipográficas vêm do Google Fonts; o script oficial do VLibras, hospedado em <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">vlibras.gov.br</a> (Governo Federal), só é carregado quando você clica em “Ativar VLibras”. O restante é local. Nenhuma preferência de acessibilidade sai do seu navegador.</li>
+        <li><strong>Atribuição:</strong> cada projeto aponta para sua fonte oficial (GitHub, portal institucional ou site do mantenedor).</li>
+        <li><strong>Licenças:</strong> a tag “Software Livre” indica código aberto disponível; a <a class="link-ref" href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a> permite apropriação proprietária, enquanto <a class="link-ref" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL</a> e <a class="link-ref" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL</a> preservam o comum. Verifique a licença antes de reutilizar.</li>
+        <li><strong>Sem dark patterns:</strong> nenhum botão enganoso, urgência artificial, assinatura forçada ou coleta disfarçada.</li>
+        <li><strong>Revisão crítica visível:</strong> os limites e incertezas dos dados estão declarados logo abaixo, não escondidos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="principio" id="revisao" aria-labelledby="revisao-titulo">
+    <div class="critica">
+      <span class="critica__selo">Leia antes de usar</span>
+      <h2 class="titulo-bloco" id="revisao-titulo">Revisão crítica</h2>
+      <ol class="critica__lista">
+        <li><strong>“Soberania”, “acessibilidade” e “software livre” não são selos auditados.</strong> São princípios de curadoria. Cada projeto precisa ser verificado individualmente: licença, governança, manutenção ativa, segurança e comunidade.</li>
+        <li><strong>Projetos da Sementeira/FinweeJur:</strong> muitos estão em desenvolvimento ou são protótipos. A fonte primária é o site do mantenedor; os dados aqui foram extraídos manualmente e podem mudar.</li>
+        <li><strong>Projetos institucionais (Receita Federal, Anatel, PEN/SEI):</strong> são reais, mas parte dos módulos é privada ou restrita a gestores habilitados. O código público é uma fração do que existe internamente.</li>
+        <li><strong>Projetos independentes de “IA soberana”</strong> (Aurora, AtlasKronos, BR Sovereign LLM): READMEs ambiciosos, implementações verificáveis ainda demonstrativas ou de pesquisa. Leia o código antes de citar como tecnologia soberana operacional.</li>
+        <li><strong>Estrelas do GitHub</strong> medem popularidade, não qualidade, maturidade ou segurança. Use como sinal secundário.</li>
+        <li><strong>Documentos normativos:</strong> portarias e diretrizes são reais e recentes, mas estão em implementação. Consulte o Diário Oficial e os portais oficiais para a versão vigente.</li>
+        <li><strong>WAICO:</strong> a adesão brasileira é fato, mas a organização ainda está em constituição e o acordo ainda não foi aprovado pelo Congresso Nacional (MSC 878/2026, em tramitação). O texto oficial está transcrito na <a class="link-ref" href="/soberania/waico/">página do Acordo WAICO</a>; trate como opção em aberto, não como política consolidada.</li>
+        <li><strong>VLibras:</strong> ferramenta real e gratuita, mas a tradução automática tem limitações. Para conteúdos complexos, combine com intérpretes humanos e legendas.</li>
+        <li><strong>Curadoria viva:</strong> o ecossistema muda rápido. Revalide links, status e licenças periodicamente.</li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__base">
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português.</p>
+      <nav aria-label="Navegação do rodapé">
+        <a href="/">Início</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/soberania/">Soberania</a>
+        <a href="/soberania/sobre/">Sobre o portal</a>
+        <a href="#conteudo">Voltar ao topo</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script src="/soberania/soberania.js?v=20261217"></script>
+</body>
+</html>
