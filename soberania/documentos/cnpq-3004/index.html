@@ -1987,6 +1987,124 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
 .artigo__lista li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
 .artigo p.artigo__fe { margin-top: .85rem; font-weight: 600; color: var(--ink); }
 
+/* Transcrição integral do texto oficial (páginas de documentos) */
+.texto-oficial__atalho { margin-top: 1rem; }
+.texto-oficial {
+  margin-top: 1.25rem;
+  max-width: 80ch;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+  overflow-wrap: anywhere;
+}
+.texto-oficial > :first-child { margin-top: 0; }
+.texto-oficial > :last-child { margin-bottom: 0; }
+.texto-oficial h3,
+.texto-oficial h4 {
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+.texto-oficial h3 {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.texto-oficial > h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.texto-oficial h4 {
+  margin-top: 1.35rem;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+.texto-oficial .norma-secao {
+  margin-top: 1.5rem;
+  padding-top: 0;
+  border-top: 0;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  letter-spacing: .02em;
+  color: var(--texto-suave);
+}
+.texto-oficial h4.norma-secao-titulo {
+  margin-top: .35rem;
+  font-family: var(--fonte-sans);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--texto-suave);
+}
+.texto-oficial p {
+  margin-top: .65rem;
+  font-size: .9375rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+.texto-oficial p.norma-orgao {
+  margin-top: .15rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.texto-oficial p.norma-titulo {
+  margin-top: .85rem;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+.texto-oficial p.norma-ementa {
+  margin-top: .9rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--amarelo);
+  font-size: .9rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-preambulo {
+  margin-top: 1rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-assinatura {
+  margin-top: 1.5rem;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.texto-oficial p.norma-artigo {
+  margin-top: 1.2rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-paragrafo {
+  padding-left: 1.25rem;
+}
+.texto-oficial p.norma-inciso {
+  padding-left: 2.25rem;
+  text-indent: -1.1rem;
+  font-size: .9rem;
+}
+.texto-oficial p.norma-paragrafo + p.norma-inciso,
+.texto-oficial p.norma-inciso + p.norma-inciso { margin-top: .35rem; }
+@media (max-width: 520px) {
+  .texto-oficial p.norma-paragrafo { padding-left: .75rem; }
+  .texto-oficial p.norma-inciso { padding-left: 1.25rem; text-indent: -.75rem; }
+}
+
 /* Navegação por temas (navbar das páginas Soberania) */
 .temas-nav {
   border-bottom: 1px solid var(--ink);
@@ -2458,8 +2576,10 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
     <p>A portaria foi publicada no Diário Oficial da União em 16/11/2026. O inteiro teor pode ser consultado no DOU pelo número do ato e no portal do CNPq.</p>
     <ul class="waico__links">
       <li><a class="btn-link" href="https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026" target="_blank" rel="noopener noreferrer">Portaria CNPq nº 3.004/2026 no DOU<span class="sr-only"> (abre em nova aba)</span></a></li>
+      <li><a class="btn-link" href="https://ses.sp.bvs.br/wp-content/uploads/2026/11/U_PT-MCTI-CNPq-3004_161126.pdf" target="_blank" rel="noopener noreferrer">PDF da Portaria (edição do DOU nº 217-A, 18/11/2026 — cópia institucional BVS SES-SP)<span class="sr-only"> (abre em nova aba)</span></a></li>
       <li><a class="btn-link" href="https://www.gov.br/cnpq/pt-br" target="_blank" rel="noopener noreferrer">Portal do CNPq<span class="sr-only"> (abre em nova aba)</span></a></li>
     </ul>
+    <p class="texto-oficial__atalho"><a class="btn-link" href="#texto-oficial">Ler o texto oficial integral <span aria-hidden="true">↓</span></a></p>
   </section>
 
   <section aria-labelledby="essencial-cnpq-3004">
@@ -2482,6 +2602,45 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
   </section>
 
   
+
+  <section class="secao" id="texto-oficial" aria-labelledby="texto-oficial-titulo">
+    <span class="kicker">Transcrição integral</span>
+    <h2 class="titulo-secao" id="texto-oficial-titulo">Texto oficial integral</h2>
+    <p class="secao__introducao">Transcrição integral da Portaria CNPq nº 3.004, de 16 de novembro de 2026, publicada no Diário Oficial da União nº 217-A, de 18/11/2026 (Seção 1, Edição Extra, p. 1), a partir do PDF da edição do DOU. O texto foi conferido palavra por palavra contra o PDF; consulte o DOU para autenticidade e eventuais retificações.</p>
+    <div class="texto-oficial">
+<p class="norma-orgao">MINISTÉRIO DA CIÊNCIA, TECNOLOGIA E INOVAÇÃO</p>
+<p class="norma-orgao">CONSELHO NACIONAL DE DESENVOLVIMENTO CIENTÍFICO E TECNOLÓGICO</p>
+<p class="norma-titulo">PORTARIA CNPQ Nº 3.004, DE 16 DE NOVEMBRO DE 2026</p>
+<p class="norma-ementa">Institui diretrizes para o uso de modelos de Inteligência Artificial Generativa - IAG e Inteligência Preditiva - IAP na pesquisa científica apoiada pelo CNPq.</p>
+<p class="norma-preambulo">O Presidente do CONSELHO NACIONAL DE DESENVOLVIMENTO CIENTÍFICO E TECNOLÓGICO - CNPq, no uso das atribuições que lhe são conferidas pelo Estatuto aprovado pelo Decreto nº 11.229, de 7 de outubro de 2022, e tendo em vista o disposto na Lei nº 13.709, de 14 de agosto de 2018, e na Portaria CNPq nº 2.664, de 6 de março de 2026, em conformidade com a Deliberação da Diretoria Executiva em sua 10ª (décima) reunião, ocorrida em 1º de outubro de 2026 e nos termos do Processo nº 01300.006311/2026-16, resolve:</p>
+<p class="norma-artigo">Art. 1º Esta Portaria estabelece diretrizes e boas práticas dirigidas à comunidade científica apoiada pelo CNPq quanto ao uso responsável de ferramentas de Inteligência Artificial em atividades científicas, com observância das normas aplicáveis à integridade científica, à proteção de dados pessoais, à segurança da informação, à confidencialidade e à propriedade intelectual.</p>
+<p class="norma-artigo">Art. 2º Esta Portaria aplica-se, no que couber, aos agentes abrangidos pelo art. 4º da Portaria CNPq nº 2.664, de 2026, quando utilizarem ferramentas de Inteligência Artificial.</p>
+<p class="norma-artigo">Art. 3º Para os fins desta Portaria, adotam-se as seguintes definições:</p>
+<p class="norma-inciso">I - Inteligência Artificial Generativa - IAG: sistemas computacionais capazes de gerar texto, imagem, código, áudio ou outros conteúdos a partir de instruções em linguagem natural, incluindo, mas não se limitando a modelos de língua de grande - LLMs ou pequena escala - SLMs; e</p>
+<p class="norma-inciso">II - Inteligência Artificial Preditiva - IAP: modelos computacionais baseados em técnicas estatísticas, probabilísticas e de aprendizado de máquina destinados à classificação, agrupamento, inferência, reconhecimento de padrões, previsão ou apoio à tomada de decisão.</p>
+<p class="norma-artigo">Art. 4º O uso de ferramentas de IAG deve ser declarado em todas as fases da pesquisa, a exemplo da concepção, coleta, análise de dados, geração de códigos numéricos, redação, revisão ou submissão de artigos, especificando:</p>
+<p class="norma-inciso">I - a ferramenta utilizada e sua versão, esta quando disponível;</p>
+<p class="norma-inciso">II - a fase da pesquisa em que foi utilizada; e</p>
+<p class="norma-inciso">III - a finalidade específica de uso (apoio à revisão gramatical, sumarização, estruturação de tabelas, análise de consistência, correção, geração ou correção de códigos numéricos, dentre outros).</p>
+<p class="norma-paragrafo">§ 1º Na ausência de campos estruturados para declaração de uso de ferramentas de IAG nos sistemas de submissão de projetos, relatórios técnicos, teses, dissertações e periódicos, pesquisadores devem incluir a declaração em seção específica no próprio documento.</p>
+<p class="norma-paragrafo">§ 2º A omissão injustificada da declaração de uso de ferramentas de IAG será submetida aos procedimentos de apuração previstos na regulamentação de integridade aplicável, em especial na Portaria CNPq nº 2.664, de 2026.</p>
+<p class="norma-artigo">Art. 5º O tratamento de dados pessoais e dados pessoais sensíveis no uso de ferramentas de Inteligência Artificial deverá observar a Lei nº 13.709, de 2018 - Lei Geral de Proteção de Dados Pessoais - LGPD, bem como as normas internas de segurança da informação e proteção de dados do CNPq.</p>
+<p class="norma-paragrafo">§ 1º Antes da utilização de ferramentas de IAG, deverá ser avaliada a necessidade e a possibilidade de anonimização dos dados ou de adoção de outras salvaguardas aplicáveis, observada a legislação vigente.</p>
+<p class="norma-paragrafo">§ 2º O eventual tratamento de dados pessoais por ferramentas de Inteligência Artificial, inclusive aquelas executadas localmente ou em ambiente on premise, deverá observar a LGPD e as normas internas de segurança da informação e proteção de dados do CNPq.</p>
+<p class="norma-artigo">Art. 6º Os Pesquisadores são integralmente responsáveis por todo o conteúdo produzido com auxílio de ferramentas de IAG, incluindo afirmações factuais, citações, geração de dados, referências e análises, devendo adotar procedimentos adequados e proporcionais de verificação e validação e se possível, a existência de vieses, antes da preparação de qualquer documento ou código, observando sempre o previsto na Portaria CNPq nº 2.664, de 2026, que instituiu a Política de Integridade na Atividade Científica do CNPq.</p>
+<p class="norma-paragrafo">§ 1º Cabe aos autores a validação final e a responsabilização sobre o conteúdo produzido com o uso de ferramentas de IA, cuja verificação não pode ser delegada a ferramentas de IAG.</p>
+<p class="norma-paragrafo">§ 2º O uso de ferramentas de IAG em planos gratuitos deve observar as diretrizes de segurança da informação e proteção de dados sensíveis e informações sigilosas, atendo-se o Pesquisador, que tais serviços podem prever em seus termos de uso a utilização dos dados inseridos para fins de treinamento de modelos, o que pode comprometer a confidencialidade das informações.</p>
+<p class="norma-artigo">Art. 7º É vedada a inserção, em ferramentas de IAG, de conteúdo sujeito a sigilo, confidencialidade ou restrição de acesso, especialmente projetos, propostas, documentos ou quaisquer outros materiais submetidos à avaliação ou análise no âmbito do CNPq.</p>
+<p class="norma-artigo">Art. 8º A avaliação humana e o processo de avaliação por pares não são, em nenhuma hipótese, substituíveis por ferramentas de IAG, mesmo que possam funcionar como ferramentas para ganho de produtividade e otimização de tarefas.</p>
+<p class="norma-paragrafo">§ 1º É vedado ao parecerista submeter, total ou parcialmente, projetos de pesquisa, propostas ou demais documentos de terceiros a ferramentas de IAG, inclusive para fins de verificação de plágio ou similaridade textual, em razão do risco de perda da primazia autoral e de exposição indevida de informações originais e não publicadas de propriedade de terceiros.</p>
+<p class="norma-paragrafo">§ 2º O descumprimento do disposto no caput e no § 1º sujeita o parecerista à responsabilização, sendo o caso submetido, inicialmente, ao Comitê de Assessoramento ou de Julgamento competente e, conforme a gravidade, encaminhado à Comissão de Integridade na Atividade Científica - CIAC, nos termos da Instrução Normativa nº 16, de 17 abril de 2026 - Tratamento de Denúncias Referentes a Infrações à Política de Integridade na Atividade Científica instituída pelo CNPq.</p>
+<p class="norma-artigo">Art. 9º O uso de ferramentas de IAP (técnicas de ML como classificação agrupamento, árvores de decisão, redes neurais, análise Bayesiana, dentre outras) deve ser declarado formalmente em projetos que envolvam treinamento de modelos, mesmo sendo métodos associados à pesquisa que se pretende realizar.</p>
+<p class="norma-artigo">Art. 10. Os agentes abrangidos por esta Portaria, quando atuarem no âmbito de atividades relacionadas ao CNPq, inclusive como membros de órgãos de assessoramento científico e tecnológico, bolsistas, proponentes em Chamadas Públicas, membros do Comitê Deliberativo ou no exercício de outras funções relacionadas às atividades do CNPq, deverão observar, no que couber, as diretrizes estabelecidas para servidores e colaboradores do Conselho quanto ao uso de ferramentas de Inteligência Artificial.</p>
+<p class="norma-artigo">Art. 11. As dúvidas, sugestões, incidentes e casos omissos relacionados à aplicação desta Portaria serão encaminhados ao Comitê de Integridade na Atividade Científica - CIAC, que, conforme a natureza da matéria, poderá submetê-los à Diretoria-Executiva - DEX.</p>
+<p class="norma-artigo">Art. 12. Esta Portaria entra em vigor na data de sua publicação.</p>
+<p class="norma-assinatura">OLIVAL FREIRE JÚNIOR</p>
+    </div>
+  </section>
 
   <p class="nota-fonte">Resumo baseado na ementa divulgada e no texto de referência da página original. Confirme o inteiro teor, artigos e vigência no Diário Oficial da União. <a class="link-ref" href="/soberania/#documentos">Voltar a Normas e projetos de lei</a>.</p>
 </main>

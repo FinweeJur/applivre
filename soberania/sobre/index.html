@@ -1990,6 +1990,124 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
 .artigo__lista li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
 .artigo p.artigo__fe { margin-top: .85rem; font-weight: 600; color: var(--ink); }
 
+/* Transcrição integral do texto oficial (páginas de documentos) */
+.texto-oficial__atalho { margin-top: 1rem; }
+.texto-oficial {
+  margin-top: 1.25rem;
+  max-width: 80ch;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+  overflow-wrap: anywhere;
+}
+.texto-oficial > :first-child { margin-top: 0; }
+.texto-oficial > :last-child { margin-bottom: 0; }
+.texto-oficial h3,
+.texto-oficial h4 {
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+.texto-oficial h3 {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.texto-oficial > h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.texto-oficial h4 {
+  margin-top: 1.35rem;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+.texto-oficial .norma-secao {
+  margin-top: 1.5rem;
+  padding-top: 0;
+  border-top: 0;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  letter-spacing: .02em;
+  color: var(--texto-suave);
+}
+.texto-oficial h4.norma-secao-titulo {
+  margin-top: .35rem;
+  font-family: var(--fonte-sans);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--texto-suave);
+}
+.texto-oficial p {
+  margin-top: .65rem;
+  font-size: .9375rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+.texto-oficial p.norma-orgao {
+  margin-top: .15rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.texto-oficial p.norma-titulo {
+  margin-top: .85rem;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+.texto-oficial p.norma-ementa {
+  margin-top: .9rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--amarelo);
+  font-size: .9rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-preambulo {
+  margin-top: 1rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-assinatura {
+  margin-top: 1.5rem;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.texto-oficial p.norma-artigo {
+  margin-top: 1.2rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-paragrafo {
+  padding-left: 1.25rem;
+}
+.texto-oficial p.norma-inciso {
+  padding-left: 2.25rem;
+  text-indent: -1.1rem;
+  font-size: .9rem;
+}
+.texto-oficial p.norma-paragrafo + p.norma-inciso,
+.texto-oficial p.norma-inciso + p.norma-inciso { margin-top: .35rem; }
+@media (max-width: 520px) {
+  .texto-oficial p.norma-paragrafo { padding-left: .75rem; }
+  .texto-oficial p.norma-inciso { padding-left: 1.25rem; text-indent: -.75rem; }
+}
+
 /* Navegação por temas (navbar das páginas Soberania) */
 .temas-nav {
   border-bottom: 1px solid var(--ink);

@@ -244,6 +244,23 @@ function renderDoc(d) {
     </section>`;
   }).join('\n\n  ');
 
+  const textoPath = path.join(fonte, 'textos', d.slug + '.html');
+  let textoIntegral = '';
+  let atalhoTexto = '';
+  if (fs.existsSync(textoPath)) {
+    const fragmento = fs.readFileSync(textoPath, 'utf8').trim();
+    atalhoTexto = `\n    <p class="texto-oficial__atalho"><a class="btn-link" href="#texto-oficial">Ler o texto oficial integral <span aria-hidden="true">↓</span></a></p>`;
+    textoIntegral = `
+  <section class="secao" id="texto-oficial" aria-labelledby="texto-oficial-titulo">
+    <span class="kicker">Transcrição integral</span>
+    <h2 class="titulo-secao" id="texto-oficial-titulo">Texto oficial integral</h2>
+    <p class="secao__introducao">${esc(d.textoNota || 'Transcrição fiel do texto oficial, sem resumo ou reescrita. Coteje sempre com o PDF oficial indicado acima.')}</p>
+    <div class="texto-oficial">
+${fragmento}
+    </div>
+  </section>`;
+  }
+
   const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Normas e projetos de lei</a> <span aria-hidden="true">/</span> ${esc(d.kicker)}</p>
 
   <header class="pagina-hero">
@@ -261,7 +278,7 @@ function renderDoc(d) {
     <p>${esc(d.fonteTexto)}</p>
     <ul class="waico__links">
       ${links}
-    </ul>
+    </ul>${atalhoTexto}
   </section>
 
   <section aria-labelledby="essencial-${d.slug}">
@@ -273,6 +290,7 @@ function renderDoc(d) {
   </section>
 
   ${secoes}
+${textoIntegral}
 
   <p class="nota-fonte">${esc(d.nota)} <a class="link-ref" href="/soberania/#documentos">Voltar a Normas e projetos de lei</a>.</p>`;
 

@@ -359,8 +359,10 @@ export const DOCUMENTOS = [
     links: [
       { rotulo: 'Ficha de tramitação na Câmara (PL 2338/2023)', url: 'https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262' },
       { rotulo: 'PL 2338/2023 no Senado Federal', url: 'https://www25.senado.leg.br/web/atividade/materias/-/materia/157233' },
-      { rotulo: 'Portal e-Cidadania (Senado)', url: 'https://www12.senado.leg.br/ecidadania' }
+      { rotulo: 'Portal e-Cidadania (Senado)', url: 'https://www12.senado.leg.br/ecidadania' },
+      { rotulo: 'PDF oficial — inteiro teor do PL 2338/2023 (Câmara)', url: 'https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=2868197&filename=PL%202338/2023' }
     ],
+    textoNota: 'Transcrição integral do inteiro teor do PL 2338/2023 (texto original, 36 páginas), a partir do PDF oficial da Câmara dos Deputados. O projeto foi aprovado pelo Senado em 10/12/2024 e segue em tramitação na Câmara; para o texto e os pareceres posteriores, consulte a ficha de tramitação e o Senado. O texto foi conferido palavra por palavra contra o PDF oficial.',
     cards: [
       { titulo: 'O que é', texto: 'Projeto de lei que cria regras para o desenvolvimento e o uso de inteligência artificial no Brasil, com deveres para quem desenvolve e para quem usa, e mais cuidado nos casos de maior risco.' },
       { titulo: 'O que está em debate', texto: 'Risco: quanto maior o potencial de dano, mais regras a IA precisa seguir. Transparência: avisar quando você interage com uma IA e explicar decisões automatizadas. Responsabilidade: dizer quem responde quando a IA causa um dano. Proteção: dados pessoais, crianças, consumidores e trabalhadores.' },
@@ -439,6 +441,7 @@ export const DOCUMENTOS = [
       { rotulo: 'Notícia oficial da CAPES', url: 'https://www.gov.br/capes/pt-br/assuntos/noticias/capes-publica-portaria-com-diretrizes-para-o-uso-da-inteligencia-artificial-na-pos-graduacao-e-em-pesquisas' },
       { rotulo: 'PDF oficial da Portaria (DOU)', url: 'https://www.gov.br/capes/pt-br/centrais-de-conteudo/documentos/portaria-ia-capes.pdf/@@display-file/file' }
     ],
+    textoNota: 'Transcrição integral da Portaria CAPES nº 494, de 10 de dezembro de 2026, publicada no Diário Oficial da União nº 234, de 14/12/2026 (Seção 1), a partir do PDF oficial da CAPES. O texto foi conferido palavra por palavra contra o PDF; consulte o arquivo oficial para autenticidade e eventuais retificações.',
     cards: [
       { titulo: 'O que estabelece', texto: 'Diretrizes para o uso de IA na produção científica, na formação de mestres e doutores, nos processos de avaliação acadêmica e nos projetos fomentados pela CAPES, sinalizando o que é permitido, recomendado ou vedado.' },
       { titulo: 'Princípios', texto: 'Uso responsável da tecnologia sem comprometer a autonomia intelectual, a integridade científica e a responsabilidade humana, com preservação da soberania cognitiva.' },
@@ -467,8 +470,10 @@ export const DOCUMENTOS = [
     fonteTexto: 'A portaria foi publicada no Diário Oficial da União em 16/11/2026. O inteiro teor pode ser consultado no DOU pelo número do ato e no portal do CNPq.',
     links: [
       { rotulo: 'Portaria CNPq nº 3.004/2026 no DOU', url: 'https://www.in.gov.br/web/dou/-/portaria-cnpq-n-3.004-de-16-de-novembro-de-2026' },
+      { rotulo: 'PDF da Portaria (edição do DOU nº 217-A, 18/11/2026 — cópia institucional BVS SES-SP)', url: 'https://ses.sp.bvs.br/wp-content/uploads/2026/11/U_PT-MCTI-CNPq-3004_161126.pdf' },
       { rotulo: 'Portal do CNPq', url: 'https://www.gov.br/cnpq/pt-br' }
     ],
+    textoNota: 'Transcrição integral da Portaria CNPq nº 3.004, de 16 de novembro de 2026, publicada no Diário Oficial da União nº 217-A, de 18/11/2026 (Seção 1, Edição Extra, p. 1), a partir do PDF da edição do DOU. O texto foi conferido palavra por palavra contra o PDF; consulte o DOU para autenticidade e eventuais retificações.',
     cards: [
       { titulo: 'O que institui', texto: 'Regras para o uso de modelos de inteligência artificial generativa (IAG) e preditiva (IAP) na pesquisa apoiada pelo CNPq.' },
       { titulo: 'Responsabilidade', texto: 'Pesquisadores são integralmente responsáveis pelo conteúdo produzido com auxílio de IAG, com supervisão humana.' },
@@ -486,8 +491,10 @@ export const DOCUMENTOS = [
     metas: ['Homologado em 10/11/2026', 'MEC / CNE', 'Educação básica e superior'],
     fonteTexto: 'O parecer foi elaborado por uma Comissão Bicameral do CNE, com conselheiros da Câmara de Educação Superior (CES) e da Câmara de Educação Básica (CEB), e homologado pelo Ministério da Educação em 10/11/2026. A notícia oficial do MEC resume as diretrizes.',
     links: [
-      { rotulo: 'Notícia oficial do MEC', url: 'https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-estabelece-diretrizes-para-uso-responsavel-da-ia-na-educacao' }
+      { rotulo: 'Notícia oficial do MEC', url: 'https://www.gov.br/mec/pt-br/assuntos/noticias/2026/novembro/mec-estabelece-diretrizes-para-uso-responsavel-da-ia-na-educacao' },
+      { rotulo: 'PDF oficial do Parecer CNE/CP nº 15/2026 (MEC)', url: 'https://www.gov.br/mec/pt-br/cne/2026/setembro-2026/pcp015_26.pdf' }
     ],
+    textoNota: 'Transcrição integral do Parecer CNE/CP nº 15/2026, aprovado em 1º/9/2026 e homologado pelo MEC (Despacho do Ministro publicado no D.O.U. de 11/11/2026, Seção 1, p. 141), a partir do PDF oficial do MEC. Inclui relatório, voto, anexos e referências, conferidos palavra por palavra contra o PDF oficial.',
     cards: [
       { titulo: 'Regência humana', texto: 'A IA deve ampliar as capacidades humanas e educacionais sem substituir a responsabilidade, a mediação pedagógica e a autoridade dos profissionais. Decisões de avaliação, certificação, progressão, permanência, seleção, benefícios ou sanções permanecem sob responsabilidade humana.' },
       { titulo: 'Proteção e equidade', texto: 'Proteção de crianças e estudantes, privacidade de dados, combate a práticas discriminatórias e cuidado com a equidade.' },
