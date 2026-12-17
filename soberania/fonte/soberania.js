@@ -359,6 +359,27 @@
   var contagemEl = $('#contagem');
   var filtrosAtivosEl = $('#filtros-ativos');
   var formBusca = $('#form-busca');
+  var buscaTopo = $('#busca-topo');
+  var formBuscaTopo = $('#form-busca-topo');
+  var btnVisaoBlocos = $('#btn-visao-blocos');
+  var btnVisaoLista = $('#btn-visao-lista');
+  var visaoAtual = ler('visao') === 'lista' ? 'lista' : 'blocos';
+
+  function aplicarVisao(visao, avisar, persistir) {
+    visaoAtual = visao === 'lista' ? 'lista' : 'blocos';
+    if (gradeEl) gradeEl.classList.toggle('grade--lista', visaoAtual === 'lista');
+    if (btnVisaoBlocos) btnVisaoBlocos.setAttribute('aria-pressed', visaoAtual === 'blocos' ? 'true' : 'false');
+    if (btnVisaoLista) btnVisaoLista.setAttribute('aria-pressed', visaoAtual === 'lista' ? 'true' : 'false');
+    if (persistir) guardar('visao', visaoAtual);
+    if (avisar) anunciar(visaoAtual === 'lista' ? 'Visualização em lista compacta ativada' : 'Visualização em blocos ativada');
+  }
+  if (btnVisaoBlocos) btnVisaoBlocos.addEventListener('click', function () { aplicarVisao('blocos', true, true); });
+  if (btnVisaoLista) btnVisaoLista.addEventListener('click', function () { aplicarVisao('lista', true, true); });
+  aplicarVisao(visaoAtual, false, false);
+
+  function sincronizarBuscaTopo() {
+    if (buscaTopo && busca && buscaTopo.value !== busca.value) buscaTopo.value = busca.value;
+  }
 
   function normalizar(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -557,10 +578,12 @@
       if (b.closest('.vazio')) return;
       b.hidden = !temFiltro;
     });
+    sincronizarBuscaTopo();
   }
 
   function limparFiltros() {
     if (busca) busca.value = '';
+    if (buscaTopo) buscaTopo.value = '';
     if (ordenar) ordenar.value = 'relevancia';
     if (filtroLivre) filtroLivre.checked = false;
     if (filtroAcessivel) filtroAcessivel.checked = false;
@@ -575,7 +598,40 @@
     if (busca) busca.focus();
   }
 
-  if (busca) busca.addEventListener('input', render);
+  if (busca) busca.addEventListener('input', function () {
+    if (buscaTopo) buscaTopo.value = busca.value;
+    render();
+  });
+  if (buscaTopo) buscaTopo.addEventListener('input', function () {
+    if (busca) busca.value = buscaTopo.value;
+    render();
+  });
+  function irParaCatalogo() {
+    var alvo = document.getElementById('catalogo');
+    if (!alvo) return;
+    if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+    var suave = movimentoPermitido() && !mediaMovimento.matches;
+    try { alvo.focus({ preventScroll: true }); } catch (e) { alvo.focus(); }
+    if (alvo.scrollIntoView) {
+      try { alvo.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' }); }
+      catch (e) { alvo.scrollIntoView(true); }
+    }
+    if (contagemEl) anunciar(contagemEl.textContent + ' projetos encontrados no catálogo.');
+  }
+  if (formBuscaTopo) formBuscaTopo.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busca && buscaTopo) busca.value = buscaTopo.value;
+    render();
+    irParaCatalogo();
+  });
+  if (buscaTopo) buscaTopo.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && buscaTopo.value) {
+      buscaTopo.value = '';
+      if (busca) busca.value = '';
+      render();
+      anunciar('Busca limpa.');
+    }
+  });
   if (ordenar) ordenar.addEventListener('change', render);
   if (filtroLivre) filtroLivre.addEventListener('change', render);
   if (filtroAcessivel) filtroAcessivel.addEventListener('change', render);
@@ -583,6 +639,7 @@
   if (busca) busca.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && busca.value) {
       busca.value = '';
+      if (buscaTopo) buscaTopo.value = '';
       render();
       anunciar('Busca limpa.');
     }
@@ -591,6 +648,223 @@
     var alvo = e.target && e.target.closest ? e.target.closest('[data-limpar]') : null;
     if (alvo) limparFiltros();
   });
+
+  /* ═══ TAGS — REPOSITÓRIOS DE IA ═══ */
+  var REPOS_IA = [
+    {
+      nome: 'RIS-Kernel (UFU)',
+      url: 'https://github.com/santosardr/riskernel',
+      origem: 'BR',
+      desc: 'Motor de inferência com atenção esparsa que roda contextos de 64k+ tokens em CPU comum, sem GPU; artigo na Scientific Reports e arXiv. Desenvolvido na Universidade Federal de Uberlândia.',
+      tags: ['Inferência eficiente', 'Longo contexto', 'Pesquisa', 'Modelo aberto'],
+      meta: 'Apache-2.0 · Python · ★ 74'
+    },
+    {
+      nome: 'llm-br',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'Camada Python local-first que padroniza a IA dos projetos FinweeJur: Ollama por padrão, DeepSeek, Maritaca (Sabiá) e Claude com chave.',
+      tags: ['IA local', 'PT-BR', 'Agentes', 'Multi-provedor'],
+      meta: 'Em desenvolvimento · Python'
+    },
+    {
+      nome: 'Ceia Lumi (UFG/Embrapii)',
+      url: 'https://embrapii.org.br',
+      origem: 'BR',
+      desc: 'LLM open source de 4 bilhões de parâmetros para português, adaptado à realidade brasileira e fine-tunável com dados próprios.',
+      tags: ['Modelo aberto', 'PT-BR', 'Pesquisa'],
+      meta: 'No ar · open source'
+    },
+    {
+      nome: 'Tucano',
+      url: 'https://huggingface.co/TucanoBR',
+      origem: 'BR',
+      desc: 'Família aberta de LLMs treinados do zero em português brasileiro, gratuita para pesquisa e uso comercial.',
+      tags: ['Modelo aberto', 'PT-BR', 'Pesquisa'],
+      meta: 'Apache-2.0 · Hugging Face'
+    },
+    {
+      nome: 'Sabiá (Maritaca AI)',
+      url: 'https://www.maritaca.ai/',
+      origem: 'BR',
+      desc: 'LLM brasileiro para conversar e gerar textos em português, com foco na cultura do Brasil; API paga para empresas.',
+      tags: ['PT-BR', 'API'],
+      meta: 'No ar · empresa brasileira'
+    },
+    {
+      nome: 'BERTimbau (NeuralMind)',
+      url: 'https://huggingface.co/neuralmind/bert-base-portuguese-cased',
+      origem: 'BR',
+      desc: 'Modelo aberto de compreensão de texto em português — a versão brasileira do BERT para classificação e extração de informações.',
+      tags: ['Modelo aberto', 'PT-BR', 'Pesquisa'],
+      meta: 'MIT · Hugging Face'
+    },
+    {
+      nome: 'TybyrIA (Código Não Binário)',
+      url: 'https://codigonaobinario.org/radar-social-lgbtqia-modelo-de-ia-codigo-aberto-em-portugues-para-detectar-odio-anti-lgbtqia/',
+      origem: 'BR',
+      desc: 'Primeira IA brasileira aberta contra o ódio anti-LGBTQIA+, baseada em BERT Tupi e feita para rodar em computadores pessoais.',
+      tags: ['Modelo aberto', 'PT-BR', 'Pesquisa', 'Direitos humanos'],
+      meta: 'No ar · modelo aberto'
+    },
+    {
+      nome: 'Cutia',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'Workspace de IA e automação self-hosted: chat, agentes, pesquisa profunda, tradução PT-BR e OCR de notas fiscais.',
+      tags: ['IA local', 'Agentes', 'Automação', 'Self-hosted'],
+      meta: 'Em desenvolvimento · Sementeira/FinweeJur'
+    },
+    {
+      nome: 'Lattes Agent',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'Assistente que atualiza o Currículo Lattes por conversa, em modo orientação ou edição direta, e importa artigo por DOI.',
+      tags: ['Agentes', 'Automação', 'PT-BR', 'Pesquisa'],
+      meta: 'Em desenvolvimento · CNPq/Lattes'
+    },
+    {
+      nome: 'Vaire',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'Cinco agentes de IA para acompanhar ações coletivas (ACP/ADPF): coletam, analisam e redigem, com gate humano antes de publicar.',
+      tags: ['Agentes', 'Direito', 'Pesquisa'],
+      meta: 'Em desenvolvimento · Paraopeba'
+    },
+    {
+      nome: 'Hermes Desktop',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'App Electron para conversar com agente local (Ollama) ou na nuvem, com memória de sessão e chaves criptografadas AES-256-GCM.',
+      tags: ['IA local', 'Agentes', 'Automação'],
+      meta: 'Em desenvolvimento · Electron'
+    },
+    {
+      nome: 'ZucaSeek',
+      url: 'https://github.com/djavu77/ZucaSeek',
+      origem: 'BR',
+      desc: 'IA brasileira de conversa com personalidade calorosa e conhecimento cultural do Brasil, combinando TinyLLaMA local e Gemini remoto.',
+      tags: ['IA local', 'PT-BR', 'Modelo aberto'],
+      meta: 'No ar · open source'
+    },
+    {
+      nome: 'Orch-Mind',
+      url: 'https://github.com/orch-mind',
+      origem: 'BR',
+      desc: 'Plataforma de IA federada, descentralizada e gratuita feita no Brasil, sem servidores centralizados.',
+      tags: ['Privacidade', 'Modelo aberto', 'Pesquisa'],
+      meta: 'No ar · open source'
+    },
+    {
+      nome: 'AirLLM',
+      url: 'https://github.com/lyogavin/airllm',
+      origem: 'INT',
+      desc: 'Inferência de LLMs gigantes (até 2,8T de parâmetros) em uma única GPU de 4 GB usando streaming de camadas, sem exigir quantização.',
+      tags: ['Inferência eficiente', 'IA local', 'GPU modesta'],
+      meta: 'Apache-2.0 · 44,4 mil estrelas'
+    },
+    {
+      nome: 'llama.cpp',
+      url: 'https://github.com/ggml-org/llama.cpp',
+      origem: 'INT',
+      desc: 'Inferência de LLMs em C/C++ para rodar modelos localmente em CPU, GPU e celular; base de muitos aplicativos offline.',
+      tags: ['Inferência eficiente', 'IA local', 'Offline'],
+      meta: 'MIT · 139 mil estrelas'
+    }
+  ];
+  var TAGS_IA = ['Brasil', 'IA local', 'Inferência eficiente', 'Longo contexto', 'Agentes', 'PT-BR', 'Modelo aberto', 'Pesquisa', 'Privacidade'];
+  var tagsIaEl = $('#tags-ia');
+  var reposIaGrade = $('#repos-ia-grade');
+  var reposIaContagem = $('#repos-ia-contagem');
+  var reposIaFiltro = $('#repos-ia-filtro');
+  var tagIaAtiva = 'Todos';
+
+  function criarCartaoRepo(r) {
+    var card = document.createElement('article');
+    card.className = 'repo';
+    var topo = document.createElement('div');
+    topo.className = 'repo__topo';
+    var origem = document.createElement('span');
+    origem.className = 'tag ' + (r.origem === 'BR' ? 'tag--forte' : 'tag--int');
+    origem.textContent = r.origem === 'BR' ? 'Brasil' : 'Internacional';
+    topo.appendChild(origem);
+    var metaTopo = document.createElement('span');
+    metaTopo.className = 'repo__meta';
+    metaTopo.textContent = r.meta || '';
+    topo.appendChild(metaTopo);
+    card.appendChild(topo);
+
+    var h3 = document.createElement('h3');
+    h3.className = 'repo__titulo';
+    var a = document.createElement('a');
+    a.className = 'link-ref';
+    a.href = r.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = r.nome;
+    a.setAttribute('aria-label', 'Abrir ' + r.nome + ' (site externo, abre em nova aba)');
+    h3.appendChild(a);
+    card.appendChild(h3);
+
+    var p = document.createElement('p');
+    p.className = 'repo__desc';
+    p.textContent = r.desc;
+    card.appendChild(p);
+
+    var tags = document.createElement('div');
+    tags.className = 'repo__tags';
+    r.tags.forEach(function (t) {
+      var s = document.createElement('span');
+      s.className = 'tag';
+      s.textContent = t;
+      tags.appendChild(s);
+    });
+    card.appendChild(tags);
+    return card;
+  }
+
+  function renderReposIa() {
+    if (!reposIaGrade) return;
+    var lista = REPOS_IA.filter(function (r) {
+      if (tagIaAtiva === 'Todos') return true;
+      if (tagIaAtiva === 'Brasil') return r.origem === 'BR';
+      return r.tags.indexOf(tagIaAtiva) !== -1;
+    });
+    reposIaGrade.textContent = '';
+    var frag = document.createDocumentFragment();
+    lista.forEach(function (r) { frag.appendChild(criarCartaoRepo(r)); });
+    reposIaGrade.appendChild(frag);
+    if (reposIaContagem) reposIaContagem.textContent = formatarNumero(lista.length);
+    if (reposIaFiltro) reposIaFiltro.textContent = tagIaAtiva === 'Todos' ? '' : ' · tag: ' + tagIaAtiva;
+    if (tagsIaEl) {
+      $$('.chip', tagsIaEl).forEach(function (c) {
+        c.setAttribute('aria-pressed', c.getAttribute('data-tag-ia') === tagIaAtiva ? 'true' : 'false');
+      });
+    }
+  }
+
+  if (tagsIaEl) {
+    tagsIaEl.textContent = '';
+    ['Todos'].concat(TAGS_IA).forEach(function (tag) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = tag;
+      b.setAttribute('data-magnet', '');
+      b.setAttribute('data-tag-ia', tag);
+      b.setAttribute('aria-pressed', tag === tagIaAtiva ? 'true' : 'false');
+      tagsIaEl.appendChild(b);
+    });
+    tagsIaEl.addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip || !tagsIaEl.contains(chip)) return;
+      var valor = chip.getAttribute('data-tag-ia') || 'Todos';
+      if (valor === tagIaAtiva) return;
+      tagIaAtiva = valor;
+      renderReposIa();
+    });
+  }
+  renderReposIa();
 
   render();
 })();

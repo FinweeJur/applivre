@@ -1225,6 +1225,507 @@ html[data-tema="escuro"] .campo input[type="search"]::placeholder { color: #A79C
 }
 .rodape__base a:hover { background: var(--amarelo-seguro); color: #111111; }
 
+/* Busca no topo */
+.busca-topo {
+  max-width: 44rem;
+  margin-top: 1.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.busca-topo__rotulo {
+  display: block;
+  margin-bottom: .45rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.busca-topo__linha { display: flex; flex-wrap: wrap; gap: .5rem; }
+.busca-topo__linha input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: .6rem .8rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-sans);
+  font-size: 1rem;
+}
+.busca-topo__linha input::placeholder { color: #6B625A; opacity: 1; }
+html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90; }
+.busca-topo__linha .btn { flex: none; }
+.busca-topo__dica {
+  margin-top: .45rem;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+/* Barra de resultados e alternância blocos/lista */
+.resultado-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin: 1.25rem 0 .75rem;
+}
+.resultado-barra .resultado { margin: 0; }
+.visao { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.visao__rotulo {
+  margin-right: .15rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.visao__btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+  will-change: transform;
+}
+.visao__btn:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+.visao__btn[aria-pressed="true"] {
+  border-width: 2px;
+  padding: calc(.4rem - 1px) calc(.8rem - 1px);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--amarelo);
+}
+
+/* Catálogo em lista compacta */
+.grade--lista { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.grade--lista .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  grid-template-areas: "topo desc rodape" "titulo desc rodape";
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: .15rem;
+  padding: .7rem .9rem;
+  box-shadow: 2px 2px 0 var(--sombra);
+}
+.grade--lista .card__topo { grid-area: topo; justify-content: flex-start; gap: .4rem; }
+.grade--lista .card__titulo { grid-area: titulo; font-size: .9rem; line-height: 1.35; }
+.grade--lista .card__desc {
+  grid-area: desc;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 65ch;
+  margin: 0;
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.grade--lista .card__tags { display: none; }
+.grade--lista .card__rodape {
+  grid-area: rodape;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: .1rem;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  font-size: .75rem;
+  white-space: nowrap;
+}
+.grade--lista .card__lang { margin-right: 0; }
+@media (max-width: 760px) {
+  .grade--lista .card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "topo rodape" "titulo titulo" "desc desc";
+    column-gap: .75rem;
+    row-gap: .2rem;
+  }
+  .grade--lista .card__rodape {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    white-space: normal;
+  }
+  .grade--lista .card__lang { display: none; }
+}
+
+/* Seção única de princípios, conformidade e revisão */
+#catalogo:focus { outline: none; }
+.principio { margin-top: 2.25rem; }
+.titulo-bloco {
+  margin-top: .3rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.25;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.principio > .bloco,
+.principio > .critica { margin-top: 1rem; }
+.declaracao h4 {
+  margin: 0;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Leis de IA no Brasil (guia cidadão) */
+.lei-destaque {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 1.35rem 1.25rem 1.2rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.lei-destaque::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  height: 7px;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.lei-destaque__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: .25rem;
+}
+.lei-destaque__titulo {
+  margin-top: .2rem;
+  font-family: var(--fonte-pixel);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.lei-destaque__nome { margin-top: .15rem; font-size: .9rem; font-weight: 600; }
+.lei-destaque__resumo {
+  margin-top: .85rem;
+  max-width: 70ch;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.linha-tempo { display: grid; gap: .6rem; margin-top: 1rem; list-style: none; }
+.linha-tempo__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  padding-left: 1.5rem;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.linha-tempo__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .4rem;
+  width: .65rem;
+  height: .65rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+}
+.linha-tempo__item--feito::before { background: var(--ink); }
+.linha-tempo__item--atual::before {
+  background: var(--amarelo);
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+.linha-tempo__item strong { color: var(--ink); }
+.lei-fontes {
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.passos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 900px) {
+  .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.passo {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+  padding: 1.15rem 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.passo h3 {
+  font-family: var(--fonte-pixel);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.passo p { font-size: .85rem; line-height: 1.65; color: var(--texto-suave); }
+.passo ul { display: flex; flex-direction: column; gap: .4rem; margin-top: .2rem; list-style: none; }
+.passo li {
+  position: relative;
+  padding-left: .95rem;
+  font-size: .8125rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.passo li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: .35rem;
+  height: .35rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.passo strong { color: var(--ink); }
+.participar { margin-top: 1.75rem; }
+.subtitulo-bloco {
+  margin-top: 2rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.participar .subtitulo-bloco { margin-top: 0; }
+.acoes-lei {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .acoes-lei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.acao-lei {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  height: 100%;
+  padding: .85rem .9rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+  color: var(--texto-suave);
+  font-size: .8rem;
+  line-height: 1.55;
+  text-decoration: none;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .15s ease, color .15s ease;
+  will-change: transform;
+}
+.acao-lei:hover {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  box-shadow: 5px 5px 0 var(--sombra);
+  background: var(--amarelo-seguro);
+  color: #111111;
+}
+.acao-lei strong { display: block; color: var(--ink); font-weight: 600; }
+.acao-lei:hover strong,
+.acao-lei:hover .acao-lei__num { color: #111111; }
+.acao-lei__num {
+  flex: none;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.glossario { margin-top: 1.75rem; }
+.glossario__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  margin-top: .85rem;
+}
+@media (min-width: 760px) {
+  .glossario__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.termo { border: 1px solid var(--ink); background: var(--superficie); }
+.termo summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+  padding: .65rem .85rem;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  list-style: none;
+}
+.termo summary::-webkit-details-marker { display: none; }
+.termo summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--fonte-mono);
+  font-size: 1rem;
+  line-height: 1;
+}
+.termo[open] summary::after { content: "−"; }
+.termo[open] summary { border-bottom: 1px solid var(--ink); background: var(--bg); }
+.termo p {
+  padding: .7rem .85rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.nota-fonte {
+  margin-top: 1.1rem;
+  max-width: 78ch;
+  font-size: .75rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+/* IA brasileira em destaque */
+.destaque-ia {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.destaque-ia::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  height: 7px;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.destaque-ia > .kicker { margin-top: .25rem; }
+.destaque-ia .subtitulo-bloco {
+  margin-top: 1.75rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--ink);
+}
+.ia-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: .85rem;
+  margin-top: 1rem;
+}
+.ia-card {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  min-width: 0;
+  padding: .95rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+.ia-card__topo { display: flex; flex-wrap: wrap; gap: .3rem; }
+.ia-card h4 {
+  font-family: var(--fonte-pixel);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.ia-card p { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.ia-card__meta {
+  margin-top: auto;
+  padding-top: .5rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+/* Tags — repositórios de IA */
+.repos-ia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: .85rem;
+}
+.repo {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 3px 3px 0 var(--sombra);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.repo:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--sombra); }
+.repo__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .5rem;
+}
+.repo__meta {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+.repo__titulo {
+  font-family: var(--fonte-pixel);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.repo__desc { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.repo__tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .35rem; }
+.tag--int { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
 /* Leitura fácil: Atkinson/Verdana, espaçamento ampliado, linha curta */
 html[data-leitura="facil"] body {
   font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
@@ -1238,15 +1739,22 @@ html[data-leitura="facil"] .hero__linha {
 }
 html[data-leitura="facil"] .hero__titulo,
 html[data-leitura="facil"] .titulo-secao,
+html[data-leitura="facil"] .titulo-bloco,
+html[data-leitura="facil"] .subtitulo-bloco,
 html[data-leitura="facil"] .painel__titulo,
 html[data-leitura="facil"] .doc h3,
-html[data-leitura="facil"] .declaracao h3,
+html[data-leitura="facil"] .passo h3,
+html[data-leitura="facil"] .lei-destaque__titulo,
+html[data-leitura="facil"] .ia-card h4,
+html[data-leitura="facil"] .repo__titulo,
+html[data-leitura="facil"] .declaracao h4,
 html[data-leitura="facil"] .card__titulo {
   font-family: Verdana, Tahoma, sans-serif;
   letter-spacing: 0;
   text-transform: none;
   line-height: 1.35;
 }
+html[data-leitura="facil"] .termo summary { font-family: Verdana, Tahoma, sans-serif; letter-spacing: 0; }
 html[data-leitura="facil"] .hero__titulo { font-size: clamp(1.8rem, 6vw, 3.4rem); }
 html[data-leitura="facil"] .titulo-secao { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 html[data-leitura="facil"] .principal p,

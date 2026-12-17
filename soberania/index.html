@@ -1258,6 +1258,507 @@ html[data-tema="escuro"] .campo input[type="search"]::placeholder { color: #A79C
 }
 .rodape__base a:hover { background: var(--amarelo-seguro); color: #111111; }
 
+/* Busca no topo */
+.busca-topo {
+  max-width: 44rem;
+  margin-top: 1.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.busca-topo__rotulo {
+  display: block;
+  margin-bottom: .45rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.busca-topo__linha { display: flex; flex-wrap: wrap; gap: .5rem; }
+.busca-topo__linha input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  min-height: 48px;
+  padding: .6rem .8rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-sans);
+  font-size: 1rem;
+}
+.busca-topo__linha input::placeholder { color: #6B625A; opacity: 1; }
+html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90; }
+.busca-topo__linha .btn { flex: none; }
+.busca-topo__dica {
+  margin-top: .45rem;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+/* Barra de resultados e alternância blocos/lista */
+.resultado-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin: 1.25rem 0 .75rem;
+}
+.resultado-barra .resultado { margin: 0; }
+.visao { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.visao__rotulo {
+  margin-right: .15rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.visao__btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem .8rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+  will-change: transform;
+}
+.visao__btn:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+.visao__btn[aria-pressed="true"] {
+  border-width: 2px;
+  padding: calc(.4rem - 1px) calc(.8rem - 1px);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--amarelo);
+}
+
+/* Catálogo em lista compacta */
+.grade--lista { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.grade--lista .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  grid-template-areas: "topo desc rodape" "titulo desc rodape";
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: .15rem;
+  padding: .7rem .9rem;
+  box-shadow: 2px 2px 0 var(--sombra);
+}
+.grade--lista .card__topo { grid-area: topo; justify-content: flex-start; gap: .4rem; }
+.grade--lista .card__titulo { grid-area: titulo; font-size: .9rem; line-height: 1.35; }
+.grade--lista .card__desc {
+  grid-area: desc;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 65ch;
+  margin: 0;
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.grade--lista .card__tags { display: none; }
+.grade--lista .card__rodape {
+  grid-area: rodape;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: .1rem;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  font-size: .75rem;
+  white-space: nowrap;
+}
+.grade--lista .card__lang { margin-right: 0; }
+@media (max-width: 760px) {
+  .grade--lista .card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "topo rodape" "titulo titulo" "desc desc";
+    column-gap: .75rem;
+    row-gap: .2rem;
+  }
+  .grade--lista .card__rodape {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    white-space: normal;
+  }
+  .grade--lista .card__lang { display: none; }
+}
+
+/* Seção única de princípios, conformidade e revisão */
+#catalogo:focus { outline: none; }
+.principio { margin-top: 2.25rem; }
+.titulo-bloco {
+  margin-top: .3rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.25;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.principio > .bloco,
+.principio > .critica { margin-top: 1rem; }
+.declaracao h4 {
+  margin: 0;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Leis de IA no Brasil (guia cidadão) */
+.lei-destaque {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 1.35rem 1.25rem 1.2rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.lei-destaque::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  height: 7px;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.lei-destaque__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: .25rem;
+}
+.lei-destaque__titulo {
+  margin-top: .2rem;
+  font-family: var(--fonte-pixel);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.lei-destaque__nome { margin-top: .15rem; font-size: .9rem; font-weight: 600; }
+.lei-destaque__resumo {
+  margin-top: .85rem;
+  max-width: 70ch;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.linha-tempo { display: grid; gap: .6rem; margin-top: 1rem; list-style: none; }
+.linha-tempo__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  padding-left: 1.5rem;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.linha-tempo__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .4rem;
+  width: .65rem;
+  height: .65rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+}
+.linha-tempo__item--feito::before { background: var(--ink); }
+.linha-tempo__item--atual::before {
+  background: var(--amarelo);
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+.linha-tempo__item strong { color: var(--ink); }
+.lei-fontes {
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.passos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 900px) {
+  .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.passo {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+  padding: 1.15rem 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.passo h3 {
+  font-family: var(--fonte-pixel);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.passo p { font-size: .85rem; line-height: 1.65; color: var(--texto-suave); }
+.passo ul { display: flex; flex-direction: column; gap: .4rem; margin-top: .2rem; list-style: none; }
+.passo li {
+  position: relative;
+  padding-left: .95rem;
+  font-size: .8125rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.passo li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: .35rem;
+  height: .35rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.passo strong { color: var(--ink); }
+.participar { margin-top: 1.75rem; }
+.subtitulo-bloco {
+  margin-top: 2rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.participar .subtitulo-bloco { margin-top: 0; }
+.acoes-lei {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .acoes-lei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.acao-lei {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  height: 100%;
+  padding: .85rem .9rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+  color: var(--texto-suave);
+  font-size: .8rem;
+  line-height: 1.55;
+  text-decoration: none;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .15s ease, color .15s ease;
+  will-change: transform;
+}
+.acao-lei:hover {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  box-shadow: 5px 5px 0 var(--sombra);
+  background: var(--amarelo-seguro);
+  color: #111111;
+}
+.acao-lei strong { display: block; color: var(--ink); font-weight: 600; }
+.acao-lei:hover strong,
+.acao-lei:hover .acao-lei__num { color: #111111; }
+.acao-lei__num {
+  flex: none;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.glossario { margin-top: 1.75rem; }
+.glossario__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  margin-top: .85rem;
+}
+@media (min-width: 760px) {
+  .glossario__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.termo { border: 1px solid var(--ink); background: var(--superficie); }
+.termo summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 44px;
+  padding: .65rem .85rem;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  list-style: none;
+}
+.termo summary::-webkit-details-marker { display: none; }
+.termo summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--fonte-mono);
+  font-size: 1rem;
+  line-height: 1;
+}
+.termo[open] summary::after { content: "−"; }
+.termo[open] summary { border-bottom: 1px solid var(--ink); background: var(--bg); }
+.termo p {
+  padding: .7rem .85rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.nota-fonte {
+  margin-top: 1.1rem;
+  max-width: 78ch;
+  font-size: .75rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+/* IA brasileira em destaque */
+.destaque-ia {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.destaque-ia::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  height: 7px;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.destaque-ia > .kicker { margin-top: .25rem; }
+.destaque-ia .subtitulo-bloco {
+  margin-top: 1.75rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--ink);
+}
+.ia-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: .85rem;
+  margin-top: 1rem;
+}
+.ia-card {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  min-width: 0;
+  padding: .95rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+.ia-card__topo { display: flex; flex-wrap: wrap; gap: .3rem; }
+.ia-card h4 {
+  font-family: var(--fonte-pixel);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.ia-card p { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.ia-card__meta {
+  margin-top: auto;
+  padding-top: .5rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+/* Tags — repositórios de IA */
+.repos-ia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: .85rem;
+}
+.repo {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 3px 3px 0 var(--sombra);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.repo:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--sombra); }
+.repo__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .5rem;
+}
+.repo__meta {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+.repo__titulo {
+  font-family: var(--fonte-pixel);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.repo__desc { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.repo__tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .35rem; }
+.tag--int { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
 /* Leitura fácil: Atkinson/Verdana, espaçamento ampliado, linha curta */
 html[data-leitura="facil"] body {
   font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
@@ -1271,15 +1772,22 @@ html[data-leitura="facil"] .hero__linha {
 }
 html[data-leitura="facil"] .hero__titulo,
 html[data-leitura="facil"] .titulo-secao,
+html[data-leitura="facil"] .titulo-bloco,
+html[data-leitura="facil"] .subtitulo-bloco,
 html[data-leitura="facil"] .painel__titulo,
 html[data-leitura="facil"] .doc h3,
-html[data-leitura="facil"] .declaracao h3,
+html[data-leitura="facil"] .passo h3,
+html[data-leitura="facil"] .lei-destaque__titulo,
+html[data-leitura="facil"] .ia-card h4,
+html[data-leitura="facil"] .repo__titulo,
+html[data-leitura="facil"] .declaracao h4,
 html[data-leitura="facil"] .card__titulo {
   font-family: Verdana, Tahoma, sans-serif;
   letter-spacing: 0;
   text-transform: none;
   line-height: 1.35;
 }
+html[data-leitura="facil"] .termo summary { font-family: Verdana, Tahoma, sans-serif; letter-spacing: 0; }
 html[data-leitura="facil"] .hero__titulo { font-size: clamp(1.8rem, 6vw, 3.4rem); }
 html[data-leitura="facil"] .titulo-secao { font-size: clamp(1.4rem, 3vw, 1.9rem); }
 html[data-leitura="facil"] .principal p,
@@ -1399,6 +1907,15 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
       <li class="selo-tag">Acessibilidade</li>
       <li class="selo-tag">Soberania digital</li>
     </ul>
+
+    <form class="busca-topo" id="form-busca-topo" role="search" aria-labelledby="busca-topo-rotulo" data-no-fala>
+      <label class="busca-topo__rotulo" for="busca-topo" id="busca-topo-rotulo">Busca rápida no catálogo</label>
+      <div class="busca-topo__linha">
+        <input type="search" id="busca-topo" name="busca-topo" placeholder="Ex.: VLibras, IA local, transparência, Java…" autocomplete="off" aria-describedby="busca-topo-dica">
+        <button type="submit" class="btn btn--primario" data-magnet>Buscar <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="busca-topo__dica" id="busca-topo-dica">Digite para filtrar o catálogo na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
+    </form>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee__trilha" id="marquee-trilha">
@@ -1551,85 +2068,198 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
     </div>
   </section>
 
-  <!-- REFERÊNCIAS -->
-  <section class="secao" id="referencias" aria-labelledby="ref-titulo">
-    <span class="kicker">Horizonte político</span>
-    <h2 class="titulo-secao" id="ref-titulo">Autonomia tecnológica e soberania digital</h2>
-    <div class="bloco">
-      <p>Esta página se inspira na atuação de <a class="link-ref" href="https://travahacker.com.br/" target="_blank" rel="noopener noreferrer">Veronyka “Travahacker” Gimenes</a> e do <a class="link-ref" href="https://codigonaobinario.org/" target="_blank" rel="noopener noreferrer">Código Não Binário</a>, que articulam tecnologia, direitos humanos e cultura digital a partir de um princípio estruturante: soberania digital não se dissocia de tecnologia popular, software livre e justiça social. Veronyka defende que o avanço dos modelos de pesos abertos e das soluções de código aberto é o caminho mais promissor para a soberania digital, contra a dependência de infraestruturas proprietárias das big techs.</p>
-      <ul class="pills" aria-label="Referências e conceitos relacionados">
-        <li><a class="pill" href="https://travahacker.com.br/" target="_blank" rel="noopener noreferrer">Veronyka “Travahacker” Gimenes</a></li>
-        <li><a class="pill" href="https://codigonaobinario.org/" target="_blank" rel="noopener noreferrer">Código Não Binário</a></li>
-        <li><a class="pill" href="https://github.com/travahacker" target="_blank" rel="noopener noreferrer">Travahacker no GitHub</a></li>
-        <li><a class="pill" href="https://pt.wikipedia.org/wiki/Tecnologia_social" target="_blank" rel="noopener noreferrer">Tecnologia popular</a></li>
-        <li><a class="pill" href="https://pt.wikipedia.org/w/index.php?search=soberania+tecnol%C3%B3gica" target="_blank" rel="noopener noreferrer">Autonomia tecnológica</a></li>
-        <li><a class="pill" href="https://pt.wikipedia.org/wiki/Soberania_digital" target="_blank" rel="noopener noreferrer">Soberania digital</a></li>
+  <!-- LEIS DE IA NO BRASIL (Guia cidadão — Oficina IA) -->
+  <section class="secao" id="leis-ia" aria-labelledby="leis-titulo">
+    <span class="kicker">Guia cidadão · atualizado em 15/12/2026</span>
+    <h2 class="titulo-secao" id="leis-titulo">Leis de IA no Brasil, sem juridiquês</h2>
+    <p class="secao__introducao">O que são os projetos de lei sobre inteligência artificial, o que está em debate no Congresso e o que isso muda na sua vida — explicado para quem não é da área.</p>
+
+    <div class="lei-destaque">
+      <div class="lei-destaque__topo">
+        <div>
+          <span class="kicker">Projeto em destaque</span>
+          <h3 class="lei-destaque__titulo">PL 2338/2023</h3>
+          <p class="lei-destaque__nome">Marco Legal da Inteligência Artificial</p>
+        </div>
+        <span class="tag tag--forte">Ainda não é lei</span>
+      </div>
+      <p class="lei-destaque__resumo">O texto quer criar regras para o desenvolvimento e o uso de IA no Brasil. Veja em que etapa ele está:</p>
+      <ol class="linha-tempo">
+        <li class="linha-tempo__item linha-tempo__item--feito"><strong>Senado Federal</strong><span>Aprovado em 10/12/2024; enviado à Câmara dos Deputados.</span></li>
+        <li class="linha-tempo__item linha-tempo__item--atual"><strong>Câmara dos Deputados</strong><span>Na Comissão Especial de IA, aguardando parecer do relator.</span></li>
+        <li class="linha-tempo__item"><strong>Plenário da Câmara</strong><span>Ainda não votou.</span></li>
+        <li class="linha-tempo__item"><strong>Sanção presidencial</strong><span>Ainda não aconteceu.</span></li>
+      </ol>
+      <p class="lei-fontes">Situação consultada em 15/12/2026 nas páginas oficiais. <a class="link-ref" href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262" target="_blank" rel="noopener noreferrer">Ver tramitação na Câmara</a> · <a class="link-ref" href="https://www25.senado.leg.br/web/atividade/materias/-/materia/157233" target="_blank" rel="noopener noreferrer">Ver no Senado</a>.</p>
+    </div>
+
+    <div class="passos">
+      <article class="passo">
+        <span class="kicker">Passo 01 · O básico</span>
+        <h3>O que são projetos de lei sobre IA?</h3>
+        <p>Um projeto de lei é uma proposta para criar ou mudar regras. Quando o assunto é inteligência artificial, ele propõe regras para o uso de sistemas que decidem, recomendam e conversam com você — por empresas, governos e plataformas.</p>
+        <ul>
+          <li>Tratam de chatbots, recomendações de redes sociais, reconhecimento facial e sistemas que ajudam a decidir.</li>
+          <li>Preveem deveres para quem desenvolve e para quem usa IA, com mais cuidado nos casos de maior risco.</li>
+          <li>Ainda não são lei: estão em discussão no Congresso.</li>
+        </ul>
+      </article>
+      <article class="passo">
+        <span class="kicker">Passo 02 · Em debate</span>
+        <h3>O que está em discussão no Congresso?</h3>
+        <p>O texto principal é o <strong>PL 2338/2023</strong>, o Marco Legal da Inteligência Artificial. O Senado aprovou o projeto em dezembro de 2024. Na Câmara, ele está na Comissão Especial de IA e aguarda o parecer do relator.</p>
+        <ul>
+          <li><strong>Risco:</strong> quanto maior o potencial de dano, mais regras a IA precisa seguir.</li>
+          <li><strong>Transparência:</strong> avisar quando você interage com uma IA e explicar decisões automatizadas.</li>
+          <li><strong>Responsabilidade:</strong> dizer quem responde quando a IA causa um dano.</li>
+          <li><strong>Proteção:</strong> cuidados com dados pessoais, crianças, consumidores e trabalhadores.</li>
+        </ul>
+      </article>
+      <article class="passo">
+        <span class="kicker">Passo 03 · Na prática</span>
+        <h3>Como isso afeta a sua vida?</h3>
+        <p>A IA já ajuda a decidir quem recebe crédito, quais vagas e conteúdos aparecem para você e como um serviço organiza atendimentos. Regras claras não impedem a tecnologia: elas dizem como ela deve funcionar e quem responde quando algo dá errado.</p>
+        <ul>
+          <li>Pedir explicação sobre decisões automatizadas que afetam você.</li>
+          <li>Contestar resultados e pedir revisão, com participação humana quando cabível.</li>
+          <li>Mais proteção para crianças, consumidores e trabalhadores.</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="participar">
+      <h3 class="subtitulo-bloco">Democracia também se faz no dia a dia</h3>
+      <p class="secao__introducao">Acompanhar a tramitação, perguntar e participar de consultas públicas são formas de influenciar o debate sobre IA. Não precisa ser especialista.</p>
+      <ul class="acoes-lei">
+        <li><a class="acao-lei" href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262" target="_blank" rel="noopener noreferrer" data-magnet><span class="acao-lei__num" aria-hidden="true">01</span><span><strong>Acompanhe a tramitação</strong> Veja a página oficial do PL 2338/2023 na Câmara dos Deputados.<span class="sr-only"> (abre em nova aba)</span></span></a></li>
+        <li><a class="acao-lei" href="https://www12.senado.leg.br/ecidadania" target="_blank" rel="noopener noreferrer" data-magnet><span class="acao-lei__num" aria-hidden="true">02</span><span><strong>Participe das consultas públicas</strong> No Portal e-Cidadania, do Senado, você envia ideias e opina em consultas.<span class="sr-only"> (abre em nova aba)</span></span></a></li>
+        <li><a class="acao-lei" href="https://www25.senado.leg.br/web/atividade/materias/-/materia/157233" target="_blank" rel="noopener noreferrer" data-magnet><span class="acao-lei__num" aria-hidden="true">03</span><span><strong>Leia o texto e os pareceres</strong> No Senado, confira o projeto aprovado, os documentos e as emendas.<span class="sr-only"> (abre em nova aba)</span></span></a></li>
       </ul>
     </div>
-  </section>
 
-  <!-- ACESSIBILIDADE -->
-  <section class="secao" id="acessibilidade" aria-labelledby="acess-titulo">
-    <span class="kicker">Compromisso</span>
-    <h2 class="titulo-secao" id="acess-titulo">Acessibilidade como princípio estruturante</h2>
-    <div class="bloco bloco--acess">
-      <ul class="dimensoes">
-        <li><strong>Atitudinal:</strong> percepção do outro sem preconceitos, estigmas ou discriminações; priorização real de recursos para inclusão. Base na <a class="link-ref" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Lei Brasileira de Inclusão (Lei 13.146/2015)</a>.</li>
-        <li><strong>Comunicacional:</strong> Libras, legendas, audiodescrição, braille, linguagem simples e comunicação alternativa — com apoio do <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">VLibras</a> e das recomendações do <a class="link-ref" href="https://emag.governoeletronico.gov.br/" target="_blank" rel="noopener noreferrer">eMAG</a>.</li>
-        <li><strong>De interface:</strong> navegação por teclado, foco visível, ARIA quando necessário, contraste adequado e compatibilidade com leitores de tela, seguindo a <a class="link-ref" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">WCAG 2.2</a>.</li>
-        <li><strong>Visual:</strong> alto contraste, ajuste de fonte, redimensionamento sem perda de conteúdo e contraste mínimo de 4,5:1, em linha com a <a class="link-ref" href="https://www.abnt.org.br/" target="_blank" rel="noopener noreferrer">ABNT NBR 17225</a>.</li>
-        <li><strong>Auditiva:</strong> tradução em Libras pelo <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">VLibras Widget</a>, legendas e alternativas textuais para conteúdo em áudio. O widget é carregado sob demanda pelo botão “Ativar VLibras” na barra de acessibilidade — a tradução automática tem limitações e não substitui intérpretes humanos.</li>
-      </ul>
-
-      <div class="declaracao">
-        <h3>Declaração de acessibilidade</h3>
-        <p>Esta página foi construída com HTML, CSS e JavaScript próprios, sem framework, seguindo as diretrizes WCAG 2.2 nível AA, a ABNT NBR 17225 e o eMAG. Tudo funciona por teclado, com foco visível; o layout reflui em telas de 320 px e suporta zoom de 200%; temas claro, escuro e alto contraste, leitura fácil, pausa de animações e leitura em voz alta ficam na barra superior. A leitura em voz alta lê o texto editorial das seções — os cartões do catálogo são lidos normalmente na navegação, sem entrar na fila automática.</p>
-        <p>Encontrou uma barreira de acesso? Registre uma issue em <a class="link-ref" href="https://github.com/FinweeJur/applivre/issues" target="_blank" rel="noopener noreferrer">github.com/FinweeJur/applivre/issues</a> para que possamos corrigir.</p>
+    <div class="glossario">
+      <h3 class="subtitulo-bloco">Glossário rápido</h3>
+      <div class="glossario__grade">
+        <details class="termo"><summary>Projeto de lei (PL)</summary><p>É uma proposta de lei. Ela só passa a valer depois de ser aprovada pela Câmara, pelo Senado e sancionada pelo Presidente da República.</p></details>
+        <details class="termo"><summary>Relator</summary><p>É o parlamentar escolhido para estudar a proposta e escrever um parecer. Na Câmara, o relator pode sugerir mudanças no texto antes da votação.</p></details>
+        <details class="termo"><summary>Comissão</summary><p>É um grupo de parlamentares que analisa um assunto antes do plenário. A Comissão Especial de IA é onde o PL 2338/2023 está sendo examinado na Câmara.</p></details>
+        <details class="termo"><summary>Sanção</summary><p>É o ato do Presidente da República que aprova o projeto aprovado pelo Congresso e o transforma em lei. O Presidente também pode vetar partes do texto.</p></details>
       </div>
     </div>
+    <p class="nota-fonte">Conteúdo educativo: não substitui orientação jurídica. Informações do guia cidadão “Leis de IA no Brasil, sem juridiquês” (Oficina IA), atualizado em 15/12/2026, e das páginas oficiais da Câmara dos Deputados e do Senado Federal.</p>
   </section>
 
-  <!-- ÉTICA -->
-  <section class="secao" id="etica" aria-labelledby="etica-titulo">
-    <span class="kicker">Conformidade</span>
-    <h2 class="titulo-secao" id="etica-titulo">Ética, privacidade e LGPD</h2>
-    <div class="bloco">
-      <ul class="lista-etica">
-        <li><strong>Sem rastreamento:</strong> esta página não usa cookies, analytics, pixels ou qualquer forma de coleta de dados pessoais.</li>
-        <li><strong>LGPD (<a class="link-ref" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018</a>):</strong> nenhum dado do visitante é coletado, armazenado ou compartilhado. Não há formulários nem login.</li>
-        <li><strong>Requisições externas:</strong> as fontes tipográficas vêm do Google Fonts; o script oficial do VLibras, hospedado em <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">vlibras.gov.br</a> (Governo Federal), só é carregado quando você clica em “Ativar VLibras”. O restante é local. Nenhuma preferência de acessibilidade sai do seu navegador.</li>
-        <li><strong>Atribuição:</strong> cada projeto aponta para sua fonte oficial (GitHub, portal institucional ou site do mantenedor).</li>
-        <li><strong>Licenças:</strong> a tag “Software Livre” indica código aberto disponível; a <a class="link-ref" href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a> permite apropriação proprietária, enquanto <a class="link-ref" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL</a> e <a class="link-ref" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL</a> preservam o comum. Verifique a licença antes de reutilizar.</li>
-        <li><strong>Sem dark patterns:</strong> nenhum botão enganoso, urgência artificial, assinatura forçada ou coleta disfarçada.</li>
-        <li><strong>Revisão crítica visível:</strong> os limites e incertezas dos dados estão declarados logo abaixo, não escondidos.</li>
-      </ul>
+  <!-- IA BRASILEIRA EM DESTAQUE -->
+  <section class="secao" id="ia-brasil" aria-labelledby="ia-brasil-titulo">
+    <div class="destaque-ia">
+      <span class="kicker">Radar da curadoria · feito no Brasil</span>
+      <h2 class="titulo-secao" id="ia-brasil-titulo">IA brasileira: LLMs e agêntica que já temos</h2>
+      <p class="secao__introducao">Modelos de linguagem, modelos abertos e iniciativas agênticas feitos no Brasil — do treino do zero em português a agentes com gate humano. Curadoria: verifique licença, estágio e manutenção antes de adotar.</p>
+
+      <h3 class="subtitulo-bloco">Modelos de linguagem e modelos abertos</h3>
+      <div class="ia-cards">
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">LLM</span><span class="tag">PT-BR</span></div>
+          <h4><a class="link-ref" href="https://www.maritaca.ai/" target="_blank" rel="noopener noreferrer">Sabiá · Maritaca AI</a></h4>
+          <p>LLM brasileiro treinado com foco no português e na cultura do Brasil. Conversa gratuita no site; API paga para empresas.</p>
+          <p class="ia-card__meta">No ar · empresa brasileira</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">LLM</span><span class="tag">Modelo aberto</span></div>
+          <h4><a class="link-ref" href="https://huggingface.co/TucanoBR" target="_blank" rel="noopener noreferrer">Tucano</a></h4>
+          <p>Família aberta de modelos de linguagem treinados do zero em português brasileiro — não apenas adaptados de modelos estrangeiros. Gratuita para pesquisa e uso comercial (Apache-2.0).</p>
+          <p class="ia-card__meta">Pesquisa e uso comercial · Apache-2.0</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">LLM</span><span class="tag">Open source</span></div>
+          <h4><a class="link-ref" href="https://embrapii.org.br" target="_blank" rel="noopener noreferrer">Ceia Lumi · UFG/Embrapii</a></h4>
+          <p>LLM open source de 4 bilhões de parâmetros para português, adaptado à realidade brasileira e fine-tunável por empresas com dados próprios.</p>
+          <p class="ia-card__meta">No ar · universidade e Embrapii</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">NLP</span><span class="tag">Modelo aberto</span></div>
+          <h4><a class="link-ref" href="https://huggingface.co/neuralmind/bert-base-portuguese-cased" target="_blank" rel="noopener noreferrer">BERTimbau · NeuralMind</a></h4>
+          <p>Modelo aberto de compreensão de texto em português — a versão brasileira do BERT, base para classificação, extração de informações e outros modelos. Licença MIT.</p>
+          <p class="ia-card__meta">No ar · MIT</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">LLM</span><span class="tag">Pesquisa</span></div>
+          <h4><a class="link-ref" href="https://huggingface.co/guicybercode/br-sovereign-llm-research" target="_blank" rel="noopener noreferrer">BR Sovereign LLM (research)</a></h4>
+          <p>Protocolo e pipeline para treinar modelos de linguagem em português do Brasil a partir do zero, em infraestrutura local ou nacional. Pesquisa em aberto, não produto operacional.</p>
+          <p class="ia-card__meta">Pesquisa · Hugging Face</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">Chat</span><span class="tag">IA local</span></div>
+          <h4><a class="link-ref" href="https://github.com/djavu77/ZucaSeek" target="_blank" rel="noopener noreferrer">ZucaSeek</a></h4>
+          <p>IA brasileira de conversa com personalidade calorosa e conhecimento cultural do Brasil, combinando TinyLLaMA local e Gemini remoto.</p>
+          <p class="ia-card__meta">No ar · open source</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">Classificação</span><span class="tag">Modelo aberto</span></div>
+          <h4><a class="link-ref" href="https://codigonaobinario.org/radar-social-lgbtqia-modelo-de-ia-codigo-aberto-em-portugues-para-detectar-odio-anti-lgbtqia/" target="_blank" rel="noopener noreferrer">TybyrIA · Código Não Binário</a></h4>
+          <p>Primeira IA brasileira aberta contra o ódio anti-LGBTQIA+, baseada em BERT Tupi e feita para rodar em computadores pessoais sem data centers. Modelo de classificação em português.</p>
+          <p class="ia-card__meta">No ar · modelo aberto</p>
+        </article>
+      </div>
+
+      <h3 class="subtitulo-bloco">Agêntica e automação com IA</h3>
+      <div class="ia-cards">
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">Agentes</span><span class="tag">Self-hosted</span></div>
+          <h4><a class="link-ref" href="https://sementeiraprojetos.com.br" target="_blank" rel="noopener noreferrer">Cutia</a></h4>
+          <p>Workspace de IA e automação que roda na sua máquina: chat, agentes, pesquisa profunda, tradução PT-BR e OCR de notas fiscais.</p>
+          <p class="ia-card__meta">Em desenvolvimento · Sementeira/FinweeJur</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">Agentes</span><span class="tag">Pesquisa</span></div>
+          <h4><a class="link-ref" href="https://sementeiraprojetos.com.br" target="_blank" rel="noopener noreferrer">Lattes Agent</a></h4>
+          <p>Assistente de chat que atualiza o Currículo Lattes por conversa, em modo orientação ou edição direta, e importa artigo por DOI.</p>
+          <p class="ia-card__meta">Em desenvolvimento · CNPq/Lattes</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">Agentes</span><span class="tag">Direito</span></div>
+          <h4><a class="link-ref" href="https://sementeiraprojetos.com.br" target="_blank" rel="noopener noreferrer">Vaire</a></h4>
+          <p>Cinco agentes de IA para acompanhar ações coletivas (ACP/ADPF): coletam, analisam e redigem, sempre com gate humano antes de publicar.</p>
+          <p class="ia-card__meta">Em desenvolvimento · Paraopeba</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">Agentes</span><span class="tag">Desktop</span></div>
+          <h4><a class="link-ref" href="https://sementeiraprojetos.com.br" target="_blank" rel="noopener noreferrer">Hermes Desktop</a></h4>
+          <p>App Electron para conversar com agente de IA local (Ollama) ou na nuvem: memória de sessão e chaves criptografadas AES-256-GCM.</p>
+          <p class="ia-card__meta">Em desenvolvimento · Electron</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">Multi-provedor</span><span class="tag">IA local</span></div>
+          <h4><a class="link-ref" href="https://sementeiraprojetos.com.br" target="_blank" rel="noopener noreferrer">llm-br</a></h4>
+          <p>Camada Python local-first que padroniza a IA dos projetos FinweeJur: Ollama por padrão, DeepSeek, Maritaca (Sabiá) e Claude com chave.</p>
+          <p class="ia-card__meta">Em desenvolvimento · Python</p>
+        </article>
+        <article class="ia-card">
+          <div class="ia-card__topo"><span class="tag tag--forte">Brasil</span><span class="tag">IA federada</span><span class="tag">Open source</span></div>
+          <h4><a class="link-ref" href="https://github.com/orch-mind" target="_blank" rel="noopener noreferrer">Orch-Mind</a></h4>
+          <p>Plataforma de IA federada, descentralizada e gratuita feita no Brasil, sem servidores centralizados.</p>
+          <p class="ia-card__meta">No ar · open source</p>
+        </article>
+      </div>
+      <p class="nota-fonte">Modelos e iniciativas em estágios diferentes: alguns estão no ar, outros em desenvolvimento ou pesquisa. “Já temos” significa disponibilidade pública ou protótipo verificável — não maturidade de produto. Links levam à fonte oficial de cada projeto.</p>
     </div>
   </section>
 
-  <!-- REVISÃO CRÍTICA -->
-  <section class="secao" id="revisao" aria-labelledby="revisao-titulo">
-    <div class="critica">
-      <span class="critica__selo">Leia antes de usar</span>
-      <h2 class="titulo-secao" id="revisao-titulo">Revisão crítica</h2>
-      <ol class="critica__lista">
-        <li><strong>“Soberania”, “acessibilidade” e “software livre” não são selos auditados.</strong> São princípios de curadoria. Cada projeto precisa ser verificado individualmente: licença, governança, manutenção ativa, segurança e comunidade.</li>
-        <li><strong>Projetos da Sementeira/FinweeJur:</strong> muitos estão em desenvolvimento ou são protótipos. A fonte primária é o site do mantenedor; os dados aqui foram extraídos manualmente e podem mudar.</li>
-        <li><strong>Projetos institucionais (Receita Federal, Anatel, PEN/SEI):</strong> são reais, mas parte dos módulos é privada ou restrita a gestores habilitados. O código público é uma fração do que existe internamente.</li>
-        <li><strong>Projetos independentes de “IA soberana”</strong> (Aurora, AtlasKronos, BR Sovereign LLM): READMEs ambiciosos, implementações verificáveis ainda demonstrativas ou de pesquisa. Leia o código antes de citar como tecnologia soberana operacional.</li>
-        <li><strong>Estrelas do GitHub</strong> medem popularidade, não qualidade, maturidade ou segurança. Use como sinal secundário.</li>
-        <li><strong>Documentos normativos:</strong> portarias e diretrizes são reais e recentes, mas estão em implementação. Consulte o Diário Oficial e os portais oficiais para a versão vigente.</li>
-        <li><strong>WAICO:</strong> a adesão brasileira é fato, mas a organização ainda está em constituição e o acordo não foi ratificado pelo Congresso Nacional. Trate como opção em aberto, não como política consolidada.</li>
-        <li><strong>VLibras:</strong> ferramenta real e gratuita, mas a tradução automática tem limitações. Para conteúdos complexos, combine com intérpretes humanos e legendas.</li>
-        <li><strong>Curadoria viva:</strong> o ecossistema muda rápido. Revalide links, status e licenças periodicamente.</li>
-      </ol>
-    </div>
+  <!-- TAGS — REPOSITÓRIOS DE IA -->
+  <section class="secao" id="repos-ia" aria-labelledby="repos-ia-titulo">
+    <span class="kicker">Tags · IA em uso</span>
+    <h2 class="titulo-secao" id="repos-ia-titulo">Repositórios que dialogam com IA</h2>
+    <p class="secao__introducao">Inferência eficiente, longo contexto, IA local, agentes e modelos em português — com prioridade para projetos brasileiros, ao lado de referências internacionais como <strong>AirLLM</strong> e <strong>RIS-Kernel</strong>. Clique nas tags para filtrar.</p>
+    <div class="chips" id="tags-ia" role="group" aria-label="Filtrar repositórios de IA por tag" data-no-fala></div>
+    <p class="resultado" role="status" aria-live="polite" aria-atomic="true"><span><strong id="repos-ia-contagem">0</strong> repositórios <span id="repos-ia-filtro" class="filtros-ativos"></span></span></p>
+    <div class="repos-ia" id="repos-ia-grade" data-no-fala></div>
   </section>
 
   <!-- CATÁLOGO -->
   <section class="secao" id="catalogo" aria-labelledby="catalogo-titulo">
     <span class="kicker">Busca e filtros</span>
     <h2 class="titulo-secao" id="catalogo-titulo">Catálogo de projetos</h2>
-    <p class="secao__introducao">Filtre por categoria, busque por nome, descrição, tag ou linguagem. Todos os links levam à fonte oficial e abrem em nova aba.</p>
+    <p class="secao__introducao">Filtre por categoria, busque por nome, descrição, tag ou linguagem e alterne entre <strong>blocos</strong> e <strong>lista compacta</strong>. Todos os links levam à fonte oficial e abrem em nova aba.</p>
 
     <form class="controles" id="form-busca" role="search" aria-labelledby="busca-rotulo" data-no-fala>
       <div class="campo campo--busca">
@@ -1655,15 +2285,99 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 
     <div class="chips" id="chips" role="group" aria-label="Filtrar por categoria" data-no-fala></div>
 
-    <p class="resultado" role="status" aria-live="polite" aria-atomic="true">
-      <span><strong id="contagem">89</strong> projetos encontrados <span id="filtros-ativos" class="filtros-ativos"></span></span>
-    </p>
+    <div class="resultado-barra">
+      <p class="resultado" role="status" aria-live="polite" aria-atomic="true">
+        <span><strong id="contagem">89</strong> projetos encontrados <span id="filtros-ativos" class="filtros-ativos"></span></span>
+      </p>
+      <div class="visao" role="group" aria-labelledby="visao-rotulo">
+        <span class="visao__rotulo" id="visao-rotulo">Visualização</span>
+        <button type="button" class="visao__btn" id="btn-visao-blocos" aria-pressed="true" data-magnet>Blocos</button>
+        <button type="button" class="visao__btn" id="btn-visao-lista" aria-pressed="false" data-magnet>Lista compacta</button>
+      </div>
+    </div>
 
     <div class="grade" id="grade" data-no-fala></div>
     <div class="vazio" id="vazio" hidden>
       <p>Nenhum projeto encontrado com os filtros atuais. Tente limpar a busca ou trocar de categoria.</p>
       <button type="button" class="btn btn--primario" data-limpar data-magnet>Limpar filtros</button>
     </div>
+  </section>
+
+  <!-- PRINCÍPIOS, CONFORMIDADE E REVISÃO CRÍTICA -->
+  <section class="secao" id="principios" aria-labelledby="principios-titulo">
+    <span class="kicker">Antes de fechar a página</span>
+    <h2 class="titulo-secao" id="principios-titulo">Princípios, conformidade e revisão crítica</h2>
+    <p class="secao__introducao">Quatro blocos reunidos no fim da página: horizonte político, compromisso com acessibilidade, conformidade com a LGPD e a revisão crítica dos dados.</p>
+
+  <div class="principio" id="referencias" aria-labelledby="ref-titulo">
+    <span class="kicker">Horizonte político</span>
+    <h3 class="titulo-bloco" id="ref-titulo">Autonomia tecnológica e soberania digital</h3>
+    <div class="bloco">
+      <p>Esta página se inspira na atuação de <a class="link-ref" href="https://travahacker.com.br/" target="_blank" rel="noopener noreferrer">Veronyka “Travahacker” Gimenes</a> e do <a class="link-ref" href="https://codigonaobinario.org/" target="_blank" rel="noopener noreferrer">Código Não Binário</a>, que articulam tecnologia, direitos humanos e cultura digital a partir de um princípio estruturante: soberania digital não se dissocia de tecnologia popular, software livre e justiça social. Veronyka defende que o avanço dos modelos de pesos abertos e das soluções de código aberto é o caminho mais promissor para a soberania digital, contra a dependência de infraestruturas proprietárias das big techs.</p>
+      <ul class="pills" aria-label="Referências e conceitos relacionados">
+        <li><a class="pill" href="https://travahacker.com.br/" target="_blank" rel="noopener noreferrer">Veronyka “Travahacker” Gimenes</a></li>
+        <li><a class="pill" href="https://codigonaobinario.org/" target="_blank" rel="noopener noreferrer">Código Não Binário</a></li>
+        <li><a class="pill" href="https://github.com/travahacker" target="_blank" rel="noopener noreferrer">Travahacker no GitHub</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/wiki/Tecnologia_social" target="_blank" rel="noopener noreferrer">Tecnologia popular</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/w/index.php?search=soberania+tecnol%C3%B3gica" target="_blank" rel="noopener noreferrer">Autonomia tecnológica</a></li>
+        <li><a class="pill" href="https://pt.wikipedia.org/wiki/Soberania_digital" target="_blank" rel="noopener noreferrer">Soberania digital</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="principio" id="acessibilidade" aria-labelledby="acess-titulo">
+    <span class="kicker">Compromisso</span>
+    <h3 class="titulo-bloco" id="acess-titulo">Acessibilidade como princípio estruturante</h3>
+    <div class="bloco bloco--acess">
+      <ul class="dimensoes">
+        <li><strong>Atitudinal:</strong> percepção do outro sem preconceitos, estigmas ou discriminações; priorização real de recursos para inclusão. Base na <a class="link-ref" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm" target="_blank" rel="noopener noreferrer">Lei Brasileira de Inclusão (Lei 13.146/2015)</a>.</li>
+        <li><strong>Comunicacional:</strong> Libras, legendas, audiodescrição, braille, linguagem simples e comunicação alternativa — com apoio do <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">VLibras</a> e das recomendações do <a class="link-ref" href="https://emag.governoeletronico.gov.br/" target="_blank" rel="noopener noreferrer">eMAG</a>.</li>
+        <li><strong>De interface:</strong> navegação por teclado, foco visível, ARIA quando necessário, contraste adequado e compatibilidade com leitores de tela, seguindo a <a class="link-ref" href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" rel="noopener noreferrer">WCAG 2.2</a>.</li>
+        <li><strong>Visual:</strong> alto contraste, ajuste de fonte, redimensionamento sem perda de conteúdo e contraste mínimo de 4,5:1, em linha com a <a class="link-ref" href="https://www.abnt.org.br/" target="_blank" rel="noopener noreferrer">ABNT NBR 17225</a>.</li>
+        <li><strong>Auditiva:</strong> tradução em Libras pelo <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">VLibras Widget</a>, legendas e alternativas textuais para conteúdo em áudio. O widget é carregado sob demanda pelo botão “Ativar VLibras” na barra de acessibilidade — a tradução automática tem limitações e não substitui intérpretes humanos.</li>
+      </ul>
+
+      <div class="declaracao">
+        <h4>Declaração de acessibilidade</h4>
+        <p>Esta página foi construída com HTML, CSS e JavaScript próprios, sem framework, seguindo as diretrizes WCAG 2.2 nível AA, a ABNT NBR 17225 e o eMAG. Tudo funciona por teclado, com foco visível; o layout reflui em telas de 320 px e suporta zoom de 200%; temas claro, escuro e alto contraste, leitura fácil, pausa de animações e leitura em voz alta ficam na barra superior. A leitura em voz alta lê o texto editorial das seções — os cartões do catálogo são lidos normalmente na navegação, sem entrar na fila automática.</p>
+        <p>Encontrou uma barreira de acesso? Registre uma issue em <a class="link-ref" href="https://github.com/FinweeJur/applivre/issues" target="_blank" rel="noopener noreferrer">github.com/FinweeJur/applivre/issues</a> para que possamos corrigir.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="principio" id="etica" aria-labelledby="etica-titulo">
+    <span class="kicker">Conformidade</span>
+    <h3 class="titulo-bloco" id="etica-titulo">Ética, privacidade e LGPD</h3>
+    <div class="bloco">
+      <ul class="lista-etica">
+        <li><strong>Sem rastreamento:</strong> esta página não usa cookies, analytics, pixels ou qualquer forma de coleta de dados pessoais.</li>
+        <li><strong>LGPD (<a class="link-ref" href="https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm" target="_blank" rel="noopener noreferrer">Lei 13.709/2018</a>):</strong> nenhum dado do visitante é coletado, armazenado ou compartilhado. Não há formulários nem login.</li>
+        <li><strong>Requisições externas:</strong> as fontes tipográficas vêm do Google Fonts; o script oficial do VLibras, hospedado em <a class="link-ref" href="https://vlibras.gov.br/" target="_blank" rel="noopener noreferrer">vlibras.gov.br</a> (Governo Federal), só é carregado quando você clica em “Ativar VLibras”. O restante é local. Nenhuma preferência de acessibilidade sai do seu navegador.</li>
+        <li><strong>Atribuição:</strong> cada projeto aponta para sua fonte oficial (GitHub, portal institucional ou site do mantenedor).</li>
+        <li><strong>Licenças:</strong> a tag “Software Livre” indica código aberto disponível; a <a class="link-ref" href="https://opensource.org/license/mit" target="_blank" rel="noopener noreferrer">MIT</a> permite apropriação proprietária, enquanto <a class="link-ref" href="https://www.gnu.org/licenses/agpl-3.0.html" target="_blank" rel="noopener noreferrer">AGPL</a> e <a class="link-ref" href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer">GPL</a> preservam o comum. Verifique a licença antes de reutilizar.</li>
+        <li><strong>Sem dark patterns:</strong> nenhum botão enganoso, urgência artificial, assinatura forçada ou coleta disfarçada.</li>
+        <li><strong>Revisão crítica visível:</strong> os limites e incertezas dos dados estão declarados logo abaixo, não escondidos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="principio" id="revisao" aria-labelledby="revisao-titulo">
+    <div class="critica">
+      <span class="critica__selo">Leia antes de usar</span>
+      <h3 class="titulo-bloco" id="revisao-titulo">Revisão crítica</h3>
+      <ol class="critica__lista">
+        <li><strong>“Soberania”, “acessibilidade” e “software livre” não são selos auditados.</strong> São princípios de curadoria. Cada projeto precisa ser verificado individualmente: licença, governança, manutenção ativa, segurança e comunidade.</li>
+        <li><strong>Projetos da Sementeira/FinweeJur:</strong> muitos estão em desenvolvimento ou são protótipos. A fonte primária é o site do mantenedor; os dados aqui foram extraídos manualmente e podem mudar.</li>
+        <li><strong>Projetos institucionais (Receita Federal, Anatel, PEN/SEI):</strong> são reais, mas parte dos módulos é privada ou restrita a gestores habilitados. O código público é uma fração do que existe internamente.</li>
+        <li><strong>Projetos independentes de “IA soberana”</strong> (Aurora, AtlasKronos, BR Sovereign LLM): READMEs ambiciosos, implementações verificáveis ainda demonstrativas ou de pesquisa. Leia o código antes de citar como tecnologia soberana operacional.</li>
+        <li><strong>Estrelas do GitHub</strong> medem popularidade, não qualidade, maturidade ou segurança. Use como sinal secundário.</li>
+        <li><strong>Documentos normativos:</strong> portarias e diretrizes são reais e recentes, mas estão em implementação. Consulte o Diário Oficial e os portais oficiais para a versão vigente.</li>
+        <li><strong>WAICO:</strong> a adesão brasileira é fato, mas a organização ainda está em constituição e o acordo não foi ratificado pelo Congresso Nacional. Trate como opção em aberto, não como política consolidada.</li>
+        <li><strong>VLibras:</strong> ferramenta real e gratuita, mas a tradução automática tem limitações. Para conteúdos complexos, combine com intérpretes humanos e legendas.</li>
+        <li><strong>Curadoria viva:</strong> o ecossistema muda rápido. Revalide links, status e licenças periodicamente.</li>
+      </ol>
+    </div>
+  </div>
   </section>
 
 </main>
@@ -1673,7 +2387,7 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
     <div class="rodape__conteudo">
       <span class="kicker">Transparência</span>
       <h2 class="titulo-secao">Fontes e metodologia</h2>
-      <p>Dados coletados a partir de buscas no <a class="link-ref" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>, portais institucionais (<a class="link-ref" href="https://www.gov.br" target="_blank" rel="noopener noreferrer">gov.br</a>, <a class="link-ref" href="https://www.gov.br/receitafederal/pt-br" target="_blank" rel="noopener noreferrer">Receita Federal</a>, <a class="link-ref" href="https://www.gov.br/anatel/pt-br" target="_blank" rel="noopener noreferrer">Anatel</a>, <a class="link-ref" href="https://www.gov.br/gestao/pt-br" target="_blank" rel="noopener noreferrer">PEN/SEI</a>, <a class="link-ref" href="https://www.gov.br/capes/pt-br" target="_blank" rel="noopener noreferrer">CAPES</a>, <a class="link-ref" href="https://www.gov.br/cnpq/pt-br" target="_blank" rel="noopener noreferrer">CNPq</a>, <a class="link-ref" href="https://www.gov.br/mec/pt-br" target="_blank" rel="noopener noreferrer">MEC</a>, <a class="link-ref" href="https://embrapii.org.br" target="_blank" rel="noopener noreferrer">Embrapii</a>, <a class="link-ref" href="https://butantan.gov.br" target="_blank" rel="noopener noreferrer">Butantan</a>, <a class="link-ref" href="https://fiocruz.br" target="_blank" rel="noopener noreferrer">Fiocruz</a>, <a class="link-ref" href="https://www.ufpb.br" target="_blank" rel="noopener noreferrer">UFPB</a>, <a class="link-ref" href="https://www.usp.br" target="_blank" rel="noopener noreferrer">USP</a>, <a class="link-ref" href="https://www.ufg.br" target="_blank" rel="noopener noreferrer">UFG</a>, <a class="link-ref" href="https://www.ufmg.br" target="_blank" rel="noopener noreferrer">UFMG</a>, <a class="link-ref" href="https://www.unb.br" target="_blank" rel="noopener noreferrer">UnB</a>), portais de projetos (<a class="link-ref" href="https://sementeiraprojetos.com.br" target="_blank" rel="noopener noreferrer">Sementeira</a>, <a class="link-ref" href="https://controlepopular.com.br" target="_blank" rel="noopener noreferrer">Controle Popular</a>, <a class="link-ref" href="https://applivre.pages.dev" target="_blank" rel="noopener noreferrer">AppLivre</a>) e cobertura jornalística especializada (<a class="link-ref" href="https://agenciabrasil.ebc.com.br" target="_blank" rel="noopener noreferrer">Agência Brasil</a>, <a class="link-ref" href="https://dplnews.com" target="_blank" rel="noopener noreferrer">DPL News</a>, <a class="link-ref" href="https://agencia.fapesp.br" target="_blank" rel="noopener noreferrer">Agência FAPESP</a>, <a class="link-ref" href="https://timesbrasil.com.br" target="_blank" rel="noopener noreferrer">Times Brasil/CNBC</a>).</p>
+      <p>Dados coletados a partir de buscas no <a class="link-ref" href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a>, portais institucionais (<a class="link-ref" href="https://www.gov.br" target="_blank" rel="noopener noreferrer">gov.br</a>, <a class="link-ref" href="https://www.gov.br/receitafederal/pt-br" target="_blank" rel="noopener noreferrer">Receita Federal</a>, <a class="link-ref" href="https://www.gov.br/anatel/pt-br" target="_blank" rel="noopener noreferrer">Anatel</a>, <a class="link-ref" href="https://www.gov.br/gestao/pt-br" target="_blank" rel="noopener noreferrer">PEN/SEI</a>, <a class="link-ref" href="https://www.gov.br/capes/pt-br" target="_blank" rel="noopener noreferrer">CAPES</a>, <a class="link-ref" href="https://www.gov.br/cnpq/pt-br" target="_blank" rel="noopener noreferrer">CNPq</a>, <a class="link-ref" href="https://www.gov.br/mec/pt-br" target="_blank" rel="noopener noreferrer">MEC</a>, <a class="link-ref" href="https://embrapii.org.br" target="_blank" rel="noopener noreferrer">Embrapii</a>, <a class="link-ref" href="https://butantan.gov.br" target="_blank" rel="noopener noreferrer">Butantan</a>, <a class="link-ref" href="https://fiocruz.br" target="_blank" rel="noopener noreferrer">Fiocruz</a>, <a class="link-ref" href="https://www.ufpb.br" target="_blank" rel="noopener noreferrer">UFPB</a>, <a class="link-ref" href="https://www.usp.br" target="_blank" rel="noopener noreferrer">USP</a>, <a class="link-ref" href="https://www.ufg.br" target="_blank" rel="noopener noreferrer">UFG</a>, <a class="link-ref" href="https://www.ufmg.br" target="_blank" rel="noopener noreferrer">UFMG</a>, <a class="link-ref" href="https://www.unb.br" target="_blank" rel="noopener noreferrer">UnB</a>), portais de projetos (<a class="link-ref" href="https://sementeiraprojetos.com.br" target="_blank" rel="noopener noreferrer">Sementeira</a>, <a class="link-ref" href="https://controlepopular.com.br" target="_blank" rel="noopener noreferrer">Controle Popular</a>, <a class="link-ref" href="https://applivre.pages.dev" target="_blank" rel="noopener noreferrer">AppLivre</a>) e cobertura jornalística especializada (<a class="link-ref" href="https://agenciabrasil.ebc.com.br" target="_blank" rel="noopener noreferrer">Agência Brasil</a>, <a class="link-ref" href="https://dplnews.com" target="_blank" rel="noopener noreferrer">DPL News</a>, <a class="link-ref" href="https://agencia.fapesp.br" target="_blank" rel="noopener noreferrer">Agência FAPESP</a>, <a class="link-ref" href="https://timesbrasil.com.br" target="_blank" rel="noopener noreferrer">Times Brasil/CNBC</a>), do guia cidadão <strong>Leis de IA no Brasil, sem juridiquês</strong> (Oficina IA, atualizado em 15/12/2026) e de referências brasileiras de IA como <a class="link-ref" href="https://www.maritaca.ai/" target="_blank" rel="noopener noreferrer">Maritaca AI</a>, <a class="link-ref" href="https://huggingface.co/TucanoBR" target="_blank" rel="noopener noreferrer">TucanoBR</a>, <a class="link-ref" href="https://huggingface.co/neuralmind/bert-base-portuguese-cased" target="_blank" rel="noopener noreferrer">NeuralMind</a>, <a class="link-ref" href="https://github.com/santosardr/riskernel" target="_blank" rel="noopener noreferrer">RIS-Kernel</a> e <a class="link-ref" href="https://github.com/lyogavin/airllm" target="_blank" rel="noopener noreferrer">AirLLM</a>.</p>
       <p>Esta página é um ponto de partida, não exaustiva. Não há coleta de dados, cookies ou rastreamento. As fontes tipográficas vêm do Google Fonts; o script oficial do VLibras só é carregado quando você clica em “Ativar VLibras”. Links externos abrem em nova aba.</p>
       <p>Contribuições, correções e sugestões de novos projetos são bem-vindas — mantenha a atribuição e verifique as licenças antes de reutilizar. Envie correções pelas <a class="link-ref" href="https://github.com/FinweeJur/applivre/issues" target="_blank" rel="noopener noreferrer">issues do AppLivre</a>.</p>
     </div>
@@ -2169,6 +2883,27 @@ window.PROJETOS = [
   var contagemEl = $('#contagem');
   var filtrosAtivosEl = $('#filtros-ativos');
   var formBusca = $('#form-busca');
+  var buscaTopo = $('#busca-topo');
+  var formBuscaTopo = $('#form-busca-topo');
+  var btnVisaoBlocos = $('#btn-visao-blocos');
+  var btnVisaoLista = $('#btn-visao-lista');
+  var visaoAtual = ler('visao') === 'lista' ? 'lista' : 'blocos';
+
+  function aplicarVisao(visao, avisar, persistir) {
+    visaoAtual = visao === 'lista' ? 'lista' : 'blocos';
+    if (gradeEl) gradeEl.classList.toggle('grade--lista', visaoAtual === 'lista');
+    if (btnVisaoBlocos) btnVisaoBlocos.setAttribute('aria-pressed', visaoAtual === 'blocos' ? 'true' : 'false');
+    if (btnVisaoLista) btnVisaoLista.setAttribute('aria-pressed', visaoAtual === 'lista' ? 'true' : 'false');
+    if (persistir) guardar('visao', visaoAtual);
+    if (avisar) anunciar(visaoAtual === 'lista' ? 'Visualização em lista compacta ativada' : 'Visualização em blocos ativada');
+  }
+  if (btnVisaoBlocos) btnVisaoBlocos.addEventListener('click', function () { aplicarVisao('blocos', true, true); });
+  if (btnVisaoLista) btnVisaoLista.addEventListener('click', function () { aplicarVisao('lista', true, true); });
+  aplicarVisao(visaoAtual, false, false);
+
+  function sincronizarBuscaTopo() {
+    if (buscaTopo && busca && buscaTopo.value !== busca.value) buscaTopo.value = busca.value;
+  }
 
   function normalizar(s) {
     return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -2367,10 +3102,12 @@ window.PROJETOS = [
       if (b.closest('.vazio')) return;
       b.hidden = !temFiltro;
     });
+    sincronizarBuscaTopo();
   }
 
   function limparFiltros() {
     if (busca) busca.value = '';
+    if (buscaTopo) buscaTopo.value = '';
     if (ordenar) ordenar.value = 'relevancia';
     if (filtroLivre) filtroLivre.checked = false;
     if (filtroAcessivel) filtroAcessivel.checked = false;
@@ -2385,7 +3122,40 @@ window.PROJETOS = [
     if (busca) busca.focus();
   }
 
-  if (busca) busca.addEventListener('input', render);
+  if (busca) busca.addEventListener('input', function () {
+    if (buscaTopo) buscaTopo.value = busca.value;
+    render();
+  });
+  if (buscaTopo) buscaTopo.addEventListener('input', function () {
+    if (busca) busca.value = buscaTopo.value;
+    render();
+  });
+  function irParaCatalogo() {
+    var alvo = document.getElementById('catalogo');
+    if (!alvo) return;
+    if (!alvo.hasAttribute('tabindex')) alvo.setAttribute('tabindex', '-1');
+    var suave = movimentoPermitido() && !mediaMovimento.matches;
+    try { alvo.focus({ preventScroll: true }); } catch (e) { alvo.focus(); }
+    if (alvo.scrollIntoView) {
+      try { alvo.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' }); }
+      catch (e) { alvo.scrollIntoView(true); }
+    }
+    if (contagemEl) anunciar(contagemEl.textContent + ' projetos encontrados no catálogo.');
+  }
+  if (formBuscaTopo) formBuscaTopo.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busca && buscaTopo) busca.value = buscaTopo.value;
+    render();
+    irParaCatalogo();
+  });
+  if (buscaTopo) buscaTopo.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && buscaTopo.value) {
+      buscaTopo.value = '';
+      if (busca) busca.value = '';
+      render();
+      anunciar('Busca limpa.');
+    }
+  });
   if (ordenar) ordenar.addEventListener('change', render);
   if (filtroLivre) filtroLivre.addEventListener('change', render);
   if (filtroAcessivel) filtroAcessivel.addEventListener('change', render);
@@ -2393,6 +3163,7 @@ window.PROJETOS = [
   if (busca) busca.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && busca.value) {
       busca.value = '';
+      if (buscaTopo) buscaTopo.value = '';
       render();
       anunciar('Busca limpa.');
     }
@@ -2401,6 +3172,223 @@ window.PROJETOS = [
     var alvo = e.target && e.target.closest ? e.target.closest('[data-limpar]') : null;
     if (alvo) limparFiltros();
   });
+
+  /* ═══ TAGS — REPOSITÓRIOS DE IA ═══ */
+  var REPOS_IA = [
+    {
+      nome: 'RIS-Kernel (UFU)',
+      url: 'https://github.com/santosardr/riskernel',
+      origem: 'BR',
+      desc: 'Motor de inferência com atenção esparsa que roda contextos de 64k+ tokens em CPU comum, sem GPU; artigo na Scientific Reports e arXiv. Desenvolvido na Universidade Federal de Uberlândia.',
+      tags: ['Inferência eficiente', 'Longo contexto', 'Pesquisa', 'Modelo aberto'],
+      meta: 'Apache-2.0 · Python · ★ 74'
+    },
+    {
+      nome: 'llm-br',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'Camada Python local-first que padroniza a IA dos projetos FinweeJur: Ollama por padrão, DeepSeek, Maritaca (Sabiá) e Claude com chave.',
+      tags: ['IA local', 'PT-BR', 'Agentes', 'Multi-provedor'],
+      meta: 'Em desenvolvimento · Python'
+    },
+    {
+      nome: 'Ceia Lumi (UFG/Embrapii)',
+      url: 'https://embrapii.org.br',
+      origem: 'BR',
+      desc: 'LLM open source de 4 bilhões de parâmetros para português, adaptado à realidade brasileira e fine-tunável com dados próprios.',
+      tags: ['Modelo aberto', 'PT-BR', 'Pesquisa'],
+      meta: 'No ar · open source'
+    },
+    {
+      nome: 'Tucano',
+      url: 'https://huggingface.co/TucanoBR',
+      origem: 'BR',
+      desc: 'Família aberta de LLMs treinados do zero em português brasileiro, gratuita para pesquisa e uso comercial.',
+      tags: ['Modelo aberto', 'PT-BR', 'Pesquisa'],
+      meta: 'Apache-2.0 · Hugging Face'
+    },
+    {
+      nome: 'Sabiá (Maritaca AI)',
+      url: 'https://www.maritaca.ai/',
+      origem: 'BR',
+      desc: 'LLM brasileiro para conversar e gerar textos em português, com foco na cultura do Brasil; API paga para empresas.',
+      tags: ['PT-BR', 'API'],
+      meta: 'No ar · empresa brasileira'
+    },
+    {
+      nome: 'BERTimbau (NeuralMind)',
+      url: 'https://huggingface.co/neuralmind/bert-base-portuguese-cased',
+      origem: 'BR',
+      desc: 'Modelo aberto de compreensão de texto em português — a versão brasileira do BERT para classificação e extração de informações.',
+      tags: ['Modelo aberto', 'PT-BR', 'Pesquisa'],
+      meta: 'MIT · Hugging Face'
+    },
+    {
+      nome: 'TybyrIA (Código Não Binário)',
+      url: 'https://codigonaobinario.org/radar-social-lgbtqia-modelo-de-ia-codigo-aberto-em-portugues-para-detectar-odio-anti-lgbtqia/',
+      origem: 'BR',
+      desc: 'Primeira IA brasileira aberta contra o ódio anti-LGBTQIA+, baseada em BERT Tupi e feita para rodar em computadores pessoais.',
+      tags: ['Modelo aberto', 'PT-BR', 'Pesquisa', 'Direitos humanos'],
+      meta: 'No ar · modelo aberto'
+    },
+    {
+      nome: 'Cutia',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'Workspace de IA e automação self-hosted: chat, agentes, pesquisa profunda, tradução PT-BR e OCR de notas fiscais.',
+      tags: ['IA local', 'Agentes', 'Automação', 'Self-hosted'],
+      meta: 'Em desenvolvimento · Sementeira/FinweeJur'
+    },
+    {
+      nome: 'Lattes Agent',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'Assistente que atualiza o Currículo Lattes por conversa, em modo orientação ou edição direta, e importa artigo por DOI.',
+      tags: ['Agentes', 'Automação', 'PT-BR', 'Pesquisa'],
+      meta: 'Em desenvolvimento · CNPq/Lattes'
+    },
+    {
+      nome: 'Vaire',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'Cinco agentes de IA para acompanhar ações coletivas (ACP/ADPF): coletam, analisam e redigem, com gate humano antes de publicar.',
+      tags: ['Agentes', 'Direito', 'Pesquisa'],
+      meta: 'Em desenvolvimento · Paraopeba'
+    },
+    {
+      nome: 'Hermes Desktop',
+      url: 'https://sementeiraprojetos.com.br',
+      origem: 'BR',
+      desc: 'App Electron para conversar com agente local (Ollama) ou na nuvem, com memória de sessão e chaves criptografadas AES-256-GCM.',
+      tags: ['IA local', 'Agentes', 'Automação'],
+      meta: 'Em desenvolvimento · Electron'
+    },
+    {
+      nome: 'ZucaSeek',
+      url: 'https://github.com/djavu77/ZucaSeek',
+      origem: 'BR',
+      desc: 'IA brasileira de conversa com personalidade calorosa e conhecimento cultural do Brasil, combinando TinyLLaMA local e Gemini remoto.',
+      tags: ['IA local', 'PT-BR', 'Modelo aberto'],
+      meta: 'No ar · open source'
+    },
+    {
+      nome: 'Orch-Mind',
+      url: 'https://github.com/orch-mind',
+      origem: 'BR',
+      desc: 'Plataforma de IA federada, descentralizada e gratuita feita no Brasil, sem servidores centralizados.',
+      tags: ['Privacidade', 'Modelo aberto', 'Pesquisa'],
+      meta: 'No ar · open source'
+    },
+    {
+      nome: 'AirLLM',
+      url: 'https://github.com/lyogavin/airllm',
+      origem: 'INT',
+      desc: 'Inferência de LLMs gigantes (até 2,8T de parâmetros) em uma única GPU de 4 GB usando streaming de camadas, sem exigir quantização.',
+      tags: ['Inferência eficiente', 'IA local', 'GPU modesta'],
+      meta: 'Apache-2.0 · 44,4 mil estrelas'
+    },
+    {
+      nome: 'llama.cpp',
+      url: 'https://github.com/ggml-org/llama.cpp',
+      origem: 'INT',
+      desc: 'Inferência de LLMs em C/C++ para rodar modelos localmente em CPU, GPU e celular; base de muitos aplicativos offline.',
+      tags: ['Inferência eficiente', 'IA local', 'Offline'],
+      meta: 'MIT · 139 mil estrelas'
+    }
+  ];
+  var TAGS_IA = ['Brasil', 'IA local', 'Inferência eficiente', 'Longo contexto', 'Agentes', 'PT-BR', 'Modelo aberto', 'Pesquisa', 'Privacidade'];
+  var tagsIaEl = $('#tags-ia');
+  var reposIaGrade = $('#repos-ia-grade');
+  var reposIaContagem = $('#repos-ia-contagem');
+  var reposIaFiltro = $('#repos-ia-filtro');
+  var tagIaAtiva = 'Todos';
+
+  function criarCartaoRepo(r) {
+    var card = document.createElement('article');
+    card.className = 'repo';
+    var topo = document.createElement('div');
+    topo.className = 'repo__topo';
+    var origem = document.createElement('span');
+    origem.className = 'tag ' + (r.origem === 'BR' ? 'tag--forte' : 'tag--int');
+    origem.textContent = r.origem === 'BR' ? 'Brasil' : 'Internacional';
+    topo.appendChild(origem);
+    var metaTopo = document.createElement('span');
+    metaTopo.className = 'repo__meta';
+    metaTopo.textContent = r.meta || '';
+    topo.appendChild(metaTopo);
+    card.appendChild(topo);
+
+    var h3 = document.createElement('h3');
+    h3.className = 'repo__titulo';
+    var a = document.createElement('a');
+    a.className = 'link-ref';
+    a.href = r.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = r.nome;
+    a.setAttribute('aria-label', 'Abrir ' + r.nome + ' (site externo, abre em nova aba)');
+    h3.appendChild(a);
+    card.appendChild(h3);
+
+    var p = document.createElement('p');
+    p.className = 'repo__desc';
+    p.textContent = r.desc;
+    card.appendChild(p);
+
+    var tags = document.createElement('div');
+    tags.className = 'repo__tags';
+    r.tags.forEach(function (t) {
+      var s = document.createElement('span');
+      s.className = 'tag';
+      s.textContent = t;
+      tags.appendChild(s);
+    });
+    card.appendChild(tags);
+    return card;
+  }
+
+  function renderReposIa() {
+    if (!reposIaGrade) return;
+    var lista = REPOS_IA.filter(function (r) {
+      if (tagIaAtiva === 'Todos') return true;
+      if (tagIaAtiva === 'Brasil') return r.origem === 'BR';
+      return r.tags.indexOf(tagIaAtiva) !== -1;
+    });
+    reposIaGrade.textContent = '';
+    var frag = document.createDocumentFragment();
+    lista.forEach(function (r) { frag.appendChild(criarCartaoRepo(r)); });
+    reposIaGrade.appendChild(frag);
+    if (reposIaContagem) reposIaContagem.textContent = formatarNumero(lista.length);
+    if (reposIaFiltro) reposIaFiltro.textContent = tagIaAtiva === 'Todos' ? '' : ' · tag: ' + tagIaAtiva;
+    if (tagsIaEl) {
+      $$('.chip', tagsIaEl).forEach(function (c) {
+        c.setAttribute('aria-pressed', c.getAttribute('data-tag-ia') === tagIaAtiva ? 'true' : 'false');
+      });
+    }
+  }
+
+  if (tagsIaEl) {
+    tagsIaEl.textContent = '';
+    ['Todos'].concat(TAGS_IA).forEach(function (tag) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = tag;
+      b.setAttribute('data-magnet', '');
+      b.setAttribute('data-tag-ia', tag);
+      b.setAttribute('aria-pressed', tag === tagIaAtiva ? 'true' : 'false');
+      tagsIaEl.appendChild(b);
+    });
+    tagsIaEl.addEventListener('click', function (e) {
+      var chip = e.target && e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip || !tagsIaEl.contains(chip)) return;
+      var valor = chip.getAttribute('data-tag-ia') || 'Todos';
+      if (valor === tagIaAtiva) return;
+      tagIaAtiva = valor;
+      renderReposIa();
+    });
+  }
+  renderReposIa();
 
   render();
 })();

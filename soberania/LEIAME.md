@@ -17,6 +17,15 @@ Para editar: mexa em `fonte/` e rode
 node soberania/fonte/gerar.mjs
 ```
 
+## Conteúdo e recursos
+
+- **Busca no topo** (`#busca-topo`): filtra o catálogo em tempo real, sincronizada com a busca da seção do catálogo; o botão Buscar leva até os resultados.
+- **Catálogo em blocos ou lista compacta**: botões `Blocos` / `Lista compacta` com `aria-pressed`, persistência em `localStorage` e layout de lista resumido no desktop e no celular.
+- **Leis de IA no Brasil, sem juridiquês**: resumo do guia cidadão da Oficina IA (PL 2338/2023, linha do tempo, três passos, como participar e glossário), atualizado em 15/12/2026.
+- **IA brasileira em destaque**: seção própria com LLMs/modelos abertos (Sabiá/Maritaca, Tucano, Ceia Lumi, BERTimbau, BR Sovereign LLM, ZucaSeek, TybyrIA) e iniciativas agênticas (Cutia, Lattes Agent, Vaire, Hermes Desktop, llm-br, Orch-Mind).
+- **Tags — repositórios que dialogam com IA**: 15 repositórios filtráveis por tags (Brasil, IA local, Inferência eficiente, Longo contexto, Agentes, PT-BR, Modelo aberto, Pesquisa, Privacidade), com projetos brasileiros primeiro e referências internacionais como RIS-Kernel, AirLLM e llama.cpp.
+- **Seção única final** (`#principios`): Horizonte político, Compromisso (acessibilidade), Conformidade (LGPD/ética) e Revisão crítica reunidos antes do rodapé.
+
 ## Acessibilidade
 
 - HTML nativo primeiro; skip link, landmarks, um `h1`, hierarquia de títulos.
@@ -28,10 +37,11 @@ node soberania/fonte/gerar.mjs
 
 ## Testes executados
 
-- `node --check soberania.js` e `node --check dados.js`.
-- Puppeteer (Chrome): busca, chips, filtros, limpar filtros, tema persistente, contraste, leitura fácil, escala de fonte, pausa de animações, fala (ouvir/pausar/parar), VLibras sob demanda e magnet.
+- `node --check fonte/soberania.js` e `node --check fonte/dados.js`.
+- Puppeteer (Chrome): busca do topo sincronizada, envio para o catálogo, chips, filtros, limpar filtros, alternância blocos/lista, filtro por tags de IA, tema persistente, contraste, leitura fácil, escala de fonte, pausa de animações, fala (ouvir/pausar/parar), VLibras sob demanda e magnet.
 - axe-core (WCAG 2.0/2.1/2.2 A/AA + best-practice): 0 violações.
 - Layout sem rolagem lateral em 1440, 390 e 320 px.
+- Página final testada como arquivo único (sem sub-recursos do domínio) e em produção no Chrome sem bypass de HTTP/2.
 
 ## Publicação
 
