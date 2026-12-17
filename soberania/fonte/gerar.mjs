@@ -220,16 +220,23 @@ function renderDoc(d) {
         <p>${esc(c.texto)}</p>
       </article>`).join('\n      ');
   const secoes = (d.secoes || []).map((s, si) => {
-    const itens = s.itens.map((it) => `<article class="ia-card">
+    const sid = s.id || `sec-${d.slug}-${si + 1}`;
+    let corpo;
+    if (s.html) {
+      corpo = s.html;
+    } else {
+      const itens = (s.itens || []).map((it) => `<article class="ia-card">
           <h3>${it.url ? linkExterno(it.url, esc(it.titulo)) : esc(it.titulo)}</h3>
           <p>${esc(it.texto)}</p>
         </article>`).join('\n        ');
-    return `<section class="secao" aria-labelledby="sec-${d.slug}-${si + 1}">
-      <span class="kicker">${esc(s.kicker || 'Detalhes')}</span>
-      <h2 class="titulo-secao" id="sec-${d.slug}-${si + 1}">${esc(s.titulo)}</h2>
-      <div class="ia-cards">
+      corpo = `<div class="ia-cards">
         ${itens}
-      </div>
+      </div>`;
+    }
+    return `<section class="secao" aria-labelledby="${sid}">
+      <span class="kicker">${esc(s.kicker || 'Detalhes')}</span>
+      <h2 class="titulo-secao" id="${sid}">${esc(s.titulo)}</h2>
+      ${corpo}
     </section>`;
   }).join('\n\n  ');
 

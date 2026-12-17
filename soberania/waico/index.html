@@ -2044,6 +2044,72 @@ html[data-contraste="alto"] .temas-nav a[aria-current="page"] {
 .ia-card h4 .link-ref { text-decoration-thickness: 2px; }
 .ia-card p a.link-ref { text-decoration-thickness: 2px; }
 
+/* Mobilização popular (PL 2338/2023) */
+.mobilizacao {
+  padding: 1.25rem 1.25rem 1.15rem;
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--amarelo);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.mobilizacao__chamada {
+  max-width: 75ch;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.mobilizacao__chamada strong { color: var(--ink); }
+.mobilizacao__citacao {
+  margin: 1rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-size: .875rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.mobilizacao__citacao p + p { margin-top: .5rem; }
+.mobilizacao__citacao ol {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  margin: .5rem 0 0;
+  padding-left: 1.5rem;
+}
+.mobilizacao__citacao li { font-size: .85rem; line-height: 1.6; }
+.mobilizacao__citacao li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
+.mobilizacao__fonte {
+  margin-top: .65rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.mobilizacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+.mobilizacao__outros {
+  margin-top: .85rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.mobilizacao__outros strong { color: var(--ink); }
+.mobilizacao--compacta {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  box-shadow: none;
+}
+.mobilizacao--compacta p {
+  font-size: .85rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.mobilizacao--compacta strong { color: var(--ink); }
+
 /* Leitura fácil: Atkinson/Verdana, espaçamento ampliado, linha curta */
 html[data-leitura="facil"] body {
   font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
