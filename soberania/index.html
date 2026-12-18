@@ -4499,7 +4499,8 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     'O que é o Soberania Tecnológica BR?',
     'O que diz o PL 2338/2023 sobre IA?',
     'Qual a diferença entre Criação e Soberania?',
-    'Como funciona o Kit Estudante?'
+    'Como funciona o Kit Estudante?',
+    'Ativar alto contraste'
   ];
 
   function ic(nome) {
@@ -4680,8 +4681,12 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     bolha.appendChild(corpo);
 
     var meta = criar('div', 'aa-msg__meta');
-    var quem = j.semIa ? 'Busca local no site (IA indisponível)' : (j.provedor || j.modelo || 'IA') + (j.modelo ? ' · ' + j.modelo : '');
-    meta.textContent = quem + (j.data ? ' · ' + dataBR(j.data) : '') + ' · resposta gerada a partir do conteúdo do AppLivre; confira as fontes.';
+    if (j.provedor === 'Comandos de acessibilidade') {
+      meta.textContent = '♿ Acessibilidade do site · recurso aplicado neste navegador.';
+    } else {
+      var quem = j.semIa ? 'Busca local no site (IA indisponível)' : (j.provedor || j.modelo || 'IA') + (j.modelo ? ' · ' + j.modelo : '');
+      meta.textContent = quem + (j.data ? ' · ' + dataBR(j.data) : '') + ' · resposta gerada a partir do conteúdo do AppLivre; confira as fontes.';
+    }
     bolha.appendChild(meta);
 
     var acoes = criar('div', 'aa-msg__acoes');
@@ -4752,6 +4757,20 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     pergunta = String(pergunta || '').replace(/\s+/g, ' ').trim();
     if (!pergunta || pergunta.length < 3 || carregandoChat) return;
     pararFala();
+    var respostaA11y = executarComandoAcessibilidade(pergunta);
+    if (respostaA11y) {
+      adicionarMensagemUsuario(pergunta);
+      adicionarResposta({
+        resposta: respostaA11y,
+        fontes: [],
+        modelo: '',
+        provedor: 'Comandos de acessibilidade',
+        semIa: false,
+        data: new Date().toISOString().slice(0, 10)
+      });
+      anunciar('Comando de acessibilidade aplicado.');
+      return;
+    }
     travarChat(true);
     adicionarMensagemUsuario(pergunta);
     var carregando = adicionarCarregando();
@@ -4797,8 +4816,8 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
   function boasVindas() {
     var linha = criar('div', 'aa-msg aa-msg--bot');
     var bolha = criar('div', 'aa-bolha');
-    bolha.appendChild(criar('div', '', 'Oi! Sou o Assistente AppLivre, seu guia para usar o site.'));
-    var p = criar('p', '', 'Conheço o catálogo de 312 ferramentas gratuitas, os kits, as receitas de usos, o guia de Criação de sites e apps, o Soberania Tecnológica BR e o Rádio AppLivre. Escolha uma pergunta sugerida abaixo ou escreva a sua.');
+    bolha.appendChild(criar('div', '', 'Oi! 👋 Sou o Assistente AppLivre, seu guia para usar o site.'));
+    var p = criar('p', '', 'Conheço o catálogo de 312 ferramentas gratuitas, os kits, as receitas de usos, o guia de Criação de sites e apps, o Soberania Tecnológica BR e o Rádio AppLivre. Escolha uma pergunta sugerida abaixo ou escreva a sua. 💡 Você também pode pedir aqui "ativar alto contraste", "aumentar o texto" ou "pausar animações".');
     p.style.margin = '.45rem 0 0';
     bolha.appendChild(p);
     linha.appendChild(bolha);
@@ -5167,6 +5186,182 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     radioNome.textContent = 'Nenhuma estação disponível';
   }
   renderListaRadio();
+
+  /* Comandos de acessibilidade pelo chat (mesmos recursos da barra do topo). */
+  function escalaAtual() {
+    var htmlEl = doc.documentElement;
+    var v = parseFloat(htmlEl.style.getPropertyValue('--escala-texto'));
+    if (!(v >= 0.9 && v <= 1.5)) {
+      v = parseFloat(lerLS('applivre-soberania:escala', '1'));
+      if (!(v >= 0.9 && v <= 1.5)) v = 1;
+    }
+    return v;
+  }
+  function ajustarEscala(valor) {
+    var htmlEl = doc.documentElement;
+    var alvo = Math.max(0.9, Math.min(1.5, Math.round(valor * 10) / 10));
+    var btnMais = doc.getElementById('btn-fonte-mais');
+    var btnMenos = doc.getElementById('btn-fonte-menos');
+    var guarda = 0;
+    while (Math.abs(escalaAtual() - alvo) > 0.01 && guarda < 8) {
+      guarda += 1;
+      var atual = escalaAtual();
+      if (atual < alvo) {
+        if (btnMais && !btnMais.disabled) btnMais.click();
+        else { htmlEl.style.setProperty('--escala-texto', String(Math.min(1.5, Math.round((atual + 0.1) * 10) / 10))); salvarLS('applivre-soberania:escala', htmlEl.style.getPropertyValue('--escala-texto')); }
+      } else {
+        if (btnMenos && !btnMenos.disabled) btnMenos.click();
+        else { htmlEl.style.setProperty('--escala-texto', String(Math.max(0.9, Math.round((atual - 0.1) * 10) / 10))); salvarLS('applivre-soberania:escala', htmlEl.style.getPropertyValue('--escala-texto')); }
+      }
+    }
+    var saida = doc.getElementById('escala-valor');
+    if (saida) saida.textContent = Math.round(escalaAtual() * 100) + '%';
+    return escalaAtual();
+  }
+  function aplicarA11yBooleano(attr, valorAttr, idBotao, chave, ativo, onLS, offLS) {
+    var htmlEl = doc.documentElement;
+    var atual = htmlEl.getAttribute(attr) === valorAttr;
+    var btn = doc.getElementById(idBotao);
+    if (btn && !btn.disabled && atual !== ativo) {
+      btn.click();
+    } else if (atual !== ativo) {
+      if (ativo) htmlEl.setAttribute(attr, valorAttr); else htmlEl.removeAttribute(attr);
+      salvarLS('applivre-soberania:' + chave, ativo ? onLS : offLS);
+    }
+  }
+  function carregarVlibrasAvulso() {
+    if (window.VLibras && window.VLibras.Widget) {
+      try { new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+      return;
+    }
+    if (doc.querySelector('[vw]')) return;
+    var container = doc.createElement('div');
+    container.setAttribute('vw', '');
+    container.className = 'enabled';
+    container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+    doc.body.appendChild(container);
+    var script = doc.createElement('script');
+    script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+    script.async = true;
+    script.onload = function () {
+      try { if (window.VLibras && window.VLibras.Widget) new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+    };
+    doc.body.appendChild(script);
+  }
+  function ouvirPaginaAvulso() {
+    if (!('speechSynthesis' in window)) return false;
+    var main = doc.querySelector('#conteudo') || doc.querySelector('main') || doc.body;
+    var txt = (main.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 3000);
+    if (!txt) return false;
+    try {
+      window.speechSynthesis.cancel();
+      var fala = new SpeechSynthesisUtterance(txt);
+      fala.lang = 'pt-BR';
+      fala.rate = 1;
+      window.speechSynthesis.speak(fala);
+      return true;
+    } catch (e) { return false; }
+  }
+  function executarComandoAcessibilidade(pergunta) {
+    var htmlEl = doc.documentElement;
+    var bruto = String(pergunta || '').trim();
+    var n = normalizar(bruto).replace(/[?!.]+$/g, '').replace(/\s+/g, ' ').trim();
+    if (!n || n.length > 100) return null;
+    if (/^(o que|oq |o que e|qual |quais |como |por que|porque |quando |onde |quem |me explique|explica)/.test(n)) return null;
+
+    if (/(resetar|restaurar|voltar|limpar).*(acessibilidade|padrao|normal)|acessibilidade normal/.test(n)) {
+      aplicarA11yBooleano('data-contraste', 'alto', 'btn-contraste', 'contraste', false, '1', '0');
+      aplicarA11yBooleano('data-leitura', 'facil', 'btn-leitura', 'leitura', false, '1', '0');
+      aplicarA11yBooleano('data-movimento', 'off', 'btn-movimento', 'movimento', false, 'off', 'on');
+      ajustarEscala(1);
+      return '🔄 Recursos de acessibilidade restaurados: alto contraste e leitura fácil desligados, animações ativas e texto em 100%.';
+    }
+
+    if (/parar (a )?leitura|parar de ler|silenciar leitura/.test(n)) {
+      var btnParar = doc.getElementById('btn-parar');
+      if (btnParar && !btnParar.hidden) btnParar.click();
+      else if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      return '🔇 Leitura em voz alta interrompida.';
+    }
+    if (/(ouvir|ler) (a )?pagina|leitura em voz alta/.test(n)) {
+      var btnOuvir = doc.getElementById('btn-ouvir');
+      if (btnOuvir && !btnOuvir.hidden) { btnOuvir.click(); return '🔊 Leitura em voz alta acionada! Toque de novo no botão "Pausar leitura" se quiser interromper.'; }
+      if (ouvirPaginaAvulso()) return '🔊 Comecei a ler o conteúdo da página em voz alta. Para parar, peça "parar leitura".';
+      return '🔇 A leitura em voz alta não está disponível neste navegador.';
+    }
+
+    if (/vlibras|libras/.test(n)) {
+      var btnLibras = doc.getElementById('btn-libras');
+      if (btnLibras) {
+        if (btnLibras.getAttribute('aria-pressed') === 'true') return '♿ O VLibras já está ativo (ou carregando). O tradutor aparece no canto da tela.';
+        if (/(desativ|deslig|tirar|remov)/.test(n)) return '♿ Não consegui desligar o VLibras por aqui; recarregue a página para fechá-lo.';
+        btnLibras.click();
+        return '♿ Carregando o VLibras… O tradutor de Libras aparece no canto da tela.';
+      }
+      if (/(desativ|deslig|tirar|remov)/.test(n)) return '♿ Não consegui desligar o VLibras por aqui; recarregue a página para fechá-lo.';
+      carregarVlibrasAvulso();
+      return '♿ Carregando o VLibras… O tradutor de Libras aparece no canto da tela.';
+    }
+
+    if (/alto contraste|contraste/.test(n)) {
+      var ligarContraste = !/(desativ|deslig|tirar|remov|sem |desabilita)/.test(n);
+      aplicarA11yBooleano('data-contraste', 'alto', 'btn-contraste', 'contraste', ligarContraste, '1', '0');
+      return ligarContraste
+        ? '🔆 Alto contraste ativado! O site passa a usar cores mais fortes para facilitar a leitura. Para desligar, peça "desativar alto contraste".'
+        : '🌤️ Alto contraste desativado. As cores voltaram ao padrão do site.';
+    }
+
+    if (/tema escuro|modo escuro|tema claro|modo claro|trocar tema|alternar tema|mudar tema|outro tema/.test(n)) {
+      var querEscuro;
+      if (/(desativ|deslig|tirar|remov)/.test(n)) querEscuro = false;
+      else if (/tema escuro|modo escuro|noturno/.test(n)) querEscuro = true;
+      else if (/tema claro|modo claro/.test(n)) querEscuro = false;
+      else querEscuro = htmlEl.getAttribute('data-tema') !== 'escuro';
+      var atualEscuro = htmlEl.getAttribute('data-tema') === 'escuro';
+      var btnTema = doc.getElementById('btn-tema');
+      if (btnTema && !btnTema.disabled && atualEscuro !== querEscuro) btnTema.click();
+      else if (atualEscuro !== querEscuro) {
+        htmlEl.setAttribute('data-tema', querEscuro ? 'escuro' : 'claro');
+        salvarLS('applivre-soberania:tema', querEscuro ? 'escuro' : 'claro');
+      }
+      return querEscuro ? '🌙 Tema escuro ativado! Para voltar, peça "tema claro".' : '☀️ Tema claro ativado! Para mudar, peça "tema escuro".';
+    }
+
+    if (/leitura facil|leitura simples|modo leitura/.test(n)) {
+      var ligarLeitura = !/(desativ|deslig|tirar|remov|sem |desabilita)/.test(n);
+      aplicarA11yBooleano('data-leitura', 'facil', 'btn-leitura', 'leitura', ligarLeitura, '1', '0');
+      return ligarLeitura
+        ? '📖 Leitura fácil ativada! O texto fica com letras e espaçamento mais confortáveis.'
+        : '📘 Leitura fácil desativada.';
+    }
+
+    if (/animac|movimento/.test(n)) {
+      var pausarAnimacoes;
+      if (/(pausar|parar|desligar|desativar|desabilita|reduzir|sem |tirar|menos)/.test(n)) pausarAnimacoes = true;
+      else if (/(ativar|ligar|reativar|voltar|restaurar|com )/.test(n)) pausarAnimacoes = false;
+      else return null;
+      aplicarA11yBooleano('data-movimento', 'off', 'btn-movimento', 'movimento', pausarAnimacoes, 'off', 'on');
+      return pausarAnimacoes
+        ? '⏸️ Animações pausadas! O site fica mais calmo e sem movimentos automáticos.'
+        : '▶️ Animações reativadas!';
+    }
+
+    if (/(texto|fonte|letra|tamanho)/.test(n)) {
+      if (/(aument|maior|mais| \+|a\+)/.test(n)) {
+        var novo = ajustarEscala(escalaAtual() + 0.1);
+        return '🔎 Texto aumentado para ' + Math.round(novo * 100) + '%. Para diminuir, peça "diminuir o texto".';
+      }
+      if (/(diminu|menor|reduz|menos|a-)/.test(n)) {
+        var novo2 = ajustarEscala(escalaAtual() - 0.1);
+        return '🔎 Texto diminuído para ' + Math.round(novo2 * 100) + '%. Para aumentar, peça "aumentar o texto".';
+      }
+      if (/(normal|padrao|100|resetar|original)/.test(n)) {
+        ajustarEscala(1);
+        return '🔎 Texto de volta a 100%.';
+      }
+    }
+    return null;
+  }
 
   /* Converte setas/diamantes de texto da home SPA em Pixelarticons (sem mexer na navbar). */
   function trocarGlifos(raiz) {

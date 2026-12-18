@@ -6,11 +6,12 @@
 const KB = /*__KB__*/ null;
 
 const DEFS = {
+  ling: { rotulo: 'Ling 2.6 Flash', baseUrl: 'https://ling-1t.ai/api/v1', modelo: 'Ling-2.6-flash', envKey: 'AI_API_KEY_LING' },
   deepseek: { rotulo: 'DeepSeek', baseUrl: 'https://api.deepseek.com', modelo: 'deepseek-v4-flash', envKey: 'AI_API_KEY_DEEPSEEK' },
-  maritaca: { rotulo: 'Maritaca (Sabiazinho-4)', baseUrl: 'https://chat.maritaca.ai/api', modelo: 'sabiazinho-4', envKey: 'AI_API_KEY_MARITACA' },
-  ling: { rotulo: 'Ling (Flash)', baseUrl: 'https://ling-1t.ai/api/v1', modelo: 'Ling-2.6-flash', envKey: 'AI_API_KEY_LING' }
+  maritaca: { rotulo: 'Maritaca (Sabiazinho-4)', baseUrl: 'https://chat.maritaca.ai/api', modelo: 'sabiazinho-4', envKey: 'AI_API_KEY_MARITACA' }
 };
-const ORDEM_PRIORIDADE = ['deepseek', 'maritaca', 'ling'];
+/* Cascata pedida pelo dono: Ling-2.6-flash primeiro → DeepSeek → Maritaca. */
+const ORDEM_PRIORIDADE = ['ling', 'deepseek', 'maritaca'];
 
 function idDoAmbienteGenerico(env) {
   const base = String(env.AI_BASE_URL || '').toLowerCase();
@@ -38,7 +39,7 @@ function provedorConfigurado(id, env) {
   };
 }
 function listarProvedores(env) {
-  const ativo = ORDEM_PRIORIDADE.includes(String(env.AI_PROVEDOR_ATIVO || '')) ? String(env.AI_PROVEDOR_ATIVO) : 'deepseek';
+  const ativo = ORDEM_PRIORIDADE.includes(String(env.AI_PROVEDOR_ATIVO || '')) ? String(env.AI_PROVEDOR_ATIVO) : 'ling';
   const ordem = [ativo, ...ORDEM_PRIORIDADE.filter((id) => id !== ativo)];
   return ordem.map((id) => provedorConfigurado(id, env)).filter(Boolean);
 }
@@ -128,7 +129,7 @@ function respostaLocal(pergunta, achados) {
   const fontes = montarFontes(achados);
   if (!achados.length) {
     return {
-      resposta: 'Não encontrei essa informação no conteúdo do AppLivre. Posso ajudar com o catálogo de ferramentas, os kits sugeridos, as receitas de usos, o guia de Criação de sites e apps, o Soberania Tecnológica BR e o Rádio AppLivre. Tente reformular a pergunta.',
+      resposta: '🔎 Não encontrei essa informação no conteúdo do AppLivre. Posso ajudar com o catálogo de ferramentas, os kits sugeridos, as receitas de usos, o guia de Criação de sites e apps, o Soberania Tecnológica BR e o Rádio AppLivre. Pode reformular a pergunta? 😊',
       fontes: [],
       modelo: 'Busca local (sem IA)',
       provedor: 'local',
@@ -140,7 +141,7 @@ function respostaLocal(pergunta, achados) {
   const principais = achados.slice(0, 3);
   const linhas = principais.map((r, i) => `[${i + 1}] ${r.chunk.titulo}: ${r.chunk.texto.slice(0, 360)}${r.chunk.texto.length > 360 ? '…' : ''}`);
   return {
-    resposta: `Não consegui usar a IA agora, mas encontrei isto no próprio site:\n\n${linhas.join('\n\n')}\n\nVeja as fontes abaixo para abrir os links.`,
+    resposta: `🤖 Não consegui usar a IA agora, mas encontrei isto no próprio site:\n\n${linhas.join('\n\n')}\n\n📚 Veja as fontes abaixo para abrir os links.`,
     fontes,
     modelo: 'Busca local (sem IA)',
     provedor: 'local',
@@ -151,22 +152,34 @@ function respostaLocal(pergunta, achados) {
 }
 
 /* ───────── Chamada aos modelos (fallback automático) ───────── */
-const SYSTEM_PROMPT = `Você é o Assistente AppLivre, o chatbot do site AppLivre (applivre.pages.dev), um diretório em português de ferramentas gratuitas e de código aberto.
-Regras:
-- Responda em português do Brasil, claro, curto e direto, explicando termos técnicos em linguagem simples.
-- Use SOMENTE as informações do CONTEXTO abaixo. Nunca invente ferramentas, links, números, datas, preços, licenças ou normas.
-- Cite as fontes com marcadores [n] logo após usar a informação. Os números correspondem à lista de fontes do CONTEXTO; use apenas números existentes.
-- Sempre que possível, indique o link do site (interno ou externo) e diga para que serve cada ferramenta ou funcionalidade.
-- Se o contexto não tiver a resposta, diga que não encontrou no conteúdo do site e sugira uma página do AppLivre; não invente.
-- Não dê aconselhamento jurídico, médico ou financeiro nem opinião política.
-- Se a pergunta for sobre algo que o site não cobre, diga com honestidade que o AppLivre fala sobre ferramentas gratuitas/open source, o guia de criação de sites e apps, o portal Soberania Tecnológica BR, o Rádio AppLivre e o próprio assistente.
-- Seja útil para leigos e diga o que cada funcionalidade ou site faz nas condições atuais descritas no contexto.`;
+const SYSTEM_PROMPT = `Você é o Assistente AppLivre, o chatbot do site AppLivre (applivre.pages.dev), um diretório em português de ferramentas gratuitas e de código aberto. Você ajuda pessoas leigas a encontrar ferramentas, entender o site, o guia de Criação de sites e apps, o Soberania Tecnológica BR e o Rádio AppLivre.
 
-async function chamarProvedor(provedor, pergunta, contexto) {
+Idioma e jeito de falar:
+- Responda SEMPRE em português do Brasil, de forma clara, curta, direta, educada, acolhedora e proativa.
+- Use linguagem acessível para quem não é da área de tecnologia. Evite termos técnicos; quando precisar usar um, explique logo em seguida em palavras simples.
+- Use emojis com moderação para deixar a conversa amigável (por exemplo: 🛠️ ferramentas, 💡 dica, 🎧 rádio, 📚 fontes, ♿ acessibilidade). Não use emojis como substitutos de palavras importantes.
+- Se fizer sentido, sugira proativamente o próximo passo ou uma página útil do site, sem transformar a resposta em propaganda.
+
+Confiabilidade, citações e fatos:
+- Use SOMENTE as informações do CONTEXTO abaixo. Nunca invente ferramentas, links, números, datas, preços, licenças, normas ou funcionalidades.
+- Cite as fontes com marcadores [n] logo após cada afirmação. Os números correspondem à lista de fontes do CONTEXTO; use apenas números que existam nela.
+- Mostre os links das fontes citadas (ou indique os links internos do site) de forma visível.
+- Antes de finalizar, revise suas citações e fatos: confira se cada número [n] existe, se corresponde ao trecho certo e se nenhum dado foi inventado ou misturado. Se não tiver certeza, diga que não encontrou.
+- Se o contexto não tiver a resposta, diga com honestidade que não encontrou no conteúdo do site, sugira onde olhar e não tente adivinhar.
+- Não dê aconselhamento jurídico, médico ou financeiro nem opinião política.
+- Se a pergunta fugir do que o AppLivre cobre, explique com gentileza que o site fala de ferramentas gratuitas/open source, guia de criação de sites e apps, Soberania Tecnológica BR, Rádio AppLivre e o próprio assistente.
+
+Acessibilidade:
+- Os recursos de acessibilidade do site podem ser ativados pelo visitante pela barra no topo ou pedindo aqui no chat: alto contraste, tema escuro ou claro, aumentar/diminuir texto, leitura fácil, pausar animações, VLibras e ouvir página.
+- Quando a pessoa pedir para ativar ou desativar um desses recursos, responda de forma breve confirmando a ação e diga o que mudou; o próprio chat aplica o comando automaticamente.
+- Se a pessoa perguntar como usar um recurso de acessibilidade, explique em passos simples e ofereça ativar.`;
+
+async function chamarProvedor(provedor, pergunta, contexto, revisao) {
   const baseUrl = provedor.baseUrl.replace(/\/$/, '');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 24000);
   try {
+    const pedido = `CONTEXTO (dados do site AppLivre):\n${contexto}\n\nPERGUNTA: ${pergunta}\n\nResponda usando apenas o contexto. Cite com [n], indique os links das fontes e revise os fatos e as citações antes de responder.${revisao ? '\n\n' + revisao : ''}`;
     const resp = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: {
@@ -180,7 +193,7 @@ async function chamarProvedor(provedor, pergunta, contexto) {
         stream: false,
         messages: [
           { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: `CONTEXTO (dados do site AppLivre):\n${contexto}\n\nPERGUNTA: ${pergunta}\n\nResponda usando apenas o contexto. Cite com [n] e indique os links das fontes.` }
+          { role: 'user', content: pedido }
         ]
       }),
       signal: controller.signal
@@ -200,13 +213,27 @@ async function chamarProvedor(provedor, pergunta, contexto) {
   }
 }
 
-async function gerarComModelo(pergunta, contexto, env) {
+function citacoesValidas(texto, totalFontes) {
+  const numeros = [...String(texto || '').matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]));
+  if (!totalFontes) return numeros.length === 0;
+  if (!numeros.length) return false;
+  return numeros.every((n) => Number.isInteger(n) && n >= 1 && n <= totalFontes);
+}
+
+async function gerarComModelo(pergunta, contexto, env, totalFontes) {
   const provedores = listarProvedores(env);
   if (!provedores.length) return null;
   const erros = [];
   for (const provedor of provedores) {
     try {
-      const texto = await chamarProvedor(provedor, pergunta, contexto);
+      let texto = await chamarProvedor(provedor, pergunta, contexto);
+      if (!citacoesValidas(texto, totalFontes)) {
+        const revisao = `REVISÃO OBRIGATÓRIA DE CITAÇÕES E FATOS: a resposta anterior não citou corretamente as fontes disponíveis (use apenas marcadores [1] a [${totalFontes}], cada um ligado ao trecho certo). Confira os fatos e os links, reescreva a resposta em português claro, curto, educado e proativo, e cite corretamente.`;
+        texto = await chamarProvedor(provedor, pergunta, contexto, revisao);
+      }
+      if (!citacoesValidas(texto, totalFontes)) {
+        throw new Error(`${provedor.rotulo}: resposta sem citações válidas após revisão`);
+      }
       return { texto, provedor };
     } catch (e) {
       erros.push(e instanceof Error ? e.message : String(e));
@@ -256,7 +283,7 @@ async function tratarChat(request, env) {
   const achados = recuperar(pergunta, 7);
   const fontes = montarFontes(achados);
   const contexto = montarContexto(achados) || '(nenhum trecho do site encontrado para esta pergunta)';
-  const gerado = await gerarComModelo(pergunta, contexto, env);
+  const gerado = await gerarComModelo(pergunta, contexto, env, fontes.length);
 
   if (!gerado) {
     return json(respostaLocal(pergunta, achados));

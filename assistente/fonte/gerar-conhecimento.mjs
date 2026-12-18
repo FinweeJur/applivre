@@ -98,10 +98,11 @@ Seção do AppLivre com um catálogo vivo de repositórios, políticas públicas
 
 add('funcionalidade', 'Barra de acessibilidade e recursos de acessibilidade', '/soberania/sobre/', `
 Todas as páginas do site têm barra de acessibilidade fixa com: A− e A+ para tamanho do texto (90% a 150%), Alto contraste, Tema escuro/claro, Leitura fácil, Ouvir página (leitura em voz alta com pausar/retomar/parar), Pausar animações e Ativar VLibras sob demanda. As preferências ficam salvas no próprio navegador (localStorage). Também há link Pular para o conteúdo, foco visível, navegação por teclado, respeito a prefers-reduced-motion e contraste adequado.
+Além da barra, dá para pedir esses recursos ao Assistente AppLivre pelo chat: “ativar alto contraste”, “desativar alto contraste”, “tema escuro”, “tema claro”, “aumentar o texto”, “diminuir o texto”, “texto normal”, “leitura fácil”, “pausar animações”, “reativar animações”, “ativar VLibras”, “ouvir página”, “parar leitura” e “resetar acessibilidade”.
 `);
 
 add('funcionalidade', 'Assistente AppLivre (chatbot)', '#assistente', `
-O Assistente AppLivre é um chatbot flutuante com IA que conhece o conteúdo do próprio site: catálogo de ${totalApps} ferramentas, kits, receitas de usos, guia de Criação de sites e apps, projetos e documentos de Soberania Tecnológica BR e as estações do Rádio AppLivre. Abre com perguntas pré-sugeridas; responde em português com fontes e links do site; quando a IA não está disponível, mostra uma resposta determinística com o que encontrou na base local, sem inventar.
+O Assistente AppLivre é um chatbot flutuante com IA que conhece o conteúdo do próprio site: catálogo de ${totalApps} ferramentas, kits, receitas de usos, guia de Criação de sites e apps, projetos e documentos de Soberania Tecnológica BR e as estações do Rádio AppLivre. Abre com perguntas pré-sugeridas; responde sempre em português, de forma educada, proativa e acessível, com emojis moderados, citações [n] revisadas, links das fontes e explicação de termos técnicos logo depois de usá-los. Pode ativar recursos de acessibilidade pelo chat (alto contraste, tema, tamanho do texto, leitura fácil, animações, VLibras e ouvir página). Quando a IA não está disponível, mostra uma resposta determinística com o que encontrou na base local, sem inventar.
 `);
 
 add('funcionalidade', 'Rádio AppLivre (player de rádio)', '#radio', `
