@@ -6,9 +6,15 @@
 const KB = /*__KB__*/ null;
 
 const DEFS = {
-  ling: { rotulo: 'Ling 2.6 Flash', baseUrl: 'https://ling-1t.ai/api/v1', modelo: 'Ling-2.6-flash', envKey: 'AI_API_KEY_LING' },
-  deepseek: { rotulo: 'DeepSeek', baseUrl: 'https://api.deepseek.com', modelo: 'deepseek-v4-flash', envKey: 'AI_API_KEY_DEEPSEEK' },
-  maritaca: { rotulo: 'Maritaca (Sabiazinho-4)', baseUrl: 'https://chat.maritaca.ai/api', modelo: 'sabiazinho-4', envKey: 'AI_API_KEY_MARITACA' }
+  ling: {
+    rotulo: 'Ling',
+    baseUrl: 'https://ling-1t.ai/api/v1',
+    modelo: 'Ling-2.6-flash',
+    modelos: ['Ling-2.6-flash', 'Ling-2.6-1T', 'Ring-2.6-1T'],
+    envKey: 'AI_API_KEY_LING'
+  },
+  deepseek: { rotulo: 'DeepSeek', baseUrl: 'https://api.deepseek.com', modelo: 'deepseek-v4-flash', modelos: ['deepseek-v4-flash'], envKey: 'AI_API_KEY_DEEPSEEK' },
+  maritaca: { rotulo: 'Maritaca (Sabiazinho-4)', baseUrl: 'https://chat.maritaca.ai/api', modelo: 'sabiazinho-4', modelos: ['sabiazinho-4'], envKey: 'AI_API_KEY_MARITACA' }
 };
 /* Cascata pedida pelo dono: Ling-2.6-flash primeiro → DeepSeek → Maritaca. */
 const ORDEM_PRIORIDADE = ['ling', 'deepseek', 'maritaca'];
@@ -25,16 +31,18 @@ function temAlgumaVariante(env) {
 function provedorConfigurado(id, env) {
   const def = DEFS[id];
   const especifica = String(env[def.envKey] || '').trim();
-  if (especifica) return { id, rotulo: def.rotulo, baseUrl: def.baseUrl, modelo: def.modelo, apiKey: especifica };
+  if (especifica) return { id, rotulo: def.rotulo, baseUrl: def.baseUrl, modelo: def.modelo, modelos: def.modelos || [def.modelo], apiKey: especifica };
   if (temAlgumaVariante(env)) return null;
   if (id !== idDoAmbienteGenerico(env)) return null;
   const generica = String(env.AI_API_KEY || '').trim();
   if (!generica) return null;
+  const modeloGenerico = String(env.AI_MODEL || '').trim() || def.modelo;
   return {
     id,
     rotulo: def.rotulo,
     baseUrl: String(env.AI_BASE_URL || '').trim() || def.baseUrl,
-    modelo: String(env.AI_MODEL || '').trim() || def.modelo,
+    modelo: modeloGenerico,
+    modelos: [modeloGenerico],
     apiKey: generica
   };
 }
@@ -174,39 +182,41 @@ Acessibilidade:
 - Quando a pessoa pedir para ativar ou desativar um desses recursos, responda de forma breve confirmando a ação e diga o que mudou; o próprio chat aplica o comando automaticamente.
 - Se a pessoa perguntar como usar um recurso de acessibilidade, explique em passos simples e ofereça ativar.`;
 
-async function chamarProvedor(provedor, pergunta, contexto, revisao) {
+async function chamarProvedor(provedor, modelo, pergunta, contexto, revisao) {
   const baseUrl = provedor.baseUrl.replace(/\/$/, '');
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 24000);
+  const timer = setTimeout(() => controller.abort(), provedor.id === 'ling' ? 8000 : 24000);
   try {
     const pedido = `CONTEXTO (dados do site AppLivre):\n${contexto}\n\nPERGUNTA: ${pergunta}\n\nResponda usando apenas o contexto. Cite com [n], indique os links das fontes e revise os fatos e as citações antes de responder.${revisao ? '\n\n' + revisao : ''}`;
+    const corpo = {
+      model: modelo,
+      temperature: 0.2,
+      max_tokens: 900,
+      stream: false,
+      messages: [
+        { role: 'system', content: SYSTEM_PROMPT },
+        { role: 'user', content: pedido }
+      ]
+    };
+    if (provedor.id === 'ling' && modelo === 'Ring-2.6-1T') corpo.reasoning = { effort: 'high' };
     const resp = await fetch(`${baseUrl}/chat/completions`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${provedor.apiKey}`
       },
-      body: JSON.stringify({
-        model: provedor.modelo,
-        temperature: 0.2,
-        max_tokens: 900,
-        stream: false,
-        messages: [
-          { role: 'system', content: SYSTEM_PROMPT },
-          { role: 'user', content: pedido }
-        ]
-      }),
+      body: JSON.stringify(corpo),
       signal: controller.signal
     });
     if (!resp.ok) {
       let detalhe = '';
-      try { detalhe = (await resp.text()).slice(0, 200); } catch (e) { /* ignora */ }
-      throw new Error(`${provedor.rotulo}: HTTP ${resp.status} ${detalhe}`);
+      try { detalhe = (await resp.text()).slice(0, 240); } catch (e) { /* ignora */ }
+      throw new Error(`${provedor.rotulo} (${modelo}): HTTP ${resp.status} ${detalhe}`);
     }
     const data = await resp.json();
     const conteudo = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
     const texto = String(conteudo || '').trim();
-    if (!texto) throw new Error(`${provedor.rotulo}: resposta vazia`);
+    if (!texto) throw new Error(`${provedor.rotulo} (${modelo}): resposta vazia`);
     return texto;
   } finally {
     clearTimeout(timer);
@@ -220,26 +230,57 @@ function citacoesValidas(texto, totalFontes) {
   return numeros.every((n) => Number.isInteger(n) && n >= 1 && n <= totalFontes);
 }
 
+/* Se todos os modelos de um provedor estiverem offline, evita repetir a
+   chamada falha por 5 minutos (o painel continua tentando o próximo da fila). */
+const COOLDOWN_PROVEDOR = new Map();
+const COOLDOWN_MS = 5 * 60 * 1000;
+
+function provedorEmCooldown(id) {
+  const ate = COOLDOWN_PROVEDOR.get(id) || 0;
+  if (ate > Date.now()) return true;
+  if (ate) COOLDOWN_PROVEDOR.delete(id);
+  return false;
+}
+
 async function gerarComModelo(pergunta, contexto, env, totalFontes) {
   const provedores = listarProvedores(env);
   if (!provedores.length) return null;
   const erros = [];
   for (const provedor of provedores) {
-    try {
-      let texto = await chamarProvedor(provedor, pergunta, contexto);
-      if (!citacoesValidas(texto, totalFontes)) {
-        const revisao = `REVISÃO OBRIGATÓRIA DE CITAÇÕES E FATOS: a resposta anterior não citou corretamente as fontes disponíveis (use apenas marcadores [1] a [${totalFontes}], cada um ligado ao trecho certo). Confira os fatos e os links, reescreva a resposta em português claro, curto, educado e proativo, e cite corretamente.`;
-        texto = await chamarProvedor(provedor, pergunta, contexto, revisao);
+    if (provedorEmCooldown(provedor.id)) continue;
+    const modelos = Array.isArray(provedor.modelos) && provedor.modelos.length ? provedor.modelos : [provedor.modelo];
+    let falhouPorIndisponibilidade = 0;
+    for (const modelo of modelos) {
+      try {
+        let texto = await chamarProvedor(provedor, modelo, pergunta, contexto);
+        if (!citacoesValidas(texto, totalFontes)) {
+          const revisao = `REVISÃO OBRIGATÓRIA DE CITAÇÕES E FATOS: a resposta anterior não citou corretamente as fontes disponíveis (use apenas marcadores [1] a [${totalFontes}], cada um ligado ao trecho certo). Confira os fatos e os links, reescreva a resposta em português claro, curto, educado e proativo, e cite corretamente.`;
+          texto = await chamarProvedor(provedor, modelo, pergunta, contexto, revisao);
+        }
+        if (!citacoesValidas(texto, totalFontes)) {
+          throw new Error(`${provedor.rotulo} (${modelo}): resposta sem citações válidas após revisão`);
+        }
+        return { texto, provedor: { ...provedor, modelo } };
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        erros.push(msg);
+        const semServico = /model is offline|upstream_error/i.test(msg);
+        if (semServico) {
+          /* Provedor inteiro fora do ar: não adianta tentar os outros modelos
+             da mesma conta agora; marca cooldown curto e cai para o próximo. */
+          falhouPorIndisponibilidade += modelos.length;
+          break;
+        }
+        if (/model_not_supported|model_retired|not supported|retired/i.test(msg)) {
+          falhouPorIndisponibilidade += 1;
+        }
       }
-      if (!citacoesValidas(texto, totalFontes)) {
-        throw new Error(`${provedor.rotulo}: resposta sem citações válidas após revisão`);
-      }
-      return { texto, provedor };
-    } catch (e) {
-      erros.push(e instanceof Error ? e.message : String(e));
+    }
+    if (modelos.length > 1 && falhouPorIndisponibilidade >= modelos.length) {
+      COOLDOWN_PROVEDOR.set(provedor.id, Date.now() + COOLDOWN_MS);
     }
   }
-  console.warn('[assistente] todos os provedores falharam:', erros.join(' | ').slice(0, 500));
+  if (erros.length) console.warn('[assistente] provedores tentados sem sucesso:', erros.join(' | ').slice(0, 600));
   return null;
 }
 
@@ -307,7 +348,14 @@ export default {
         return json({
           ok: true,
           nome: 'Assistente AppLivre',
-          provedores: listarProvedores(env).map((p) => ({ id: p.id, rotulo: p.rotulo, modelo: p.modelo, disponivel: true })),
+          provedores: listarProvedores(env).map((p) => ({
+            id: p.id,
+            rotulo: p.rotulo,
+            modelo: p.modelo,
+            modelos: p.modelos,
+            disponivel: true,
+            emCooldown: provedorEmCooldown(p.id)
+          })),
           baseChunks: KB.chunks.length
         });
       }
