@@ -2243,27 +2243,31 @@ html[data-contraste="alto"] .temas-nav a[aria-current="page"] {
 }
 .mobilizacao--compacta strong { color: var(--ink); }
 
-/* ═══ Ícones próprios (máscara CSS, sem emojis padrão do sistema) ═══ */
+/* ═══ Ícones Pixelarticons (MIT, icon-sets.iconify.design/pixelarticons) — máscaras CSS inline ═══ */
 :root {
-  --ic-estrela: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z' fill='black'/%3E%3C/svg%3E");
-  --ic-casa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3C/svg%3E");
-  --ic-grade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3C/svg%3E");
-  --ic-compasso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15 9l-2 5-5 2 2-5z'/%3E%3C/svg%3E");
-  --ic-bandeira: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4'/%3E%3Cpath d='M5 4h12l-2 4 2 4H5'/%3E%3C/svg%3E");
-  --ic-chip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='1'/%3E%3Cpath d='M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4'/%3E%3C/svg%3E");
-  --ic-servidor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='6' rx='1'/%3E%3Crect x='3' y='14' width='18' height='6' rx='1'/%3E%3Cpath d='M7 7h.01M7 17h.01M11 7h6M11 17h6'/%3E%3C/svg%3E");
-  --ic-livro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5c3 0 6 .5 9 2 3-1.5 6-2 9-2v14c-3 0-6 .5-9 2-3-1.5-6-2-9-2z'/%3E%3Cpath d='M12 7v14'/%3E%3C/svg%3E");
-  --ic-doc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2h8l4 4v16H6z'/%3E%3Cpath d='M14 2v4h4'/%3E%3Cpath d='M9 12h6M9 16h6M9 8h2'/%3E%3C/svg%3E");
-  --ic-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7h.01'/%3E%3C/svg%3E");
-  --ic-busca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
-  --ic-acess: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='4' r='2'/%3E%3Cpath d='M4 8h16M12 8v6M12 14l-3 7M12 14l3 7'/%3E%3C/svg%3E");
-  --ic-contraste: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M12 3a9 9 0 0 1 0 18z' fill='black'/%3E%3C/svg%3E");
-  --ic-lua: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z'/%3E%3C/svg%3E");
-  --ic-volume: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12'/%3E%3C/svg%3E");
-  --ic-parar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='1' fill='black'/%3E%3C/svg%3E");
-  --ic-pausa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='5' width='3.5' height='14' fill='black'/%3E%3Crect x='13.5' y='5' width='3.5' height='14' fill='black'/%3E%3C/svg%3E");
-  --ic-maos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 11V6a2 2 0 0 0-4 0v5'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-4 0v6'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-4 0v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/svg%3E");
-  --ic-alerta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 18H2z'/%3E%3Cpath d='M12 9v5M12 17h.01'/%3E%3C/svg%3E");
+  --ic-estrela: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M11%201h2v4h-2zm0%2022h2v-4h-2zM9%205h2v4H9zm0%2014h2v-4H9zm4-14h2v4h-2zm0%2014h2v-4h-2zM5%209h4v2H5zm14%200h-4v2h4zM1%2011h4v2H1zm22%200h-4v2h4zM5%2013h4v2H5zm14%200h-4v2h4z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-casa: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M4%2020h16v2H4zm16-10h2v10h-2zM2%2010h2v10H2zm2-2h2v2H4zm2-2h2v2H6zm2-2h2v2H8zm2-2h4v2h-4zm4%202h2v2h-2zm2%202h2v2h-2zm2%202h2v2h-2zM8%2014h2v6H8zm2-2h4v2h-4zm4%202h2v6h-2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-grade: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M4%202h16v2H4zM2%204h2v16H2zm2%207h16v2H4zm16-7h2v16h-2z%22%2F%3E%3Cpath%20d%3D%22M11%204h2v18h-2z%22%2F%3E%3Cpath%20d%3D%22M4%2020h16v2H4z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-compasso: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M18%2022H6v-2h12zM6%2020H4v-2h2zm14%200h-2v-2h2zm-10-4h2v2h-2v1H8v-9h2zm-6%202H2V6h2zm18%200h-2V6h2zm-8-2h-2v-2h2zm2-2h-2V8h-2V6h2V5h2zm-3-1h-2v-2h2zm-1-3h-2V8h2zM6%206H4V4h2zm14%200h-2V4h2zm-2-2H6V2h12z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-bandeira: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M4%202h2v20H4z%22%2F%3E%3Cpath%20d%3D%22M4%204h16v2H4zm12%202h2v2h-2zm-2%202h2v2h-2zm2%202h2v2h-2zM4%2012h16v2H4z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-pincel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M7%202h10v2H7zM5%204h2v10H5zm12-2h2v12h-2z%22%2F%3E%3Cpath%20d%3D%22M13%202h2v6h-2zM9%202h2v4H9zm-4%208h14v2H5zm2%204h10v2H7zm2%202h2v4H9zm4%200h2v4h-2zm-4%204h6v2H9z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-chip: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M5%203h14v2H5zm0%2016h14v2H5zM3%205h2v14H3zm16%200h2v14h-2zM9%207h6v2H9zm0%208h6v2H9zM7%209h2v6H7zm8%200h2v6h-2zm-4-8h2v2h-2zm0%2020h2v2h-2zM1%2011h2v2H1zm20%200h2v2h-2zm0-4h2v2h-2zm0%208h2v2h-2zM1%2015h2v2H1zm0-8h2v2H1zm6-6h2v2H7zm8%200h2v2h-2zm0%2020h2v2h-2zm-8%200h2v2H7z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-servidor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M6%207h4v2H6zm0%208h4v2H6zM2%205h2v14H2zm18%200h2v14h-2zM4%2019h16v2H4zM4%203h16v2H4zm0%208h16v2H4z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-livro: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M2%203h9v2H2zM0%2019h11v2H0zM13%203h9v2h-9zm0%2016h11v2H13zM11%205h2v18h-2zM0%205h2v14H0zm22%200h2v14h-2zm-7%202h5v2h-5zm0%204h5v2h-5zm0%204h2v2h-2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-doc: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M6%204H4v16h2zm10-2H6v2h10zm4%204h-2v14h2zm-2%2014H6v2h12zM16%204h2v2h-2zm-4%200h2v6h-2z%22%2F%3E%3Cpath%20d%3D%22M12%208h6v2h-6zm-4%208h8v2H8zm0-4h8v2H8zm0-4h2v2H8z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-info: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M4%202h16v2H4zm0%2018h16v2H4zM2%204h2v16H2zm18%200h2v16h-2zm-9%205h2V7h-2zm0%208h2v-6h-2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-busca: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M22%2022h-2v-2h2zm-2-2h-2v-2h2zm-6-2H6v-2h8zm4%200h-2v-2h2zM6%2016H4v-2h2zm10%200h-2v-2h2zM4%2014H2V6h2zm14%200h-2V6h2zM6%206H4V4h2zm10%200h-2V4h2zm-2-2H6V2h8z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-acess: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M10%202h4v4h-4zM3%207h18v2H3zm6%202h2v7H9zm4%200h2v7h-2zm-4%207h2v6H9zm4%200h2v6h-2zm-2-2h2v2h-2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-contraste: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M4%202h16v2H4zm0%2018h16v2H4zM2%204h2v16H2zm18%200h2v16h-2zM4%2018h2v2H4zm0-2h4v2H4zm0-2h6v2H4zm0-2h8v2H4zm0-2h10v2H4zm0-2h12v2H4zm0-2h14v2H4zm0-2h16v2H4z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-lua: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M18%2022H8v-2h10zM8%2020H6v-2h2zm12%200h-2v-2h2zM6%2018H4v-2h2zm16%200h-2v-4h-2v-2h2v-2h2zM4%2016H2V6h2zm14%200h-6v-2h6zm-6-2h-2v-2h2zm-2-2H8V6h2zM6%206H4V4h2zm8-2h-2v2h-2V4H6V2h8z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-volume: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M13%2022h-2v-2H9v-2h2V6H9V4h2V2h2zm-4-4H7v-2h2zm10%200h-4v-2h4zM7%2010H5v4h2v2H3V8h4zm14%206h-2V8h2zm-4-2h-2v-4h2zM9%208H7V6h2zm10%200h-4V6h4z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-parar: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M20%2020H4V4h16zM6%2018h12V6H6zm8-4h-4v-4h4z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-pausa: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M10%2020H4V4h6zm8-16v16h-6V4zm-4%202v12h2V6zM6%2018h2V6H6z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-maos: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M21%207h2v5h-2zm-4-2h2v7h-2zm-4-2h2v8h-2zM9%203h2v8H9zM5%205h2v8H5zm14%200h2v2h-2zm-4-2h2v2h-2zm-4-2h2v2h-2zM7%203h2v2H7zm-4%208h2v2H3zm-2%202h2v2H1zm0%202h2v2H1zm2%202h2v2H3zm2%202h2v2H5zm2%202h12v2H7zm12-2h2v2h-2zm2-7h2v7h-2zM5%2013h2v2H5zm2%202h2v2H7z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-alerta: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M2%2010h2v2H2zm0%204h2v-2H2zm20-4h-2v2h2zm0%204h-2v-2h2zM4%208h2v2H4zm0%208h2v-2H4zm16-8h-2v2h2zm0%208h-2v-2h2zM6%206h2v2H6zm0%2012h2v-2H6zM18%206h-2v2h2zm0%2012h-2v-2h2zM8%204h2v2H8zm0%2016h2v-2H8zm8-16h-2v2h2zm0%2016h-2v-2h2zM10%202h2v2h-2zm0%2020h2v-2h-2zm4-20h-2v2h2zm0%2020h-2v-2h2zm-3-5h2v-2h-2zm0-4h2V7h-2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-ferramenta: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M9%2022H7v-2h2zm12-6h2v6h-6v-6h2v-6h2zm-2%202v2h2v-2zM7%2020H5v-8h2zm4%200H9v-8h2zm-6-8H3v-2h2zm8%200h-2v-2h2zM3%2010H1V4h2zm12%200h-2V4h2zm4%200h-2V4h2zm4%200h-2V4h2zM7%206h2V2h4v2h-2v4H5V4H3V2h4zm14-2h-2V2h2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-plug: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M16%2018h-3v4h-2v-4H8v-2h8zm-8-2H6v-2h2zm10%200h-2v-2h2zm-8-9h4V2h2v5h5v2h-1v5h-2V9H6v5H4V9H3V7h5V2h2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-cor: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M14%202h6v2h-6zm0%2018h6v2h-6zM4%2020h10v2H4zm8-16h2v16h-2zm8%200h2v16h-2zM2%2016h2v4H2zm2-2h8v2H4zm12%202h2v2h-2zM6%2012h2v2H6zM4%208h2v4H4zm2-2h4v2H6zm4%202h2v2h-2z%22%2F%3E%3C%2Fsvg%3E");
 }
 .kicker,
 .busca-topo__rotulo {
@@ -2363,8 +2367,13 @@ html[data-contraste="alto"] .temas-nav a[aria-current="page"] {
 .nav a[href="/catalogo"] { --ic-link: var(--ic-grade); }
 .nav a[href="/kit"] { --ic-link: var(--ic-estrela); }
 .nav a[href="/usos"] { --ic-link: var(--ic-compasso); }
+.nav a[href="/criacao/"] { --ic-link: var(--ic-pincel); }
 .nav a[href="/soberania/"] { --ic-link: var(--ic-bandeira); }
 .temas-nav a[href="/soberania/"] { --ic-link: var(--ic-casa); }
+.temas-nav a[href="/criacao/"] { --ic-link: var(--ic-casa); }
+.temas-nav a[href="#stack"] { --ic-link: var(--ic-ferramenta); }
+.temas-nav a[href="#ferramentas"] { --ic-link: var(--ic-pincel); }
+.temas-nav a[href="#apis"] { --ic-link: var(--ic-plug); }
 .temas-nav a[href$="/eixos/politicas-ia/"] { --ic-link: var(--ic-chip); }
 .temas-nav a[href$="/eixos/infraestrutura/"] { --ic-link: var(--ic-servidor); }
 .temas-nav a[href$="/eixos/educacao-publica/"] { --ic-link: var(--ic-livro); }
@@ -2507,6 +2516,22 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 
 /* Criação de sites e apps — complemento ao design system do AppLivre (soberania/fonte/soberania.css). */
 
+.emoji {
+  display: inline-block;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: baseline;
+}
+.guia-hero .selo { display: inline-block; max-width: 100%; }
+.guia-hero .selo .pulso { margin-right: .45rem; vertical-align: middle; }
+.kicker { display: block; }
+.kicker::before { display: inline-block; vertical-align: middle; margin-right: .4rem; }
+.hero__titulo .emoji { font-size: .78em; }
+.guia-stack__para .emoji { margin-right: .35rem; font-size: 1rem; }
+.marquee__item .emoji { margin-right: .25rem; font-size: .95em; }
+.busca-topo__linha input { min-width: 0; }
 .guia-hero .hero__titulo { max-width: 100%; }
 .guia-hero__linha { max-width: 52rem; }
 
@@ -2530,6 +2555,28 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
   color: var(--texto-suave);
 }
 .guia-controles .chips { margin-top: .25rem; }
+
+.guia-legenda {
+  margin-top: .7rem;
+  max-width: 74ch;
+  padding-left: .85rem;
+  border-left: 4px solid var(--amarelo);
+  font-size: .875rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+.guia-legenda strong { color: var(--ink); }
+.guia-etiquetas {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-top: 1rem;
+  list-style: none;
+  font-size: .8125rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.guia-etiquetas li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; }
 
 .guia-categoria { scroll-margin-top: 10rem; }
 .guia-categoria .ia-cards { margin-top: 1.1rem; }
@@ -2646,10 +2693,10 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 
 <nav class="temas-nav" aria-label="Seções de Criação de sites e apps">
   <div class="wrap temas-nav__inner">
-    <a href="/criacao/" aria-current="page">Visão geral</a>
-    <a href="#stack">Stack mínimo</a>
-    <a href="#ferramentas">Ferramentas</a>
-    <a href="#apis">APIs públicas</a>
+    <a href="/criacao/" aria-current="page"><span class="emoji" aria-hidden="true">🗂️</span> Visão geral</a>
+    <a href="#stack"><span class="emoji" aria-hidden="true">🧱</span> Stack mínimo</a>
+    <a href="#ferramentas"><span class="emoji" aria-hidden="true">🧰</span> Ferramentas</a>
+    <a href="#apis"><span class="emoji" aria-hidden="true">🔌</span> APIs públicas</a>
   </div>
 </nav>
 </div>
@@ -2658,58 +2705,58 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 <p class="waico__trilha"><a class="link-ref" href="/">← AppLivre</a> <span aria-hidden="true">/</span> Guia de design <span aria-hidden="true">/</span> Criação de sites e apps</p>
 
   <section class="hero guia-hero" aria-labelledby="hero-titulo">
-    <p class="selo"><span class="pulso" aria-hidden="true"></span> Guia de design · Ferramentas grátis e open source</p>
-    <h1 id="hero-titulo" class="hero__titulo">Criação de<br><span class="destaque">sites e apps</span></h1>
-    <p class="hero__linha guia-hero__linha">Catálogo completo de ferramentas gratuitas para design de interfaces, branding, ilustração, SVGs, imagens e assets visuais. Reunimos aqui o guia de design do AppLivre: cores, tipografia, ícones, ilustrações, SVGs, imagens, mockups, conversão, acessibilidade, hospedagem e APIs públicas — com links diretos para cada ferramenta.</p>
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> <span class="emoji" aria-hidden="true">🎨</span> Guia de design · <span class="emoji" aria-hidden="true">🆓</span> Ferramentas grátis e open source</p>
+    <h1 id="hero-titulo" class="hero__titulo">Criação de<br><span class="destaque">sites e apps</span> <span class="emoji" aria-hidden="true">🛠️</span></h1>
+    <p class="hero__linha guia-hero__linha"><span class="emoji" aria-hidden="true">🎨</span> Guia de design do AppLivre em linguagem simples: ferramentas gratuitas para cuidar da aparência e do funcionamento de sites e aplicativos <span class="emoji" aria-hidden="true">💡</span> — cores e sistema visual, tipografia (fontes), ícones, ilustrações e desenhos vetoriais (SVGs), fotos, geração de imagens por inteligência artificial, maquetes, edição, conversão de formatos, acessibilidade, hospedagem e APIs públicas, com links diretos para cada ferramenta. <span class="emoji" aria-hidden="true">🚀</span></p>
     <div class="hero__acoes">
-      <a class="btn btn--primario" href="#ferramentas" data-magnet>Explorar ferramentas <span aria-hidden="true">↓</span></a>
-      <a class="btn btn--contorno" href="#stack" data-magnet>Ver stack mínimo</a>
-      <span class="hero__contagem"><strong>121</strong> itens catalogados</span>
+      <a class="btn btn--primario" href="#ferramentas" data-magnet><span class="emoji" aria-hidden="true">🔍</span> Explorar ferramentas <span aria-hidden="true">↓</span></a>
+      <a class="btn btn--contorno" href="#stack" data-magnet><span class="emoji" aria-hidden="true">🧱</span> Ver stack mínimo</a>
+      <span class="hero__contagem"><span class="emoji" aria-hidden="true">🧰</span> <strong>121</strong> itens catalogados</span>
     </div>
     <ul class="selos" aria-label="Características do guia">
-      <li class="selo-tag selo-tag--forte">Grátis e open source</li>
-      <li class="selo-tag">Design de interfaces</li>
-      <li class="selo-tag">Sites e aplicativos</li>
+      <li class="selo-tag selo-tag--forte"><span class="emoji" aria-hidden="true">🆓</span> Grátis e open source</li>
+      <li class="selo-tag"><span class="emoji" aria-hidden="true">🎯</span> Design de interfaces</li>
+      <li class="selo-tag"><span class="emoji" aria-hidden="true">🧪</span> Sites e aplicativos</li>
     </ul>
 
     <form class="busca-topo" id="form-busca-guia" role="search" aria-labelledby="busca-guia-rotulo" data-no-fala>
-      <label class="busca-topo__rotulo" for="busca-guia" id="busca-guia-rotulo">Busca rápida nas ferramentas</label>
+      <label class="busca-topo__rotulo" for="busca-guia" id="busca-guia-rotulo"><span class="emoji" aria-hidden="true">🔎</span> Busca rápida nas ferramentas</label>
       <div class="busca-topo__linha">
-        <input type="search" id="busca-guia" name="busca-guia" placeholder="Ex.: Coolors, ícone, SVG, hospedagem, API." autocomplete="off" aria-describedby="busca-guia-dica">
-        <button type="submit" class="btn btn--primario" data-magnet>Buscar <span aria-hidden="true">↓</span></button>
+        <input type="search" id="busca-guia" name="busca-guia" placeholder="🔍 Ex.: cores, fonte, ícone, desenho vetorial, hospedagem." autocomplete="off" aria-describedby="busca-guia-dica">
+        <button type="submit" class="btn btn--primario" data-magnet><span class="emoji" aria-hidden="true">🔎</span> Buscar <span aria-hidden="true">↓</span></button>
       </div>
-      <p class="busca-topo__dica" id="busca-guia-dica">Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
+      <p class="busca-topo__dica" id="busca-guia-dica"><span class="emoji" aria-hidden="true">💡</span> Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
     </form>
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee__trilha">
         <div class="marquee__grupo">
-          <span class="marquee__item">Coolors <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Realtime Colors <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Fontshare <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Lucide <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">unDraw <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">fffuel.co <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Photopea <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Squoosh <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Transform.tools <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Cloudflare Pages <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Unsplash <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Fontsource <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🎨</span> Coolors <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🌈</span> Realtime Colors <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🔤</span> Fontshare <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🧩</span> Lucide <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🖍️</span> unDraw <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">✨</span> fffuel.co <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🖼️</span> Photopea <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🗜️</span> Squoosh <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🔄</span> Transform.tools <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">☁️</span> Cloudflare Pages <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">📷</span> Unsplash <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🔠</span> Fontsource <span aria-hidden="true">✦</span></span>
         </div>
         <div class="marquee__grupo">
-          <span class="marquee__item">Coolors <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Realtime Colors <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Fontshare <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Lucide <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">unDraw <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">fffuel.co <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Photopea <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Squoosh <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Transform.tools <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Cloudflare Pages <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Unsplash <i aria-hidden="true">◆</i></span>
-          <span class="marquee__item">Fontsource <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🎨</span> Coolors <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🌈</span> Realtime Colors <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🔤</span> Fontshare <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🧩</span> Lucide <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🖍️</span> unDraw <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">✨</span> fffuel.co <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🖼️</span> Photopea <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🗜️</span> Squoosh <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🔄</span> Transform.tools <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">☁️</span> Cloudflare Pages <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">📷</span> Unsplash <span aria-hidden="true">✦</span></span>
+          <span class="marquee__item"><span class="emoji" aria-hidden="true">🔠</span> Fontsource <span aria-hidden="true">✦</span></span>
         </div>
       </div>
     </div>
@@ -2717,988 +2764,1010 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 
   <section class="secao" aria-labelledby="dados-guia-titulo">
     <div class="kicker-linha">
-      <h2 class="kicker" id="dados-guia-titulo">Dados do guia</h2>
+      <h2 class="kicker" id="dados-guia-titulo"><span class="emoji" aria-hidden="true">📊</span> Dados do guia</h2>
       <span class="kicker-linha__risco" aria-hidden="true"></span>
     </div>
     <dl class="stats">
-      <div class="stat"><dt>Ferramentas de design</dt><dd>94</dd></div>
-      <div class="stat"><dt>Categorias</dt><dd>15</dd></div>
-      <div class="stat"><dt>APIs públicas</dt><dd>27</dd></div>
-      <div class="stat"><dt>Ferramentas open source</dt><dd>14</dd></div>
+      <div class="stat"><dt><span class="emoji" aria-hidden="true">🎨</span> Ferramentas de design</dt><dd>94</dd></div>
+      <div class="stat"><dt><span class="emoji" aria-hidden="true">🗂️</span> Categorias</dt><dd>15</dd></div>
+      <div class="stat"><dt><span class="emoji" aria-hidden="true">🔌</span> APIs públicas</dt><dd>27</dd></div>
+      <div class="stat"><dt><span class="emoji" aria-hidden="true">💚</span> Ferramentas open source</dt><dd>14</dd></div>
     </dl>
   </section>
 
   <section class="secao" id="stack" aria-labelledby="stack-titulo">
-    <span class="kicker">Atalho para começar</span>
-    <h2 class="titulo-secao" id="stack-titulo">Stack mínimo recomendado</h2>
-    <p class="secao__introducao">Se você está montando seu primeiro site ou aplicativo, estas combinações resolvem o essencial sem pagar nada. As escolhas abaixo seguem o guia original.</p>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🧱</span> Atalho para começar</span>
+    <h2 class="titulo-secao" id="stack-titulo">Stack mínimo recomendado <span class="emoji" aria-hidden="true">🛠️</span></h2>
+    <p class="guia-legenda"><strong>O que é “stack”?</strong> Em tecnologia, stack (em português, pilha) é o conjunto de ferramentas e serviços que você combina para montar um projeto. O <strong>stack mínimo recomendado</strong> é a lista enxuta que cobre o essencial para começar sem pagar nada: uma escolha para cada necessidade.</p>
+    <p class="secao__introducao"><span class="emoji" aria-hidden="true">🚀</span> Se você está montando seu primeiro site ou aplicativo, estas combinações resolvem o essencial sem pagar nada. As escolhas abaixo seguem o guia original. <span class="emoji" aria-hidden="true">✨</span></p>
     <div class="guia-stack">
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Paleta de cores</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🎨</span> Paleta de cores</span>
       <p class="guia-stack__use">Coolors + Realtime Colors</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Tipografia</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🔤</span> Tipografia</span>
       <p class="guia-stack__use">Fontshare (prioritário) → Fontsource → Google Fonts (último)</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Ícones</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🧩</span> Ícones</span>
       <p class="guia-stack__use">Lucide (já no projeto) + Phosphor</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Ilustrações</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🖍️</span> Ilustrações</span>
       <p class="guia-stack__use">unDraw + Open Doodles</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Backgrounds</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🌈</span> Fundos (backgrounds)</span>
       <p class="guia-stack__use">fffuel.co (tudo em um lugar) ou Haikei</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Fotos</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">📷</span> Fotos</span>
       <p class="guia-stack__use">Unsplash + Pexels</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Edição de imagem</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🖌️</span> Edição de imagem</span>
       <p class="guia-stack__use">Photopea (Photoshop grátis)</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Compressão</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🗜️</span> Compressão</span>
       <p class="guia-stack__use">TinyPNG + Squoosh</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Logos</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🏷️</span> Logos e favicons</span>
       <p class="guia-stack__use">Hatchful + Favicon.io</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Mockups</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">📱</span> Maquetes (mockups)</span>
       <p class="guia-stack__use">Shot.so</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Conversão</span>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">🔄</span> Conversão</span>
       <p class="guia-stack__use">Transform.tools</p>
     </article>
     <article class="guia-stack__item">
-      <span class="guia-stack__para">Hospedagem</span>
-      <p class="guia-stack__use">Cloudflare Pages (egress grátis)</p>
+      <span class="guia-stack__para"><span class="emoji" aria-hidden="true">☁️</span> Hospedagem</span>
+      <p class="guia-stack__use">Cloudflare Pages (tráfego de saída grátis)</p>
     </article>
     </div>
-    <p class="guia-dica"><strong>Dica:</strong> 90% do que você precisa está em fffuel.co (60+ geradores SVG) + Photopea (Photoshop no browser) + Transform.tools (conversões). Três sites resolvem a maioria dos problemas de design.</p>
+    <p class="guia-dica"><span class="emoji" aria-hidden="true">💡</span> <strong>Dica:</strong> 90% do que você precisa está em fffuel.co (60+ geradores SVG) + Photopea (Photoshop no browser) + Transform.tools (conversões). Três sites resolvem a maioria dos problemas de design.</p>
   </section>
 
   <section class="secao" id="ferramentas" aria-labelledby="ferramentas-titulo">
-    <span class="kicker">Catálogo do guia</span>
-    <h2 class="titulo-secao" id="ferramentas-titulo">Ferramentas de design</h2>
-    <p class="secao__introducao">Filtre por categoria ou use a busca para encontrar a ferramenta certa. Os links abrem o site oficial de cada projeto em uma nova aba.</p>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🧰</span> Catálogo do guia</span>
+    <h2 class="titulo-secao" id="ferramentas-titulo">Ferramentas de design <span class="emoji" aria-hidden="true">🎨</span></h2>
+    <p class="secao__introducao"><span class="emoji" aria-hidden="true">🔎</span> Filtre por categoria ou use a busca para encontrar a ferramenta certa. Os links abrem o site oficial de cada projeto em uma nova aba. <span class="emoji" aria-hidden="true">🔗</span></p>
+    <ul class="guia-etiquetas" aria-label="Legenda das etiquetas de custo e licença">
+      <li><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span> <span>pode usar sem pagar; os limites estão descritos no cartão.</span></li>
+      <li><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span> <span>código aberto: o programa pode ser estudado, modificado e redistribuído.</span></li>
+      <li><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span> <span>tem versão gratuita limitada e recursos pagos opcionais.</span></li>
+    </ul>
     <div class="guia-controles">
-      <span class="guia-controles__rotulo" id="filtro-cat-rotulo">Filtrar por categoria</span>
+      <span class="guia-controles__rotulo" id="filtro-cat-rotulo"><span class="emoji" aria-hidden="true">🏷️</span> Filtrar por categoria</span>
       <div class="chips" role="group" aria-labelledby="filtro-cat-rotulo">
-          <button type="button" class="chip" data-filtro-cat="todas" data-label="Todas" aria-pressed="true">Todas · 121</button>
-          <button type="button" class="chip" data-filtro-cat="design-system-cores" data-label="Design System &amp; Cores" aria-pressed="false">Design System &amp; Cores · 9</button>
-          <button type="button" class="chip" data-filtro-cat="tipografia" data-label="Tipografia" aria-pressed="false">Tipografia · 7</button>
-          <button type="button" class="chip" data-filtro-cat="icones" data-label="Ícones" aria-pressed="false">Ícones · 9</button>
-          <button type="button" class="chip" data-filtro-cat="ilustracoes-vetores" data-label="Ilustrações &amp; Vetores" aria-pressed="false">Ilustrações &amp; Vetores · 10</button>
-          <button type="button" class="chip" data-filtro-cat="backgrounds-svgs" data-label="Backgrounds &amp; SVGs" aria-pressed="false">Backgrounds &amp; SVGs · 20</button>
-          <button type="button" class="chip" data-filtro-cat="imagens-banco-de-fotos" data-label="Imagens (Banco de Fotos)" aria-pressed="false">Imagens (Banco de Fotos) · 4</button>
-          <button type="button" class="chip" data-filtro-cat="geracao-de-imagens-com-ia" data-label="Geração de Imagens com IA" aria-pressed="false">Geração de Imagens com IA · 4</button>
-          <button type="button" class="chip" data-filtro-cat="compressao-otimizacao-de-imagens" data-label="Compressão &amp; Otimização de Imagens" aria-pressed="false">Compressão &amp; Otimização de Imagens · 3</button>
-          <button type="button" class="chip" data-filtro-cat="logos-favicons" data-label="Logos &amp; Favicons" aria-pressed="false">Logos &amp; Favicons · 4</button>
-          <button type="button" class="chip" data-filtro-cat="mockups-screenshots" data-label="Mockups &amp; Screenshots" aria-pressed="false">Mockups &amp; Screenshots · 6</button>
-          <button type="button" class="chip" data-filtro-cat="edicao-de-imagem-online" data-label="Edição de Imagem Online" aria-pressed="false">Edição de Imagem Online · 5</button>
-          <button type="button" class="chip" data-filtro-cat="conversao-entre-formatos" data-label="Conversão entre Formatos" aria-pressed="false">Conversão entre Formatos · 3</button>
-          <button type="button" class="chip" data-filtro-cat="animacoes-css-web" data-label="Animações CSS/Web" aria-pressed="false">Animações CSS/Web · 4</button>
-          <button type="button" class="chip" data-filtro-cat="acessibilidade" data-label="Acessibilidade" aria-pressed="false">Acessibilidade · 3</button>
-          <button type="button" class="chip" data-filtro-cat="hospedagem-gratuita" data-label="Hospedagem Gratuita" aria-pressed="false">Hospedagem Gratuita · 3</button>
-          <button type="button" class="chip" data-filtro-cat="apis-publicas" data-label="APIs Públicas para Designers &amp; Devs" aria-pressed="false">APIs públicas · 27</button>
+          <button type="button" class="chip" data-filtro-cat="todas" data-label="Todas" aria-pressed="true"><span class="emoji" aria-hidden="true">🗂️</span> Todas · 121</button>
+          <button type="button" class="chip" data-filtro-cat="design-system-cores" data-label="Cores e sistema visual" aria-pressed="false"><span class="emoji" aria-hidden="true">🎨</span> Cores e sistema visual · 9</button>
+          <button type="button" class="chip" data-filtro-cat="tipografia" data-label="Tipografia (fontes)" aria-pressed="false"><span class="emoji" aria-hidden="true">🔤</span> Tipografia (fontes) · 7</button>
+          <button type="button" class="chip" data-filtro-cat="icones" data-label="Ícones" aria-pressed="false"><span class="emoji" aria-hidden="true">🧩</span> Ícones · 9</button>
+          <button type="button" class="chip" data-filtro-cat="ilustracoes-vetores" data-label="Ilustrações e vetores (SVG)" aria-pressed="false"><span class="emoji" aria-hidden="true">🖍️</span> Ilustrações e vetores (SVG) · 10</button>
+          <button type="button" class="chip" data-filtro-cat="backgrounds-svgs" data-label="Fundos e desenhos vetoriais" aria-pressed="false"><span class="emoji" aria-hidden="true">🌈</span> Fundos e desenhos vetoriais · 20</button>
+          <button type="button" class="chip" data-filtro-cat="imagens-banco-de-fotos" data-label="Fotos em bancos de imagens" aria-pressed="false"><span class="emoji" aria-hidden="true">📷</span> Fotos em bancos de imagens · 4</button>
+          <button type="button" class="chip" data-filtro-cat="geracao-de-imagens-com-ia" data-label="Geração de imagens com IA" aria-pressed="false"><span class="emoji" aria-hidden="true">🤖</span> Geração de imagens com IA · 4</button>
+          <button type="button" class="chip" data-filtro-cat="compressao-otimizacao-de-imagens" data-label="Compressão de imagens" aria-pressed="false"><span class="emoji" aria-hidden="true">🗜️</span> Compressão de imagens · 3</button>
+          <button type="button" class="chip" data-filtro-cat="logos-favicons" data-label="Logos e favicons" aria-pressed="false"><span class="emoji" aria-hidden="true">🏷️</span> Logos e favicons · 4</button>
+          <button type="button" class="chip" data-filtro-cat="mockups-screenshots" data-label="Maquetes e capturas de tela" aria-pressed="false"><span class="emoji" aria-hidden="true">📱</span> Maquetes e capturas de tela · 6</button>
+          <button type="button" class="chip" data-filtro-cat="edicao-de-imagem-online" data-label="Edição de imagens online" aria-pressed="false"><span class="emoji" aria-hidden="true">🖌️</span> Edição de imagens online · 5</button>
+          <button type="button" class="chip" data-filtro-cat="conversao-entre-formatos" data-label="Conversão entre formatos" aria-pressed="false"><span class="emoji" aria-hidden="true">🔄</span> Conversão entre formatos · 3</button>
+          <button type="button" class="chip" data-filtro-cat="animacoes-css-web" data-label="Animações para web" aria-pressed="false"><span class="emoji" aria-hidden="true">✨</span> Animações para web · 4</button>
+          <button type="button" class="chip" data-filtro-cat="acessibilidade" data-label="Acessibilidade" aria-pressed="false"><span class="emoji" aria-hidden="true">♿</span> Acessibilidade · 3</button>
+          <button type="button" class="chip" data-filtro-cat="hospedagem-gratuita" data-label="Hospedagem gratuita" aria-pressed="false"><span class="emoji" aria-hidden="true">☁️</span> Hospedagem gratuita · 3</button>
+          <button type="button" class="chip" data-filtro-cat="apis-publicas" data-label="APIs públicas" aria-pressed="false"><span class="emoji" aria-hidden="true">🔌</span> APIs públicas · 27</button>
       </div>
     </div>
     <div class="resultado" aria-live="polite">
-      <span><strong id="guia-resultado-total">121</strong> itens exibidos</span>
+      <span><span class="emoji" aria-hidden="true">📊</span> <strong id="guia-resultado-total">121</strong> itens exibidos</span>
       <span class="filtros-ativos" id="guia-filtros-ativos"></span>
     </div>
     <div id="guia-vazio" class="vazio" hidden>
-      <p>Nenhuma ferramenta encontrada com esses filtros. Limpe a busca ou escolha outra categoria.</p>
+      <p><span class="emoji" aria-hidden="true">🔍</span> Nenhuma ferramenta encontrada com esses filtros. Limpe a busca ou escolha outra categoria.</p>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-design-system-cores" data-cat="design-system-cores" aria-labelledby="titulo-design-system-cores">
-    <span class="kicker">Categoria 01 de 15 · 9 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-design-system-cores">Design System &amp; Cores</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 01 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 9 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-design-system-cores">Cores e sistema visual <span class="emoji" aria-hidden="true">🎨</span></h2>
+    <p class="guia-legenda"><strong>Design System &amp; Cores:</strong> Design System (sistema de design) é o conjunto de regras visuais — cores, espaçamentos, botões e componentes — que mantém as telas de um site ou aplicativo parecidas e fáceis de usar. As ferramentas abaixo ajudam a montar paletas de cores e a testar combinações.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="coolors paletas de cor, contraste checker, extrair cor de imagem, export css/scss/tailwind gratis (geracao ilimitada) design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="coolors paletas de cor, contraste checker, extrair cor de imagem, export css/scss/tailwind gratis (geracao ilimitada) cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://coolors.co" target="_blank" rel="noopener noreferrer">Coolors<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Paletas de cor, contraste checker, extrair cor de imagem, export CSS/SCSS/Tailwind</p>
-          <p class="ia-card__meta">Status: Grátis (geração ilimitada)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis (geração ilimitada)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="realtime colors visualizar cores + tipografia em template ao vivo, exportar css/scss gratis design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="realtime colors visualizar cores + tipografia em template ao vivo, exportar css/scss gratis cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://realtimecolors.com" target="_blank" rel="noopener noreferrer">Realtime Colors<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Visualizar cores + tipografia em template ao vivo, exportar CSS/SCSS</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/cccolor color picker hex/rgb/hsl gratis design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/cccolor color picker hex/rgb/hsl gratis cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/cccolor" target="_blank" rel="noopener noreferrer">fffuel/cccolor<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Color picker HEX/RGB/HSL</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/pppalette gerador de paletas gratis design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/pppalette gerador de paletas gratis cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/pppalette" target="_blank" rel="noopener noreferrer">fffuel/pppalette<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gerador de paletas</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/hhhue colecao curada de paletas gratis design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/hhhue colecao curada de paletas gratis cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/hhhue" target="_blank" rel="noopener noreferrer">fffuel/hhhue<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Coleção curada de paletas</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="css gradient gerador de gradientes css + referencia de shades gratis design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="css gradient gerador de gradientes css + referencia de shades gratis cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://cssgradient.io" target="_blank" rel="noopener noreferrer">CSS Gradient<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gerador de gradientes CSS + referência de shades</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="color hunt curadoria de paletas prontas gratis design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="color hunt curadoria de paletas prontas gratis cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://colorhunt.co" target="_blank" rel="noopener noreferrer">Color Hunt<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Curadoria de paletas prontas</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="material design palette paletas material design gratis design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="material design palette paletas material design gratis cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://material.io/design/color" target="_blank" rel="noopener noreferrer">Material Design Palette<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Paletas Material Design</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="tailwind css colors paleta completa tailwind gratis design system &amp; cores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="tailwind css colors paleta completa tailwind gratis cores e sistema visual design system &amp; cores design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://tailwindcss.com/docs/colors" target="_blank" rel="noopener noreferrer">Tailwind CSS Colors<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Paleta completa Tailwind</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-tipografia" data-cat="tipografia" aria-labelledby="titulo-tipografia">
-    <span class="kicker">Categoria 02 de 15 · 7 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-tipografia">Tipografia</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 02 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 7 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-tipografia">Tipografia (fontes) <span class="emoji" aria-hidden="true">🔤</span></h2>
+    <p class="guia-legenda"><strong>Tipografia:</strong> Tipografia é a escolha das fontes, ou seja, dos tipos de letra, e do jeito de organizar títulos, textos e espaçamentos. Uma boa combinação deixa o conteúdo legível e dá personalidade ao projeto.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontshare fontes gratuitas de alta qualidade, varejo e display, pelo indian type foundry gratis tipografia">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontshare fontes gratuitas de alta qualidade, varejo e display, pelo indian type foundry gratis tipografia (fontes) tipografia tipografia">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.fontshare.com" target="_blank" rel="noopener noreferrer">Fontshare<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fontes gratuitas de alta qualidade, varejo e display, pelo Indian Type Foundry</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontsource fontes como pacotes npm (mais rapido que google fonts) gratis open source tipografia">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontsource fontes como pacotes npm (mais rapido que google fonts) gratis open source tipografia (fontes) tipografia tipografia">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://fontsource.org" target="_blank" rel="noopener noreferrer">Fontsource<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fontes como pacotes npm (mais rápido que Google Fonts)</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="font squirrel fontes comerciais free + webkit generator gratis tipografia">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="font squirrel fontes comerciais free + webkit generator gratis tipografia (fontes) tipografia tipografia">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.fontsquirrel.com" target="_blank" rel="noopener noreferrer">Font Squirrel<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fontes comerciais free + webkit generator</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontpair combinacoes prontas de fontes google gratis tipografia">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontpair combinacoes prontas de fontes google gratis tipografia (fontes) tipografia tipografia">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.fontpair.co" target="_blank" rel="noopener noreferrer">FontPair<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Combinações prontas de fontes Google</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="unscreen remove fundo de video gratis tipografia">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="unscreen remove fundo de video gratis tipografia (fontes) tipografia tipografia">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://unscreen.com" target="_blank" rel="noopener noreferrer">Unscreen<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Remove fundo de vídeo</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="bunny fonts cdn de fontes google sem rastreamento gratis tipografia">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="bunny fonts cdn de fontes google sem rastreamento gratis tipografia (fontes) tipografia tipografia">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://bunny.net/fonts" target="_blank" rel="noopener noreferrer">Bunny Fonts<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>CDN de fontes Google sem rastreamento</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="google fonts centenas de fontes gratuitas, variaveis e com suporte web gratis tipografia">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="google fonts centenas de fontes gratuitas, variaveis e com suporte web gratis tipografia (fontes) tipografia tipografia">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Centenas de fontes gratuitas, variáveis e com suporte web</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-icones" data-cat="icones" aria-labelledby="titulo-icones">
-    <span class="kicker">Categoria 03 de 15 · 9 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-icones">Ícones</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 03 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 9 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-icones">Ícones <span class="emoji" aria-hidden="true">🧩</span></h2>
+    <p class="guia-legenda">Ícones são pequenos símbolos visuais que representam ações ou ideias — uma lupa para buscar, uma casa para a página inicial. Eles ajudam quem lê com mais dificuldade e deixam a interface mais rápida de entender.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="lucide ~1500 icones open source (usado no projeto) gratis open source icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="lucide ~1500 icones open source (usado no projeto) gratis open source icones icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>~1500 ícones open source (usado no projeto)</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="phosphor 6 estilos (regular, bold, fill, duotone, thin, light) gratis open source icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="phosphor 6 estilos (regular, bold, fill, duotone, thin, light) gratis open source icones icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://phosphoricons.com" target="_blank" rel="noopener noreferrer">Phosphor<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>6 estilos (regular, bold, fill, duotone, thin, light)</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="heroicons icones do tailwind css (outline + solid) gratis open source icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="heroicons icones do tailwind css (outline + solid) gratis open source icones icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://heroicons.com" target="_blank" rel="noopener noreferrer">Heroicons<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ícones do Tailwind CSS (outline + solid)</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="tabler ~5000 icones gratis open source icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="tabler ~5000 icones gratis open source icones icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer">Tabler<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>~5000 ícones</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="simple icons logos de marcas/tecnologias (svg puro) gratis open source icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="simple icons logos de marcas/tecnologias (svg puro) gratis open source icones icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://simpleicons.org" target="_blank" rel="noopener noreferrer">Simple Icons<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Logos de marcas/tecnologias (SVG puro)</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="iconify catalogo unificado de 200k+ icones de 150+ sets gratis open source icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="iconify catalogo unificado de 200k+ icones de 150+ sets gratis open source icones icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://iconify.design" target="_blank" rel="noopener noreferrer">Iconify<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Catálogo unificado de 200k+ ícones de 150+ sets</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="svg repo repositorio massivo de svgs gratis (atribuicao em alguns) icones">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="svg repo repositorio massivo de svgs gratis (atribuicao em alguns) icones icones icones">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.svgrepo.com" target="_blank" rel="noopener noreferrer">SVG Repo<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Repositório massivo de SVGs</p>
-          <p class="ia-card__meta">Status: Grátis (atribuição em alguns)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis (atribuição em alguns)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="radix icons icones limpos estilo radix ui gratis open source icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="radix icons icones limpos estilo radix ui gratis open source icones icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://radix-ui.com/icons" target="_blank" rel="noopener noreferrer">Radix Icons<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ícones limpos estilo Radix UI</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="feather icons icones minimalistas (precursor do lucide) gratis open source icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="feather icons icones minimalistas (precursor do lucide) gratis open source icones icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://feathericons.com" target="_blank" rel="noopener noreferrer">Feather Icons<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ícones minimalistas (precursor do Lucide)</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-ilustracoes-vetores" data-cat="ilustracoes-vetores" aria-labelledby="titulo-ilustracoes-vetores">
-    <span class="kicker">Categoria 04 de 15 · 10 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-ilustracoes-vetores">Ilustrações &amp; Vetores</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 04 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 10 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-ilustracoes-vetores">Ilustrações e vetores (SVG) <span class="emoji" aria-hidden="true">🖍️</span></h2>
+    <p class="guia-legenda"><strong>Ilustrações &amp; Vetores:</strong> Ilustrações são desenhos que explicam ou decoram uma página. Vetor, ou SVG, é um tipo de imagem feita de formas matemáticas que pode crescer ou diminuir sem ficar borrada e ocupa pouco espaço.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="undraw ilustracoes svg com cor customizavel gratis open source ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="undraw ilustracoes svg com cor customizavel gratis open source ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://undraw.co" target="_blank" rel="noopener noreferrer">unDraw<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ilustrações SVG com cor customizável</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="humaaans pessoas ilustradas, combinacoes modulares gratis ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="humaaans pessoas ilustradas, combinacoes modulares gratis ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.humaaans.com" target="_blank" rel="noopener noreferrer">Humaaans<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Pessoas ilustradas, combinações modulares</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="open doodles ilustracoes hand-drawn, licenca livre gratis ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="open doodles ilustracoes hand-drawn, licenca livre gratis ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://opendoodles.com" target="_blank" rel="noopener noreferrer">Open Doodles<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ilustrações hand-drawn, licença livre</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="manypixels ilustracoes svg editaveis por cor gratis (atribuicao) ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="manypixels ilustracoes svg editaveis por cor gratis (atribuicao) ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.manypixels.co/gallery" target="_blank" rel="noopener noreferrer">ManyPixels<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ilustrações SVG editáveis por cor</p>
-          <p class="ia-card__meta">Status: Grátis (atribuição)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis (atribuição)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="ira design ilustracoes com gradiente, personagens editaveis gratis ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="ira design ilustracoes com gradiente, personagens editaveis gratis ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://iradesign.io" target="_blank" rel="noopener noreferrer">IRA Design<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ilustrações com gradiente, personagens editáveis</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="popsy ilustracoes pastel/clean gratis ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="popsy ilustracoes pastel/clean gratis ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://popsy.co" target="_blank" rel="noopener noreferrer">Popsy<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ilustrações pastel/clean</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="control ilustracoes isometricas em camadas gratis ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="control ilustracoes isometricas em camadas gratis ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://control.rocks" target="_blank" rel="noopener noreferrer">Control<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ilustrações isométricas em camadas</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="blush ilustracoes customizaveis por artista ️ freemium (muitas gratis) ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="blush ilustracoes customizaveis por artista ️ freemium (muitas gratis) ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://blush.design" target="_blank" rel="noopener noreferrer">Blush<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ilustrações customizáveis por artista</p>
-          <p class="ia-card__meta">Status: ️ Freemium (muitas grátis)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium (muitas grátis)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="fffuel/dddoodle doodles hand-drawn em svg gratis ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="fffuel/dddoodle doodles hand-drawn em svg gratis ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/dddoodle" target="_blank" rel="noopener noreferrer">fffuel/dddoodle<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Doodles hand-drawn em SVG</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="fffuel/ccclaymoji emoji estilo claymorphism gratis ilustracoes &amp; vetores">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="fffuel/ccclaymoji emoji estilo claymorphism gratis ilustracoes e vetores (svg) ilustracoes &amp; vetores ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/ccclaymoji" target="_blank" rel="noopener noreferrer">fffuel/ccclaymoji<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Emoji estilo claymorphism</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-backgrounds-svgs" data-cat="backgrounds-svgs" aria-labelledby="titulo-backgrounds-svgs">
-    <span class="kicker">Categoria 05 de 15 · 20 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-backgrounds-svgs">Backgrounds &amp; SVGs</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 05 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 20 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-backgrounds-svgs">Fundos e desenhos vetoriais <span class="emoji" aria-hidden="true">🌈</span></h2>
+    <p class="guia-legenda"><strong>Backgrounds &amp; SVGs:</strong> Background (em inglês, fundo) é a cor, textura ou desenho que fica atrás do conteúdo de uma página, seção ou cartão. SVG é um formato de desenho vetorial que não perde qualidade ao ampliar. Os geradores abaixo criam fundos e formas prontos para copiar o código.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel 60+ geradores svg: blobs, waves, isometric, noise, neon, holo, cyberpunk, glitch, grain, watercolor, arrows, spirals, grids, confetti, splatters → tudo em um site 100% gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel 60+ geradores svg: blobs, waves, isometric, noise, neon, holo, cyberpunk, glitch, grain, watercolor, arrows, spirals, grids, confetti, splatters → tudo em um site 100% gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co" target="_blank" rel="noopener noreferrer">fffuel<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>60+ geradores SVG: blobs, waves, isometric, noise, neon, holo, cyberpunk, glitch, grain, watercolor, arrows, spirals, grids, confetti, splatters → tudo em um site</p>
-          <p class="ia-card__meta">Status: 100% Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: 100% Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="haikei backgrounds svg unicos (waves, blobs, gradients, low poly, etc) gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="haikei backgrounds svg unicos (waves, blobs, gradients, low poly, etc) gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://haikei.app" target="_blank" rel="noopener noreferrer">Haikei<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Backgrounds SVG únicos (waves, blobs, gradients, low poly, etc)</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="bgjar 35+ padroes svg editaveis (circuit board, dots, grid, stripes, etc) gratis (sem cadastro) backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="bgjar 35+ padroes svg editaveis (circuit board, dots, grid, stripes, etc) gratis (sem cadastro) fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://bgjar.com" target="_blank" rel="noopener noreferrer">BGJar<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>35+ padrões SVG editáveis (circuit board, dots, grid, stripes, etc)</p>
-          <p class="ia-card__meta">Status: Grátis (sem cadastro)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis (sem cadastro)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="bennett feely clippy visualizador interativo de clip-path css gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="bennett feely clippy visualizador interativo de clip-path css gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://bennettfeely.com/clippy" target="_blank" rel="noopener noreferrer">Bennett Feely Clippy<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Visualizador interativo de clip-path CSS</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="svg backgrounds padroes svg prontos para background gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="svg backgrounds padroes svg prontos para background gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.svgbackgrounds.com" target="_blank" rel="noopener noreferrer">SVG Backgrounds<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Padrões SVG prontos para background</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ssshape svg blobs customizaveis gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ssshape svg blobs customizaveis gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/ssshape" target="_blank" rel="noopener noreferrer">fffuel/ssshape<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>SVG blobs customizáveis</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/sssurf svg wave generator gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/sssurf svg wave generator gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/sssurf" target="_blank" rel="noopener noreferrer">fffuel/sssurf<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>SVG wave generator</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/aaabstract backgrounds abstratos holograficos gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/aaabstract backgrounds abstratos holograficos gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/aaabstract" target="_blank" rel="noopener noreferrer">fffuel/aaabstract<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Backgrounds abstratos holográficos</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/wwwatercolor backgrounds aquarela gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/wwwatercolor backgrounds aquarela gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/wwwatercolor" target="_blank" rel="noopener noreferrer">fffuel/wwwatercolor<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Backgrounds aquarela</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/nnnoise textura noise svg gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/nnnoise textura noise svg gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/nnnoise" target="_blank" rel="noopener noreferrer">fffuel/nnnoise<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Textura noise SVG</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ffflux gradientes fluidos svg gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ffflux gradientes fluidos svg gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/ffflux" target="_blank" rel="noopener noreferrer">fffuel/ffflux<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gradientes fluidos SVG</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/gggrain gradientes com grao svg gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/gggrain gradientes com grao svg gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/gggrain" target="_blank" rel="noopener noreferrer">fffuel/gggrain<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gradientes com grão SVG</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/bbblurry blurry background shapes svg gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/bbblurry blurry background shapes svg gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/bbblurry" target="_blank" rel="noopener noreferrer">fffuel/bbblurry<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Blurry background shapes SVG</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/hhholographic backgrounds holograficos gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/hhholographic backgrounds holograficos gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/hhholographic" target="_blank" rel="noopener noreferrer">fffuel/hhholographic<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Backgrounds holográficos</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/hhhorizon backgrounds cyberpunk gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/hhhorizon backgrounds cyberpunk gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/hhhorizon" target="_blank" rel="noopener noreferrer">fffuel/hhhorizon<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Backgrounds Cyberpunk</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/mmmotif padroes isometricos 3d gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/mmmotif padroes isometricos 3d gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/mmmotif" target="_blank" rel="noopener noreferrer">fffuel/mmmotif<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Padrões isométricos 3D</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/qqquad arte generativa bauhaus gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/qqquad arte generativa bauhaus gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/qqquad" target="_blank" rel="noopener noreferrer">fffuel/qqquad<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Arte generativa Bauhaus</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ggglitch backgrounds glitch gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ggglitch backgrounds glitch gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/ggglitch" target="_blank" rel="noopener noreferrer">fffuel/ggglitch<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Backgrounds glitch</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/uuunion mesh gradient generator gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/uuunion mesh gradient generator gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/uuunion" target="_blank" rel="noopener noreferrer">fffuel/uuunion<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Mesh gradient generator</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/dddepth formas 3d geradas por ia gratis backgrounds &amp; svgs">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/dddepth formas 3d geradas por ia gratis fundos e desenhos vetoriais backgrounds &amp; svgs backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://fffuel.co/dddepth" target="_blank" rel="noopener noreferrer">fffuel/dddepth<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Formas 3D geradas por IA</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-imagens-banco-de-fotos" data-cat="imagens-banco-de-fotos" aria-labelledby="titulo-imagens-banco-de-fotos">
-    <span class="kicker">Categoria 06 de 15 · 4 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-imagens-banco-de-fotos">Imagens (Banco de Fotos)</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 06 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 4 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-imagens-banco-de-fotos">Fotos em bancos de imagens <span class="emoji" aria-hidden="true">📷</span></h2>
+    <p class="guia-legenda"><strong>Imagens (Banco de Fotos):</strong> Bancos de imagens são sites com fotos para usar em projetos, muitas vezes de graça e sem cadastro. Antes de publicar, confira a licença e os créditos exigidos por cada banco.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="unsplash fotos profissionais alta resolucao gratis imagens (banco de fotos)">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="unsplash fotos profissionais alta resolucao gratis fotos em bancos de imagens imagens (banco de fotos) imagens (banco de fotos)">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fotos profissionais alta resolução</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="pexels fotos + videos stock gratis imagens (banco de fotos)">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="pexels fotos + videos stock gratis fotos em bancos de imagens imagens (banco de fotos) imagens (banco de fotos)">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fotos + vídeos stock</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="pixabay fotos + vetores + videos + musica gratis imagens (banco de fotos)">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="pixabay fotos + vetores + videos + musica gratis fotos em bancos de imagens imagens (banco de fotos) imagens (banco de fotos)">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://pixabay.com" target="_blank" rel="noopener noreferrer">Pixabay<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fotos + vetores + vídeos + música</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="burst (by shopify) foco em e-commerce gratis imagens (banco de fotos)">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="burst (by shopify) foco em e-commerce gratis fotos em bancos de imagens imagens (banco de fotos) imagens (banco de fotos)">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://burst.shopify.com" target="_blank" rel="noopener noreferrer">Burst (by Shopify)<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Foco em e-commerce</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-geracao-de-imagens-com-ia" data-cat="geracao-de-imagens-com-ia" aria-labelledby="titulo-geracao-de-imagens-com-ia">
-    <span class="kicker">Categoria 07 de 15 · 4 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-geracao-de-imagens-com-ia">Geração de Imagens com IA</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 07 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 4 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-geracao-de-imagens-com-ia">Geração de imagens com IA <span class="emoji" aria-hidden="true">🤖</span></h2>
+    <p class="guia-legenda">Inteligência Artificial (IA) generativa cria imagens novas a partir de uma descrição em texto. Algumas opções rodam no seu próprio computador, sem enviar seus dados para a nuvem.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="leonardo ai geracao estilo midjourney ️ freemium (150 tokens/dia gratis) geracao de imagens com ia">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="leonardo ai geracao estilo midjourney ️ freemium (150 tokens/dia gratis) geracao de imagens com ia geracao de imagens com ia geracao de imagens com ia">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://leonardo.ai" target="_blank" rel="noopener noreferrer">Leonardo AI<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Geração estilo Midjourney</p>
-          <p class="ia-card__meta">Status: ️ Freemium (150 tokens/dia grátis)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium (150 tokens/dia grátis)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="playground ai geracao + edicao ️ freemium (geracoes diarias gratis) geracao de imagens com ia">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="playground ai geracao + edicao ️ freemium (geracoes diarias gratis) geracao de imagens com ia geracao de imagens com ia geracao de imagens com ia">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://playgroundai.com" target="_blank" rel="noopener noreferrer">Playground AI<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Geração + edição</p>
-          <p class="ia-card__meta">Status: ️ Freemium (gerações diárias grátis)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium (gerações diárias grátis)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="clipdrop remocao de fundo, upscale, relight ️ freemium geracao de imagens com ia">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="clipdrop remocao de fundo, upscale, relight ️ freemium geracao de imagens com ia geracao de imagens com ia geracao de imagens com ia">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span></div>
           <h3><a class="link-ref" href="https://clipdrop.co" target="_blank" rel="noopener noreferrer">Clipdrop<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Remoção de fundo, upscale, relight</p>
-          <p class="ia-card__meta">Status: ️ Freemium</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="stable diffusion webui geracao local, 100% gratis (precisa gpu) open source geracao de imagens com ia">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="stable diffusion webui geracao local, 100% gratis (precisa gpu) open source geracao de imagens com ia geracao de imagens com ia geracao de imagens com ia">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noopener noreferrer">Stable Diffusion WebUI<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Geração local, 100% grátis (precisa GPU)</p>
-          <p class="ia-card__meta">Status: Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Open Source</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-compressao-otimizacao-de-imagens" data-cat="compressao-otimizacao-de-imagens" aria-labelledby="titulo-compressao-otimizacao-de-imagens">
-    <span class="kicker">Categoria 08 de 15 · 3 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-compressao-otimizacao-de-imagens">Compressão &amp; Otimização de Imagens</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 08 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 3 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-compressao-otimizacao-de-imagens">Compressão de imagens <span class="emoji" aria-hidden="true">🗜️</span></h2>
+    <p class="guia-legenda"><strong>Compressão &amp; Otimização de Imagens:</strong> Comprimir é reduzir o tamanho do arquivo de imagem sem perder muita qualidade. Imagens mais leves fazem o site abrir mais rápido, sobretudo no celular e em conexões lentas.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="tinypng compressao png, jpeg, webp, avif (api disponivel) gratis (5000 imagens/mes na api) compressao &amp; otimizacao de imagens">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="tinypng compressao png, jpeg, webp, avif (api disponivel) gratis (5000 imagens/mes na api) compressao de imagens compressao &amp; otimizacao de imagens compressao &amp; otimizacao de imagens">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://tinypng.com" target="_blank" rel="noopener noreferrer">TinyPNG<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Compressão PNG, JPEG, WebP, AVIF (API disponível)</p>
-          <p class="ia-card__meta">Status: Grátis (5000 imagens/mês na API)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis (5000 imagens/mês na API)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="squoosh compressao + redimensionamento no browser (google) gratis open source compressao &amp; otimizacao de imagens">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="squoosh compressao + redimensionamento no browser (google) gratis open source compressao de imagens compressao &amp; otimizacao de imagens compressao &amp; otimizacao de imagens">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://squoosh.app" target="_blank" rel="noopener noreferrer">Squoosh<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Compressão + redimensionamento no browser (Google)</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="svgomg minificacao de svg (svgo no browser) gratis open source compressao &amp; otimizacao de imagens">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="svgomg minificacao de svg (svgo no browser) gratis open source compressao de imagens compressao &amp; otimizacao de imagens compressao &amp; otimizacao de imagens">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://jakearchibald.github.io/svgomg" target="_blank" rel="noopener noreferrer">SVGOMG<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Minificação de SVG (SVGO no browser)</p>
-          <p class="ia-card__meta">Status: Grátis Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis Open Source</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-logos-favicons" data-cat="logos-favicons" aria-labelledby="titulo-logos-favicons">
-    <span class="kicker">Categoria 09 de 15 · 4 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-logos-favicons">Logos &amp; Favicons</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 09 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 4 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-logos-favicons">Logos e favicons <span class="emoji" aria-hidden="true">🏷️</span></h2>
+    <p class="guia-legenda"><strong>Logos &amp; Favicons:</strong> Logo é a marca que identifica um projeto ou empresa. Favicon é o pequeno ícone que aparece na aba do navegador e nos favoritos, ajudando a reconhecer o site rapidamente.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="hatchful (shopify) gerador de logos automatico gratis logos &amp; favicons">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="hatchful (shopify) gerador de logos automatico gratis logos e favicons logos &amp; favicons logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://hatchful.shopify.com" target="_blank" rel="noopener noreferrer">Hatchful (Shopify)<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gerador de logos automático</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="favicon.io gerador de favicons (texto/emoji/imagem) gratis logos &amp; favicons">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="favicon.io gerador de favicons (texto/emoji/imagem) gratis logos e favicons logos &amp; favicons logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://favicon.io" target="_blank" rel="noopener noreferrer">Favicon.io<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gerador de favicons (texto/emoji/imagem)</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="realfavicongenerator favicons para todas as plataformas gratis logos &amp; favicons">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="realfavicongenerator favicons para todas as plataformas gratis logos e favicons logos &amp; favicons logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://realfavicongenerator.net" target="_blank" rel="noopener noreferrer">RealFaviconGenerator<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Favicons para todas as plataformas</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="canva design generico (logos, posts, etc) ️ freemium logos &amp; favicons">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="canva design generico (logos, posts, etc) ️ freemium logos e favicons logos &amp; favicons logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span></div>
           <h3><a class="link-ref" href="https://www.canva.com" target="_blank" rel="noopener noreferrer">Canva<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Design genérico (logos, posts, etc)</p>
-          <p class="ia-card__meta">Status: ️ Freemium</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-mockups-screenshots" data-cat="mockups-screenshots" aria-labelledby="titulo-mockups-screenshots">
-    <span class="kicker">Categoria 10 de 15 · 6 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-mockups-screenshots">Mockups &amp; Screenshots</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 10 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 6 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-mockups-screenshots">Maquetes e capturas de tela <span class="emoji" aria-hidden="true">📱</span></h2>
+    <p class="guia-legenda"><strong>Mockups &amp; Screenshots:</strong> Mockup (maquete) é uma montagem que mostra como o site ou aplicativo ficaria dentro de um celular, notebook ou janela. Screenshot é uma captura da tela real. Servem para apresentar e testar ideias antes de publicar.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="shot.so mockups de dispositivos, codigo, janelas gratis mockups &amp; screenshots">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="shot.so mockups de dispositivos, codigo, janelas gratis maquetes e capturas de tela mockups &amp; screenshots mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://shot.so" target="_blank" rel="noopener noreferrer">Shot.so<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Mockups de dispositivos, código, janelas</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="mockup mockup mockups realistas editaveis gratis mockups &amp; screenshots">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="mockup mockup mockups realistas editaveis gratis maquetes e capturas de tela mockups &amp; screenshots mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://mockupmockup.com" target="_blank" rel="noopener noreferrer">Mockup Mockup<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Mockups realistas editáveis</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="previewed mockups de dispositivo 3d ️ freemium mockups &amp; screenshots">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="previewed mockups de dispositivo 3d ️ freemium maquetes e capturas de tela mockups &amp; screenshots mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span></div>
           <h3><a class="link-ref" href="https://previewed.app" target="_blank" rel="noopener noreferrer">Previewed<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Mockups de dispositivo 3D</p>
-          <p class="ia-card__meta">Status: ️ Freemium</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="cleanmock mockups limpos e rapidos gratis mockups &amp; screenshots">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="cleanmock mockups limpos e rapidos gratis maquetes e capturas de tela mockups &amp; screenshots mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://cleanmock.com" target="_blank" rel="noopener noreferrer">CleanMock<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Mockups limpos e rápidos</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="artboard studio mockups online ️ freemium mockups &amp; screenshots">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="artboard studio mockups online ️ freemium maquetes e capturas de tela mockups &amp; screenshots mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span></div>
           <h3><a class="link-ref" href="https://artboard.studio" target="_blank" rel="noopener noreferrer">Artboard Studio<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Mockups online</p>
-          <p class="ia-card__meta">Status: ️ Freemium</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="device shots mockups de app stores gratis mockups &amp; screenshots">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="device shots mockups de app stores gratis maquetes e capturas de tela mockups &amp; screenshots mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://deviceshots.com" target="_blank" rel="noopener noreferrer">Device Shots<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Mockups de app stores</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-edicao-de-imagem-online" data-cat="edicao-de-imagem-online" aria-labelledby="titulo-edicao-de-imagem-online">
-    <span class="kicker">Categoria 11 de 15 · 5 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-edicao-de-imagem-online">Edição de Imagem Online</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 11 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 5 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-edicao-de-imagem-online">Edição de imagens online <span class="emoji" aria-hidden="true">🖌️</span></h2>
+    <p class="guia-legenda"><strong>Edição de Imagem Online:</strong> Editar é cortar, mudar cores, remover o fundo ou ajustar fotos direto no navegador, sem instalar programa. Confira se a versão gratuita atende ao que você precisa antes de começar.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="photopea photoshop completo no browser: psd, ai, figma, svg, xd, sketch — sem cadastro, sem upload, roda 100% no navegador 100% gratis edicao de imagem online">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="photopea photoshop completo no browser: psd, ai, figma, svg, xd, sketch — sem cadastro, sem upload, roda 100% no navegador 100% gratis edicao de imagens online edicao de imagem online edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.photopea.com" target="_blank" rel="noopener noreferrer">Photopea<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Photoshop completo no browser: PSD, AI, Figma, SVG, XD, Sketch — sem cadastro, sem upload, roda 100% no navegador</p>
-          <p class="ia-card__meta">Status: 100% Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: 100% Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="remove.bg remocao de fundo automatica ️ freemium edicao de imagem online">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="remove.bg remocao de fundo automatica ️ freemium edicao de imagens online edicao de imagem online edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span></div>
           <h3><a class="link-ref" href="https://www.remove.bg" target="_blank" rel="noopener noreferrer">Remove.bg<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Remoção de fundo automática</p>
-          <p class="ia-card__meta">Status: ️ Freemium</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="iloveimg redimensionar, comprimir, converter gratis edicao de imagem online">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="iloveimg redimensionar, comprimir, converter gratis edicao de imagens online edicao de imagem online edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.iloveimg.com" target="_blank" rel="noopener noreferrer">IloveIMG<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Redimensionar, comprimir, converter</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="paint.net editor de imagem desktop (windows) gratis edicao de imagem online">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="paint.net editor de imagem desktop (windows) gratis edicao de imagens online edicao de imagem online edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.getpaint.net" target="_blank" rel="noopener noreferrer">Paint.NET<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Editor de imagem desktop (Windows)</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="gimp photoshop open source completo open source edicao de imagem online">
-          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="gimp photoshop open source completo open source edicao de imagens online edicao de imagem online edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">💚</span> Open Source</span></div>
           <h3><a class="link-ref" href="https://www.gimp.org" target="_blank" rel="noopener noreferrer">GIMP<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Photoshop open source completo</p>
-          <p class="ia-card__meta">Status: Open Source</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Open Source</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-conversao-entre-formatos" data-cat="conversao-entre-formatos" aria-labelledby="titulo-conversao-entre-formatos">
-    <span class="kicker">Categoria 12 de 15 · 3 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-conversao-entre-formatos">Conversão entre Formatos</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 12 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 3 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-conversao-entre-formatos">Conversão entre formatos <span class="emoji" aria-hidden="true">🔄</span></h2>
+    <p class="guia-legenda">Converter é transformar um arquivo de um formato em outro — por exemplo, um desenho vetorial (SVG) em código de programação ou regras de estilo (CSS) em outro formato de escrita. Isso poupa trabalho manual na hora de programar.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="transform.tools css→tailwind, svg→jsx, json→ts, yaml→json, html→jsx, e dezenas de conversoes 100% gratis conversao entre formatos">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="transform.tools css→tailwind, svg→jsx, json→ts, yaml→json, html→jsx, e dezenas de conversoes 100% gratis conversao entre formatos conversao entre formatos conversao entre formatos">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://transform.tools" target="_blank" rel="noopener noreferrer">Transform.tools<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>CSS→Tailwind, SVG→JSX, JSON→TS, YAML→JSON, HTML→JSX, e dezenas de conversões</p>
-          <p class="ia-card__meta">Status: 100% Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: 100% Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="svg to jsx svg → componente react gratis conversao entre formatos">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="svg to jsx svg → componente react gratis conversao entre formatos conversao entre formatos conversao entre formatos">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://svg2jsx.com" target="_blank" rel="noopener noreferrer">SVG to JSX<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>SVG → componente React</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="base64 image imagem → base64 data uri gratis conversao entre formatos">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="base64 image imagem → base64 data uri gratis conversao entre formatos conversao entre formatos conversao entre formatos">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.base64-image.de" target="_blank" rel="noopener noreferrer">Base64 Image<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Imagem → Base64 data URI</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-animacoes-css-web" data-cat="animacoes-css-web" aria-labelledby="titulo-animacoes-css-web">
-    <span class="kicker">Categoria 13 de 15 · 4 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-animacoes-css-web">Animações CSS/Web</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 13 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 4 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-animacoes-css-web">Animações para web <span class="emoji" aria-hidden="true">✨</span></h2>
+    <p class="guia-legenda"><strong>Animações CSS/Web:</strong> Animação é o movimento dos elementos na tela: um botão que muda de cor ou um menu que abre suavemente. CSS é a linguagem que define a aparência e essas transições nas páginas web. Use com moderação e respeite quem prefere menos movimento.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="cubic bezier visualizador de easing functions gratis animacoes css/web">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="cubic bezier visualizador de easing functions gratis animacoes para web animacoes css/web animacoes css/web">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://cubic-bezier.com" target="_blank" rel="noopener noreferrer">Cubic Bezier<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Visualizador de easing functions</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="easing gradients gradientes com easing suave gratis animacoes css/web">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="easing gradients gradientes com easing suave gratis animacoes para web animacoes css/web animacoes css/web">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://larsenwork.com/easing-gradients" target="_blank" rel="noopener noreferrer">Easing Gradients<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gradientes com easing suave</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="animista gerador de animacoes css prontas gratis animacoes css/web">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="animista gerador de animacoes css prontas gratis animacoes para web animacoes css/web animacoes css/web">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://animista.net" target="_blank" rel="noopener noreferrer">Animista<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gerador de animações CSS prontas</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="keyframes.app visualizador de animacoes css ️ freemium animacoes css/web">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="keyframes.app visualizador de animacoes css ️ freemium animacoes para web animacoes css/web animacoes css/web">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span></div>
           <h3><a class="link-ref" href="https://keyframes.app" target="_blank" rel="noopener noreferrer">Keyframes.app<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Visualizador de animações CSS</p>
-          <p class="ia-card__meta">Status: ️ Freemium</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-acessibilidade" data-cat="acessibilidade" aria-labelledby="titulo-acessibilidade">
-    <span class="kicker">Categoria 14 de 15 · 3 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-acessibilidade">Acessibilidade</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 14 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 3 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-acessibilidade">Acessibilidade <span class="emoji" aria-hidden="true">♿</span></h2>
+    <p class="guia-legenda">Acessibilidade é garantir que o site funcione para todas as pessoas, incluindo quem usa leitor de tela, navega só pelo teclado, tem baixa visão ou daltonismo. Contraste adequado, textos alternativos e foco visível são alguns cuidados.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="webaim contrast checker verificacao de contraste wcag gratis acessibilidade">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="webaim contrast checker verificacao de contraste wcag gratis acessibilidade acessibilidade acessibilidade">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://webaim.org/resources/contrastchecker" target="_blank" rel="noopener noreferrer">WebAIM Contrast Checker<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Verificação de contraste WCAG</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="stark plugin figma + web (contraste, daltonismo) ️ freemium acessibilidade">
-          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="stark plugin figma + web (contraste, daltonismo) ️ freemium acessibilidade acessibilidade acessibilidade">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium"><span class="emoji" aria-hidden="true">⚠️</span> Freemium</span></div>
           <h3><a class="link-ref" href="https://www.getstark.co" target="_blank" rel="noopener noreferrer">Stark<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Plugin Figma + Web (contraste, daltonismo)</p>
-          <p class="ia-card__meta">Status: ️ Freemium</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">⚠️</span> Status: ️ Freemium</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="axe devtools auditoria de acessibilidade no navegador gratis acessibilidade">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="axe devtools auditoria de acessibilidade no navegador gratis acessibilidade acessibilidade acessibilidade">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.deque.com/axe/devtools" target="_blank" rel="noopener noreferrer">axe DevTools<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Auditoria de acessibilidade no navegador</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="cat-hospedagem-gratuita" data-cat="hospedagem-gratuita" aria-labelledby="titulo-hospedagem-gratuita">
-    <span class="kicker">Categoria 15 de 15 · 3 ferramentas</span>
-    <h2 class="titulo-secao" id="titulo-hospedagem-gratuita">Hospedagem Gratuita</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🗂️</span> Categoria 15 de 15 · <span class="emoji" aria-hidden="true">🛠️</span> 3 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-hospedagem-gratuita">Hospedagem gratuita <span class="emoji" aria-hidden="true">☁️</span></h2>
+    <p class="guia-legenda">Hospedagem é o serviço que mantém o site publicado e acessível na internet. Planos gratuitos costumam ter limite de tráfego e endereço próprio; leia os termos antes de escolher.</p>
     <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="cloudflare pages sites estaticos + workers, egress gratis gratis hospedagem gratuita">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="cloudflare pages sites estaticos + workers, egress gratis gratis hospedagem gratuita hospedagem gratuita hospedagem gratuita">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://pages.cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare Pages<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Sites estáticos + Workers, egress grátis</p>
-          <p class="ia-card__meta">Status: Grátis</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="netlify sites estaticos + functions gratis (100gb/mes) hospedagem gratuita">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="netlify sites estaticos + functions gratis (100gb/mes) hospedagem gratuita hospedagem gratuita hospedagem gratuita">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">Netlify<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Sites estáticos + Functions</p>
-          <p class="ia-card__meta">Status: Grátis (100GB/mês)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis (100GB/mês)</p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="vercel next.js + sites estaticos gratis (100gb/mes) hospedagem gratuita">
-          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="vercel next.js + sites estaticos gratis (100gb/mes) hospedagem gratuita hospedagem gratuita hospedagem gratuita">
+          <div class="ia-card__topo"><span class="tag"><span class="emoji" aria-hidden="true">✅</span> Grátis</span></div>
           <h3><a class="link-ref" href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Next.js + sites estáticos</p>
-          <p class="ia-card__meta">Status: Grátis (100GB/mês)</p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">✅</span> Status: Grátis (100GB/mês)</p>
         </article>
     </div>
   </section>
 
   <section class="secao guia-categoria" id="apis" data-cat="apis-publicas" aria-labelledby="titulo-apis">
-    <span class="kicker">Categoria 16 de 16 · 27 APIs</span>
-    <h2 class="titulo-secao" id="titulo-apis">APIs Públicas para Designers &amp; Devs</h2>
+    <span class="kicker"><span class="emoji" aria-hidden="true">🔌</span> Categoria 16 de 16 · <span class="emoji" aria-hidden="true">📡</span> 27 APIs</span>
+    <h2 class="titulo-secao" id="titulo-apis">APIs públicas <span class="emoji" aria-hidden="true">🔌</span></h2>
+    <p class="guia-legenda"><strong>API:</strong> é uma “porta de entrada” que permite um programa pedir dados ou serviços a outro programa automaticamente. As APIs abaixo são gratuitas (muitas sem cadastro) e ajudam a integrar imagens, cores, ícones e outros recursos direto no seu código. No fim de cada cartão, <strong>Auth</strong> indica como o serviço pede autorização: <strong>Nenhuma</strong> dispensa cadastro; <strong>apiKey</strong> pede uma chave de acesso (um código secreto da sua conta); <strong>OAuth</strong> usa login autorizado em outro serviço.</p>
     
     <div class="guia-subgrupo">
-      <h3>Arte &amp; Inspiração</h3>
+      <h3><span class="emoji" aria-hidden="true">🖼️</span> Arte e inspiração</h3>
       <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="cooper hewitt acervo do smithsonian design museum apikey api arte &amp; inspiracao">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="cooper hewitt acervo do smithsonian design museum apikey api arte e inspiracao arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://collection.cooperhewitt.org/api" target="_blank" rel="noopener noreferrer">Cooper Hewitt<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Acervo do Smithsonian Design Museum</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="europeana acervo de museus e galerias europeus apikey api arte &amp; inspiracao">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="europeana acervo de museus e galerias europeus apikey api arte e inspiracao arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://pro.europeana.eu/resources/apis/search" target="_blank" rel="noopener noreferrer">Europeana<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Acervo de museus e galerias europeus</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="harvard art museums acervo de arte harvard apikey api arte &amp; inspiracao">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="harvard art museums acervo de arte harvard apikey api arte e inspiracao arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://github.com/harvardartmuseums/api-docs" target="_blank" rel="noopener noreferrer">Harvard Art Museums<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Acervo de arte Harvard</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="metropolitan museum of art acervo completo do met nenhuma api arte &amp; inspiracao">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="metropolitan museum of art acervo completo do met nenhuma api arte e inspiracao arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔓</span> Sem autenticação</span></div>
           <h3><a class="link-ref" href="https://metmuseum.github.io/" target="_blank" rel="noopener noreferrer">Metropolitan Museum of Art<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Acervo completo do Met</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: Nenhuma</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="rijksmuseum acervo do rijksmuseum apikey api arte &amp; inspiracao">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="rijksmuseum acervo do rijksmuseum apikey api arte e inspiracao arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://www.rijksmuseum.nl/en/api" target="_blank" rel="noopener noreferrer">Rijksmuseum<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Acervo do Rijksmuseum</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="dribbble comunidade de design oauth api arte &amp; inspiracao">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="dribbble comunidade de design oauth api arte e inspiracao arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> OAuth</span></div>
           <h3><a class="link-ref" href="http://developer.dribbble.com/v2/" target="_blank" rel="noopener noreferrer">Dribbble<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Comunidade de design</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: OAuth</span></p>
         </article>
       </div>
     </div>
     <div class="guia-subgrupo">
-      <h3>Imagens &amp; Stock</h3>
+      <h3><span class="emoji" aria-hidden="true">📸</span> Imagens e bancos de fotos</h3>
       <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="unsplash fotos profissionais (api) oauth api imagens &amp; stock">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="unsplash fotos profissionais (api) oauth api imagens e bancos de fotos imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> OAuth</span></div>
           <h3><a class="link-ref" href="https://unsplash.com/developers" target="_blank" rel="noopener noreferrer">Unsplash<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fotos profissionais (API)</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: OAuth</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="pexels fotos + videos stock (api) apikey api imagens &amp; stock">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="pexels fotos + videos stock (api) apikey api imagens e bancos de fotos imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://www.pexels.com/api/" target="_blank" rel="noopener noreferrer">Pexels<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fotos + vídeos stock (API)</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="pixabay fotos + vetores + videos (api) apikey api imagens &amp; stock">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="pixabay fotos + vetores + videos (api) apikey api imagens e bancos de fotos imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://pixabay.com/sk/service/about/api/" target="_blank" rel="noopener noreferrer">Pixabay<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Fotos + vetores + vídeos (API)</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="flickr comunidade de fotografia oauth api imagens &amp; stock">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="flickr comunidade de fotografia oauth api imagens e bancos de fotos imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> OAuth</span></div>
           <h3><a class="link-ref" href="https://www.flickr.com/services/api/" target="_blank" rel="noopener noreferrer">Flickr<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Comunidade de fotografia</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: OAuth</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="getty images imagens profissionais oauth api imagens &amp; stock">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="getty images imagens profissionais oauth api imagens e bancos de fotos imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> OAuth</span></div>
           <h3><a class="link-ref" href="http://developers.gettyimages.com/en/" target="_blank" rel="noopener noreferrer">Getty Images<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Imagens profissionais</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: OAuth</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="giphy biblioteca de gifs apikey api imagens &amp; stock">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="giphy biblioteca de gifs apikey api imagens e bancos de fotos imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://developers.giphy.com/docs/" target="_blank" rel="noopener noreferrer">Giphy<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Biblioteca de GIFs</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="imgur upload e hospedagem de imagens oauth api imagens &amp; stock">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="imgur upload e hospedagem de imagens oauth api imagens e bancos de fotos imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> OAuth</span></div>
           <h3><a class="link-ref" href="https://apidocs.imgur.com/" target="_blank" rel="noopener noreferrer">Imgur<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Upload e hospedagem de imagens</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: OAuth</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="lorem picsum placeholders baseados em unsplash nenhuma api imagens &amp; stock">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="lorem picsum placeholders baseados em unsplash nenhuma api imagens e bancos de fotos imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔓</span> Sem autenticação</span></div>
           <h3><a class="link-ref" href="https://picsum.photos/" target="_blank" rel="noopener noreferrer">Lorem Picsum<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Placeholders baseados em Unsplash</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: Nenhuma</span></p>
         </article>
       </div>
     </div>
     <div class="guia-subgrupo">
-      <h3>Edição &amp; Processamento</h3>
+      <h3><span class="emoji" aria-hidden="true">🛠️</span> Edição e processamento</h3>
       <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="svg.new ai para converter imagem → svg apikey api edicao &amp; processamento">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="svg.new ai para converter imagem → svg apikey api edicao e processamento edicao &amp; processamento">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://svg.new" target="_blank" rel="noopener noreferrer">svg.new<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>AI para converter imagem → SVG</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="objectcut remove fundo de imagem via api apikey api edicao &amp; processamento">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="objectcut remove fundo de imagem via api apikey api edicao e processamento edicao &amp; processamento">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://objectcut.com/" target="_blank" rel="noopener noreferrer">ObjectCut<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Remove fundo de imagem via API</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="screenshotlayer url de pagina → imagem apikey api edicao &amp; processamento">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="screenshotlayer url de pagina → imagem apikey api edicao e processamento edicao &amp; processamento">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://screenshotlayer.com" target="_blank" rel="noopener noreferrer">ScreenshotLayer<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>URL de página → imagem</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="rendi ffmpeg api para processamento de video apikey api edicao &amp; processamento">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="rendi ffmpeg api para processamento de video apikey api edicao e processamento edicao &amp; processamento">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://rendi.dev/" target="_blank" rel="noopener noreferrer">Rendi<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>FFmpeg API para processamento de vídeo</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
       </div>
     </div>
     <div class="guia-subgrupo">
-      <h3>Geração de Gráficos &amp; QR Code</h3>
+      <h3><span class="emoji" aria-hidden="true">📊</span> Gráficos e códigos QR</h3>
       <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="image-charts graficos, qr codes e imagens nenhuma api geracao de graficos &amp; qr code">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="image-charts graficos, qr codes e imagens nenhuma api graficos e codigos qr geracao de graficos &amp; qr code">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔓</span> Sem autenticação</span></div>
           <h3><a class="link-ref" href="https://www.image-charts.com/" target="_blank" rel="noopener noreferrer">Image-Charts<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gráficos, QR codes e imagens</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: Nenhuma</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="quickchart graficos e charts via url nenhuma api geracao de graficos &amp; qr code">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="quickchart graficos e charts via url nenhuma api graficos e codigos qr geracao de graficos &amp; qr code">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔓</span> Sem autenticação</span></div>
           <h3><a class="link-ref" href="https://quickchart.io/" target="_blank" rel="noopener noreferrer">QuickChart<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gráficos e charts via URL</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: Nenhuma</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="goqr gerar e decodificar qr codes nenhuma api geracao de graficos &amp; qr code">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="goqr gerar e decodificar qr codes nenhuma api graficos e codigos qr geracao de graficos &amp; qr code">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔓</span> Sem autenticação</span></div>
           <h3><a class="link-ref" href="http://goqr.me/api/" target="_blank" rel="noopener noreferrer">GoQR<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gerar e decodificar QR codes</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: Nenhuma</span></p>
         </article>
       </div>
     </div>
     <div class="guia-subgrupo">
-      <h3>Logos &amp; Favicons</h3>
+      <h3><span class="emoji" aria-hidden="true">🏷️</span> Logos e favicons</h3>
       <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="clearbit logo logos de empresas apikey api logos &amp; favicons">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="clearbit logo logos de empresas apikey api logos e favicons logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://clearbit.com/docs#logo-api" target="_blank" rel="noopener noreferrer">Clearbit Logo<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Logos de empresas</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="logokit logos de marcas e criptomoedas apikey api logos &amp; favicons">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="logokit logos de marcas e criptomoedas apikey api logos e favicons logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://logokit.com" target="_blank" rel="noopener noreferrer">LogoKit<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Logos de marcas e criptomoedas</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="favicon.im favicon de qualquer site nenhuma api logos &amp; favicons">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="favicon.im favicon de qualquer site nenhuma api logos e favicons logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔓</span> Sem autenticação</span></div>
           <h3><a class="link-ref" href="https://favicon.im" target="_blank" rel="noopener noreferrer">Favicon.im<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Favicon de qualquer site</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: Nenhuma</span></p>
         </article>
       </div>
     </div>
     <div class="guia-subgrupo">
-      <h3>Fontes</h3>
+      <h3><span class="emoji" aria-hidden="true">🔤</span> Fontes</h3>
       <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="fontdownloader gerenciamento de fontes google fonts nenhuma api fontes">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="fontdownloader gerenciamento de fontes google fonts nenhuma api fontes fontes">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔓</span> Sem autenticação</span></div>
           <h3><a class="link-ref" href="https://fontdownloader.org/#API" target="_blank" rel="noopener noreferrer">FontDownloader<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Gerenciamento de fontes Google Fonts</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: Nenhuma</span></p>
         </article>
       </div>
     </div>
     <div class="guia-subgrupo">
-      <h3>Ícones</h3>
+      <h3><span class="emoji" aria-hidden="true">🧩</span> Ícones</h3>
       <div class="ia-cards">
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="iconfinder icones via api apikey api icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="iconfinder icones via api apikey api icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> apiKey</span></div>
           <h3><a class="link-ref" href="https://developer.iconfinder.com" target="_blank" rel="noopener noreferrer">Iconfinder<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ícones via API</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: apiKey</span></p>
         </article>
-        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="noun project icones via api oauth api icones">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="noun project icones via api oauth api icones icones">
+          <div class="ia-card__topo"><span class="tag tag--forte"><span class="emoji" aria-hidden="true">🔌</span> API</span><span class="tag"><span class="emoji" aria-hidden="true">🔑</span> OAuth</span></div>
           <h3><a class="link-ref" href="http://api.thenounproject.com/index.html" target="_blank" rel="noopener noreferrer">Noun Project<span class="sr-only"> (abre em nova aba)</span></a></h3>
           <p>Ícones via API</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+          <p class="ia-card__meta"><span class="emoji" aria-hidden="true">📡</span> API pública · <span class="guia-api-auth"><span class="emoji" aria-hidden="true">🔐</span> Auth: OAuth</span></p>
         </article>
       </div>
     </div>
   </section>
 
-  <p class="nota-fonte">Guia baseado no arquivo <strong>Guia de Design — Ferramentas Grátis &amp; Open Source</strong>. Preços, planos, licenças e disponibilidade podem mudar: confira o site oficial de cada ferramenta antes de usar. <a class="link-ref" href="#conteudo">Voltar ao topo</a>.</p>
+  <p class="nota-fonte"><span class="emoji" aria-hidden="true">📝</span> Guia baseado no arquivo <strong>Guia de Design — Ferramentas Grátis &amp; Open Source</strong>. Preços, planos, licenças e disponibilidade podem mudar: confira o site oficial de cada ferramenta antes de usar. <span class="emoji" aria-hidden="true">🔗</span> <a class="link-ref" href="#conteudo">Voltar ao topo</a>.</p>
 </main>
 
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__base">
-      <p>AppLivre — ferramentas gratuitas e de código aberto, em português.</p>
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português. <span class="emoji" aria-hidden="true">💚</span></p>
       <nav aria-label="Navegação do rodapé">
         <a href="/">Início</a>
         <a href="/catalogo">Catálogo</a>

@@ -1,5 +1,21 @@
 /* Criação de sites e apps — complemento ao design system do AppLivre (soberania/fonte/soberania.css). */
 
+.emoji {
+  display: inline-block;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1;
+  vertical-align: baseline;
+}
+.guia-hero .selo { display: inline-block; max-width: 100%; }
+.guia-hero .selo .pulso { margin-right: .45rem; vertical-align: middle; }
+.kicker { display: block; }
+.kicker::before { display: inline-block; vertical-align: middle; margin-right: .4rem; }
+.hero__titulo .emoji { font-size: .78em; }
+.guia-stack__para .emoji { margin-right: .35rem; font-size: 1rem; }
+.marquee__item .emoji { margin-right: .25rem; font-size: .95em; }
+.busca-topo__linha input { min-width: 0; }
 .guia-hero .hero__titulo { max-width: 100%; }
 .guia-hero__linha { max-width: 52rem; }
 
@@ -23,6 +39,28 @@
   color: var(--texto-suave);
 }
 .guia-controles .chips { margin-top: .25rem; }
+
+.guia-legenda {
+  margin-top: .7rem;
+  max-width: 74ch;
+  padding-left: .85rem;
+  border-left: 4px solid var(--amarelo);
+  font-size: .875rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+.guia-legenda strong { color: var(--ink); }
+.guia-etiquetas {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin-top: 1rem;
+  list-style: none;
+  font-size: .8125rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.guia-etiquetas li { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; }
 
 .guia-categoria { scroll-margin-top: 10rem; }
 .guia-categoria .ia-cards { margin-top: 1.1rem; }

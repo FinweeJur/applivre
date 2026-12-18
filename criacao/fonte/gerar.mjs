@@ -10,6 +10,7 @@ const raizCriacao = path.join(fonte, '..');
 const raizApp = path.join(raizCriacao, '..');
 const cssBase = fs.readFileSync(path.join(raizApp, 'soberania', 'fonte', 'soberania.css'), 'utf8');
 const cssExtra = fs.readFileSync(path.join(fonte, 'criacao.css'), 'utf8');
+const homePixelCss = fs.readFileSync(path.join(fonte, 'home-pixelarticons.css'), 'utf8');
 const js = fs.readFileSync(path.join(fonte, 'criacao.js'), 'utf8');
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -34,6 +35,105 @@ const PREF_SCRIPT = `<script>
 })();
 </script>`;
 
+const emoji = (c) => `<span class="emoji" aria-hidden="true">${c}</span>`;
+
+const EMOJI_SECOES = ['🎨', '🔤', '🧩', '🖍️', '🌈', '📷', '🤖', '🗜️', '🏷️', '📱', '🖌️', '🔄', '✨', '♿', '☁️'];
+const EMOJI_APIS = ['🖼️', '📸', '🛠️', '📊', '🏷️', '🔤', '🧩'];
+const GRUPOS_API_PT = ['Arte e inspiração', 'Imagens e bancos de fotos', 'Edição e processamento', 'Gráficos e códigos QR', 'Logos e favicons', 'Fontes', 'Ícones'];
+const LEGENDAS_SECOES = [
+  {
+    titulo: 'Cores e sistema visual',
+    original: 'Design System & Cores',
+    texto: 'Design System (sistema de design) é o conjunto de regras visuais — cores, espaçamentos, botões e componentes — que mantém as telas de um site ou aplicativo parecidas e fáceis de usar. As ferramentas abaixo ajudam a montar paletas de cores e a testar combinações.'
+  },
+  {
+    titulo: 'Tipografia (fontes)',
+    original: 'Tipografia',
+    texto: 'Tipografia é a escolha das fontes, ou seja, dos tipos de letra, e do jeito de organizar títulos, textos e espaçamentos. Uma boa combinação deixa o conteúdo legível e dá personalidade ao projeto.'
+  },
+  {
+    titulo: 'Ícones',
+    original: 'Ícones',
+    texto: 'Ícones são pequenos símbolos visuais que representam ações ou ideias — uma lupa para buscar, uma casa para a página inicial. Eles ajudam quem lê com mais dificuldade e deixam a interface mais rápida de entender.'
+  },
+  {
+    titulo: 'Ilustrações e vetores (SVG)',
+    original: 'Ilustrações & Vetores',
+    texto: 'Ilustrações são desenhos que explicam ou decoram uma página. Vetor, ou SVG, é um tipo de imagem feita de formas matemáticas que pode crescer ou diminuir sem ficar borrada e ocupa pouco espaço.'
+  },
+  {
+    titulo: 'Fundos e desenhos vetoriais',
+    original: 'Backgrounds & SVGs',
+    texto: 'Background (em inglês, fundo) é a cor, textura ou desenho que fica atrás do conteúdo de uma página, seção ou cartão. SVG é um formato de desenho vetorial que não perde qualidade ao ampliar. Os geradores abaixo criam fundos e formas prontos para copiar o código.'
+  },
+  {
+    titulo: 'Fotos em bancos de imagens',
+    original: 'Imagens (Banco de Fotos)',
+    texto: 'Bancos de imagens são sites com fotos para usar em projetos, muitas vezes de graça e sem cadastro. Antes de publicar, confira a licença e os créditos exigidos por cada banco.'
+  },
+  {
+    titulo: 'Geração de imagens com IA',
+    original: 'Geração de Imagens com IA',
+    texto: 'Inteligência Artificial (IA) generativa cria imagens novas a partir de uma descrição em texto. Algumas opções rodam no seu próprio computador, sem enviar seus dados para a nuvem.'
+  },
+  {
+    titulo: 'Compressão de imagens',
+    original: 'Compressão & Otimização de Imagens',
+    texto: 'Comprimir é reduzir o tamanho do arquivo de imagem sem perder muita qualidade. Imagens mais leves fazem o site abrir mais rápido, sobretudo no celular e em conexões lentas.'
+  },
+  {
+    titulo: 'Logos e favicons',
+    original: 'Logos & Favicons',
+    texto: 'Logo é a marca que identifica um projeto ou empresa. Favicon é o pequeno ícone que aparece na aba do navegador e nos favoritos, ajudando a reconhecer o site rapidamente.'
+  },
+  {
+    titulo: 'Maquetes e capturas de tela',
+    original: 'Mockups & Screenshots',
+    texto: 'Mockup (maquete) é uma montagem que mostra como o site ou aplicativo ficaria dentro de um celular, notebook ou janela. Screenshot é uma captura da tela real. Servem para apresentar e testar ideias antes de publicar.'
+  },
+  {
+    titulo: 'Edição de imagens online',
+    original: 'Edição de Imagem Online',
+    texto: 'Editar é cortar, mudar cores, remover o fundo ou ajustar fotos direto no navegador, sem instalar programa. Confira se a versão gratuita atende ao que você precisa antes de começar.'
+  },
+  {
+    titulo: 'Conversão entre formatos',
+    original: 'Conversão entre Formatos',
+    texto: 'Converter é transformar um arquivo de um formato em outro — por exemplo, um desenho vetorial (SVG) em código de programação ou regras de estilo (CSS) em outro formato de escrita. Isso poupa trabalho manual na hora de programar.'
+  },
+  {
+    titulo: 'Animações para web',
+    original: 'Animações CSS/Web',
+    texto: 'Animação é o movimento dos elementos na tela: um botão que muda de cor ou um menu que abre suavemente. CSS é a linguagem que define a aparência e essas transições nas páginas web. Use com moderação e respeite quem prefere menos movimento.'
+  },
+  {
+    titulo: 'Acessibilidade',
+    original: 'Acessibilidade',
+    texto: 'Acessibilidade é garantir que o site funcione para todas as pessoas, incluindo quem usa leitor de tela, navega só pelo teclado, tem baixa visão ou daltonismo. Contraste adequado, textos alternativos e foco visível são alguns cuidados.'
+  },
+  {
+    titulo: 'Hospedagem gratuita',
+    original: 'Hospedagem Gratuita',
+    texto: 'Hospedagem é o serviço que mantém o site publicado e acessível na internet. Planos gratuitos costumam ter limite de tráfego e endereço próprio; leia os termos antes de escolher.'
+  }
+];
+const STACK_PT = { 'backgrounds': 'Fundos (backgrounds)', 'mockups': 'Maquetes (mockups)', 'logos': 'Logos e favicons' };
+const EMOJI_STACK = {
+  'paleta de cores': '🎨',
+  'tipografia': '🔤',
+  'ícones': '🧩',
+  'ilustrações': '🖍️',
+  'backgrounds': '🌈',
+  'fotos': '📷',
+  'edição de imagem': '🖌️',
+  'compressão': '🗜️',
+  'logos': '🏷️',
+  'mockups': '📱',
+  'conversão': '🔄',
+  'hospedagem': '☁️'
+};
+const emojiStack = (para) => EMOJI_STACK[String(para || '').toLowerCase()] || '✨';
+
 function linkExterno(url, rotulo) {
   const externo = /^https?:/i.test(url);
   return `<a class="link-ref" href="${esc(url)}"${externo ? ' target="_blank" rel="noopener noreferrer"' : ''}>${rotulo}${externo ? '<span class="sr-only"> (abre em nova aba)</span>' : ''}</a>`;
@@ -41,32 +141,34 @@ function linkExterno(url, rotulo) {
 
 function tagsFerramenta(it) {
   const tags = [];
-  if (it.openSource) tags.push('<span class="tag tag--forte">Open Source</span>');
-  if (it.freemium) tags.push('<span class="tag guia-tag--freemium">Freemium</span>');
-  if (it.gratis && !it.openSource) tags.push('<span class="tag">Grátis</span>');
-  if (!tags.length) tags.push(`<span class="tag">${esc(it.status || 'Grátis')}</span>`);
+  if (it.openSource) tags.push(`<span class="tag tag--forte">${emoji('💚')} Open Source</span>`);
+  if (it.freemium) tags.push(`<span class="tag guia-tag--freemium">${emoji('⚠️')} Freemium</span>`);
+  if (it.gratis && !it.openSource) tags.push(`<span class="tag">${emoji('✅')} Grátis</span>`);
+  if (!tags.length) tags.push(`<span class="tag">${emoji('✨')} ${esc(it.status || 'Grátis')}</span>`);
   return tags.join('');
 }
 
 function cardFerramenta(it, catLabel, catSlug) {
   const busca = norm([it.nome, it.uso, it.status, catLabel].join(' '));
+  const statusEmoji = it.freemium ? '⚠️' : '✅';
   return `<article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="${esc(catSlug)}" data-busca="${esc(busca)}">
           <div class="ia-card__topo">${tagsFerramenta(it)}</div>
           <h3>${linkExterno(it.url, esc(it.nome))}</h3>
           <p>${esc(it.uso)}</p>
-          <p class="ia-card__meta">Status: ${esc(it.status)}</p>
+          <p class="ia-card__meta">${emoji(statusEmoji)} Status: ${esc(it.status)}</p>
         </article>`;
 }
 
 function cardApi(it, catLabel) {
   const auth = it.auth || 'Nenhuma';
   const authTexto = /^nenhuma$/i.test(auth) ? 'Sem autenticação' : auth;
+  const authEmoji = /^nenhuma$/i.test(auth) ? '🔓' : '🔑';
   const busca = norm([it.nome, it.uso, auth, 'API', catLabel].join(' '));
   return `<article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="${esc(busca)}">
-          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">${esc(authTexto)}</span></div>
+          <div class="ia-card__topo"><span class="tag tag--forte">${emoji('🔌')} API</span><span class="tag">${emoji(authEmoji)} ${esc(authTexto)}</span></div>
           <h3>${linkExterno(it.url, esc(it.nome))}</h3>
           <p>${esc(it.uso)}</p>
-          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: ${esc(auth)}</span></p>
+          <p class="ia-card__meta">${emoji('📡')} API pública · <span class="guia-api-auth">${emoji('🔐')} Auth: ${esc(auth)}</span></p>
         </article>`;
 }
 
@@ -77,77 +179,99 @@ const totalApis = secaoApi ? secaoApi.todosItens.length : 0;
 const totalItens = totalFerramentas + totalApis;
 const totalOpenSource = secoesFerramentas.reduce((n, s) => n + s.itens.filter((it) => it.openSource).length, 0);
 
+const legendaDe = (idx) => LEGENDAS_SECOES[idx] || { titulo: secoesFerramentas[idx].titulo, original: secoesFerramentas[idx].titulo, texto: '' };
+
 const chips = [
-  `<button type="button" class="chip" data-filtro-cat="todas" data-label="Todas" aria-pressed="true">Todas · ${totalItens}</button>`,
-  ...secoesFerramentas.map((s) =>
-    `<button type="button" class="chip" data-filtro-cat="${esc(s.slug)}" data-label="${esc(s.titulo)}" aria-pressed="false">${esc(s.titulo)} · ${s.itens.length}</button>`),
-  ...(secaoApi ? [`<button type="button" class="chip" data-filtro-cat="apis-publicas" data-label="${esc(secaoApi.titulo)}" aria-pressed="false">APIs públicas · ${totalApis}</button>`] : [])
+  `<button type="button" class="chip" data-filtro-cat="todas" data-label="Todas" aria-pressed="true">${emoji('🗂️')} Todas · ${totalItens}</button>`,
+  ...secoesFerramentas.map((s, idx) => {
+    const leg = legendaDe(idx);
+    return `<button type="button" class="chip" data-filtro-cat="${esc(s.slug)}" data-label="${esc(leg.titulo)}" aria-pressed="false">${emoji(EMOJI_SECOES[idx] || '✨')} ${esc(leg.titulo)} · ${s.itens.length}</button>`;
+  }),
+  ...(secaoApi ? [`<button type="button" class="chip" data-filtro-cat="apis-publicas" data-label="APIs públicas" aria-pressed="false">${emoji('🔌')} APIs públicas · ${totalApis}</button>`] : [])
 ].join('\n          ');
 
-const secoesHtml = secoesFerramentas.map((s, idx) => `<section class="secao guia-categoria" id="cat-${esc(s.slug)}" data-cat="${esc(s.slug)}" aria-labelledby="titulo-${esc(s.slug)}">
-    <span class="kicker">Categoria ${String(s.numero).padStart(2, '0')} de ${String(secoesFerramentas.length).padStart(2, '0')} · ${s.itens.length} ${s.itens.length === 1 ? 'ferramenta' : 'ferramentas'}</span>
-    <h2 class="titulo-secao" id="titulo-${esc(s.slug)}">${esc(s.titulo)}</h2>
+const secoesHtml = secoesFerramentas.map((s, idx) => {
+  const leg = legendaDe(idx);
+  const intro = leg.texto
+    ? `<p class="guia-legenda">${leg.original && norm(leg.original) !== norm(leg.titulo) ? `<strong>${esc(leg.original)}:</strong> ` : ''}${esc(leg.texto)}</p>`
+    : '';
+  return `<section class="secao guia-categoria" id="cat-${esc(s.slug)}" data-cat="${esc(s.slug)}" aria-labelledby="titulo-${esc(s.slug)}">
+    <span class="kicker">${emoji('🗂️')} Categoria ${String(s.numero).padStart(2, '0')} de ${String(secoesFerramentas.length).padStart(2, '0')} · ${emoji('🛠️')} ${s.itens.length} ${s.itens.length === 1 ? 'ferramenta' : 'ferramentas'}</span>
+    <h2 class="titulo-secao" id="titulo-${esc(s.slug)}">${esc(leg.titulo)} ${emoji(EMOJI_SECOES[idx] || '✨')}</h2>
+    ${intro}
     <div class="ia-cards">
-        ${s.itens.map((it) => cardFerramenta(it, s.titulo, s.slug)).join('\n        ')}
+        ${s.itens.map((it) => cardFerramenta(it, [leg.titulo, leg.original, s.titulo].join(' '), s.slug)).join('\n        ')}
     </div>
-  </section>`).join('\n\n  ');
+  </section>`;
+}).join('\n\n  ');
 
 const apiHtml = secaoApi ? `<section class="secao guia-categoria" id="apis" data-cat="apis-publicas" aria-labelledby="titulo-apis">
-    <span class="kicker">Categoria 16 de 16 · ${totalApis} APIs</span>
-    <h2 class="titulo-secao" id="titulo-apis">${esc(secaoApi.titulo)}</h2>
-    ${secaoApi.descricao ? `<p class="secao__introducao">${esc(secaoApi.descricao)}</p>` : ''}
-    ${secaoApi.categorias.map((cat) => `<div class="guia-subgrupo">
-      <h3>${esc(cat.titulo)}</h3>
+    <span class="kicker">${emoji('🔌')} Categoria 16 de 16 · ${emoji('📡')} ${totalApis} APIs</span>
+    <h2 class="titulo-secao" id="titulo-apis">APIs públicas ${emoji('🔌')}</h2>
+    <p class="guia-legenda"><strong>API:</strong> é uma “porta de entrada” que permite um programa pedir dados ou serviços a outro programa automaticamente. As APIs abaixo são gratuitas (muitas sem cadastro) e ajudam a integrar imagens, cores, ícones e outros recursos direto no seu código. No fim de cada cartão, <strong>Auth</strong> indica como o serviço pede autorização: <strong>Nenhuma</strong> dispensa cadastro; <strong>apiKey</strong> pede uma chave de acesso (um código secreto da sua conta); <strong>OAuth</strong> usa login autorizado em outro serviço.</p>
+    ${secaoApi.descricao ? `<p class="secao__introducao">${emoji('💡')} ${esc(secaoApi.descricao)}</p>` : ''}
+    ${secaoApi.categorias.map((cat, ci) => {
+      const tituloPt = GRUPOS_API_PT[ci] || cat.titulo;
+      return `<div class="guia-subgrupo">
+      <h3>${emoji(EMOJI_APIS[ci] || '🔌')} ${esc(tituloPt)}</h3>
       <div class="ia-cards">
-        ${cat.itens.map((it) => cardApi(it, cat.titulo)).join('\n        ')}
+        ${cat.itens.map((it) => cardApi(it, [tituloPt, cat.titulo].join(' '))).join('\n        ')}
       </div>
-    </div>`).join('\n    ')}
+    </div>`;
+    }).join('\n    ')}
   </section>` : '';
 
-const stackHtml = GUIA.stack.map((s) => `<article class="guia-stack__item">
-      <span class="guia-stack__para">${esc(s.para)}</span>
-      <p class="guia-stack__use">${esc(s.use)}</p>
-    </article>`).join('\n    ');
+const stackHtml = GUIA.stack.map((s) => {
+  const label = STACK_PT[String(s.para || '').toLowerCase()] || s.para;
+  return `<article class="guia-stack__item">
+      <span class="guia-stack__para">${emoji(emojiStack(s.para))} ${esc(label)}</span>
+      <p class="guia-stack__use">${esc(String(s.use).replace(/\(egress grátis\)/i, '(tráfego de saída grátis)'))}</p>
+    </article>`;
+}).join('\n    ');
 
-const dicaTexto = (GUIA.dica[0] || '').replace(/^[⚡✅⚠️]\s*/u, '');
-const dicaHtml = dicaTexto ? `<p class="guia-dica"><strong>Dica:</strong> ${esc(dicaTexto.replace(/^Dica:\s*/i, ''))}</p>` : '';
+const dicaTexto = (GUIA.dica[0] || '').replace(/^[⚡✅⚠️💡]\s*/u, '');
+const dicaHtml = dicaTexto ? `<p class="guia-dica">${emoji('💡')} <strong>Dica:</strong> ${esc(dicaTexto.replace(/^Dica:\s*/i, ''))}</p>` : '';
 
-const marqueeItens = ['Coolors', 'Realtime Colors', 'Fontshare', 'Lucide', 'unDraw', 'fffuel.co', 'Photopea', 'Squoosh', 'Transform.tools', 'Cloudflare Pages', 'Unsplash', 'Fontsource'];
-const marqueeGrupo = marqueeItens.map((n) => `<span class="marquee__item">${esc(n)} <i aria-hidden="true">◆</i></span>`).join('\n          ');
+const marqueeItens = [
+  ['Coolors', '🎨'], ['Realtime Colors', '🌈'], ['Fontshare', '🔤'], ['Lucide', '🧩'],
+  ['unDraw', '🖍️'], ['fffuel.co', '✨'], ['Photopea', '🖼️'], ['Squoosh', '🗜️'],
+  ['Transform.tools', '🔄'], ['Cloudflare Pages', '☁️'], ['Unsplash', '📷'], ['Fontsource', '🔠']
+];
+const marqueeGrupo = marqueeItens.map(([n, em]) => `<span class="marquee__item">${emoji(em)} ${esc(n)} <span aria-hidden="true">✦</span></span>`).join('\n          ');
 
 const navTemas = `<nav class="temas-nav" aria-label="Seções de Criação de sites e apps">
   <div class="wrap temas-nav__inner">
-    <a href="/criacao/" aria-current="page">Visão geral</a>
-    <a href="#stack">Stack mínimo</a>
-    <a href="#ferramentas">Ferramentas</a>
-    <a href="#apis">APIs públicas</a>
+    <a href="/criacao/" aria-current="page">${emoji('🗂️')} Visão geral</a>
+    <a href="#stack">${emoji('🧱')} Stack mínimo</a>
+    <a href="#ferramentas">${emoji('🧰')} Ferramentas</a>
+    <a href="#apis">${emoji('🔌')} APIs públicas</a>
   </div>
 </nav>`;
 
 const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppLivre</a> <span aria-hidden="true">/</span> Guia de design <span aria-hidden="true">/</span> Criação de sites e apps</p>
 
   <section class="hero guia-hero" aria-labelledby="hero-titulo">
-    <p class="selo"><span class="pulso" aria-hidden="true"></span> Guia de design · Ferramentas grátis e open source</p>
-    <h1 id="hero-titulo" class="hero__titulo">Criação de<br><span class="destaque">sites e apps</span></h1>
-    <p class="hero__linha guia-hero__linha">${esc(GUIA.descricao)} Reunimos aqui o guia de design do AppLivre: cores, tipografia, ícones, ilustrações, SVGs, imagens, mockups, conversão, acessibilidade, hospedagem e APIs públicas — com links diretos para cada ferramenta.</p>
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> ${emoji('🎨')} Guia de design · ${emoji('🆓')} Ferramentas grátis e open source</p>
+    <h1 id="hero-titulo" class="hero__titulo">Criação de<br><span class="destaque">sites e apps</span> ${emoji('🛠️')}</h1>
+    <p class="hero__linha guia-hero__linha">${emoji('🎨')} Guia de design do AppLivre em linguagem simples: ferramentas gratuitas para cuidar da aparência e do funcionamento de sites e aplicativos ${emoji('💡')} — cores e sistema visual, tipografia (fontes), ícones, ilustrações e desenhos vetoriais (SVGs), fotos, geração de imagens por inteligência artificial, maquetes, edição, conversão de formatos, acessibilidade, hospedagem e APIs públicas, com links diretos para cada ferramenta. ${emoji('🚀')}</p>
     <div class="hero__acoes">
-      <a class="btn btn--primario" href="#ferramentas" data-magnet>Explorar ferramentas <span aria-hidden="true">↓</span></a>
-      <a class="btn btn--contorno" href="#stack" data-magnet>Ver stack mínimo</a>
-      <span class="hero__contagem"><strong>${totalItens}</strong> itens catalogados</span>
+      <a class="btn btn--primario" href="#ferramentas" data-magnet>${emoji('🔍')} Explorar ferramentas <span aria-hidden="true">↓</span></a>
+      <a class="btn btn--contorno" href="#stack" data-magnet>${emoji('🧱')} Ver stack mínimo</a>
+      <span class="hero__contagem">${emoji('🧰')} <strong>${totalItens}</strong> itens catalogados</span>
     </div>
     <ul class="selos" aria-label="Características do guia">
-      <li class="selo-tag selo-tag--forte">Grátis e open source</li>
-      <li class="selo-tag">Design de interfaces</li>
-      <li class="selo-tag">Sites e aplicativos</li>
+      <li class="selo-tag selo-tag--forte">${emoji('🆓')} Grátis e open source</li>
+      <li class="selo-tag">${emoji('🎯')} Design de interfaces</li>
+      <li class="selo-tag">${emoji('🧪')} Sites e aplicativos</li>
     </ul>
 
     <form class="busca-topo" id="form-busca-guia" role="search" aria-labelledby="busca-guia-rotulo" data-no-fala>
-      <label class="busca-topo__rotulo" for="busca-guia" id="busca-guia-rotulo">Busca rápida nas ferramentas</label>
+      <label class="busca-topo__rotulo" for="busca-guia" id="busca-guia-rotulo">${emoji('🔎')} Busca rápida nas ferramentas</label>
       <div class="busca-topo__linha">
-        <input type="search" id="busca-guia" name="busca-guia" placeholder="Ex.: Coolors, ícone, SVG, hospedagem, API." autocomplete="off" aria-describedby="busca-guia-dica">
-        <button type="submit" class="btn btn--primario" data-magnet>Buscar <span aria-hidden="true">↓</span></button>
+        <input type="search" id="busca-guia" name="busca-guia" placeholder="🔍 Ex.: cores, fonte, ícone, desenho vetorial, hospedagem." autocomplete="off" aria-describedby="busca-guia-dica">
+        <button type="submit" class="btn btn--primario" data-magnet>${emoji('🔎')} Buscar <span aria-hidden="true">↓</span></button>
       </div>
-      <p class="busca-topo__dica" id="busca-guia-dica">Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
+      <p class="busca-topo__dica" id="busca-guia-dica">${emoji('💡')} Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
     </form>
 
     <div class="marquee" aria-hidden="true">
@@ -164,21 +288,22 @@ const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppL
 
   <section class="secao" aria-labelledby="dados-guia-titulo">
     <div class="kicker-linha">
-      <h2 class="kicker" id="dados-guia-titulo">Dados do guia</h2>
+      <h2 class="kicker" id="dados-guia-titulo">${emoji('📊')} Dados do guia</h2>
       <span class="kicker-linha__risco" aria-hidden="true"></span>
     </div>
     <dl class="stats">
-      <div class="stat"><dt>Ferramentas de design</dt><dd>${totalFerramentas}</dd></div>
-      <div class="stat"><dt>Categorias</dt><dd>${secoesFerramentas.length}</dd></div>
-      <div class="stat"><dt>APIs públicas</dt><dd>${totalApis}</dd></div>
-      <div class="stat"><dt>Ferramentas open source</dt><dd>${totalOpenSource}</dd></div>
+      <div class="stat"><dt>${emoji('🎨')} Ferramentas de design</dt><dd>${totalFerramentas}</dd></div>
+      <div class="stat"><dt>${emoji('🗂️')} Categorias</dt><dd>${secoesFerramentas.length}</dd></div>
+      <div class="stat"><dt>${emoji('🔌')} APIs públicas</dt><dd>${totalApis}</dd></div>
+      <div class="stat"><dt>${emoji('💚')} Ferramentas open source</dt><dd>${totalOpenSource}</dd></div>
     </dl>
   </section>
 
   <section class="secao" id="stack" aria-labelledby="stack-titulo">
-    <span class="kicker">Atalho para começar</span>
-    <h2 class="titulo-secao" id="stack-titulo">Stack mínimo recomendado</h2>
-    <p class="secao__introducao">Se você está montando seu primeiro site ou aplicativo, estas combinações resolvem o essencial sem pagar nada. As escolhas abaixo seguem o guia original.</p>
+    <span class="kicker">${emoji('🧱')} Atalho para começar</span>
+    <h2 class="titulo-secao" id="stack-titulo">Stack mínimo recomendado ${emoji('🛠️')}</h2>
+    <p class="guia-legenda"><strong>O que é “stack”?</strong> Em tecnologia, stack (em português, pilha) é o conjunto de ferramentas e serviços que você combina para montar um projeto. O <strong>stack mínimo recomendado</strong> é a lista enxuta que cobre o essencial para começar sem pagar nada: uma escolha para cada necessidade.</p>
+    <p class="secao__introducao">${emoji('🚀')} Se você está montando seu primeiro site ou aplicativo, estas combinações resolvem o essencial sem pagar nada. As escolhas abaixo seguem o guia original. ${emoji('✨')}</p>
     <div class="guia-stack">
     ${stackHtml}
     </div>
@@ -186,21 +311,26 @@ const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppL
   </section>
 
   <section class="secao" id="ferramentas" aria-labelledby="ferramentas-titulo">
-    <span class="kicker">Catálogo do guia</span>
-    <h2 class="titulo-secao" id="ferramentas-titulo">Ferramentas de design</h2>
-    <p class="secao__introducao">Filtre por categoria ou use a busca para encontrar a ferramenta certa. Os links abrem o site oficial de cada projeto em uma nova aba.</p>
+    <span class="kicker">${emoji('🧰')} Catálogo do guia</span>
+    <h2 class="titulo-secao" id="ferramentas-titulo">Ferramentas de design ${emoji('🎨')}</h2>
+    <p class="secao__introducao">${emoji('🔎')} Filtre por categoria ou use a busca para encontrar a ferramenta certa. Os links abrem o site oficial de cada projeto em uma nova aba. ${emoji('🔗')}</p>
+    <ul class="guia-etiquetas" aria-label="Legenda das etiquetas de custo e licença">
+      <li><span class="tag">${emoji('✅')} Grátis</span> <span>pode usar sem pagar; os limites estão descritos no cartão.</span></li>
+      <li><span class="tag tag--forte">${emoji('💚')} Open Source</span> <span>código aberto: o programa pode ser estudado, modificado e redistribuído.</span></li>
+      <li><span class="tag guia-tag--freemium">${emoji('⚠️')} Freemium</span> <span>tem versão gratuita limitada e recursos pagos opcionais.</span></li>
+    </ul>
     <div class="guia-controles">
-      <span class="guia-controles__rotulo" id="filtro-cat-rotulo">Filtrar por categoria</span>
+      <span class="guia-controles__rotulo" id="filtro-cat-rotulo">${emoji('🏷️')} Filtrar por categoria</span>
       <div class="chips" role="group" aria-labelledby="filtro-cat-rotulo">
           ${chips}
       </div>
     </div>
     <div class="resultado" aria-live="polite">
-      <span><strong id="guia-resultado-total">${totalItens}</strong> itens exibidos</span>
+      <span>${emoji('📊')} <strong id="guia-resultado-total">${totalItens}</strong> itens exibidos</span>
       <span class="filtros-ativos" id="guia-filtros-ativos"></span>
     </div>
     <div id="guia-vazio" class="vazio" hidden>
-      <p>Nenhuma ferramenta encontrada com esses filtros. Limpe a busca ou escolha outra categoria.</p>
+      <p>${emoji('🔍')} Nenhuma ferramenta encontrada com esses filtros. Limpe a busca ou escolha outra categoria.</p>
     </div>
   </section>
 
@@ -208,7 +338,7 @@ const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppL
 
   ${apiHtml}
 
-  <p class="nota-fonte">Guia baseado no arquivo <strong>Guia de Design — Ferramentas Grátis &amp; Open Source</strong>. Preços, planos, licenças e disponibilidade podem mudar: confira o site oficial de cada ferramenta antes de usar. <a class="link-ref" href="#conteudo">Voltar ao topo</a>.</p>`;
+  <p class="nota-fonte">${emoji('📝')} Guia baseado no arquivo <strong>Guia de Design — Ferramentas Grátis &amp; Open Source</strong>. Preços, planos, licenças e disponibilidade podem mudar: confira o site oficial de cada ferramenta antes de usar. ${emoji('🔗')} <a class="link-ref" href="#conteudo">Voltar ao topo</a>.</p>`;
 
 const html = `<!DOCTYPE html>
 <html lang="pt-BR" data-tema="claro">
@@ -279,7 +409,7 @@ ${conteudo}
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__base">
-      <p>AppLivre — ferramentas gratuitas e de código aberto, em português.</p>
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português. ${emoji('💚')}</p>
       <nav aria-label="Navegação do rodapé">
         <a href="/">Início</a>
         <a href="/catalogo">Catálogo</a>
@@ -320,6 +450,13 @@ if (process.argv.includes('--home')) {
   const antigoCondition = "if (!(href === '/soberania/' || href === '/soberania' || href.indexOf('/soberania/') === 0)) return;";
   const novoCondition = "if (!(href === '/soberania/' || href === '/soberania' || href.indexOf('/soberania/') === 0 || href === '/criacao/' || href === '/criacao' || href.indexOf('/criacao/') === 0)) return;";
   if (home.includes(antigoCondition)) home = home.split(antigoCondition).join(novoCondition);
+  // Ícones Pixelarticons no menu principal da home SPA (inline, sem sub-recursos).
+  const pixelOpen = '<style data-pixelarticons>';
+  const pixelRe = /<style data-pixelarticons>[\s\S]*?<\/style>\n?/;
+  const pixelBlock = pixelOpen + '\n' + homePixelCss.trim() + '\n</style>\n';
+  if (pixelRe.test(home)) home = home.replace(pixelRe, () => pixelBlock);
+  else if (home.includes('</head>')) home = home.replace('</head>', () => pixelBlock + '</head>');
+  else console.warn('Aviso: </head> não encontrado na home inline para inserir os ícones.');
   fs.writeFileSync(alvo, home, 'utf8');
   console.log('home inline atualizada:', alvo);
 }

@@ -7,9 +7,17 @@ Seção estática servida em `https://applivre.pages.dev/criacao/`, ao lado de S
 - `index.html` - **página final autocontida**: CSS, dados e JavaScript embutidos no próprio HTML. A única requisição externa é o Google Fonts (como nas demais páginas do AppLivre); não há sub-recursos do domínio.
 - `fonte/extrair-guia.mjs` - converte o guia Markdown de origem (`guiadesign.md`) em dados estruturados.
 - `fonte/dados.mjs` - catálogo estruturado: 15 categorias de ferramentas (94 itens), 27 APIs públicas em 7 subgrupos, stack mínimo recomendado e dica final.
-- `fonte/criacao.css` - complemento ao design system do AppLivre (reaproveita `soberania/fonte/soberania.css`).
+- `fonte/criacao.css` - complemento ao design system do AppLivre (reaproveita `soberania/fonte/soberania.css`), com emojis, legendas explicativas e etiquetas.
 - `fonte/criacao.js` - barra de acessibilidade (preferências compartilhadas com Soberania), busca, filtros por categoria, magnet, leitura em voz alta, VLibras sob demanda e navegação interna por fetch.
-- `fonte/gerar.mjs` - gera `index.html` com CSS e JS inline; com `--home <caminho>` também aplica o patch idempotente do menu "Criação" e do interceptador de cliques na home inline do AppLivre.
+- `fonte/home-pixelarticons.css` - ícones Pixelarticons (MIT) do menu principal da home SPA do AppLivre.
+- `fonte/gerar.mjs` - gera `index.html` com CSS e JS inline; com `--home <caminho>` também aplica o patch idempotente do menu "Criação", do interceptador de cliques e dos ícones Pixelarticons na home inline do AppLivre.
+
+## Conteúdo e linguagem
+
+- Emojis nas categorias, etiquetas, botões, stack e destaques (sempre com `aria-hidden` para não atrapalhar leitores de tela).
+- Legenda em linguagem simples em cada categoria (explica Design System, SVG, Background, mockup, favicon, API etc.) e preferência por termos em português.
+- Explicação de "stack mínimo recomendado", da legenda Grátis / Open Source / Freemium e dos tipos de autenticação das APIs (Nenhuma, apiKey e OAuth).
+- Ícones de interface em Pixelarticons (MIT, via Iconify) como máscaras CSS inline: menu principal, temas, barra de acessibilidade, busca e ícones de seção.
 
 ## Como editar
 
