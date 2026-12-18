@@ -275,20 +275,75 @@ function patchHome(arquivo) {
     return;
   }
   let home = fs.readFileSync(arquivo, 'utf8');
-  if (home.includes('rel="license"')) {
-    console.log('home já tem os links de licença/IA:', arquivo);
-    return;
+  let mudou = false;
+  // Remove JSON-LD WebSite duplicado de patches antigos (mantém só o primeiro).
+  const ldRe = /<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"WebSite","name":"AppLivre","url":"https:\/\/applivre\.pages\.dev\/"[^<]*<\/script>\n?/g;
+  const lds = home.match(ldRe);
+  if (lds && lds.length > 1) {
+    let visto = 0;
+    home = home.replace(ldRe, (m) => { visto += 1; return visto === 1 ? m : ''; });
+    mudou = true;
   }
-  const tags = `    <link rel="license" href="https://applivre.pages.dev/licenca/">
+  if (!home.includes('rel="license"')) {
+    const tags = `    <link rel="license" href="https://applivre.pages.dev/licenca/">
     <link rel="alternate" type="text/plain" href="https://applivre.pages.dev/llms.txt" title="Resumo do AppLivre para IA">
     <link rel="alternate" type="text/plain" href="https://applivre.pages.dev/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/","inLanguage":"pt-BR","description":"Diretório em português de ferramentas gratuitas e de código aberto.","license":"https://applivre.pages.dev/licenca/"}</script>
 `;
-  const idx = home.lastIndexOf('</head>');
-  if (idx === -1) throw new Error('</head> não encontrado na home: ' + arquivo);
-  home = home.slice(0, idx) + tags + home.slice(idx);
-  fs.writeFileSync(arquivo, home, 'utf8');
-  console.log('home atualizada com links de licença/IA:', arquivo);
+    const idx = home.lastIndexOf('</head>');
+    if (idx === -1) throw new Error('</head> não encontrado na home: ' + arquivo);
+    home = home.slice(0, idx) + tags + home.slice(idx);
+    mudou = true;
+  }
+  if (!home.includes('property="og:title"')) {
+    const seo = `    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="theme-color" content="#FFD400">
+    <link rel="canonical" href="https://applivre.pages.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="AppLivre">
+    <meta property="og:title" content="AppLivre — Ferramentas gratuitas e open source">
+    <meta property="og:description" content="Diretório em português de ferramentas gratuitas e de código aberto: catálogo, kits, receitas de usos, guia de Criação de sites e apps, Soberania Tecnológica BR e Rádio AppLivre.">
+    <meta property="og:url" content="https://applivre.pages.dev/">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="AppLivre — Ferramentas gratuitas e open source">
+    <meta name="twitter:description" content="Ferramentas gratuitas e de código aberto em português, com guia de criação, Soberania Tecnológica BR e rádio.">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/","inLanguage":"pt-BR","description":"Diretório em português de ferramentas gratuitas e de código aberto.","license":"https://applivre.pages.dev/licenca/"}</script>
+    <script data-a11y-pref>
+(function(){try{var r=document.documentElement;var t=localStorage.getItem('applivre-soberania:tema');if(t!=='claro'&&t!=='escuro'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';}r.setAttribute('data-tema',t);if(localStorage.getItem('applivre-soberania:contraste')==='1')r.setAttribute('data-contraste','alto');if(localStorage.getItem('applivre-soberania:leitura')==='1')r.setAttribute('data-leitura','facil');if(localStorage.getItem('applivre-soberania:movimento')==='off')r.setAttribute('data-movimento','off');var e=parseFloat(localStorage.getItem('applivre-soberania:escala'));if(e>=0.9&&e<=1.5)r.style.setProperty('--escala-texto',String(e));}catch(err){}})();
+</script>
+`;
+    const idx = home.lastIndexOf('</head>');
+    home = home.slice(0, idx) + seo + home.slice(idx);
+    mudou = true;
+  }
+  if (!home.includes('AA-NOSCRIPT')) {
+    const noscript = `  <!-- AA-NOSCRIPT -->
+  <noscript>
+    <div style="max-width:64rem;margin:0 auto;padding:1rem;font-family:system-ui,sans-serif">
+      <h1>AppLivre — ferramentas gratuitas e de código aberto</h1>
+      <p>Diretório em português com 312 aplicativos gratuitos e open source, guia de Criação de sites e apps, portal Soberania Tecnológica BR e Rádio AppLivre.</p>
+      <ul>
+        <li><a href="/catalogo">Catálogo de ferramentas</a></li>
+        <li><a href="/criacao/">Criação de sites e apps</a></li>
+        <li><a href="/soberania/">Soberania Tecnológica BR</a></li>
+        <li><a href="/licenca/">Licença AGLP e uso por IA</a></li>
+      </ul>
+      <p>Para leitura por IA: <a href="/llms.txt">/llms.txt</a>, <a href="/llms-full.txt">/llms-full.txt</a> e <a href="/conhecimento.json">/conhecimento.json</a>.</p>
+    </div>
+  </noscript>
+`;
+    const alvoRoot = '<div id="root"></div>';
+    if (home.includes(alvoRoot)) {
+      home = home.replace(alvoRoot, () => alvoRoot + '\n' + noscript);
+      mudou = true;
+    }
+  }
+  if (mudou) {
+    fs.writeFileSync(arquivo, home, 'utf8');
+    console.log('home atualizada (SEO, acessibilidade e IA):', arquivo);
+  } else {
+    console.log('home já está atualizada:', arquivo);
+  }
 }
 
 const idxHome = process.argv.indexOf('--home');

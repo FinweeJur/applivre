@@ -66,24 +66,6 @@ function navTemas(ativo) {
 
 const BARRA_A11Y = `<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
-  <div class="wrap barra-a11y__inner">
-    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
-    <div class="barra-a11y__botoes">
-      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
-      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
-      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
-      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
-      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
-      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
-      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
-      <button type="button" id="btn-parar" hidden>Parar leitura</button>
-      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
-      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
-      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
-    </div>
-  </div>
-</aside>
 <p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>`;
 
 const PREF_SCRIPT = `<script>
@@ -102,20 +84,44 @@ const PREF_SCRIPT = `<script>
 })();
 </script>`;
 
-function paginaShell({ titulo, descricao, ativo, conteudo }) {
+function paginaShell({ titulo, descricao, ativo, conteudo, caminho = '/' }) {
+  const urlPagina = 'https://applivre.pages.dev' + caminho;
+  const tituloCompleto = `${titulo} — Soberania Tecnológica BR — AppLivre`;
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: tituloCompleto,
+    description: descricao,
+    url: urlPagina,
+    inLanguage: 'pt-BR',
+    license: 'https://applivre.pages.dev/licenca/',
+    isPartOf: { '@type': 'WebSite', name: 'AppLivre', url: 'https://applivre.pages.dev/' }
+  }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="${esc(descricao)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFD400">
+<link rel="canonical" href="${urlPagina}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AppLivre">
+<meta property="og:title" content="${esc(tituloCompleto)}">
+<meta property="og:description" content="${esc(descricao)}">
+<meta property="og:url" content="${urlPagina}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="${esc(tituloCompleto)}">
+<meta name="twitter:description" content="${esc(descricao)}">
 <link rel="license" href="/licenca/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do AppLivre para IA">
 <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
-<title>${esc(titulo)} — Soberania Tecnológica BR — AppLivre</title>
+<title>${esc(tituloCompleto)}</title>
+<script type="application/ld+json">${jsonLd}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
 ${PREF_SCRIPT}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -141,6 +147,25 @@ ${BARRA_A11Y}
     </nav>
   </div>
 </header>
+
+<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap barra-a11y__inner">
+    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
+    <div class="barra-a11y__botoes">
+      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
+      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
+      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
+      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
+      <button type="button" id="btn-parar" hidden>Parar leitura</button>
+      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
+      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
+      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
+    </div>
+  </div>
+</aside>
 
 ${navTemas(ativo)}
 </div>
@@ -218,7 +243,8 @@ function renderEixo(e) {
     titulo: e.titulo,
     descricao: `${e.titulo} — ${e.subtitulo}`,
     ativo: e.navKey,
-    conteudo
+    conteudo,
+    caminho: `/soberania/eixos/${e.slug}/`
   });
 }
 
@@ -305,7 +331,8 @@ ${textoIntegral}
     titulo: d.titulo,
     descricao: `${d.titulo} — ${d.subtitulo}`,
     ativo: d.navKey || 'leis',
-    conteudo
+    conteudo,
+    caminho: `/soberania/documentos/${d.slug}/`
   });
 }
 

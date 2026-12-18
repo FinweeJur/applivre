@@ -123,12 +123,11 @@ ul, ol { padding: 0; }
 /* Barra de acessibilidade */
 .barra-a11y .wrap { max-width: none; padding-inline: .5rem; }
 .barra-a11y {
-  position: sticky;
-  top: 0;
+  position: static;
   background: #111111;
   color: #FFF5EE;
   border-bottom: 1px solid #111111;
-  z-index: 1000;
+  z-index: 10;
 }
 html[data-contraste="alto"] .barra-a11y {
   background: #000000;
@@ -218,10 +217,10 @@ html[data-contraste="alto"] .barra-a11y__rotulo { color: #FFFF00; }
   line-height: 1.3;
 }
 
-/* Cabeçalho AppLivre */
+/* Cabeçalho AppLivre + barra de acessibilidade unificados no topo */
 .topo-fixo {
   position: sticky;
-  top: var(--altura-barra, 0px);
+  top: 0;
   z-index: 900;
   background: var(--bg);
 }

@@ -4,13 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Soberania Tecnológica BR — catálogo vivo de repositórios, políticas públicas, aquisições e tecnologia universitária brasileira, com prioridade para software livre, acessibilidade e soberania digital. Página integrada ao AppLivre.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFD400">
+<link rel="canonical" href="https://applivre.pages.dev/soberania/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AppLivre">
+<meta property="og:title" content="Soberania Tecnológica BR — AppLivre">
+<meta property="og:description" content="Catálogo vivo de repositórios, políticas públicas, aquisições e tecnologia universitária brasileira, com prioridade para software livre, acessibilidade e soberania digital.">
+<meta property="og:url" content="https://applivre.pages.dev/soberania/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Soberania Tecnológica BR — AppLivre">
+<meta name="twitter:description" content="Catálogo vivo de repositórios, políticas públicas, aquisições e tecnologia universitária brasileira.">
 <link rel="license" href="/licenca/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do AppLivre para IA">
 <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
 <title>Soberania Tecnológica BR — AppLivre</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Soberania Tecnológica BR — AppLivre","description":"Catálogo vivo de repositórios, políticas públicas, aquisições e tecnologia universitária brasileira, com prioridade para software livre, acessibilidade e soberania digital.","url":"https://applivre.pages.dev/soberania/","inLanguage":"pt-BR","license":"https://applivre.pages.dev/licenca/","isPartOf":{"@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
 <script>
 /* Aplica preferências salvas antes da primeira pintura para evitar piscar o tema. */
@@ -159,12 +171,11 @@ ul, ol { padding: 0; }
 /* Barra de acessibilidade */
 .barra-a11y .wrap { max-width: none; padding-inline: .5rem; }
 .barra-a11y {
-  position: sticky;
-  top: 0;
+  position: static;
   background: #111111;
   color: #FFF5EE;
   border-bottom: 1px solid #111111;
-  z-index: 1000;
+  z-index: 10;
 }
 html[data-contraste="alto"] .barra-a11y {
   background: #000000;
@@ -254,10 +265,10 @@ html[data-contraste="alto"] .barra-a11y__rotulo { color: #FFFF00; }
   line-height: 1.3;
 }
 
-/* Cabeçalho AppLivre */
+/* Cabeçalho AppLivre + barra de acessibilidade unificados no topo */
 .topo-fixo {
   position: sticky;
-  top: var(--altura-barra, 0px);
+  top: 0;
   z-index: 900;
   background: var(--bg);
 }
@@ -2561,6 +2572,23 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<div class="topo-fixo">
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/criacao/">Criação</a>
+      <a href="/soberania/" aria-current="page">Soberania</a>
+    </nav>
+  </div>
+</header>
+
 <aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
   <div class="wrap barra-a11y__inner">
     <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
@@ -2579,22 +2607,6 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
     </div>
   </div>
 </aside>
-<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-
-<div class="topo-fixo">
-<header class="cabecalho">
-  <div class="wrap cabecalho__inner">
-    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="/">Início</a>
-      <a href="/catalogo">Catálogo</a>
-      <a href="/kit">Kit sugerido</a>
-      <a href="/usos">Usos</a>
-      <a href="/criacao/">Criação</a>
-      <a href="/soberania/" aria-current="page">Soberania</a>
-    </nav>
-  </div>
-</header>
 
 <nav class="temas-nav" aria-label="Temas da Soberania Tecnológica">
   <div class="wrap temas-nav__inner">
@@ -4109,74 +4121,6 @@ window.PROJETOS = [
 
   render();
 
-  /* ═══ NAVEGAÇÃO INTERNA POR FETCH ═══
-     Contorna a falha de navegação HTTP/2 do domínio (ERR_HTTP2_PROTOCOL_ERROR):
-     as páginas do projeto são buscadas por fetch e trocadas no mesmo documento. */
-  (function navegacaoLocal() {
-    if (!window.history || !window.fetch || !window.DOMParser) return;
-    var carregando = false;
-    function ehInterna(url) {
-      try {
-        var u = new URL(url, location.href);
-        if (u.origin !== location.origin) return false;
-        if (u.pathname === '/soberania' || u.pathname === '/soberania/' || u.pathname.indexOf('/soberania/') === 0) return true;
-        if (u.pathname === '/criacao' || u.pathname === '/criacao/' || u.pathname.indexOf('/criacao/') === 0) return true;
-        /* Rotas gerais do AppLivre (SPA em página única): também carregadas por fetch. */
-        return u.pathname === '/' || u.pathname === '/catalogo' || u.pathname === '/kit' || u.pathname === '/usos';
-      } catch (e) { return false; }
-    }
-    function carregar(destino, empilhar, hash) {
-      if (carregando) return;
-      carregando = true;
-      var u;
-      try { u = new URL(destino, location.href); } catch (e) { carregando = false; location.href = destino; return; }
-      fetch(u.pathname + u.search, { headers: { 'Accept': 'text/html' }, cache: 'no-cache' })
-        .then(function (resposta) {
-          if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
-          return resposta.text();
-        })
-        .then(function (html) {
-          if (empilhar) {
-            try { history.pushState({ soberania: true }, '', u.pathname + u.search + u.hash); } catch (e) { /* ignorado */ }
-          }
-          document.open();
-          document.write(html);
-          document.close();
-          var destinoHash = hash || u.hash;
-          window.setTimeout(function () {
-            if (destinoHash) {
-              var id = destinoHash.charAt(0) === '#' ? destinoHash.slice(1) : destinoHash;
-              var alvo = null;
-              try { alvo = document.getElementById(decodeURIComponent(id)); } catch (e) { alvo = document.getElementById(id); }
-              if (alvo) { alvo.scrollIntoView(); return; }
-            }
-            window.scrollTo(0, 0);
-          }, 50);
-        })
-        .catch(function () {
-          /* fallback: navegação normal do navegador */
-          location.href = destino;
-        })
-        .then(function () { carregando = false; });
-    }
-    document.addEventListener('click', function (e) {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
-      var href = a.getAttribute('href');
-      if (!href || href.charAt(0) === '#') return;
-      var u;
-      try { u = new URL(a.href, location.href); } catch (err) { return; }
-      if (!ehInterna(u.href)) return;
-      if (u.pathname === location.pathname && u.search === location.search) return; /* âncora na mesma página */
-      e.preventDefault();
-      carregar(u.href, true, u.hash);
-    });
-    window.addEventListener('popstate', function () {
-      if (!ehInterna(location.href)) return;
-      carregar(location.href, false, location.hash);
-    });
-  })();
 })();
 
 </script>
@@ -4671,17 +4615,119 @@ html[data-leitura="facil"] #aa-root .aa-bolha { line-height: 1.72; letter-spacin
   #aa-root .aa-radio-item[data-aa-prox] > .aa-estacao { transform: none; }
 }
 html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::before { animation: none !important; transition: none !important; }
-@media print { #aa-root { display: none !important; } }
+
+/* ═══════════ Barra de acessibilidade da home SPA (mesmo padrão das páginas estáticas) ═══════════ */
+.aa-a11y-barra {
+  background: #111111; color: #FFF5EE; border-bottom: 1px solid #111111;
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+}
+.aa-a11y-barra .aa-a11y-inner {
+  display: flex; flex-wrap: nowrap; overflow-x: auto; align-items: center;
+  gap: .25rem .45rem; padding: .25rem .5rem; scrollbar-width: thin; max-width: none;
+}
+.aa-a11y-barra .aa-a11y-rotulo {
+  white-space: nowrap; font-size: .75rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: #FFD400; flex: none; display: inline-flex; align-items: center; gap: .4rem;
+}
+.aa-a11y-barra .aa-a11y-rotulo .aa-pi { font-size: 1em; }
+.aa-a11y-barra .aa-a11y-botoes { display: flex; flex-wrap: nowrap; align-items: center; gap: .25rem; flex: 0 0 auto; }
+.aa-a11y-barra button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+  min-height: 34px; min-width: 34px; padding: .25rem .48rem; white-space: nowrap; flex: none;
+  border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit;
+  font-family: inherit; font-size: .68rem; font-weight: 500; letter-spacing: .03em;
+  line-height: 1.15; text-transform: uppercase; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.aa-a11y-barra button:hover { background: #FFD400; color: #111111; border-color: #111111; }
+.aa-a11y-barra button[aria-pressed="true"] { background: #FFD400; color: #111111; border-color: #111111; font-weight: 600; }
+.aa-a11y-barra button:disabled { cursor: not-allowed; opacity: .5; }
+.aa-a11y-barra button:focus-visible { outline: 3px solid #FFD400; outline-offset: 2px; box-shadow: 0 0 0 2px #111111; }
+.aa-a11y-barra .aa-a11y-escala { min-width: 3.1rem; text-align: center; font-family: inherit; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.aa-a11y-barra .aa-a11y-nota { font-family: inherit; font-size: .75rem; line-height: 1.3; }
+html[data-contraste="alto"] .aa-a11y-barra { background: #000000; color: #FFFFFF; border-bottom-color: #FFFFFF; }
+html[data-contraste="alto"] .aa-a11y-barra .aa-a11y-rotulo { color: #FFFF00; }
+
+/* Home SPA: navbar e barra de acessibilidade fixas, uma abaixo da outra */
+html.aa-pagina-home { font-size: calc(100% * var(--escala-texto, 1)); }
+html.aa-pagina-home #root > div > header { position: sticky; top: 0; z-index: 1001; }
+html.aa-pagina-home .aa-a11y-barra { position: sticky; top: var(--aa-home-header-h, 0px); z-index: 1000; }
+@media (max-width: 720px) {
+  .aa-a11y-barra .aa-a11y-rotulo { display: none; }
+}
+
+/* Temas e recursos de acessibilidade aplicados à home SPA (Tailwind compilado) */
+html.aa-pagina-home[data-tema="escuro"] {
+  --background: 20 13% 7%; --foreground: 35 50% 96%; --card: 30 9% 10%; --card-foreground: 35 50% 96%;
+  --popover: 30 9% 10%; --popover-foreground: 35 50% 96%; --primary: 35 50% 96%; --primary-foreground: 0 0% 7%;
+  --secondary: 51 100% 50%; --secondary-foreground: 0 0% 7%; --muted: 25 12% 14%; --muted-foreground: 25 25% 82%;
+  --accent: 51 100% 50%; --accent-foreground: 0 0% 7%; --border: 35 50% 96%; --input: 35 50% 96%; --ring: 51 100% 50%;
+  color-scheme: dark;
+}
+html.aa-pagina-home[data-tema="escuro"],
+html.aa-pagina-home[data-tema="escuro"] body { background-color: #141210 !important; color: #FFF5EE !important; }
+html.aa-pagina-home[data-tema="escuro"] [class~="bg-creme"],
+html.aa-pagina-home[data-tema="escuro"] [class~="bg-white"],
+html.aa-pagina-home[data-tema="escuro"] [class~="bg-card"],
+html.aa-pagina-home[data-tema="escuro"] [class~="bg-background"] { background-color: #1D1A17 !important; }
+html.aa-pagina-home[data-tema="escuro"] [class*="text-ink"],
+html.aa-pagina-home[data-tema="escuro"] [class*="text-foreground"],
+html.aa-pagina-home[data-tema="escuro"] [class*="text-black"] { color: #FFF5EE !important; }
+html.aa-pagina-home[data-tema="escuro"] [class*="border-ink"],
+html.aa-pagina-home[data-tema="escuro"] .border-border { border-color: #FFF5EE !important; }
+html.aa-pagina-home[data-tema="escuro"] [class~="bg-amarelo"] { background-color: #FFD400 !important; color: #111111 !important; border-color: #111111 !important; }
+html.aa-pagina-home[data-tema="escuro"] [class~="bg-amarelo"] * { color: #111111 !important; }
+html.aa-pagina-home[data-contraste="alto"],
+html.aa-pagina-home[data-contraste="alto"] body { background-color: #000000 !important; color: #FFFFFF !important; }
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-creme"],
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-white"],
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-card"],
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-background"] { background-color: #000000 !important; }
+html.aa-pagina-home[data-contraste="alto"] [class*="text-ink"],
+html.aa-pagina-home[data-contraste="alto"] [class*="text-foreground"],
+html.aa-pagina-home[data-contraste="alto"] [class*="text-black"] { color: #FFFFFF !important; }
+html.aa-pagina-home[data-contraste="alto"] [class*="border-ink"],
+html.aa-pagina-home[data-contraste="alto"] .border-border { border-color: #FFFFFF !important; }
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-amarelo"] { background-color: #FFFF00 !important; color: #000000 !important; border-color: #000000 !important; }
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-amarelo"] * { color: #000000 !important; }
+html.aa-pagina-home[data-leitura="facil"] #root p,
+html.aa-pagina-home[data-leitura="facil"] #root li { line-height: 1.8 !important; letter-spacing: .015em !important; }
+html.aa-pagina-home[data-movimento="off"] *,
+html.aa-pagina-home[data-movimento="off"] *::before,
+html.aa-pagina-home[data-movimento="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* ═══════════ Navegação persistente (iframe mantém o rádio tocando) ═══════════ */
+#aa-nav-frame {
+  position: fixed; inset: 0; width: 100%; height: 100%; border: 0;
+  background: #FFF5EE; z-index: 1000; display: block;
+}
+html.aa-com-iframe, html.aa-com-iframe body { overflow: hidden !important; }
+html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(style):not(link):not(template) { display: none !important; }
+
+@media print { #aa-root, #aa-nav-frame, .aa-a11y-barra { display: none !important; } }
 </style>
 <script data-assistente-dados>window.__AA_ESTACOES=[{"id":"radio-nacional-rio","nome":"Rádio Nacional do Rio de Janeiro","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"1130 AM","programacao":"MPB, samba, jornalismo e esporte","descricao":"Rádio pública da EBC, no ar desde 1936; serviço ao cidadão e música brasileira.","stream":"https://radionacionalrio-stream.ebc.com.br/ebc/radionacionalriodejaneiro/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-amazonia","nome":"Rádio Nacional da Amazônia","tipo":"federal","regiao":"Norte","pais":"BR","paisNome":"Brasil","cidade":"Brasília","frequencia":"6180 kHz (onda curta)","programacao":"Jornalismo, música regional e cidadania","descricao":"Leva informação e serviço às comunidades ribeirinhas e rurais da Amazônia.","stream":"https://radionacionalamazonia-stream.ebc.com.br/ebc/radionacionalamazonia/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-brasilia","nome":"Rádio Nacional de Brasília","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"96.1 FM","programacao":"MPB, jornalismo e prestação de serviço","descricao":"Emissora pública da EBC na capital federal.","stream":"https://radionacionalfm-stream.ebc.com.br/ebc/radionacionalfm/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-alto-solimoes","nome":"Rádio Nacional do Alto Solimões","tipo":"federal","regiao":"Norte","pais":"BR","paisNome":"Brasil","uf":"AM","cidade":"Tabatinga","frequencia":"670 kHz","programacao":"Jornalismo regional e cultura amazônica","descricao":"Emissora pública da EBC na tríplice fronteira Brasil, Colômbia e Peru.","stream":"https://radionacionalaltosolimoes-stream.ebc.com.br/ebc/radionacionalaltosolimoes/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-mec-fm","nome":"Rádio MEC FM","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"99.3 FM","programacao":"Música clássica, instrumental e jazz","descricao":"Rádio pública da EBC dedicada à música de concerto e à cultura.","stream":"https://radiomecfm-stream.ebc.com.br/ebc/radiomecfm/playlist.m3u8","formato":"hls","site":"https://radiomec.ebc.com.br/","logo":"https://radiomec.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-mec-am","nome":"Rádio MEC AM","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"800 AM","programacao":"Música, educação e radiodramaturgia","descricao":"A mais antiga emissora do Brasil (1923), hoje gerida pela EBC.","stream":"https://radiomec-stream.ebc.com.br/ebc/radiomec/playlist.m3u8","formato":"hls","site":"https://radiomec.ebc.com.br/","logo":"https://radiomec.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-camara","nome":"Rádio Câmara","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"96.9 FM","programacao":"Jornalismo legislativo e música brasileira","descricao":"Emissora da Câmara dos Deputados; acompanha o trabalho legislativo.","stream":"https://stream3.camara.gov.br/radiocamara1t64/manifest.m3u8","formato":"hls","site":"https://www.camara.leg.br/radio/","logo":"https://www.camara.leg.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-senado","nome":"Rádio Senado","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"91.9 FM","programacao":"Jornalismo legislativo e música","descricao":"Emissora do Senado Federal; cobre votações, comissões e audiências.","stream":"https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8","formato":"hls","site":"https://www12.senado.leg.br/radiosenado","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufmg-educativa","nome":"Rádio UFMG Educativa","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Belo Horizonte","frequencia":"104.5 FM","programacao":"Música brasileira, cultura e educação","descricao":"Emissora da Universidade Federal de Minas Gerais, ligada à formação cidadã.","stream":"https://www3.ufmg.br/streamingradioaovivo/aovivo.mp3","formato":"mp3","site":"https://www.ufmg.br/comunicacao/radio-ufmg-educativa/","logo":"https://www.ufmg.br/favicon.ico","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufrj","nome":"Rádio UFRJ","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","programacao":"Música, ciência e cultura","descricao":"Emissora da Universidade Federal do Rio de Janeiro.","stream":"https://servidor21.brlogic.com:7712/live","formato":"mp3","site":"https://radio.ufrj.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-usp","nome":"Rádio USP","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"São Paulo","frequencia":"93.7 FM","programacao":"Música clássica, jazz e cultura","descricao":"Emissora da Universidade de São Paulo.","stream":"https://flow.emm.usp.br:8008/radiousp-128.mp3","formato":"mp3","site":"https://jornal.usp.br/radio/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufvjm","nome":"Rádio Universitária 99.7 FM (UFVJM)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Diamantina","frequencia":"99.7 FM","programacao":"Música, cultura regional e extensão","descricao":"Emissora da Universidade Federal dos Vales do Jequitinhonha e Mucuri, no Alto Jequitinhonha.","stream":"https://radio.garden/api/ara/content/listen/NBaC2vIa/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-universitaria-99-7-fm-ufvjm/NBaC2vIa","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufop","nome":"Rádio UFOP 103.5 FM","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Mariana","frequencia":"103.5 FM","programacao":"Música, cultura e jornalismo universitário","descricao":"Emissora da Universidade Federal de Ouro Preto, na região dos Inconfidentes.","stream":"https://radio.garden/api/ara/content/listen/Wze7tSY1/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-ufop-103-5-fm/Wze7tSY1","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufv","nome":"Rádio Universitária 100.7 FM (UFV)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Viçosa","frequencia":"100.7 FM","programacao":"Música, educação e extensão rural","descricao":"Emissora da Universidade Federal de Viçosa, na Zona da Mata mineira.","stream":"https://radio.garden/api/ara/content/listen/pb1zPC0G/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-universitaria-fm-100-7/pb1zPC0G","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufu","nome":"Rádio Universitária 107.5 FM (UFU)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Uberlândia","frequencia":"107.5 FM","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal de Uberlândia, no Triângulo Mineiro.","stream":"https://servidor33.brlogic.com:7006/live","formato":"aac","site":"https://www.ufu.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufes","nome":"Universitária 104.7 FM (UFES)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"ES","cidade":"Vitória","frequencia":"104.7 FM","programacao":"Música, cultura e jornalismo","descricao":"Emissora da Universidade Federal do Espírito Santo.","stream":"https://everest.radionanet.com:8990/stream","formato":"mp3","site":"https://www.ufes.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufg","nome":"Rádio Universitária UFG","tipo":"universitaria","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"GO","cidade":"Goiânia","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal de Goiás.","stream":"https://streaming.ufg.br:8443/radiouniversitaria","formato":"aac","site":"https://radio.ufg.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufal","nome":"Rádio UFAL","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"AL","cidade":"Maceió","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal de Alagoas.","stream":"https://directradios.net/proxy/ufal?mp=/stream","formato":"mp3","site":"https://www.ufal.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufc","nome":"Rádio Universitária 107.9 FM (UFC)","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"CE","cidade":"Fortaleza","frequencia":"107.9 FM","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal do Ceará.","stream":"https://radio.garden/api/ara/content/listen/CB-dhyZV/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universitaria-fm-107-9/CB-dhyZV","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufdpar","nome":"Rádio Universitária UFDPar","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PI","cidade":"Parnaíba","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal do Delta do Parnaíba, no litoral do Piauí.","stream":"https://radio.garden/api/ara/content/listen/5P4kx2Bu/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universitaria-ufd-par/5P4kx2Bu","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufpb","nome":"Universidade FM 105.1 (UFPB)","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"Patos","frequencia":"105.1 FM","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal da Paraíba, no sertão paraibano.","stream":"https://radio.garden/api/ara/content/listen/QQmPYkiU/channel.mp3","formato":"aac","site":"https://radio.garden/listen/universidade-fm-105-1/QQmPYkiU","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufpel","nome":"Rádio Universidade AM 1160 (UFPel)","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"RS","cidade":"Pelotas","frequencia":"1160 AM","programacao":"Música, cultura e informação","descricao":"Emissora da Universidade Federal de Pelotas.","stream":"https://radio.garden/api/ara/content/listen/mycJhvB2/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universidade-am-1160/mycJhvB2","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufms","nome":"Rádio Educativa UFMS","tipo":"universitaria","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"MS","cidade":"Campo Grande","programacao":"Música, educação e cultura","descricao":"Emissora da Universidade Federal de Mato Grosso do Sul.","stream":"https://radio.garden/api/ara/content/listen/vJV74IgR/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-educativa-ufms/vJV74IgR","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufscar","nome":"Rádio UFSCar 95.3 FM","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"São Carlos","frequencia":"95.3 FM","programacao":"Música, ciência e cultura","descricao":"Emissora da Universidade Federal de São Carlos.","stream":"https://radio.garden/api/ara/content/listen/d8BXRQos/channel.mp3","formato":"ogg","site":"https://radio.garden/listen/radio-ufs-car-95-3-fm/d8BXRQos","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufcg","nome":"Web Rádio UFCG Conecta","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"Campina Grande","programacao":"Música, cultura e produção estudantil","descricao":"Web rádio da Universidade Federal de Campina Grande.","stream":"https://radio.garden/api/ara/content/listen/UufypBoG/channel.mp3","formato":"aac","site":"https://radio.garden/listen/web-radio-ufcg-conecta/UufypBoG","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-uff","nome":"Rádio Pop Goiaba (UFF)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Niterói","programacao":"Música independente e produção estudantil","descricao":"Rádio da Universidade Federal Fluminense, feita no curso de Comunicação.","stream":"https://radio.garden/api/ara/content/listen/tTxCph6T/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-pop-goiaba-uff/tTxCph6T","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-udesc","nome":"Rádio UDESC FM 100.1","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"SC","cidade":"Florianópolis","frequencia":"100.1 FM","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade do Estado de Santa Catarina.","stream":"https://radio.garden/api/ara/content/listen/OoNClJ3c/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-udesc-fm-100-1/OoNClJ3c","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufabc","nome":"Web Rádio UFABC","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"Santo André","programacao":"Música e produção universitária","descricao":"Web rádio da Universidade Federal do ABC.","stream":"https://radio.garden/api/ara/content/listen/2w6sZC7l/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/web-radio-ufabc-electronic-mix/2w6sZC7l","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-uel","nome":"UEL FM 107.9","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"PR","cidade":"Londrina","frequencia":"107.9 FM","programacao":"Música, jornalismo e cultura","descricao":"Emissora da Universidade Estadual de Londrina.","stream":"https://radio.garden/api/ara/content/listen/Ugy0RBwG/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/uel-fm-107-9/Ugy0RBwG","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-favela","nome":"Autêntica Favela FM (Rádio Favela)","tipo":"comunitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Belo Horizonte","frequencia":"106.7 FM","programacao":"Funk, rap, samba e música periférica","descricao":"Nasceu em 1981 no Aglomerado da Serra; é uma das rádios comunitárias mais conhecidas do Brasil.","stream":"https://radio.garden/api/ara/content/listen/9nuoTjkL/channel.mp3","formato":"mp3","site":"https://www.autenticafavelafm106-7.com","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-brasil-de-fato","nome":"Rádio Brasil de Fato","tipo":"comunitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","cidade":"Nacional","programacao":"Jornalismo popular, cultura e música","descricao":"Rádio do veículo de comunicação popular Brasil de Fato; já tocava no portal.","stream":"https://s09.hstbr.net:8238/live","formato":"mp3","site":"https://www.brasildefato.com.br/","logo":"https://www.brasildefato.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-rebelde","nome":"Radio Rebelde","tipo":"popular","regiao":"America Latina","pais":"CU","paisNome":"Cuba","cidade":"Havana","frequencia":"96.7 FM","programacao":"Música cubana, son, notícias","descricao":"Emissora pública cubana, fundada em 1958 na Sierra Maestra.","stream":"https://icecast.teveo.cu/kHKL7tWd","formato":"mp3","site":"https://www.radiorebelde.cu/","logo":"https://www.radiorebelde.cu/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-argentina","nome":"LRA1 Radio Nacional Argentina","tipo":"popular","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Buenos Aires","frequencia":"870 AM","programacao":"Jornalismo, tango e folclore","descricao":"Emissora pública argentina, a mais antiga do país (1937).","stream":"https://sa.mp3.icecast.magma.edge-access.net/sc_rad1","formato":"mp3","site":"https://www.radionacional.com.ar/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fm-la-tribu","nome":"FM La Tribu","tipo":"comunitaria","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Buenos Aires","frequencia":"88.7 FM","programacao":"Música independente e cultura livre","descricao":"Rádio comunitária cooperativa de Buenos Aires, referência de mídia livre.","stream":"https://icecast.zeclogiccloud.com.de/fmlatribu","formato":"mp3","site":"https://fmlatribu.com/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-cuyum","nome":"Radio Comunitaria Cuyum","tipo":"comunitaria","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Mendoza","programacao":"Comunicação popular e música","descricao":"Emissora comunitária da rede Liberaturadio, em Mendoza.","stream":"https://radios.liberaturadio.org/Cuyum","formato":"mp3","site":"https://radios.liberaturadio.org/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-yaravi","nome":"Radio Yaraví","tipo":"comunitaria","regiao":"America Latina","pais":"PE","paisNome":"Peru","cidade":"Arequipa","frequencia":"107.7 FM","programacao":"Música andina, cumbia e cultura","descricao":"Emissora popular de Arequipa, com programação andina.","stream":"https://tupanel.info/stream/radioyaravi/stream","formato":"aac","site":"https://www.radioyaravi.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-cumbia-mix","nome":"Radio Cumbia Mix","tipo":"popular","regiao":"America Latina","pais":"PE","paisNome":"Peru","cidade":"Lima","programacao":"Cumbia, chicha e música tropical","descricao":"Rádio peruana dedicada à cumbia e à música tropical.","stream":"https://mdstrm.com/audio/6598b6ab95a235085823b24f/icecast.audio","formato":"aac","site":"https://radiocumbiamix.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"lm-radio-mocambique","nome":"LM Radio Moçambique","tipo":"popular","regiao":"Africa","pais":"MZ","paisNome":"Moçambique","cidade":"Maputo","frequencia":"105.0 FM","programacao":"Música moçambicana, marrabenta e jornalismo","descricao":"Emissora moçambicana com música local e informação.","stream":"https://edge.iono.fm/xice/392_medium.mp3","formato":"mp3","site":"https://lmradio.co.mz/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"timtimol-fm","nome":"Timtimol FM","tipo":"comunitaria","regiao":"Africa","pais":"SN","paisNome":"Senegal","cidade":"Ourossogui","frequencia":"91.9 FM","programacao":"Música africana, mbalax e informação comunitária","descricao":"Rádio comunitária do norte do Senegal.","stream":"https://stream.zeno.fm/4yx608hnu1duv","formato":"mp3","site":"https://zeno.fm/radio/timtimol-fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"oroko-radio","nome":"Oroko Radio","tipo":"comunitaria","regiao":"Africa","pais":"GH","paisNome":"Gana","cidade":"Acra","programacao":"Afrobeat, música africana e eletrônica","descricao":"Rádio independente de Acra, plataforma de música africana.","stream":"https://oroko-radio.radiocult.fm/stream","formato":"mp3","site":"https://oroko-radio.radiocult.fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"helderberg-fm","nome":"Helderberg FM","tipo":"comunitaria","regiao":"Africa","pais":"ZA","paisNome":"África do Sul","cidade":"Somerset West","frequencia":"93.9 FM","programacao":"Música e programação comunitária","descricao":"Rádio comunitária da região do Cabo Ocidental.","stream":"https://helderberg.highquality.radiostream.co.za/","formato":"mp3","site":"https://www.helderbergfm.co.za/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"lagosjump-radio","nome":"LagosJump Radio","tipo":"popular","regiao":"Africa","pais":"NG","paisNome":"Nigéria","cidade":"Lagos","programacao":"Afrobeats e música africana","descricao":"Rádio nigeriana de música afro contemporânea.","stream":"https://radio.lagosjumpradio.com/listen/lagosjump_radio/radio.mp3","formato":"mp3","site":"https://lagosjumpradio.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-alhara","nome":"Radio Al Hara","tipo":"comunitaria","regiao":"Asia e Caribe","pais":"PS","paisNome":"Palestina","cidade":"Ramallah","programacao":"Música árabe, música livre e cultura","descricao":"Rádio independente palestina, com programação musical e cultural.","stream":"https://n02.radiojar.com/78cxy6wkxtzuv","formato":"mp3","site":"https://www.radioalhara.net/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"irie-fm","nome":"Irie FM","tipo":"popular","regiao":"Asia e Caribe","pais":"JM","paisNome":"Jamaica","cidade":"Ocho Rios","frequencia":"105.1 FM","programacao":"Reggae, dancehall e cultura jamaicana","descricao":"Emissora jamaicana dedicada ao reggae.","stream":"https://stream.iriefm.net:8008/stream","formato":"mp3","site":"https://iriefm.net/","logo":"https://iriefm.net/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fe-y-alegria-puerto-la-cruz","nome":"Fe y Alegría Puerto La Cruz 101.3 FM","tipo":"comunitaria","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","cidade":"Puerto La Cruz","frequencia":"101.3 FM","programacao":"Educação popular e programação comunitária","descricao":"Emissora da rede Fe y Alegría, de educação popular na Venezuela.","stream":"https://radio.garden/api/ara/content/listen/6L79J6xl/channel.mp3","formato":"mp3","site":"https://radios.feyalegrianoticias.com/puerto-la-cruz/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fe-y-alegria-maracaibo","nome":"Fe y Alegría Maracaibo 88.1 FM","tipo":"comunitaria","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","cidade":"Maracaibo","frequencia":"88.1 FM","programacao":"Educação popular e programação comunitária","descricao":"Emissora da rede Fe y Alegría, de educação popular na Venezuela.","stream":"https://radio.garden/api/ara/content/listen/oynXOcov/channel.mp3","formato":"mp3","site":"https://radios.feyalegrianoticias.com/maracaibo-fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-folclorllanero","nome":"Radio Folclorllanero","tipo":"popular","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","programacao":"Joropo, música llanera e folclore venezuelano","descricao":"Rádio dedicada ao joropo e à música llanera da Venezuela.","stream":"https://stream.zeno.fm/hcvjvmprjveuv","formato":"mp3","site":"https://www.radiofolclorllanero.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-gurupa","nome":"Rádio Comunitária de Gurupá 87.9 FM","tipo":"comunitaria","regiao":"Norte","pais":"BR","paisNome":"Brasil","uf":"PA","cidade":"Gurupá","frequencia":"87.9 FM","programacao":"Programação comunitária ribeirinha","descricao":"Rádio comunitária de Gurupá, no Marajó (PA).","stream":"https://radio.garden/api/ara/content/listen/BDGUBB5D/channel.mp3","formato":"mp3","site":"https://radiocomunitariagurupa87.minharadio.fm","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-voz-popular","nome":"Rádio Comunitária Voz Popular","tipo":"comunitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"João Pessoa","programacao":"Programação comunitária e popular","descricao":"Rádio comunitária do Instituto Voz Popular, na Paraíba.","stream":"https://radio.garden/api/ara/content/listen/19QyXe1G/channel.mp3","formato":"mp3","site":"https://institutovozpopular.webnode.page","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"portal-roots-reggae","nome":"Portal Roots Reggae","tipo":"popular","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"MA","cidade":"São Luís","programacao":"Reggae, dancehall e cultura jamaicana","descricao":"Rádio de reggae de São Luís (MA), capital do reggae brasileiro.","stream":"https://radio.garden/api/ara/content/listen/xTBSA1nh/channel.mp3","formato":"mp3","site":"https://portalradiorootsreggae.blogspot.com","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-clube-fm-recife","nome":"Rádio Clube de Pernambuco 99.1 FM","tipo":"popular","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PE","cidade":"Recife","frequencia":"99.1 FM","programacao":"Forró, brega e música regional pernambucana","descricao":"Emissora FM do Recife (PE) com música regional e programas de estúdio; publica o sinal ao vivo na internet.","stream":"https://radio.saopaulo01.com.br/8016/stream","formato":"aac","site":"https://clubepe.fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-aconchego","nome":"Rádio Comunitária Aconchego","tipo":"comunitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PE","cidade":"Recife","programacao":"Comunicação comunitária, saúde integral e cultura local","descricao":"Rádio livre e comunitária do bairro do Engenho do Meio, no Recife (PE); pauta direitos, saúde integral e comunicação popular.","stream":"https://fm.radioaconchego.org","formato":"mp3","site":"https://radioaconchego.org/","logo":"https://radioaconchego.org/files/2015/03/cropped-cropped-5617042203_961643d1a0_o-180x180.jpg","transcrevivel":true,"verificadoEm":"2026-10-03"}];window.__AA_RADIO_VERIFICADO="2026-10-03";</script>
 <script data-assistente>/* Assistente AppLivre + Rádio AppLivre — interações autocontidas, sem dependências.
    Injeta o widget no fim do <body>, funciona na home SPA e nas páginas estáticas. */
 (function () {
   'use strict';
+  /* Dentro do iframe de navegação persistente o widget já vive na janela de
+     cima (com o áudio do rádio); não monta uma segunda cópia aqui. */
+  try { if (window.self !== window.top) return; } catch (e) { return; }
   if (window.__applivreWidgetMontado) return;
   window.__applivreWidgetMontado = true;
 
   var doc = document;
+  var navFrame = null;
+  var navAtiva = false;
+  function docAtivo() {
+    try {
+      if (navAtiva && navFrame && navFrame.contentDocument && navFrame.contentDocument.documentElement) {
+        return navFrame.contentDocument;
+      }
+    } catch (e) { /* iframe ainda carregando */ }
+    return doc;
+  }
   var ESTACOES = Array.isArray(window.__AA_ESTACOES) ? window.__AA_ESTACOES : [];
   var RADIO_VERIFICADO = window.__AA_RADIO_VERIFICADO || '';
   var TIPOS = { federal: 'Pública federal', universitaria: 'Universitária', comunitaria: 'Comunitária', popular: 'Popular' };
@@ -5826,9 +5872,11 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
   if (sloshVolume) sloshVolume.definir(nivelVolumeAtual(), true);
   iniciarProximidadeRadio();
 
-  /* Comandos de acessibilidade pelo chat (mesmos recursos da barra do topo). */
+  /* Comandos de acessibilidade pelo chat (mesmos recursos da barra do topo).
+     Quando há uma página carregada no iframe persistente, o comando age nela. */
   function escalaAtual() {
-    var htmlEl = doc.documentElement;
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
     var v = parseFloat(htmlEl.style.getPropertyValue('--escala-texto'));
     if (!(v >= 0.9 && v <= 1.5)) {
       v = parseFloat(lerLS('applivre-soberania:escala', '1'));
@@ -5837,10 +5885,11 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     return v;
   }
   function ajustarEscala(valor) {
-    var htmlEl = doc.documentElement;
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
     var alvo = Math.max(0.9, Math.min(1.5, Math.round(valor * 10) / 10));
-    var btnMais = doc.getElementById('btn-fonte-mais');
-    var btnMenos = doc.getElementById('btn-fonte-menos');
+    var btnMais = d.getElementById('btn-fonte-mais');
+    var btnMenos = d.getElementById('btn-fonte-menos');
     var guarda = 0;
     while (Math.abs(escalaAtual() - alvo) > 0.01 && guarda < 8) {
       guarda += 1;
@@ -5853,14 +5902,15 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
         else { htmlEl.style.setProperty('--escala-texto', String(Math.max(0.9, Math.round((atual - 0.1) * 10) / 10))); salvarLS('applivre-soberania:escala', htmlEl.style.getPropertyValue('--escala-texto')); }
       }
     }
-    var saida = doc.getElementById('escala-valor');
+    var saida = d.getElementById('escala-valor');
     if (saida) saida.textContent = Math.round(escalaAtual() * 100) + '%';
     return escalaAtual();
   }
   function aplicarA11yBooleano(attr, valorAttr, idBotao, chave, ativo, onLS, offLS) {
-    var htmlEl = doc.documentElement;
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
     var atual = htmlEl.getAttribute(attr) === valorAttr;
-    var btn = doc.getElementById(idBotao);
+    var btn = d.getElementById(idBotao);
     if (btn && !btn.disabled && atual !== ativo) {
       btn.click();
     } else if (atual !== ativo) {
@@ -5869,27 +5919,29 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     }
   }
   function carregarVlibrasAvulso() {
+    var d = docAtivo();
     if (window.VLibras && window.VLibras.Widget) {
       try { new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
       return;
     }
-    if (doc.querySelector('[vw]')) return;
-    var container = doc.createElement('div');
+    if (d.querySelector('[vw]')) return;
+    var container = d.createElement('div');
     container.setAttribute('vw', '');
     container.className = 'enabled';
     container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
-    doc.body.appendChild(container);
-    var script = doc.createElement('script');
+    d.body.appendChild(container);
+    var script = d.createElement('script');
     script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
     script.async = true;
     script.onload = function () {
       try { if (window.VLibras && window.VLibras.Widget) new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
     };
-    doc.body.appendChild(script);
+    d.body.appendChild(script);
   }
   function ouvirPaginaAvulso() {
     if (!('speechSynthesis' in window)) return false;
-    var main = doc.querySelector('#conteudo') || doc.querySelector('main') || doc.body;
+    var d = docAtivo();
+    var main = d.querySelector('#conteudo') || d.querySelector('main') || d.body;
     var txt = (main.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 3000);
     if (!txt) return false;
     try {
@@ -5902,7 +5954,8 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     } catch (e) { return false; }
   }
   function executarComandoAcessibilidade(pergunta) {
-    var htmlEl = doc.documentElement;
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
     var bruto = String(pergunta || '').trim();
     var n = normalizar(bruto).replace(/[?!.]+$/g, '').replace(/\s+/g, ' ').trim();
     if (!n || n.length > 100) return null;
@@ -5917,20 +5970,20 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     }
 
     if (/parar (a )?leitura|parar de ler|silenciar leitura/.test(n)) {
-      var btnParar = doc.getElementById('btn-parar');
+      var btnParar = d.getElementById('btn-parar');
       if (btnParar && !btnParar.hidden) btnParar.click();
       else if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
       return '🔇 Leitura em voz alta interrompida.';
     }
     if (/(ouvir|ler) (a )?pagina|leitura em voz alta/.test(n)) {
-      var btnOuvir = doc.getElementById('btn-ouvir');
+      var btnOuvir = d.getElementById('btn-ouvir');
       if (btnOuvir && !btnOuvir.hidden) { btnOuvir.click(); return '🔊 Leitura em voz alta acionada! Toque de novo no botão "Pausar leitura" se quiser interromper.'; }
       if (ouvirPaginaAvulso()) return '🔊 Comecei a ler o conteúdo da página em voz alta. Para parar, peça "parar leitura".';
       return '🔇 A leitura em voz alta não está disponível neste navegador.';
     }
 
     if (/vlibras|libras/.test(n)) {
-      var btnLibras = doc.getElementById('btn-libras');
+      var btnLibras = d.getElementById('btn-libras');
       if (btnLibras) {
         if (btnLibras.getAttribute('aria-pressed') === 'true') return '♿ O VLibras já está ativo (ou carregando). O tradutor aparece no canto da tela.';
         if (/(desativ|deslig|tirar|remov)/.test(n)) return '♿ Não consegui desligar o VLibras por aqui; recarregue a página para fechá-lo.';
@@ -5957,7 +6010,7 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
       else if (/tema claro|modo claro/.test(n)) querEscuro = false;
       else querEscuro = htmlEl.getAttribute('data-tema') !== 'escuro';
       var atualEscuro = htmlEl.getAttribute('data-tema') === 'escuro';
-      var btnTema = doc.getElementById('btn-tema');
+      var btnTema = d.getElementById('btn-tema');
       if (btnTema && !btnTema.disabled && atualEscuro !== querEscuro) btnTema.click();
       else if (atualEscuro !== querEscuro) {
         htmlEl.setAttribute('data-tema', querEscuro ? 'escuro' : 'claro');
@@ -6052,6 +6105,410 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     doc.addEventListener('click', agendarGlifos);
     window.addEventListener('popstate', agendarGlifos);
   }
+
+  /* ═══════════ BARRA DE ACESSIBILIDADE DA HOME SPA ═══════════
+     As páginas estáticas já trazem a barra no HTML; a home (React) não tem.
+     Injetamos a mesma barra logo abaixo da navbar, com as mesmas preferências
+     em localStorage e os mesmos recursos. Serve para a home no topo e para a
+     home carregada dentro do iframe de navegação persistente. */
+  function montarBarraA11yHome(d, win) {
+    if (!d || !d.getElementById('root') || d.querySelector('.barra-a11y')) return;
+    if (d.__aaA11yHomeIniciada) return;
+    d.__aaA11yHomeIniciada = true;
+    var htmlEl = d.documentElement;
+    htmlEl.classList.add('aa-pagina-home');
+
+    function lerPref(chave, padrao) {
+      try { var v = win.localStorage.getItem('applivre-soberania:' + chave); return v === null ? padrao : v; } catch (e) { return padrao; }
+    }
+    function salvarPref(chave, valor) {
+      try { win.localStorage.setItem('applivre-soberania:' + chave, String(valor)); } catch (e) { /* modo privado */ }
+    }
+    try {
+      var tema = lerPref('tema', '');
+      if (tema !== 'claro' && tema !== 'escuro') {
+        tema = (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) ? 'escuro' : 'claro';
+      }
+      htmlEl.setAttribute('data-tema', tema);
+      if (lerPref('contraste', '0') === '1') htmlEl.setAttribute('data-contraste', 'alto');
+      if (lerPref('leitura', '0') === '1') htmlEl.setAttribute('data-leitura', 'facil');
+      if (lerPref('movimento', '') === 'off') htmlEl.setAttribute('data-movimento', 'off');
+      var escalaSalva = parseFloat(lerPref('escala', '1'));
+      if (escalaSalva >= 0.9 && escalaSalva <= 1.5) htmlEl.style.setProperty('--escala-texto', String(escalaSalva));
+    } catch (err) { /* armazenamento indisponível */ }
+
+    var aviso = d.getElementById('aviso-a11y');
+    if (!aviso) {
+      aviso = d.createElement('p');
+      aviso.id = 'aviso-a11y';
+      aviso.className = 'sr-only';
+      aviso.setAttribute('role', 'status');
+      aviso.setAttribute('aria-live', 'polite');
+      aviso.setAttribute('aria-atomic', 'true');
+      (d.body || d.documentElement).appendChild(aviso);
+    }
+    function anunciarLocal(msg) {
+      try {
+        aviso.textContent = '';
+        win.setTimeout(function () { aviso.textContent = msg; }, 30);
+      } catch (e) {}
+    }
+    function carregarVlibrasLocal() {
+      if (win.VLibras && win.VLibras.Widget) {
+        try { new win.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+        return;
+      }
+      if (d.querySelector('[vw]')) return;
+      var container = d.createElement('div');
+      container.setAttribute('vw', '');
+      container.className = 'enabled';
+      container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+      d.body.appendChild(container);
+      var script = d.createElement('script');
+      script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+      script.async = true;
+      script.onload = function () {
+        try { if (win.VLibras && win.VLibras.Widget) new win.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+      };
+      d.body.appendChild(script);
+    }
+
+    var barra = null;
+    var headerObs = null;
+    var falaHome = null;
+
+    function ajustarAlturaTopo() {
+      var cab = d.querySelector('#root header');
+      if (!cab) return;
+      var h = Math.ceil(cab.getBoundingClientRect().height);
+      if (h > 0) htmlEl.style.setProperty('--aa-home-header-h', h + 'px');
+    }
+    function fecharFalaHome() {
+      if (win.speechSynthesis) { try { win.speechSynthesis.cancel(); } catch (e) {} }
+      falaHome = null;
+      if (!barra) return;
+      var bo = barra.querySelector('#btn-ouvir');
+      var bp = barra.querySelector('#btn-parar');
+      if (bo) bo.setAttribute('aria-pressed', 'false');
+      if (bp) bp.hidden = true;
+    }
+    function ligarBarraHome(bar) {
+      barra = bar;
+      var btnMenos = bar.querySelector('#btn-fonte-menos');
+      var btnMais = bar.querySelector('#btn-fonte-mais');
+      var saida = bar.querySelector('#escala-valor');
+      var btnTema = bar.querySelector('#btn-tema');
+      var btnContraste = bar.querySelector('#btn-contraste');
+      var btnLeitura = bar.querySelector('#btn-leitura');
+      var btnOuvir = bar.querySelector('#btn-ouvir');
+      var btnParar = bar.querySelector('#btn-parar');
+      var btnMovimento = bar.querySelector('#btn-movimento');
+      var btnLibras = bar.querySelector('#btn-libras');
+      var notaVoz = bar.querySelector('#nota-voz');
+      var MIN = 0.9, MAX = 1.5, PASSO = 0.1;
+      function escalaAtualHome() {
+        var v = parseFloat(htmlEl.style.getPropertyValue('--escala-texto'));
+        if (!(v >= MIN && v <= MAX)) v = parseFloat(lerPref('escala', '1'));
+        if (!(v >= MIN && v <= MAX)) v = 1;
+        return v;
+      }
+      function aplicarEscalaHome(nova, avisar) {
+        var v = Math.max(MIN, Math.min(MAX, Math.round(nova * 10) / 10));
+        htmlEl.style.setProperty('--escala-texto', String(v));
+        salvarPref('escala', v);
+        if (saida) saida.textContent = Math.round(v * 100) + '%';
+        if (btnMenos) btnMenos.disabled = v <= MIN + 0.001;
+        if (btnMais) btnMais.disabled = v >= MAX - 0.001;
+        if (avisar) anunciarLocal('Tamanho do texto: ' + Math.round(v * 100) + '%');
+      }
+      if (btnMais) btnMais.addEventListener('click', function () { aplicarEscalaHome(escalaAtualHome() + PASSO, true); });
+      if (btnMenos) btnMenos.addEventListener('click', function () { aplicarEscalaHome(escalaAtualHome() - PASSO, true); });
+      aplicarEscalaHome(escalaAtualHome(), false);
+      if (btnTema) {
+        btnTema.addEventListener('click', function () {
+          var escuro = htmlEl.getAttribute('data-tema') !== 'escuro';
+          htmlEl.setAttribute('data-tema', escuro ? 'escuro' : 'claro');
+          btnTema.setAttribute('aria-pressed', escuro ? 'true' : 'false');
+          salvarPref('tema', escuro ? 'escuro' : 'claro');
+          anunciarLocal(escuro ? 'Tema escuro ativado' : 'Tema claro ativado');
+        });
+      }
+      if (btnContraste) {
+        btnContraste.addEventListener('click', function () {
+          var alto = htmlEl.getAttribute('data-contraste') !== 'alto';
+          if (alto) htmlEl.setAttribute('data-contraste', 'alto'); else htmlEl.removeAttribute('data-contraste');
+          btnContraste.setAttribute('aria-pressed', alto ? 'true' : 'false');
+          salvarPref('contraste', alto ? '1' : '0');
+          anunciarLocal(alto ? 'Alto contraste ativado' : 'Alto contraste desativado');
+        });
+      }
+      if (btnLeitura) {
+        btnLeitura.addEventListener('click', function () {
+          var ligada = htmlEl.getAttribute('data-leitura') !== 'facil';
+          if (ligada) htmlEl.setAttribute('data-leitura', 'facil'); else htmlEl.removeAttribute('data-leitura');
+          btnLeitura.setAttribute('aria-pressed', ligada ? 'true' : 'false');
+          salvarPref('leitura', ligada ? '1' : '0');
+          anunciarLocal(ligada ? 'Leitura fácil ativada' : 'Leitura fácil desativada');
+        });
+      }
+      if (btnMovimento) {
+        btnMovimento.addEventListener('click', function () {
+          var pausar = htmlEl.getAttribute('data-movimento') !== 'off';
+          if (pausar) htmlEl.setAttribute('data-movimento', 'off'); else htmlEl.removeAttribute('data-movimento');
+          btnMovimento.setAttribute('aria-pressed', pausar ? 'true' : 'false');
+          salvarPref('movimento', pausar ? 'off' : 'on');
+          anunciarLocal(pausar ? 'Animações pausadas' : 'Animações reativadas');
+        });
+      }
+      if (btnOuvir) {
+        btnOuvir.addEventListener('click', function () {
+          if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) {
+            if (notaVoz) notaVoz.hidden = false;
+            return;
+          }
+          if (falaHome) { fecharFalaHome(); return; }
+          var main = d.querySelector('#root main') || d.querySelector('main') || d.getElementById('root') || d.body;
+          var txt = (main.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 12000);
+          if (!txt) { if (notaVoz) notaVoz.hidden = false; return; }
+          try {
+            win.speechSynthesis.cancel();
+            var fala = new win.SpeechSynthesisUtterance(txt);
+            fala.lang = 'pt-BR';
+            fala.rate = 1;
+            fala.onend = function () { if (falaHome === fala) fecharFalaHome(); };
+            falaHome = fala;
+            btnOuvir.setAttribute('aria-pressed', 'true');
+            if (btnParar) btnParar.hidden = false;
+            win.speechSynthesis.speak(fala);
+          } catch (e) { fecharFalaHome(); }
+        });
+      }
+      if (btnParar) btnParar.addEventListener('click', fecharFalaHome);
+      if (btnLibras) {
+        btnLibras.addEventListener('click', function () {
+          carregarVlibrasLocal();
+          btnLibras.setAttribute('aria-pressed', 'true');
+          anunciarLocal('Carregando o VLibras');
+        });
+      }
+      if (btnTema) btnTema.setAttribute('aria-pressed', htmlEl.getAttribute('data-tema') === 'escuro' ? 'true' : 'false');
+      if (btnContraste) btnContraste.setAttribute('aria-pressed', htmlEl.getAttribute('data-contraste') === 'alto' ? 'true' : 'false');
+      if (btnLeitura) btnLeitura.setAttribute('aria-pressed', htmlEl.getAttribute('data-leitura') === 'facil' ? 'true' : 'false');
+      if (btnMovimento) btnMovimento.setAttribute('aria-pressed', htmlEl.getAttribute('data-movimento') === 'off' ? 'true' : 'false');
+      if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) {
+        if (btnOuvir) btnOuvir.disabled = true;
+        if (notaVoz) notaVoz.hidden = false;
+      }
+    }
+    function criarBarraHome() {
+      if (d.querySelector('.barra-a11y')) return;
+      var cab = d.querySelector('#root header');
+      if (!cab || !cab.parentNode) return;
+      var bar = d.createElement('aside');
+      bar.className = 'barra-a11y aa-a11y-barra';
+      bar.setAttribute('aria-label', 'Ferramentas de acessibilidade');
+      bar.innerHTML =
+        '<div class="aa-a11y-inner">' +
+          '<span class="aa-a11y-rotulo" aria-hidden="true"><span class="aa-pi aa-i--info"></span>Acessibilidade</span>' +
+          '<div class="aa-a11y-botoes">' +
+            '<button type="button" id="btn-fonte-menos">A−<span class="aa-sr"> Diminuir tamanho do texto</span></button>' +
+            '<output id="escala-valor" class="aa-a11y-escala" aria-label="Tamanho atual do texto">100%</output>' +
+            '<button type="button" id="btn-fonte-mais">A+<span class="aa-sr"> Aumentar tamanho do texto</span></button>' +
+            '<button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>' +
+            '<button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>' +
+            '<button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>' +
+            '<button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>' +
+            '<button type="button" id="btn-parar" hidden>Parar leitura</button>' +
+            '<button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>' +
+            '<button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>' +
+            '<span id="nota-voz" class="aa-a11y-nota" hidden>Leitura em voz alta indisponível neste navegador.</span>' +
+          '</div>' +
+        '</div>';
+      cab.insertAdjacentElement('afterend', bar);
+      ligarBarraHome(bar);
+      ajustarAlturaTopo();
+    }
+    criarBarraHome();
+    var raiz = d.getElementById('root') || d.body;
+    var agenda = 0;
+    function verificarBarra() {
+      agenda = 0;
+      if (!d.querySelector('.barra-a11y')) { barra = null; criarBarraHome(); }
+      ajustarAlturaTopo();
+    }
+    if (win.MutationObserver) {
+      new win.MutationObserver(function () {
+        if (agenda) return;
+        agenda = win.requestAnimationFrame(verificarBarra);
+      }).observe(raiz, { childList: true, subtree: true });
+    }
+    win.addEventListener('resize', ajustarAlturaTopo);
+    var cabInicial = d.querySelector('#root header');
+    if (win.ResizeObserver && cabInicial) {
+      headerObs = new win.ResizeObserver(ajustarAlturaTopo);
+      headerObs.observe(cabInicial);
+    }
+  }
+
+  /* ═══════════ NAVEGAÇÃO PERSISTENTE (RÁDIO SEM INTERRUPÇÃO) ═══════════
+     Ao clicar num link interno, a página de destino é carregada num iframe
+     em tela cheia sobre a página atual. O documento de cima — que guarda o
+     <audio> do Rádio AppLivre e o assistente — nunca é descarregado, então
+     a rádio continua tocando de uma página para outra. A URL do topo é
+     atualizada com history.pushState e o botão Voltar restaura a página. */
+  function iniciarNavegacaoPersistente() {
+    var htmlEl = doc.documentElement;
+    var ehHomeSpa = !!doc.getElementById('root');
+    var frame = null;
+    var obsFrame = null;
+    var tituloOriginal = doc.title;
+    var metaDesc = doc.querySelector('meta[name="description"]');
+    var descOriginal = metaDesc ? (metaDesc.getAttribute('content') || '') : '';
+    var canonOriginalEl = doc.querySelector('link[rel="canonical"]');
+    var canonOriginal = canonOriginalEl ? (canonOriginalEl.getAttribute('href') || '') : '';
+    var estadoTopoOriginal = null;
+
+    function atributosA11y(el) {
+      return {
+        tema: el.getAttribute('data-tema'),
+        contraste: el.getAttribute('data-contraste'),
+        leitura: el.getAttribute('data-leitura'),
+        movimento: el.getAttribute('data-movimento'),
+        escala: el.style.getPropertyValue('--escala-texto')
+      };
+    }
+    function aplicarAtributosA11y(el, estado) {
+      if (!estado) return;
+      [['data-tema', estado.tema], ['data-contraste', estado.contraste], ['data-leitura', estado.leitura], ['data-movimento', estado.movimento]].forEach(function (par) {
+        if (par[1] === null || par[1] === undefined) el.removeAttribute(par[0]);
+        else el.setAttribute(par[0], par[1]);
+      });
+      if (estado.escala) el.style.setProperty('--escala-texto', estado.escala);
+      else el.style.removeProperty('--escala-texto');
+    }
+    function rotaSpaHome(pathname) {
+      return pathname === '/' || pathname === '/catalogo' || pathname === '/kit' || pathname === '/usos';
+    }
+    function atualizarMeta(d) {
+      try {
+        if (d.title) doc.title = d.title;
+        var dm = d.querySelector('meta[name="description"]');
+        if (dm && metaDesc) metaDesc.setAttribute('content', dm.getAttribute('content') || '');
+        var dc = d.querySelector('link[rel="canonical"]');
+        if (dc && canonOriginalEl) canonOriginalEl.setAttribute('href', dc.getAttribute('href') || '');
+      } catch (e) {}
+    }
+    function prepararDocFrame(d) {
+      if (!d || !d.documentElement) return;
+      if (!d.__aaNavClick) {
+        d.__aaNavClick = true;
+        d.addEventListener('click', function (ev) { tratarClique(ev, true, d); }, true);
+      }
+      atualizarMeta(d);
+      if (d.getElementById('root') && !d.querySelector('.barra-a11y')) {
+        try { montarBarraA11yHome(d, frame.contentWindow); } catch (e) {}
+      }
+      var est = atributosA11y(d.documentElement);
+      aplicarAtributosA11y(htmlEl, est);
+      if (obsFrame) { try { obsFrame.disconnect(); } catch (e) {} }
+      if (window.MutationObserver) {
+        obsFrame = new MutationObserver(function () {
+          try { aplicarAtributosA11y(htmlEl, atributosA11y(d.documentElement)); } catch (e) {}
+        });
+        obsFrame.observe(d.documentElement, { attributes: true });
+      }
+    }
+    function aoCarregarFrame() {
+      if (!frame) return;
+      var d = null;
+      try { d = frame.contentDocument; } catch (e) {}
+      if (!d || !d.documentElement) return;
+      try {
+        if (d.location && d.location.href === 'about:blank') return;
+      } catch (e) {}
+      prepararDocFrame(d);
+      try { frame.focus(); } catch (e) {}
+    }
+    function ativarFrame(url, empilhar) {
+      if (!frame) {
+        estadoTopoOriginal = atributosA11y(htmlEl);
+        frame = doc.createElement('iframe');
+        frame.id = 'aa-nav-frame';
+        frame.title = 'Conteúdo do AppLivre';
+        frame.setAttribute('aria-label', 'Conteúdo da página do AppLivre');
+        frame.addEventListener('load', aoCarregarFrame);
+        doc.body.appendChild(frame);
+        navFrame = frame;
+        navAtiva = true;
+        htmlEl.classList.add('aa-com-iframe');
+      }
+      if (empilhar) {
+        try { history.pushState({ aaNav: true }, '', url); } catch (e) {}
+      }
+      try {
+        frame.contentWindow.location.replace(url);
+      } catch (e) {
+        frame.src = url;
+      }
+    }
+    function desativarFrame() {
+      if (obsFrame) { try { obsFrame.disconnect(); } catch (e) {} obsFrame = null; }
+      if (frame) {
+        frame.removeEventListener('load', aoCarregarFrame);
+        try { frame.remove(); } catch (e) {}
+        frame = null;
+      }
+      navFrame = null;
+      navAtiva = false;
+      htmlEl.classList.remove('aa-com-iframe');
+      try { doc.title = tituloOriginal; } catch (e) {}
+      if (metaDesc) metaDesc.setAttribute('content', descOriginal);
+      if (canonOriginalEl) canonOriginalEl.setAttribute('href', canonOriginal);
+      if (estadoTopoOriginal) aplicarAtributosA11y(htmlEl, estadoTopoOriginal);
+    }
+    function tratarClique(e, dentroFrame, dFrame) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.hasAttribute('download')) return;
+      var target = a.getAttribute('target');
+      if (target && target !== '_self') return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') return;
+      var base = dentroFrame && dFrame && dFrame.location ? dFrame.location.href : location.href;
+      var u;
+      try { u = new URL(a.href || href, base); } catch (err) { return; }
+      if (/^(mailto:|tel:|javascript:|data:)/i.test(u.href)) return;
+      if (u.origin !== location.origin) {
+        if (dentroFrame) {
+          e.preventDefault();
+          e.stopPropagation();
+          try { window.open(u.href, '_blank', 'noopener'); } catch (err) {}
+        }
+        return;
+      }
+      if (u.pathname.indexOf('/api/') === 0) return;
+      if (!dentroFrame && ehHomeSpa && rotaSpaHome(u.pathname)) return;
+      var atualPath = dentroFrame && dFrame ? (dFrame.location.pathname + dFrame.location.search) : (location.pathname + location.search);
+      if ((u.pathname + u.search) === atualPath) return; /* âncora na mesma página */
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      e.stopPropagation();
+      ativarFrame(u.href, true);
+    }
+    doc.addEventListener('click', function (e) { tratarClique(e, false, doc); }, true);
+    window.addEventListener('popstate', function () {
+      var est = null;
+      try { est = history.state; } catch (e) {}
+      if (est && est.aaNav) {
+        ativarFrame(location.href, false);
+      } else if (navAtiva) {
+        desativarFrame();
+      }
+    });
+  }
+
+  montarBarraA11yHome(doc, window);
+  iniciarNavegacaoPersistente();
 
   /* Fecha painéis com Esc e pausa fala ao sair */
   doc.addEventListener('keydown', function (e) {

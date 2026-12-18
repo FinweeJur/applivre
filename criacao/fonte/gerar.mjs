@@ -347,13 +347,25 @@ const html = `<!DOCTYPE html>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Guia de ferramentas gratuitas e open source para criação de sites e apps: cores, tipografia, ícones, ilustrações, imagens, mockups, hospedagem e APIs públicas. Integrado ao AppLivre.">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFD400">
+<link rel="canonical" href="https://applivre.pages.dev/criacao/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AppLivre">
+<meta property="og:title" content="Criação de sites e apps — Guia de design — AppLivre">
+<meta property="og:description" content="Guia de ferramentas gratuitas e open source para criação de sites e apps: cores, tipografia, ícones, ilustrações, imagens, mockups, hospedagem e APIs públicas.">
+<meta property="og:url" content="https://applivre.pages.dev/criacao/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Criação de sites e apps — Guia de design — AppLivre">
+<meta name="twitter:description" content="Ferramentas gratuitas e open source para criar sites e apps, explicadas em linguagem simples.">
 <link rel="license" href="/licenca/">
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do AppLivre para IA">
 <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
 <title>Criação de sites e apps — Guia de design — AppLivre</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Criação de sites e apps — Guia de design — AppLivre","description":"Guia de ferramentas gratuitas e open source para criação de sites e apps: cores, tipografia, ícones, ilustrações, imagens, mockups, hospedagem e APIs públicas.","url":"https://applivre.pages.dev/criacao/","inLanguage":"pt-BR","license":"https://applivre.pages.dev/licenca/","isPartOf":{"@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/"}}</script>
 <link rel="icon" href="${FAVICON}">
 ${PREF_SCRIPT}
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -367,6 +379,23 @@ ${cssExtra}
 <body>
 
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<div class="topo-fixo">
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/criacao/" aria-current="page">Criação</a>
+      <a href="/soberania/">Soberania</a>
+    </nav>
+  </div>
+</header>
 
 <aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
   <div class="wrap barra-a11y__inner">
@@ -386,22 +415,6 @@ ${cssExtra}
     </div>
   </div>
 </aside>
-<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
-
-<div class="topo-fixo">
-<header class="cabecalho">
-  <div class="wrap cabecalho__inner">
-    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
-    <nav class="nav" aria-label="Principal">
-      <a href="/">Início</a>
-      <a href="/catalogo">Catálogo</a>
-      <a href="/kit">Kit sugerido</a>
-      <a href="/usos">Usos</a>
-      <a href="/criacao/" aria-current="page">Criação</a>
-      <a href="/soberania/">Soberania</a>
-    </nav>
-  </div>
-</header>
 
 ${navTemas}
 </div>

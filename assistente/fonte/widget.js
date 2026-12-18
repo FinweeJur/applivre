@@ -2,10 +2,23 @@
    Injeta o widget no fim do <body>, funciona na home SPA e nas páginas estáticas. */
 (function () {
   'use strict';
+  /* Dentro do iframe de navegação persistente o widget já vive na janela de
+     cima (com o áudio do rádio); não monta uma segunda cópia aqui. */
+  try { if (window.self !== window.top) return; } catch (e) { return; }
   if (window.__applivreWidgetMontado) return;
   window.__applivreWidgetMontado = true;
 
   var doc = document;
+  var navFrame = null;
+  var navAtiva = false;
+  function docAtivo() {
+    try {
+      if (navAtiva && navFrame && navFrame.contentDocument && navFrame.contentDocument.documentElement) {
+        return navFrame.contentDocument;
+      }
+    } catch (e) { /* iframe ainda carregando */ }
+    return doc;
+  }
   var ESTACOES = Array.isArray(window.__AA_ESTACOES) ? window.__AA_ESTACOES : [];
   var RADIO_VERIFICADO = window.__AA_RADIO_VERIFICADO || '';
   var TIPOS = { federal: 'Pública federal', universitaria: 'Universitária', comunitaria: 'Comunitária', popular: 'Popular' };
@@ -1150,9 +1163,11 @@
   if (sloshVolume) sloshVolume.definir(nivelVolumeAtual(), true);
   iniciarProximidadeRadio();
 
-  /* Comandos de acessibilidade pelo chat (mesmos recursos da barra do topo). */
+  /* Comandos de acessibilidade pelo chat (mesmos recursos da barra do topo).
+     Quando há uma página carregada no iframe persistente, o comando age nela. */
   function escalaAtual() {
-    var htmlEl = doc.documentElement;
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
     var v = parseFloat(htmlEl.style.getPropertyValue('--escala-texto'));
     if (!(v >= 0.9 && v <= 1.5)) {
       v = parseFloat(lerLS('applivre-soberania:escala', '1'));
@@ -1161,10 +1176,11 @@
     return v;
   }
   function ajustarEscala(valor) {
-    var htmlEl = doc.documentElement;
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
     var alvo = Math.max(0.9, Math.min(1.5, Math.round(valor * 10) / 10));
-    var btnMais = doc.getElementById('btn-fonte-mais');
-    var btnMenos = doc.getElementById('btn-fonte-menos');
+    var btnMais = d.getElementById('btn-fonte-mais');
+    var btnMenos = d.getElementById('btn-fonte-menos');
     var guarda = 0;
     while (Math.abs(escalaAtual() - alvo) > 0.01 && guarda < 8) {
       guarda += 1;
@@ -1177,14 +1193,15 @@
         else { htmlEl.style.setProperty('--escala-texto', String(Math.max(0.9, Math.round((atual - 0.1) * 10) / 10))); salvarLS('applivre-soberania:escala', htmlEl.style.getPropertyValue('--escala-texto')); }
       }
     }
-    var saida = doc.getElementById('escala-valor');
+    var saida = d.getElementById('escala-valor');
     if (saida) saida.textContent = Math.round(escalaAtual() * 100) + '%';
     return escalaAtual();
   }
   function aplicarA11yBooleano(attr, valorAttr, idBotao, chave, ativo, onLS, offLS) {
-    var htmlEl = doc.documentElement;
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
     var atual = htmlEl.getAttribute(attr) === valorAttr;
-    var btn = doc.getElementById(idBotao);
+    var btn = d.getElementById(idBotao);
     if (btn && !btn.disabled && atual !== ativo) {
       btn.click();
     } else if (atual !== ativo) {
@@ -1193,27 +1210,29 @@
     }
   }
   function carregarVlibrasAvulso() {
+    var d = docAtivo();
     if (window.VLibras && window.VLibras.Widget) {
       try { new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
       return;
     }
-    if (doc.querySelector('[vw]')) return;
-    var container = doc.createElement('div');
+    if (d.querySelector('[vw]')) return;
+    var container = d.createElement('div');
     container.setAttribute('vw', '');
     container.className = 'enabled';
     container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
-    doc.body.appendChild(container);
-    var script = doc.createElement('script');
+    d.body.appendChild(container);
+    var script = d.createElement('script');
     script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
     script.async = true;
     script.onload = function () {
       try { if (window.VLibras && window.VLibras.Widget) new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
     };
-    doc.body.appendChild(script);
+    d.body.appendChild(script);
   }
   function ouvirPaginaAvulso() {
     if (!('speechSynthesis' in window)) return false;
-    var main = doc.querySelector('#conteudo') || doc.querySelector('main') || doc.body;
+    var d = docAtivo();
+    var main = d.querySelector('#conteudo') || d.querySelector('main') || d.body;
     var txt = (main.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 3000);
     if (!txt) return false;
     try {
@@ -1226,7 +1245,8 @@
     } catch (e) { return false; }
   }
   function executarComandoAcessibilidade(pergunta) {
-    var htmlEl = doc.documentElement;
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
     var bruto = String(pergunta || '').trim();
     var n = normalizar(bruto).replace(/[?!.]+$/g, '').replace(/\s+/g, ' ').trim();
     if (!n || n.length > 100) return null;
@@ -1241,20 +1261,20 @@
     }
 
     if (/parar (a )?leitura|parar de ler|silenciar leitura/.test(n)) {
-      var btnParar = doc.getElementById('btn-parar');
+      var btnParar = d.getElementById('btn-parar');
       if (btnParar && !btnParar.hidden) btnParar.click();
       else if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
       return '🔇 Leitura em voz alta interrompida.';
     }
     if (/(ouvir|ler) (a )?pagina|leitura em voz alta/.test(n)) {
-      var btnOuvir = doc.getElementById('btn-ouvir');
+      var btnOuvir = d.getElementById('btn-ouvir');
       if (btnOuvir && !btnOuvir.hidden) { btnOuvir.click(); return '🔊 Leitura em voz alta acionada! Toque de novo no botão "Pausar leitura" se quiser interromper.'; }
       if (ouvirPaginaAvulso()) return '🔊 Comecei a ler o conteúdo da página em voz alta. Para parar, peça "parar leitura".';
       return '🔇 A leitura em voz alta não está disponível neste navegador.';
     }
 
     if (/vlibras|libras/.test(n)) {
-      var btnLibras = doc.getElementById('btn-libras');
+      var btnLibras = d.getElementById('btn-libras');
       if (btnLibras) {
         if (btnLibras.getAttribute('aria-pressed') === 'true') return '♿ O VLibras já está ativo (ou carregando). O tradutor aparece no canto da tela.';
         if (/(desativ|deslig|tirar|remov)/.test(n)) return '♿ Não consegui desligar o VLibras por aqui; recarregue a página para fechá-lo.';
@@ -1281,7 +1301,7 @@
       else if (/tema claro|modo claro/.test(n)) querEscuro = false;
       else querEscuro = htmlEl.getAttribute('data-tema') !== 'escuro';
       var atualEscuro = htmlEl.getAttribute('data-tema') === 'escuro';
-      var btnTema = doc.getElementById('btn-tema');
+      var btnTema = d.getElementById('btn-tema');
       if (btnTema && !btnTema.disabled && atualEscuro !== querEscuro) btnTema.click();
       else if (atualEscuro !== querEscuro) {
         htmlEl.setAttribute('data-tema', querEscuro ? 'escuro' : 'claro');
@@ -1376,6 +1396,410 @@
     doc.addEventListener('click', agendarGlifos);
     window.addEventListener('popstate', agendarGlifos);
   }
+
+  /* ═══════════ BARRA DE ACESSIBILIDADE DA HOME SPA ═══════════
+     As páginas estáticas já trazem a barra no HTML; a home (React) não tem.
+     Injetamos a mesma barra logo abaixo da navbar, com as mesmas preferências
+     em localStorage e os mesmos recursos. Serve para a home no topo e para a
+     home carregada dentro do iframe de navegação persistente. */
+  function montarBarraA11yHome(d, win) {
+    if (!d || !d.getElementById('root') || d.querySelector('.barra-a11y')) return;
+    if (d.__aaA11yHomeIniciada) return;
+    d.__aaA11yHomeIniciada = true;
+    var htmlEl = d.documentElement;
+    htmlEl.classList.add('aa-pagina-home');
+
+    function lerPref(chave, padrao) {
+      try { var v = win.localStorage.getItem('applivre-soberania:' + chave); return v === null ? padrao : v; } catch (e) { return padrao; }
+    }
+    function salvarPref(chave, valor) {
+      try { win.localStorage.setItem('applivre-soberania:' + chave, String(valor)); } catch (e) { /* modo privado */ }
+    }
+    try {
+      var tema = lerPref('tema', '');
+      if (tema !== 'claro' && tema !== 'escuro') {
+        tema = (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) ? 'escuro' : 'claro';
+      }
+      htmlEl.setAttribute('data-tema', tema);
+      if (lerPref('contraste', '0') === '1') htmlEl.setAttribute('data-contraste', 'alto');
+      if (lerPref('leitura', '0') === '1') htmlEl.setAttribute('data-leitura', 'facil');
+      if (lerPref('movimento', '') === 'off') htmlEl.setAttribute('data-movimento', 'off');
+      var escalaSalva = parseFloat(lerPref('escala', '1'));
+      if (escalaSalva >= 0.9 && escalaSalva <= 1.5) htmlEl.style.setProperty('--escala-texto', String(escalaSalva));
+    } catch (err) { /* armazenamento indisponível */ }
+
+    var aviso = d.getElementById('aviso-a11y');
+    if (!aviso) {
+      aviso = d.createElement('p');
+      aviso.id = 'aviso-a11y';
+      aviso.className = 'sr-only';
+      aviso.setAttribute('role', 'status');
+      aviso.setAttribute('aria-live', 'polite');
+      aviso.setAttribute('aria-atomic', 'true');
+      (d.body || d.documentElement).appendChild(aviso);
+    }
+    function anunciarLocal(msg) {
+      try {
+        aviso.textContent = '';
+        win.setTimeout(function () { aviso.textContent = msg; }, 30);
+      } catch (e) {}
+    }
+    function carregarVlibrasLocal() {
+      if (win.VLibras && win.VLibras.Widget) {
+        try { new win.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+        return;
+      }
+      if (d.querySelector('[vw]')) return;
+      var container = d.createElement('div');
+      container.setAttribute('vw', '');
+      container.className = 'enabled';
+      container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+      d.body.appendChild(container);
+      var script = d.createElement('script');
+      script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+      script.async = true;
+      script.onload = function () {
+        try { if (win.VLibras && win.VLibras.Widget) new win.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+      };
+      d.body.appendChild(script);
+    }
+
+    var barra = null;
+    var headerObs = null;
+    var falaHome = null;
+
+    function ajustarAlturaTopo() {
+      var cab = d.querySelector('#root header');
+      if (!cab) return;
+      var h = Math.ceil(cab.getBoundingClientRect().height);
+      if (h > 0) htmlEl.style.setProperty('--aa-home-header-h', h + 'px');
+    }
+    function fecharFalaHome() {
+      if (win.speechSynthesis) { try { win.speechSynthesis.cancel(); } catch (e) {} }
+      falaHome = null;
+      if (!barra) return;
+      var bo = barra.querySelector('#btn-ouvir');
+      var bp = barra.querySelector('#btn-parar');
+      if (bo) bo.setAttribute('aria-pressed', 'false');
+      if (bp) bp.hidden = true;
+    }
+    function ligarBarraHome(bar) {
+      barra = bar;
+      var btnMenos = bar.querySelector('#btn-fonte-menos');
+      var btnMais = bar.querySelector('#btn-fonte-mais');
+      var saida = bar.querySelector('#escala-valor');
+      var btnTema = bar.querySelector('#btn-tema');
+      var btnContraste = bar.querySelector('#btn-contraste');
+      var btnLeitura = bar.querySelector('#btn-leitura');
+      var btnOuvir = bar.querySelector('#btn-ouvir');
+      var btnParar = bar.querySelector('#btn-parar');
+      var btnMovimento = bar.querySelector('#btn-movimento');
+      var btnLibras = bar.querySelector('#btn-libras');
+      var notaVoz = bar.querySelector('#nota-voz');
+      var MIN = 0.9, MAX = 1.5, PASSO = 0.1;
+      function escalaAtualHome() {
+        var v = parseFloat(htmlEl.style.getPropertyValue('--escala-texto'));
+        if (!(v >= MIN && v <= MAX)) v = parseFloat(lerPref('escala', '1'));
+        if (!(v >= MIN && v <= MAX)) v = 1;
+        return v;
+      }
+      function aplicarEscalaHome(nova, avisar) {
+        var v = Math.max(MIN, Math.min(MAX, Math.round(nova * 10) / 10));
+        htmlEl.style.setProperty('--escala-texto', String(v));
+        salvarPref('escala', v);
+        if (saida) saida.textContent = Math.round(v * 100) + '%';
+        if (btnMenos) btnMenos.disabled = v <= MIN + 0.001;
+        if (btnMais) btnMais.disabled = v >= MAX - 0.001;
+        if (avisar) anunciarLocal('Tamanho do texto: ' + Math.round(v * 100) + '%');
+      }
+      if (btnMais) btnMais.addEventListener('click', function () { aplicarEscalaHome(escalaAtualHome() + PASSO, true); });
+      if (btnMenos) btnMenos.addEventListener('click', function () { aplicarEscalaHome(escalaAtualHome() - PASSO, true); });
+      aplicarEscalaHome(escalaAtualHome(), false);
+      if (btnTema) {
+        btnTema.addEventListener('click', function () {
+          var escuro = htmlEl.getAttribute('data-tema') !== 'escuro';
+          htmlEl.setAttribute('data-tema', escuro ? 'escuro' : 'claro');
+          btnTema.setAttribute('aria-pressed', escuro ? 'true' : 'false');
+          salvarPref('tema', escuro ? 'escuro' : 'claro');
+          anunciarLocal(escuro ? 'Tema escuro ativado' : 'Tema claro ativado');
+        });
+      }
+      if (btnContraste) {
+        btnContraste.addEventListener('click', function () {
+          var alto = htmlEl.getAttribute('data-contraste') !== 'alto';
+          if (alto) htmlEl.setAttribute('data-contraste', 'alto'); else htmlEl.removeAttribute('data-contraste');
+          btnContraste.setAttribute('aria-pressed', alto ? 'true' : 'false');
+          salvarPref('contraste', alto ? '1' : '0');
+          anunciarLocal(alto ? 'Alto contraste ativado' : 'Alto contraste desativado');
+        });
+      }
+      if (btnLeitura) {
+        btnLeitura.addEventListener('click', function () {
+          var ligada = htmlEl.getAttribute('data-leitura') !== 'facil';
+          if (ligada) htmlEl.setAttribute('data-leitura', 'facil'); else htmlEl.removeAttribute('data-leitura');
+          btnLeitura.setAttribute('aria-pressed', ligada ? 'true' : 'false');
+          salvarPref('leitura', ligada ? '1' : '0');
+          anunciarLocal(ligada ? 'Leitura fácil ativada' : 'Leitura fácil desativada');
+        });
+      }
+      if (btnMovimento) {
+        btnMovimento.addEventListener('click', function () {
+          var pausar = htmlEl.getAttribute('data-movimento') !== 'off';
+          if (pausar) htmlEl.setAttribute('data-movimento', 'off'); else htmlEl.removeAttribute('data-movimento');
+          btnMovimento.setAttribute('aria-pressed', pausar ? 'true' : 'false');
+          salvarPref('movimento', pausar ? 'off' : 'on');
+          anunciarLocal(pausar ? 'Animações pausadas' : 'Animações reativadas');
+        });
+      }
+      if (btnOuvir) {
+        btnOuvir.addEventListener('click', function () {
+          if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) {
+            if (notaVoz) notaVoz.hidden = false;
+            return;
+          }
+          if (falaHome) { fecharFalaHome(); return; }
+          var main = d.querySelector('#root main') || d.querySelector('main') || d.getElementById('root') || d.body;
+          var txt = (main.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 12000);
+          if (!txt) { if (notaVoz) notaVoz.hidden = false; return; }
+          try {
+            win.speechSynthesis.cancel();
+            var fala = new win.SpeechSynthesisUtterance(txt);
+            fala.lang = 'pt-BR';
+            fala.rate = 1;
+            fala.onend = function () { if (falaHome === fala) fecharFalaHome(); };
+            falaHome = fala;
+            btnOuvir.setAttribute('aria-pressed', 'true');
+            if (btnParar) btnParar.hidden = false;
+            win.speechSynthesis.speak(fala);
+          } catch (e) { fecharFalaHome(); }
+        });
+      }
+      if (btnParar) btnParar.addEventListener('click', fecharFalaHome);
+      if (btnLibras) {
+        btnLibras.addEventListener('click', function () {
+          carregarVlibrasLocal();
+          btnLibras.setAttribute('aria-pressed', 'true');
+          anunciarLocal('Carregando o VLibras');
+        });
+      }
+      if (btnTema) btnTema.setAttribute('aria-pressed', htmlEl.getAttribute('data-tema') === 'escuro' ? 'true' : 'false');
+      if (btnContraste) btnContraste.setAttribute('aria-pressed', htmlEl.getAttribute('data-contraste') === 'alto' ? 'true' : 'false');
+      if (btnLeitura) btnLeitura.setAttribute('aria-pressed', htmlEl.getAttribute('data-leitura') === 'facil' ? 'true' : 'false');
+      if (btnMovimento) btnMovimento.setAttribute('aria-pressed', htmlEl.getAttribute('data-movimento') === 'off' ? 'true' : 'false');
+      if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) {
+        if (btnOuvir) btnOuvir.disabled = true;
+        if (notaVoz) notaVoz.hidden = false;
+      }
+    }
+    function criarBarraHome() {
+      if (d.querySelector('.barra-a11y')) return;
+      var cab = d.querySelector('#root header');
+      if (!cab || !cab.parentNode) return;
+      var bar = d.createElement('aside');
+      bar.className = 'barra-a11y aa-a11y-barra';
+      bar.setAttribute('aria-label', 'Ferramentas de acessibilidade');
+      bar.innerHTML =
+        '<div class="aa-a11y-inner">' +
+          '<span class="aa-a11y-rotulo" aria-hidden="true"><span class="aa-pi aa-i--info"></span>Acessibilidade</span>' +
+          '<div class="aa-a11y-botoes">' +
+            '<button type="button" id="btn-fonte-menos">A−<span class="aa-sr"> Diminuir tamanho do texto</span></button>' +
+            '<output id="escala-valor" class="aa-a11y-escala" aria-label="Tamanho atual do texto">100%</output>' +
+            '<button type="button" id="btn-fonte-mais">A+<span class="aa-sr"> Aumentar tamanho do texto</span></button>' +
+            '<button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>' +
+            '<button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>' +
+            '<button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>' +
+            '<button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>' +
+            '<button type="button" id="btn-parar" hidden>Parar leitura</button>' +
+            '<button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>' +
+            '<button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>' +
+            '<span id="nota-voz" class="aa-a11y-nota" hidden>Leitura em voz alta indisponível neste navegador.</span>' +
+          '</div>' +
+        '</div>';
+      cab.insertAdjacentElement('afterend', bar);
+      ligarBarraHome(bar);
+      ajustarAlturaTopo();
+    }
+    criarBarraHome();
+    var raiz = d.getElementById('root') || d.body;
+    var agenda = 0;
+    function verificarBarra() {
+      agenda = 0;
+      if (!d.querySelector('.barra-a11y')) { barra = null; criarBarraHome(); }
+      ajustarAlturaTopo();
+    }
+    if (win.MutationObserver) {
+      new win.MutationObserver(function () {
+        if (agenda) return;
+        agenda = win.requestAnimationFrame(verificarBarra);
+      }).observe(raiz, { childList: true, subtree: true });
+    }
+    win.addEventListener('resize', ajustarAlturaTopo);
+    var cabInicial = d.querySelector('#root header');
+    if (win.ResizeObserver && cabInicial) {
+      headerObs = new win.ResizeObserver(ajustarAlturaTopo);
+      headerObs.observe(cabInicial);
+    }
+  }
+
+  /* ═══════════ NAVEGAÇÃO PERSISTENTE (RÁDIO SEM INTERRUPÇÃO) ═══════════
+     Ao clicar num link interno, a página de destino é carregada num iframe
+     em tela cheia sobre a página atual. O documento de cima — que guarda o
+     <audio> do Rádio AppLivre e o assistente — nunca é descarregado, então
+     a rádio continua tocando de uma página para outra. A URL do topo é
+     atualizada com history.pushState e o botão Voltar restaura a página. */
+  function iniciarNavegacaoPersistente() {
+    var htmlEl = doc.documentElement;
+    var ehHomeSpa = !!doc.getElementById('root');
+    var frame = null;
+    var obsFrame = null;
+    var tituloOriginal = doc.title;
+    var metaDesc = doc.querySelector('meta[name="description"]');
+    var descOriginal = metaDesc ? (metaDesc.getAttribute('content') || '') : '';
+    var canonOriginalEl = doc.querySelector('link[rel="canonical"]');
+    var canonOriginal = canonOriginalEl ? (canonOriginalEl.getAttribute('href') || '') : '';
+    var estadoTopoOriginal = null;
+
+    function atributosA11y(el) {
+      return {
+        tema: el.getAttribute('data-tema'),
+        contraste: el.getAttribute('data-contraste'),
+        leitura: el.getAttribute('data-leitura'),
+        movimento: el.getAttribute('data-movimento'),
+        escala: el.style.getPropertyValue('--escala-texto')
+      };
+    }
+    function aplicarAtributosA11y(el, estado) {
+      if (!estado) return;
+      [['data-tema', estado.tema], ['data-contraste', estado.contraste], ['data-leitura', estado.leitura], ['data-movimento', estado.movimento]].forEach(function (par) {
+        if (par[1] === null || par[1] === undefined) el.removeAttribute(par[0]);
+        else el.setAttribute(par[0], par[1]);
+      });
+      if (estado.escala) el.style.setProperty('--escala-texto', estado.escala);
+      else el.style.removeProperty('--escala-texto');
+    }
+    function rotaSpaHome(pathname) {
+      return pathname === '/' || pathname === '/catalogo' || pathname === '/kit' || pathname === '/usos';
+    }
+    function atualizarMeta(d) {
+      try {
+        if (d.title) doc.title = d.title;
+        var dm = d.querySelector('meta[name="description"]');
+        if (dm && metaDesc) metaDesc.setAttribute('content', dm.getAttribute('content') || '');
+        var dc = d.querySelector('link[rel="canonical"]');
+        if (dc && canonOriginalEl) canonOriginalEl.setAttribute('href', dc.getAttribute('href') || '');
+      } catch (e) {}
+    }
+    function prepararDocFrame(d) {
+      if (!d || !d.documentElement) return;
+      if (!d.__aaNavClick) {
+        d.__aaNavClick = true;
+        d.addEventListener('click', function (ev) { tratarClique(ev, true, d); }, true);
+      }
+      atualizarMeta(d);
+      if (d.getElementById('root') && !d.querySelector('.barra-a11y')) {
+        try { montarBarraA11yHome(d, frame.contentWindow); } catch (e) {}
+      }
+      var est = atributosA11y(d.documentElement);
+      aplicarAtributosA11y(htmlEl, est);
+      if (obsFrame) { try { obsFrame.disconnect(); } catch (e) {} }
+      if (window.MutationObserver) {
+        obsFrame = new MutationObserver(function () {
+          try { aplicarAtributosA11y(htmlEl, atributosA11y(d.documentElement)); } catch (e) {}
+        });
+        obsFrame.observe(d.documentElement, { attributes: true });
+      }
+    }
+    function aoCarregarFrame() {
+      if (!frame) return;
+      var d = null;
+      try { d = frame.contentDocument; } catch (e) {}
+      if (!d || !d.documentElement) return;
+      try {
+        if (d.location && d.location.href === 'about:blank') return;
+      } catch (e) {}
+      prepararDocFrame(d);
+      try { frame.focus(); } catch (e) {}
+    }
+    function ativarFrame(url, empilhar) {
+      if (!frame) {
+        estadoTopoOriginal = atributosA11y(htmlEl);
+        frame = doc.createElement('iframe');
+        frame.id = 'aa-nav-frame';
+        frame.title = 'Conteúdo do AppLivre';
+        frame.setAttribute('aria-label', 'Conteúdo da página do AppLivre');
+        frame.addEventListener('load', aoCarregarFrame);
+        doc.body.appendChild(frame);
+        navFrame = frame;
+        navAtiva = true;
+        htmlEl.classList.add('aa-com-iframe');
+      }
+      if (empilhar) {
+        try { history.pushState({ aaNav: true }, '', url); } catch (e) {}
+      }
+      try {
+        frame.contentWindow.location.replace(url);
+      } catch (e) {
+        frame.src = url;
+      }
+    }
+    function desativarFrame() {
+      if (obsFrame) { try { obsFrame.disconnect(); } catch (e) {} obsFrame = null; }
+      if (frame) {
+        frame.removeEventListener('load', aoCarregarFrame);
+        try { frame.remove(); } catch (e) {}
+        frame = null;
+      }
+      navFrame = null;
+      navAtiva = false;
+      htmlEl.classList.remove('aa-com-iframe');
+      try { doc.title = tituloOriginal; } catch (e) {}
+      if (metaDesc) metaDesc.setAttribute('content', descOriginal);
+      if (canonOriginalEl) canonOriginalEl.setAttribute('href', canonOriginal);
+      if (estadoTopoOriginal) aplicarAtributosA11y(htmlEl, estadoTopoOriginal);
+    }
+    function tratarClique(e, dentroFrame, dFrame) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.hasAttribute('download')) return;
+      var target = a.getAttribute('target');
+      if (target && target !== '_self') return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') return;
+      var base = dentroFrame && dFrame && dFrame.location ? dFrame.location.href : location.href;
+      var u;
+      try { u = new URL(a.href || href, base); } catch (err) { return; }
+      if (/^(mailto:|tel:|javascript:|data:)/i.test(u.href)) return;
+      if (u.origin !== location.origin) {
+        if (dentroFrame) {
+          e.preventDefault();
+          e.stopPropagation();
+          try { window.open(u.href, '_blank', 'noopener'); } catch (err) {}
+        }
+        return;
+      }
+      if (u.pathname.indexOf('/api/') === 0) return;
+      if (!dentroFrame && ehHomeSpa && rotaSpaHome(u.pathname)) return;
+      var atualPath = dentroFrame && dFrame ? (dFrame.location.pathname + dFrame.location.search) : (location.pathname + location.search);
+      if ((u.pathname + u.search) === atualPath) return; /* âncora na mesma página */
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      e.stopPropagation();
+      ativarFrame(u.href, true);
+    }
+    doc.addEventListener('click', function (e) { tratarClique(e, false, doc); }, true);
+    window.addEventListener('popstate', function () {
+      var est = null;
+      try { est = history.state; } catch (e) {}
+      if (est && est.aaNav) {
+        ativarFrame(location.href, false);
+      } else if (navAtiva) {
+        desativarFrame();
+      }
+    });
+  }
+
+  montarBarraA11yHome(doc, window);
+  iniciarNavegacaoPersistente();
 
   /* Fecha painéis com Esc e pausa fala ao sair */
   doc.addEventListener('keydown', function (e) {
