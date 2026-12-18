@@ -224,10 +224,13 @@ async function chamarProvedor(provedor, modelo, pergunta, contexto, revisao) {
 }
 
 function citacoesValidas(texto, totalFontes) {
-  const numeros = [...String(texto || '').matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]));
-  if (!totalFontes) return numeros.length === 0;
-  if (!numeros.length) return false;
-  return numeros.every((n) => Number.isInteger(n) && n >= 1 && n <= totalFontes);
+  const bruto = String(texto || '');
+  const numeros = [...bruto.matchAll(/\[(\d+)\]/g)].map((m) => Number(m[1]));
+  if (numeros.some((n) => !Number.isInteger(n) || n < 1 || n > totalFontes)) return false;
+  if (numeros.length) return true;
+  /* Sem marcador [n] só é aceitável quando a resposta admite que não achou. */
+  const t = bruto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  return /(nao encontrei|nao ha |nao esta |nao tenho|nao consta|nao foi possivel|sem informacao|nao achei|nao possui|nao disponho|nao sei)/.test(t);
 }
 
 /* Se todos os modelos de um provedor estiverem offline, evita repetir a
