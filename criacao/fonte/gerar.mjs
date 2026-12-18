@@ -1,0 +1,325 @@
+// Gera a página autocontida /criacao/ (Criação de sites e apps) integrada ao AppLivre.
+// Uso: node criacao/fonte/gerar.mjs
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { GUIA } from './dados.mjs';
+
+const fonte = path.dirname(fileURLToPath(import.meta.url));
+const raizCriacao = path.join(fonte, '..');
+const raizApp = path.join(raizCriacao, '..');
+const cssBase = fs.readFileSync(path.join(raizApp, 'soberania', 'fonte', 'soberania.css'), 'utf8');
+const cssExtra = fs.readFileSync(path.join(fonte, 'criacao.css'), 'utf8');
+const js = fs.readFileSync(path.join(fonte, 'criacao.js'), 'utf8');
+
+const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const norm = (s) => String(s ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+const FAVICON = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E";
+
+const PREF_SCRIPT = `<script>
+/* Aplica preferências salvas antes da primeira pintura para evitar piscar o tema. */
+(function () {
+  try {
+    var r = document.documentElement;
+    var t = localStorage.getItem('applivre-soberania:tema');
+    if (t !== 'claro' && t !== 'escuro') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    r.setAttribute('data-tema', t);
+    if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
+    if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
+    if (localStorage.getItem('applivre-soberania:movimento') === 'off') r.setAttribute('data-movimento', 'off');
+    var e = parseFloat(localStorage.getItem('applivre-soberania:escala'));
+    if (e >= 0.9 && e <= 1.5) r.style.setProperty('--escala-texto', String(e));
+  } catch (err) { /* sem armazenamento local: segue o padrão */ }
+})();
+</script>`;
+
+function linkExterno(url, rotulo) {
+  const externo = /^https?:/i.test(url);
+  return `<a class="link-ref" href="${esc(url)}"${externo ? ' target="_blank" rel="noopener noreferrer"' : ''}>${rotulo}${externo ? '<span class="sr-only"> (abre em nova aba)</span>' : ''}</a>`;
+}
+
+function tagsFerramenta(it) {
+  const tags = [];
+  if (it.openSource) tags.push('<span class="tag tag--forte">Open Source</span>');
+  if (it.freemium) tags.push('<span class="tag guia-tag--freemium">Freemium</span>');
+  if (it.gratis && !it.openSource) tags.push('<span class="tag">Grátis</span>');
+  if (!tags.length) tags.push(`<span class="tag">${esc(it.status || 'Grátis')}</span>`);
+  return tags.join('');
+}
+
+function cardFerramenta(it, catLabel, catSlug) {
+  const busca = norm([it.nome, it.uso, it.status, catLabel].join(' '));
+  return `<article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="${esc(catSlug)}" data-busca="${esc(busca)}">
+          <div class="ia-card__topo">${tagsFerramenta(it)}</div>
+          <h3>${linkExterno(it.url, esc(it.nome))}</h3>
+          <p>${esc(it.uso)}</p>
+          <p class="ia-card__meta">Status: ${esc(it.status)}</p>
+        </article>`;
+}
+
+function cardApi(it, catLabel) {
+  const auth = it.auth || 'Nenhuma';
+  const authTexto = /^nenhuma$/i.test(auth) ? 'Sem autenticação' : auth;
+  const busca = norm([it.nome, it.uso, auth, 'API', catLabel].join(' '));
+  return `<article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="${esc(busca)}">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">${esc(authTexto)}</span></div>
+          <h3>${linkExterno(it.url, esc(it.nome))}</h3>
+          <p>${esc(it.uso)}</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: ${esc(auth)}</span></p>
+        </article>`;
+}
+
+const secoesFerramentas = GUIA.secoes.filter((s) => Array.isArray(s.itens) && s.itens.length > 0);
+const secaoApi = GUIA.secoes.find((s) => Array.isArray(s.categorias));
+const totalFerramentas = secoesFerramentas.reduce((n, s) => n + s.itens.length, 0);
+const totalApis = secaoApi ? secaoApi.todosItens.length : 0;
+const totalItens = totalFerramentas + totalApis;
+const totalOpenSource = secoesFerramentas.reduce((n, s) => n + s.itens.filter((it) => it.openSource).length, 0);
+
+const chips = [
+  `<button type="button" class="chip" data-filtro-cat="todas" data-label="Todas" aria-pressed="true">Todas · ${totalItens}</button>`,
+  ...secoesFerramentas.map((s) =>
+    `<button type="button" class="chip" data-filtro-cat="${esc(s.slug)}" data-label="${esc(s.titulo)}" aria-pressed="false">${esc(s.titulo)} · ${s.itens.length}</button>`),
+  ...(secaoApi ? [`<button type="button" class="chip" data-filtro-cat="apis-publicas" data-label="${esc(secaoApi.titulo)}" aria-pressed="false">APIs públicas · ${totalApis}</button>`] : [])
+].join('\n          ');
+
+const secoesHtml = secoesFerramentas.map((s, idx) => `<section class="secao guia-categoria" id="cat-${esc(s.slug)}" data-cat="${esc(s.slug)}" aria-labelledby="titulo-${esc(s.slug)}">
+    <span class="kicker">Categoria ${String(s.numero).padStart(2, '0')} de ${String(secoesFerramentas.length).padStart(2, '0')} · ${s.itens.length} ${s.itens.length === 1 ? 'ferramenta' : 'ferramentas'}</span>
+    <h2 class="titulo-secao" id="titulo-${esc(s.slug)}">${esc(s.titulo)}</h2>
+    <div class="ia-cards">
+        ${s.itens.map((it) => cardFerramenta(it, s.titulo, s.slug)).join('\n        ')}
+    </div>
+  </section>`).join('\n\n  ');
+
+const apiHtml = secaoApi ? `<section class="secao guia-categoria" id="apis" data-cat="apis-publicas" aria-labelledby="titulo-apis">
+    <span class="kicker">Categoria 16 de 16 · ${totalApis} APIs</span>
+    <h2 class="titulo-secao" id="titulo-apis">${esc(secaoApi.titulo)}</h2>
+    ${secaoApi.descricao ? `<p class="secao__introducao">${esc(secaoApi.descricao)}</p>` : ''}
+    ${secaoApi.categorias.map((cat) => `<div class="guia-subgrupo">
+      <h3>${esc(cat.titulo)}</h3>
+      <div class="ia-cards">
+        ${cat.itens.map((it) => cardApi(it, cat.titulo)).join('\n        ')}
+      </div>
+    </div>`).join('\n    ')}
+  </section>` : '';
+
+const stackHtml = GUIA.stack.map((s) => `<article class="guia-stack__item">
+      <span class="guia-stack__para">${esc(s.para)}</span>
+      <p class="guia-stack__use">${esc(s.use)}</p>
+    </article>`).join('\n    ');
+
+const dicaTexto = (GUIA.dica[0] || '').replace(/^[⚡✅⚠️]\s*/u, '');
+const dicaHtml = dicaTexto ? `<p class="guia-dica"><strong>Dica:</strong> ${esc(dicaTexto.replace(/^Dica:\s*/i, ''))}</p>` : '';
+
+const marqueeItens = ['Coolors', 'Realtime Colors', 'Fontshare', 'Lucide', 'unDraw', 'fffuel.co', 'Photopea', 'Squoosh', 'Transform.tools', 'Cloudflare Pages', 'Unsplash', 'Fontsource'];
+const marqueeGrupo = marqueeItens.map((n) => `<span class="marquee__item">${esc(n)} <i aria-hidden="true">◆</i></span>`).join('\n          ');
+
+const navTemas = `<nav class="temas-nav" aria-label="Seções de Criação de sites e apps">
+  <div class="wrap temas-nav__inner">
+    <a href="/criacao/" aria-current="page">Visão geral</a>
+    <a href="#stack">Stack mínimo</a>
+    <a href="#ferramentas">Ferramentas</a>
+    <a href="#apis">APIs públicas</a>
+  </div>
+</nav>`;
+
+const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppLivre</a> <span aria-hidden="true">/</span> Guia de design <span aria-hidden="true">/</span> Criação de sites e apps</p>
+
+  <section class="hero guia-hero" aria-labelledby="hero-titulo">
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> Guia de design · Ferramentas grátis e open source</p>
+    <h1 id="hero-titulo" class="hero__titulo">Criação de<br><span class="destaque">sites e apps</span></h1>
+    <p class="hero__linha guia-hero__linha">${esc(GUIA.descricao)} Reunimos aqui o guia de design do AppLivre: cores, tipografia, ícones, ilustrações, SVGs, imagens, mockups, conversão, acessibilidade, hospedagem e APIs públicas — com links diretos para cada ferramenta.</p>
+    <div class="hero__acoes">
+      <a class="btn btn--primario" href="#ferramentas" data-magnet>Explorar ferramentas <span aria-hidden="true">↓</span></a>
+      <a class="btn btn--contorno" href="#stack" data-magnet>Ver stack mínimo</a>
+      <span class="hero__contagem"><strong>${totalItens}</strong> itens catalogados</span>
+    </div>
+    <ul class="selos" aria-label="Características do guia">
+      <li class="selo-tag selo-tag--forte">Grátis e open source</li>
+      <li class="selo-tag">Design de interfaces</li>
+      <li class="selo-tag">Sites e aplicativos</li>
+    </ul>
+
+    <form class="busca-topo" id="form-busca-guia" role="search" aria-labelledby="busca-guia-rotulo" data-no-fala>
+      <label class="busca-topo__rotulo" for="busca-guia" id="busca-guia-rotulo">Busca rápida nas ferramentas</label>
+      <div class="busca-topo__linha">
+        <input type="search" id="busca-guia" name="busca-guia" placeholder="Ex.: Coolors, ícone, SVG, hospedagem, API." autocomplete="off" aria-describedby="busca-guia-dica">
+        <button type="submit" class="btn btn--primario" data-magnet>Buscar <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="busca-topo__dica" id="busca-guia-dica">Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
+    </form>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__trilha">
+        <div class="marquee__grupo">
+          ${marqueeGrupo}
+        </div>
+        <div class="marquee__grupo">
+          ${marqueeGrupo}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="dados-guia-titulo">
+    <div class="kicker-linha">
+      <h2 class="kicker" id="dados-guia-titulo">Dados do guia</h2>
+      <span class="kicker-linha__risco" aria-hidden="true"></span>
+    </div>
+    <dl class="stats">
+      <div class="stat"><dt>Ferramentas de design</dt><dd>${totalFerramentas}</dd></div>
+      <div class="stat"><dt>Categorias</dt><dd>${secoesFerramentas.length}</dd></div>
+      <div class="stat"><dt>APIs públicas</dt><dd>${totalApis}</dd></div>
+      <div class="stat"><dt>Ferramentas open source</dt><dd>${totalOpenSource}</dd></div>
+    </dl>
+  </section>
+
+  <section class="secao" id="stack" aria-labelledby="stack-titulo">
+    <span class="kicker">Atalho para começar</span>
+    <h2 class="titulo-secao" id="stack-titulo">Stack mínimo recomendado</h2>
+    <p class="secao__introducao">Se você está montando seu primeiro site ou aplicativo, estas combinações resolvem o essencial sem pagar nada. As escolhas abaixo seguem o guia original.</p>
+    <div class="guia-stack">
+    ${stackHtml}
+    </div>
+    ${dicaHtml}
+  </section>
+
+  <section class="secao" id="ferramentas" aria-labelledby="ferramentas-titulo">
+    <span class="kicker">Catálogo do guia</span>
+    <h2 class="titulo-secao" id="ferramentas-titulo">Ferramentas de design</h2>
+    <p class="secao__introducao">Filtre por categoria ou use a busca para encontrar a ferramenta certa. Os links abrem o site oficial de cada projeto em uma nova aba.</p>
+    <div class="guia-controles">
+      <span class="guia-controles__rotulo" id="filtro-cat-rotulo">Filtrar por categoria</span>
+      <div class="chips" role="group" aria-labelledby="filtro-cat-rotulo">
+          ${chips}
+      </div>
+    </div>
+    <div class="resultado" aria-live="polite">
+      <span><strong id="guia-resultado-total">${totalItens}</strong> itens exibidos</span>
+      <span class="filtros-ativos" id="guia-filtros-ativos"></span>
+    </div>
+    <div id="guia-vazio" class="vazio" hidden>
+      <p>Nenhuma ferramenta encontrada com esses filtros. Limpe a busca ou escolha outra categoria.</p>
+    </div>
+  </section>
+
+  ${secoesHtml}
+
+  ${apiHtml}
+
+  <p class="nota-fonte">Guia baseado no arquivo <strong>Guia de Design — Ferramentas Grátis &amp; Open Source</strong>. Preços, planos, licenças e disponibilidade podem mudar: confira o site oficial de cada ferramenta antes de usar. <a class="link-ref" href="#conteudo">Voltar ao topo</a>.</p>`;
+
+const html = `<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guia de ferramentas gratuitas e open source para criação de sites e apps: cores, tipografia, ícones, ilustrações, imagens, mockups, hospedagem e APIs públicas. Integrado ao AppLivre.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Criação de sites e apps — Guia de design — AppLivre</title>
+<link rel="icon" href="${FAVICON}">
+${PREF_SCRIPT}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+${cssBase}
+${cssExtra}
+</style>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap barra-a11y__inner">
+    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
+    <div class="barra-a11y__botoes">
+      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
+      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
+      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
+      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
+      <button type="button" id="btn-parar" hidden>Parar leitura</button>
+      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
+      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
+      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
+    </div>
+  </div>
+</aside>
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<div class="topo-fixo">
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/criacao/" aria-current="page">Criação</a>
+      <a href="/soberania/">Soberania</a>
+    </nav>
+  </div>
+</header>
+
+${navTemas}
+</div>
+
+<main id="conteudo" class="wrap principal principal--waico" tabindex="-1">
+${conteudo}
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__base">
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português.</p>
+      <nav aria-label="Navegação do rodapé">
+        <a href="/">Início</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/criacao/">Criação</a>
+        <a href="/soberania/">Soberania</a>
+        <a href="/soberania/sobre/">Sobre o portal</a>
+        <a href="#conteudo">Voltar ao topo</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+${js.replace(/<\/script/gi, '<\\/script')}
+</script>
+</body>
+</html>
+`;
+
+const destino = path.join(raizCriacao, 'index.html');
+fs.writeFileSync(destino, html, 'utf8');
+console.log('criacao/index.html gerado:', Buffer.byteLength(html), 'bytes');
+
+// ───────── Patch idempotente da home inline do AppLivre (dist) ─────────
+// A home é um SPA pré-compilado em página única; adicionamos o link "Criação"
+// no menu e fazemos o interceptador de cliques também tratar /criacao/.
+if (process.argv.includes('--home')) {
+  const alvo = process.argv[process.argv.indexOf('--home') + 1];
+  if (!alvo) throw new Error('Informe o caminho da home inline após --home.');
+  let home = fs.readFileSync(alvo, 'utf8');
+  const sobLink = 'c.jsx("a",{href:"/soberania/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"Soberania"})';
+  const criLink = 'c.jsx("a",{href:"/criacao/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"Criação"})';
+  if (home.includes(sobLink) && !home.includes(criLink)) {
+    home = home.replace(sobLink, criLink + ',' + sobLink);
+  } else if (!home.includes(sobLink)) {
+    console.warn('Aviso: link de Soberania não encontrado na home inline.');
+  }
+  const antigoCondition = "if (!(href === '/soberania/' || href === '/soberania' || href.indexOf('/soberania/') === 0)) return;";
+  const novoCondition = "if (!(href === '/soberania/' || href === '/soberania' || href.indexOf('/soberania/') === 0 || href === '/criacao/' || href === '/criacao' || href.indexOf('/criacao/') === 0)) return;";
+  if (home.includes(antigoCondition)) home = home.split(antigoCondition).join(novoCondition);
+  fs.writeFileSync(alvo, home, 'utf8');
+  console.log('home inline atualizada:', alvo);
+}

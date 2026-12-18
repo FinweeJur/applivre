@@ -53,8 +53,8 @@ node soberania/fonte/gerar.mjs
 
 A home do AppLivre é uma SPA cujo bundle é publicado à parte (Cloudflare Pages, projeto `applivre`, sem integração Git). Para publicar junto com a home, o diretório de deploy precisa conter:
 
-1. `index.html` e `assets/` da home atual (com o item "Soberania" no menu apontando para `/soberania/`);
-2. a pasta `soberania/` deste repositório.
+1. `index.html` e `assets/` da home atual (com os itens "Criação" e "Soberania" no menu apontando para `/criacao/` e `/soberania/`);
+2. as pastas `soberania/` e `criacao/` deste repositório.
 
 ```bash
 npx wrangler pages deploy <pasta-dist> --project-name applivre --branch main

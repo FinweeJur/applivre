@@ -1,0 +1,97 @@
+/* Criação de sites e apps — complemento ao design system do AppLivre (soberania/fonte/soberania.css). */
+
+.guia-hero .hero__titulo { max-width: 100%; }
+.guia-hero__linha { max-width: 52rem; }
+
+.guia-controles {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.guia-controles__rotulo {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.guia-controles .chips { margin-top: .25rem; }
+
+.guia-categoria { scroll-margin-top: 10rem; }
+.guia-categoria .ia-cards { margin-top: 1.1rem; }
+.guia-item { height: 100%; }
+.guia-item .link-ref { overflow-wrap: anywhere; }
+.guia-item .ia-card__meta { overflow-wrap: anywhere; }
+.guia-tag--freemium {
+  border-style: dashed;
+  background: transparent;
+}
+.guia-subgrupo { margin-top: 1.75rem; }
+.guia-subgrupo:first-of-type { margin-top: 1.25rem; }
+.guia-subgrupo > h3 {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.guia-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: .85rem;
+  margin-top: 1.1rem;
+}
+.guia-stack__item {
+  min-width: 0;
+  padding: .9rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+.guia-stack__para {
+  display: block;
+  margin-bottom: .3rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.guia-stack__use {
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.guia-dica {
+  margin-top: 1rem;
+  max-width: 80ch;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--amarelo);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.guia-dica strong { color: var(--ink); }
+
+.guia-api-auth {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  color: var(--texto-suave);
+}

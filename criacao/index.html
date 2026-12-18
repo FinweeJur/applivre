@@ -1,0 +1,4219 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Guia de ferramentas gratuitas e open source para criação de sites e apps: cores, tipografia, ícones, ilustrações, imagens, mockups, hospedagem e APIs públicas. Integrado ao AppLivre.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Criação de sites e apps — Guia de design — AppLivre</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
+<script>
+/* Aplica preferências salvas antes da primeira pintura para evitar piscar o tema. */
+(function () {
+  try {
+    var r = document.documentElement;
+    var t = localStorage.getItem('applivre-soberania:tema');
+    if (t !== 'claro' && t !== 'escuro') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    r.setAttribute('data-tema', t);
+    if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
+    if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
+    if (localStorage.getItem('applivre-soberania:movimento') === 'off') r.setAttribute('data-movimento', 'off');
+    var e = parseFloat(localStorage.getItem('applivre-soberania:escala'));
+    if (e >= 0.9 && e <= 1.5) r.style.setProperty('--escala-texto', String(e));
+  } catch (err) { /* sem armazenamento local: segue o padrão */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* Soberania Tecnológica BR — design system AppLivre
+   Creme #FFF5EE · tinta #111 · amarelo #FFD400 · bordas duras · sombra 4px
+   Fontes: Silkscreen (títulos), Archivo (corpo), Instrument Serif (linha de apoio),
+   IBM Plex Mono (rótulos). Temas claro/escuro, alto contraste e leitura fácil. */
+
+:root {
+  --bg: #FFF5EE;
+  --ink: #111111;
+  --superficie: #FFFFFF;
+  --texto-suave: #453F39;
+  --amarelo: #FFD400;
+  --amarelo-seguro: #FFD400;
+  --sombra: #111111;
+  --foco: #0044CC;
+  --fonte-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-pixel: 'Silkscreen', 'Courier New', monospace;
+  --fonte-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  --escala-texto: 1;
+}
+
+html[data-tema="escuro"] {
+  --bg: #141210;
+  --ink: #FFF5EE;
+  --superficie: #1D1A17;
+  --texto-suave: #D9D0C6;
+  --sombra: #FFF5EE;
+  --foco: #FFD400;
+}
+
+html[data-leitura="facil"]:not([data-contraste="alto"]) {
+  --bg: #FFFBF2;
+  --ink: #111111;
+  --superficie: #FFF8EA;
+  --texto-suave: #3B352F;
+  --sombra: #111111;
+  --foco: #0044CC;
+}
+
+html[data-contraste="alto"] {
+  --bg: #000000;
+  --ink: #FFFFFF;
+  --superficie: #000000;
+  --texto-suave: #FFFFFF;
+  --amarelo: #FFFF00;
+  --sombra: #FFFFFF;
+  --foco: #00FFFF;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: calc(106.25% * var(--escala-texto));
+  scroll-behavior: smooth;
+  scroll-padding-top: 11rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+img, svg, video { max-width: 100%; height: auto; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; }
+[hidden] { display: none !important; }
+
+::selection { background: var(--amarelo); color: #111111; }
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0);
+  white-space: nowrap; border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1024px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+/* Pular para o conteúdo */
+.pular {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 3000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: .65rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  border: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.pular:focus { top: 1rem; }
+
+/* Barra de acessibilidade */
+.barra-a11y .wrap { max-width: none; padding-inline: .5rem; }
+.barra-a11y {
+  position: sticky;
+  top: 0;
+  background: #111111;
+  color: #FFF5EE;
+  border-bottom: 1px solid #111111;
+  z-index: 1000;
+}
+html[data-contraste="alto"] .barra-a11y {
+  background: #000000;
+  color: #FFFFFF;
+  border-bottom-color: #FFFFFF;
+}
+.barra-a11y__inner {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  align-items: center;
+  gap: .25rem .45rem;
+  padding-block: .25rem;
+  padding-inline: 0;
+  scrollbar-width: thin;
+}
+.barra-a11y__rotulo {
+  white-space: nowrap;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #FFD400;
+  flex: none;
+}
+html[data-contraste="alto"] .barra-a11y__rotulo { color: #FFFF00; }
+.barra-a11y__botoes {
+  display: flex;
+  flex-wrap: nowrap;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: .25rem;
+}
+.barra-a11y button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  min-height: 34px;
+  min-width: 34px;
+  padding: .25rem .48rem;
+  white-space: nowrap;
+  flex: none;
+  border: 1px solid currentColor;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--fonte-mono);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .03em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  transition: background-color .15s ease, color .15s ease;
+}
+.barra-a11y button:hover {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+}
+.barra-a11y button[aria-pressed="true"] {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+  font-weight: 600;
+}
+.barra-a11y button:disabled {
+  cursor: not-allowed;
+  opacity: .5;
+}
+.barra-a11y :focus-visible {
+  outline: 3px solid #FFD400;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px #111111;
+}
+.barra-a11y__escala {
+  min-width: 3.1rem;
+  text-align: center;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+}
+.barra-a11y__nota {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.3;
+}
+
+/* Cabeçalho AppLivre */
+.topo-fixo {
+  position: sticky;
+  top: var(--altura-barra, 0px);
+  z-index: 900;
+  background: var(--bg);
+}
+.cabecalho {
+  border-bottom: 1px solid var(--ink);
+  background: var(--bg);
+}
+.cabecalho__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem .75rem;
+  padding-block: .55rem;
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  font-family: var(--fonte-pixel);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem .5rem;
+}
+.nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 34px;
+  padding: .28rem .62rem;
+  border: 1px solid var(--ink);
+  font-size: .8125rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+.nav a:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+.nav a[aria-current="page"] {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+  font-weight: 600;
+}
+@media (max-width: 640px) {
+  .cabecalho__inner { flex-direction: column; align-items: flex-start; }
+}
+
+/* Conteúdo principal */
+.principal {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+  padding-top: 2.5rem;
+  padding-bottom: 4rem;
+}
+.principal:focus { outline: none; }
+@media (max-width: 640px) {
+  .principal { gap: 3.5rem; padding-top: 1.75rem; padding-bottom: 3rem; }
+}
+
+.aviso-noscript {
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--amarelo);
+  background: var(--superficie);
+  padding: 1rem 1.25rem;
+  font-size: .9rem;
+}
+
+/* Capa */
+.hero { position: relative; }
+.selo {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--ink);
+  padding: .35rem .65rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.pulso {
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: .5rem;
+  height: .5rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.pulso::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--amarelo);
+  animation: pulsar 2.2s ease-out infinite;
+}
+@keyframes pulsar {
+  0% { transform: scale(.7); opacity: .9; }
+  70%, 100% { transform: scale(1.9); opacity: 0; }
+}
+
+.hero__titulo {
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 9vw, 4.5rem);
+  line-height: 1.08;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.destaque {
+  display: inline-block;
+  background: var(--amarelo);
+  color: #111111;
+  padding: 0 .08em;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+html[data-contraste="alto"] .destaque { outline: 2px solid #FFFFFF; }
+
+.hero__linha {
+  margin-top: 1.5rem;
+  max-width: 38rem;
+  font-family: var(--fonte-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
+  line-height: 1.5;
+}
+.hero__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1rem;
+  margin-top: 2rem;
+}
+.hero__contagem {
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.hero__contagem strong { color: var(--ink); }
+
+.selos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+.selo-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .7rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.selo-tag--forte { background: var(--ink); color: var(--bg); }
+
+/* Faixa rolante */
+.marquee {
+  position: relative;
+  margin-top: 3rem;
+  padding-block: .75rem;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  overflow: hidden;
+}
+.marquee__trilha {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover .marquee__trilha,
+.marquee:focus-within .marquee__trilha { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee__grupo { display: flex; align-items: center; }
+.marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding-right: 1.5rem;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.marquee__item i { font-style: normal; color: var(--amarelo); }
+
+/* Botões */
+.btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 42px;
+  padding: .75rem 1.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+  will-change: transform;
+}
+.btn--primario {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.btn--contorno {
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.btn:hover {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  box-shadow: 6px 6px 0 var(--sombra);
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+}
+.btn:active {
+  transform: translate3d(calc(var(--mag-x) + 2px), calc(var(--mag-y) + 2px), 0);
+  box-shadow: none;
+}
+
+/* Títulos de seção */
+.secao { min-width: 0; }
+.kicker {
+  display: block;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.kicker-linha {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.kicker-linha .kicker { flex: none; margin: 0; }
+.kicker-linha__risco { flex: 1; height: 1px; background: var(--ink); opacity: .25; }
+.titulo-secao {
+  margin-top: .3rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 3.4vw, 2rem);
+  line-height: 1.18;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+}
+.secao__introducao {
+  margin-top: .85rem;
+  max-width: 46rem;
+  font-size: .9375rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.secao__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+}
+
+/* Links editoriais */
+.link-ref {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo-seguro);
+  text-underline-offset: 3px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.link-ref:hover {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  text-decoration-color: #111111;
+}
+html[data-contraste="alto"] .link-ref { text-decoration-color: var(--ink); }
+
+/* Dados do acervo */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+}
+@media (min-width: 768px) {
+  .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  background: var(--bg);
+  padding: 1.15rem 1rem;
+  min-width: 0;
+}
+.stat dt {
+  order: 2;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .1em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.stat dd {
+  order: 1;
+  font-family: var(--fonte-mono);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Painéis temáticos */
+.paineis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+@media (min-width: 900px) {
+  .paineis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.painel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .8rem;
+  min-width: 0;
+  padding: 1.4rem 1.2rem 1.2rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.painel::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  height: 7px;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.painel:hover { transform: translateY(-3px); box-shadow: 6px 6px 0 var(--sombra); }
+.painel__num {
+  margin-top: .25rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.painel__titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.painel__lista {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  list-style: none;
+}
+.painel__lista li {
+  position: relative;
+  padding-left: 1.05rem;
+  font-size: .875rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+  max-width: 65ch;
+}
+.painel__lista li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: .4rem;
+  height: .4rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.painel__lista strong { color: var(--ink); font-weight: 600; }
+.painel__fontes {
+  margin-top: auto;
+  padding-top: .75rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.painel__fontes .link-ref { text-underline-offset: 2px; }
+
+/* Documentos normativos */
+.documentos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+@media (min-width: 768px) {
+  .documentos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.doc {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  min-width: 0;
+  padding: 1.3rem 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease;
+  will-change: transform;
+}
+.doc:hover {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  box-shadow: 6px 6px 0 var(--sombra);
+}
+.doc__tipo {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.doc h3 {
+  font-family: var(--fonte-pixel);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.doc p {
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+  max-width: 65ch;
+}
+.btn-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  width: fit-content;
+  min-height: 38px;
+  margin-top: auto;
+  padding: .4rem 0;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo-seguro);
+  text-underline-offset: 4px;
+  transition: background-color .15s ease, color .15s ease;
+}
+.btn-link:hover { background: var(--amarelo-seguro); color: #111111; text-decoration-color: #111111; }
+.btn-link span[aria-hidden] { transition: transform .18s ease; }
+.btn-link:hover span[aria-hidden] { transform: translateX(3px); }
+
+/* Blocos (referências, acessibilidade, ética) */
+.bloco {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.bloco > p {
+  max-width: 70ch;
+  font-size: .95rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+.bloco > p + p { margin-top: .85rem; }
+.bloco > p strong { color: var(--ink); }
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.pill:hover {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 3px 3px 0 var(--amarelo);
+  transform: translate(-1px, -1px);
+}
+
+.dimensoes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .75rem;
+  list-style: none;
+}
+@media (min-width: 680px) {
+  .dimensoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.dimensoes li {
+  position: relative;
+  padding: .9rem 1rem .9rem 2.3rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-size: .875rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+  min-width: 0;
+}
+.dimensoes li::before {
+  content: "";
+  position: absolute;
+  left: .9rem;
+  top: 1.2rem;
+  width: .55rem;
+  height: .55rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.dimensoes strong { color: var(--ink); }
+
+.declaracao {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--ink);
+}
+.declaracao h3 {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.declaracao p {
+  margin-top: .75rem;
+  max-width: 75ch;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+
+.lista-etica {
+  display: flex;
+  flex-direction: column;
+  gap: .65rem;
+  list-style: none;
+}
+.lista-etica li {
+  position: relative;
+  padding-left: 1.05rem;
+  max-width: 75ch;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+.lista-etica li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .65em;
+  width: .4rem;
+  height: .4rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.lista-etica strong { color: var(--ink); }
+
+/* Revisão crítica */
+.critica {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--ink);
+  border-left: 8px solid var(--amarelo);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.critica__selo {
+  display: inline-block;
+  margin-bottom: .6rem;
+  padding: .2rem .55rem;
+  border: 1px solid #111111;
+  background: var(--amarelo);
+  color: #111111;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.critica__lista {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  margin-top: 1.25rem;
+  padding-left: 1.6rem;
+}
+.critica__lista li {
+  max-width: 75ch;
+  font-size: .875rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+.critica__lista li::marker {
+  font-family: var(--fonte-mono);
+  font-weight: 600;
+  color: var(--ink);
+}
+.critica__lista strong { color: var(--ink); }
+
+/* Catálogo: controles */
+.controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem 1.25rem;
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  min-width: 0;
+}
+.campo--busca { flex: 1 1 22rem; }
+.campo--ordem { flex: 0 1 15rem; }
+.campo label {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.campo input[type="search"],
+.campo select {
+  width: 100%;
+  min-height: 38px;
+  padding: .55rem .75rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-sans);
+  font-size: .9rem;
+}
+.campo input[type="search"]::placeholder { color: #6B625A; opacity: 1; }
+html[data-tema="escuro"] .campo input[type="search"]::placeholder { color: #A79C90; }
+.campo__dica {
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+.toggles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  flex: 1 1 100%;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 38px;
+  padding: .4rem .75rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  accent-color: var(--amarelo);
+}
+.btn-limpar {
+  min-height: 38px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.btn-limpar:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1rem;
+}
+.chip {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: .4rem .85rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1.35;
+  text-align: left;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+  will-change: transform;
+}
+.chip:hover {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+}
+.chip[aria-pressed="true"] {
+  border-width: 2px;
+  padding: calc(.4rem - 1px) calc(.85rem - 1px);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--amarelo);
+}
+
+.resultado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .75rem;
+  margin: 1.25rem 0 .75rem;
+  font-size: .875rem;
+  color: var(--texto-suave);
+}
+.resultado strong {
+  font-family: var(--fonte-mono);
+  font-size: 1rem;
+  color: var(--ink);
+}
+.filtros-ativos {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+/* Grade de cartões */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19.5rem), 1fr));
+  gap: 1rem;
+  margin-top: .5rem;
+}
+.card {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  min-width: 0;
+  padding: 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, color .18s ease;
+  will-change: transform;
+}
+.card:hover,
+.card:focus-within {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: 6px 6px 0 var(--amarelo);
+}
+.card__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .5rem;
+}
+.card__cat {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.card__titulo {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.card__link { color: inherit; text-decoration: none; }
+.card:hover .card__link,
+.card:focus-within .card__link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo);
+  text-underline-offset: 4px;
+}
+/* O link do título cobre o cartão inteiro sem esconder o foco. */
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.card__link:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 4px;
+  background: var(--amarelo);
+  color: #111111;
+}
+.card__desc {
+  font-size: .85rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.card:hover .card__desc,
+.card:focus-within .card__desc { color: var(--bg); }
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  align-content: flex-start;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: .12rem .45rem;
+  border: 1px solid currentColor;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  letter-spacing: .01em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.tag--forte {
+  background: var(--amarelo);
+  color: #111111;
+  border-color: #111111;
+  font-weight: 600;
+}
+.tag--acess {
+  border-width: 2px;
+  font-weight: 600;
+}
+.card__rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .75rem;
+  margin-top: auto;
+  padding-top: .65rem;
+  border-top: 1px solid currentColor;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+.card__lang { margin-right: auto; }
+.card__estrelas { white-space: nowrap; }
+.card__abrir {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo);
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
+.vazio {
+  margin-top: 1rem;
+  padding: 2rem 1rem;
+  border: 1px dashed var(--ink);
+  text-align: center;
+  font-size: .95rem;
+  color: var(--texto-suave);
+}
+.vazio p { max-width: 40rem; margin: 0 auto; }
+.vazio .btn { margin-top: 1rem; }
+
+/* Rodapé */
+.rodape {
+  margin-top: 4rem;
+  border-top: 1px solid var(--ink);
+  background: var(--bg);
+}
+.rodape__conteudo { padding-top: 2.5rem; padding-bottom: 2rem; }
+.rodape__conteudo p {
+  margin-top: 1rem;
+  max-width: 78ch;
+  font-size: .875rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+.rodape__base {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1.25rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+}
+.rodape__base p { margin: 0; color: var(--ink); }
+.rodape__base nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.rodape__base a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.rodape__base a:hover { background: var(--amarelo-seguro); color: #111111; }
+
+/* Busca no topo */
+.busca-topo {
+  max-width: 44rem;
+  margin-top: 1.75rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.busca-topo__rotulo {
+  display: block;
+  margin-bottom: .45rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.busca-topo__linha { display: flex; flex-wrap: wrap; gap: .5rem; }
+.busca-topo__linha input {
+  flex: 1 1 16rem;
+  min-width: 0;
+  min-height: 42px;
+  padding: .6rem .8rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-sans);
+  font-size: 1rem;
+}
+.busca-topo__linha input::placeholder { color: #6B625A; opacity: 1; }
+html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90; }
+.busca-topo__linha .btn { flex: none; }
+.busca-topo__dica {
+  margin-top: .45rem;
+  font-size: .75rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+/* Barra de resultados e alternância blocos/lista */
+.resultado-barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin: 1.25rem 0 .75rem;
+}
+.resultado-barra .resultado { margin: 0; }
+.visao { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.visao__rotulo {
+  margin-right: .15rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.visao__btn {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: .4rem .8rem;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: background-color .15s ease, color .15s ease, transform .15s ease, box-shadow .15s ease;
+  will-change: transform;
+}
+.visao__btn:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+.visao__btn[aria-pressed="true"] {
+  border-width: 2px;
+  padding: calc(.4rem - 1px) calc(.8rem - 1px);
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--amarelo);
+}
+
+/* Catálogo em lista compacta */
+.grade--lista { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+.grade--lista .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) auto;
+  grid-template-areas: "topo desc rodape" "titulo desc rodape";
+  align-items: center;
+  column-gap: 1rem;
+  row-gap: .15rem;
+  padding: .7rem .9rem;
+  box-shadow: 2px 2px 0 var(--sombra);
+}
+.grade--lista .card__topo { grid-area: topo; justify-content: flex-start; gap: .4rem; }
+.grade--lista .card__titulo { grid-area: titulo; font-size: .9rem; line-height: 1.35; }
+.grade--lista .card__desc {
+  grid-area: desc;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 65ch;
+  margin: 0;
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.grade--lista .card__tags { display: none; }
+.grade--lista .card__rodape {
+  grid-area: rodape;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  gap: .1rem;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+  font-size: .75rem;
+  white-space: nowrap;
+}
+.grade--lista .card__lang { margin-right: 0; }
+@media (max-width: 760px) {
+  .grade--lista .card {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "topo rodape" "titulo titulo" "desc desc";
+    column-gap: .75rem;
+    row-gap: .2rem;
+  }
+  .grade--lista .card__rodape {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    white-space: normal;
+  }
+  .grade--lista .card__lang { display: none; }
+}
+
+/* Seção única de princípios, conformidade e revisão */
+#catalogo:focus { outline: none; }
+.principio { margin-top: 2.25rem; }
+.titulo-bloco {
+  margin-top: .3rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+  line-height: 1.25;
+  letter-spacing: -.005em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.principio > .bloco,
+.principio > .critica { margin-top: 1rem; }
+.declaracao h3,
+.declaracao h4 {
+  margin: 0;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+/* Leis de IA no Brasil (guia cidadão) */
+.lei-destaque {
+  position: relative;
+  margin-top: 1.5rem;
+  padding: 1.35rem 1.25rem 1.2rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.lei-destaque::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  height: 7px;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.lei-destaque__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: .25rem;
+}
+.lei-destaque__titulo {
+  margin-top: .2rem;
+  font-family: var(--fonte-pixel);
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+.lei-destaque__nome { margin-top: .15rem; font-size: .9rem; font-weight: 600; }
+.lei-destaque__resumo {
+  margin-top: .85rem;
+  max-width: 70ch;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.linha-tempo { display: grid; gap: .6rem; margin-top: 1rem; list-style: none; }
+.linha-tempo__item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .1rem;
+  padding-left: 1.5rem;
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.linha-tempo__item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .4rem;
+  width: .65rem;
+  height: .65rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+}
+.linha-tempo__item--feito::before { background: var(--ink); }
+.linha-tempo__item--atual::before {
+  background: var(--amarelo);
+  outline: 2px solid var(--amarelo);
+  outline-offset: 2px;
+}
+.linha-tempo__item strong { color: var(--ink); }
+.lei-fontes {
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.passos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+@media (min-width: 900px) {
+  .passos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.passo {
+  display: flex;
+  flex-direction: column;
+  gap: .55rem;
+  min-width: 0;
+  padding: 1.15rem 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.passo h3 {
+  font-family: var(--fonte-pixel);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.passo p { font-size: .85rem; line-height: 1.65; color: var(--texto-suave); }
+.passo ul { display: flex; flex-direction: column; gap: .4rem; margin-top: .2rem; list-style: none; }
+.passo li {
+  position: relative;
+  padding-left: .95rem;
+  font-size: .8125rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.passo li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .55em;
+  width: .35rem;
+  height: .35rem;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.passo strong { color: var(--ink); }
+.participar { margin-top: 1.75rem; }
+.subtitulo-bloco {
+  margin-top: 2rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.participar .subtitulo-bloco { margin-top: 0; }
+.acoes-lei {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .65rem;
+  margin-top: 1rem;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .acoes-lei { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.acao-lei {
+  --mag-x: 0px;
+  --mag-y: 0px;
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  height: 100%;
+  padding: .85rem .9rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+  color: var(--texto-suave);
+  font-size: .8rem;
+  line-height: 1.55;
+  text-decoration: none;
+  transform: translate3d(var(--mag-x), var(--mag-y), 0);
+  transition: transform .18s ease, box-shadow .18s ease, background-color .15s ease, color .15s ease;
+  will-change: transform;
+}
+.acao-lei:hover {
+  transform: translate3d(calc(var(--mag-x) - 2px), calc(var(--mag-y) - 2px), 0);
+  box-shadow: 5px 5px 0 var(--sombra);
+  background: var(--amarelo-seguro);
+  color: #111111;
+}
+.acao-lei strong { display: block; color: var(--ink); font-weight: 600; }
+.acao-lei:hover strong,
+.acao-lei:hover .acao-lei__num { color: #111111; }
+.acao-lei__num {
+  flex: none;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.glossario { margin-top: 1.75rem; }
+.glossario__grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: .5rem;
+  margin-top: .85rem;
+}
+@media (min-width: 760px) {
+  .glossario__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.termo { border: 1px solid var(--ink); background: var(--superficie); }
+.termo summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 38px;
+  padding: .65rem .85rem;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  cursor: pointer;
+  list-style: none;
+}
+.termo summary::-webkit-details-marker { display: none; }
+.termo summary::after {
+  content: "+";
+  flex: none;
+  font-family: var(--fonte-mono);
+  font-size: 1rem;
+  line-height: 1;
+}
+.termo[open] summary::after { content: "−"; }
+.termo[open] summary { border-bottom: 1px solid var(--ink); background: var(--bg); }
+.termo p {
+  padding: .7rem .85rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.nota-fonte {
+  margin-top: 1.1rem;
+  max-width: 78ch;
+  font-size: .75rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+/* IA brasileira em destaque */
+.destaque-ia {
+  position: relative;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.destaque-ia::before {
+  content: "";
+  position: absolute;
+  left: -1px; right: -1px; top: -1px;
+  height: 7px;
+  background: var(--amarelo);
+  border: 1px solid var(--ink);
+}
+.destaque-ia > .kicker { margin-top: .25rem; }
+.destaque-ia .subtitulo-bloco {
+  margin-top: 1.75rem;
+  padding-bottom: .45rem;
+  border-bottom: 1px solid var(--ink);
+}
+.ia-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: .85rem;
+  margin-top: 1rem;
+}
+.ia-card {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  min-width: 0;
+  padding: .95rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+.ia-card__topo { display: flex; flex-wrap: wrap; gap: .3rem; }
+.ia-card h4 {
+  font-family: var(--fonte-pixel);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.ia-card p { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.ia-card__meta {
+  margin-top: auto;
+  padding-top: .5rem;
+  border-top: 1px solid var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+
+/* Tags — repositórios de IA */
+.repos-ia {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: .85rem;
+}
+.repo {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 3px 3px 0 var(--sombra);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.repo:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--sombra); }
+.repo__topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .35rem .5rem;
+}
+.repo__meta {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.45;
+  color: var(--texto-suave);
+}
+.repo__titulo {
+  font-family: var(--fonte-pixel);
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.repo__desc { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.repo__tags { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: auto; padding-top: .35rem; }
+.tag--int { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+/* Botões de fonte por frase (Eixo 2) e ações de painel */
+.painel__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin-top: .25rem;
+}
+.painel__acoes .btn-link { margin-top: 0; }
+.btn-fonte {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  margin-left: .15rem;
+  padding: .1rem .45rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  line-height: 1.3;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--amarelo-seguro);
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  transition: background-color .15s ease, color .15s ease;
+}
+.btn-fonte:hover { background: var(--amarelo-seguro); color: #111111; border-color: #111111; }
+.painel__lista--links li { line-height: 1.65; }
+.lei-destaque .doc__acoes { margin-top: 1rem; }
+
+/* WAICO — cartão expandível e subpágina oficial */
+.doc--destaque { border-left: 6px solid var(--amarelo); }
+.doc__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem 1.1rem;
+  margin-top: auto;
+}
+.doc__acoes .btn-link { margin-top: 0; }
+.doc__sanfona { border-top: 1px solid var(--ink); }
+.doc__sanfona summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  min-height: 38px;
+  padding: .5rem 0;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .04em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
+}
+.doc__sanfona summary::-webkit-details-marker { display: none; }
+.doc__sanfona summary::after {
+  content: "+";
+  flex: none;
+  font-size: 1rem;
+  line-height: 1;
+}
+.doc__sanfona[open] summary::after { content: "−"; }
+.doc__sanfona-corpo p {
+  margin-top: .55rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.doc__sanfona-corpo p strong { color: var(--ink); }
+
+.principal--waico { gap: 2.5rem; padding-top: 2rem; }
+.waico__trilha {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.6;
+  letter-spacing: .02em;
+  color: var(--texto-suave);
+}
+.waico__trilha .link-ref { display: inline-flex; align-items: center; min-height: 38px; }
+.waico__cabecalho .selo { margin-bottom: 1rem; }
+.waico__titulo {
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.waico__titulo .destaque { margin-top: .25rem; }
+.waico__linha {
+  margin-top: 1.25rem;
+  max-width: 46rem;
+  font-family: var(--fonte-serif);
+  font-style: italic;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  line-height: 1.5;
+}
+.waico__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: 1.25rem;
+  list-style: none;
+}
+.waico__fonte {
+  padding: 1.25rem 1.25rem 1.15rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.waico__fonte .subtitulo-bloco { margin-top: 0; }
+.waico__fonte p {
+  margin-top: .75rem;
+  max-width: 82ch;
+  font-size: .875rem;
+  line-height: 1.7;
+  color: var(--texto-suave);
+}
+.waico__fonte strong { color: var(--ink); }
+.waico__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.25rem;
+  margin-top: .75rem;
+  list-style: none;
+}
+.waico__resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: .85rem;
+  margin-top: 1.25rem;
+}
+.waico__resumo article {
+  min-width: 0;
+  padding: .95rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+.waico__resumo h3 {
+  margin-bottom: .4rem;
+  font-family: var(--fonte-pixel);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.waico__resumo p { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.waico__indice {
+  padding: 1.25rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.waico__indice ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: .15rem 1rem;
+  margin-top: .85rem;
+  padding-left: 1.5rem;
+}
+.waico__indice li { font-size: .85rem; line-height: 1.5; }
+.waico__indice li a { display: inline-flex; align-items: center; min-height: 38px; }
+.waico__indice li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
+.waico__texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  max-width: 78ch;
+}
+.waico__preambulo {
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--amarelo);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.waico__preambulo p { font-size: .9rem; line-height: 1.75; color: var(--texto-suave); }
+.waico__preambulo p + p { margin-top: .6rem; }
+.artigo {
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--ink);
+  scroll-margin-top: 10rem;
+}
+.artigo h3 {
+  margin-bottom: .55rem;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.artigo p { font-size: .9rem; line-height: 1.75; color: var(--texto-suave); }
+.artigo p + p { margin-top: .5rem; }
+.artigo__lista {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  margin: .5rem 0 0;
+  padding-left: 1.7rem;
+  list-style-type: lower-alpha;
+}
+.artigo__lista li { font-size: .9rem; line-height: 1.7; color: var(--texto-suave); }
+.artigo__lista li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
+.artigo p.artigo__fe { margin-top: .85rem; font-weight: 600; color: var(--ink); }
+
+/* Transcrição integral do texto oficial (páginas de documentos) */
+.texto-oficial__atalho { margin-top: 1rem; }
+.texto-oficial {
+  margin-top: 1.25rem;
+  max-width: 80ch;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+  overflow-wrap: anywhere;
+}
+.texto-oficial > :first-child { margin-top: 0; }
+.texto-oficial > :last-child { margin-bottom: 0; }
+.texto-oficial h3,
+.texto-oficial h4 {
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+.texto-oficial h3 {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+  font-size: .95rem;
+  line-height: 1.5;
+}
+.texto-oficial > h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.texto-oficial h4 {
+  margin-top: 1.35rem;
+  font-size: .85rem;
+  line-height: 1.5;
+}
+.texto-oficial .norma-secao {
+  margin-top: 1.5rem;
+  padding-top: 0;
+  border-top: 0;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  letter-spacing: .02em;
+  color: var(--texto-suave);
+}
+.texto-oficial h4.norma-secao-titulo {
+  margin-top: .35rem;
+  font-family: var(--fonte-sans);
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.5;
+  text-transform: none;
+  color: var(--texto-suave);
+}
+.texto-oficial p {
+  margin-top: .65rem;
+  font-size: .9375rem;
+  line-height: 1.75;
+  color: var(--texto-suave);
+}
+.texto-oficial p.norma-orgao {
+  margin-top: .15rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.texto-oficial p.norma-titulo {
+  margin-top: .85rem;
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  color: var(--ink);
+}
+.texto-oficial p.norma-ementa {
+  margin-top: .9rem;
+  padding-left: 1rem;
+  border-left: 4px solid var(--amarelo);
+  font-size: .9rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-preambulo {
+  margin-top: 1rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-assinatura {
+  margin-top: 1.5rem;
+  font-family: var(--fonte-mono);
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.texto-oficial p.norma-artigo {
+  margin-top: 1.2rem;
+  color: var(--ink);
+}
+.texto-oficial p.norma-paragrafo {
+  padding-left: 1.25rem;
+}
+.texto-oficial p.norma-inciso {
+  padding-left: 2.25rem;
+  text-indent: -1.1rem;
+  font-size: .9rem;
+}
+.texto-oficial p.norma-paragrafo + p.norma-inciso,
+.texto-oficial p.norma-inciso + p.norma-inciso { margin-top: .35rem; }
+@media (max-width: 520px) {
+  .texto-oficial p.norma-paragrafo { padding-left: .75rem; }
+  .texto-oficial p.norma-inciso { padding-left: 1.25rem; text-indent: -.75rem; }
+}
+
+/* Navegação por temas (navbar das páginas Soberania) */
+.temas-nav {
+  border-bottom: 1px solid var(--ink);
+  background: var(--superficie);
+}
+.temas-nav__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem .4rem;
+  padding-block: .4rem;
+}
+.temas-nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 34px;
+  padding: .28rem .62rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--fonte-mono);
+  font-size: .68rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  line-height: 1.25;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: background-color .15s ease, color .15s ease;
+}
+.temas-nav a:hover {
+  background: var(--amarelo-seguro);
+  color: #111111;
+  border-color: #111111;
+}
+.temas-nav a[aria-current="page"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  box-shadow: 3px 3px 0 var(--amarelo);
+}
+html[data-contraste="alto"] .temas-nav a[aria-current="page"] {
+  background: #FFFFFF;
+  color: #000000;
+  box-shadow: 3px 3px 0 #FFFF00;
+}
+
+/* Cabeçalho de páginas internas (eixos e documentos) */
+.pagina-hero .selo { margin-bottom: .85rem; }
+.pagina-hero__titulo {
+  margin-top: .35rem;
+  font-family: var(--fonte-pixel);
+  font-weight: 700;
+  font-size: clamp(1.35rem, 4vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.ia-card h3,
+.ia-card h4 {
+  font-family: var(--fonte-pixel);
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+.ia-card h3 .link-ref,
+.ia-card h4 .link-ref { text-decoration-thickness: 2px; }
+.ia-card p a.link-ref { text-decoration-thickness: 2px; }
+
+/* Mobilização popular (PL 2338/2023) */
+.mobilizacao {
+  padding: 1.25rem 1.25rem 1.15rem;
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--amarelo);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.mobilizacao__chamada {
+  max-width: 75ch;
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.mobilizacao__chamada strong { color: var(--ink); }
+.mobilizacao__citacao {
+  margin: 1rem 0 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  font-size: .875rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.mobilizacao__citacao p + p { margin-top: .5rem; }
+.mobilizacao__citacao ol {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  margin: .5rem 0 0;
+  padding-left: 1.5rem;
+}
+.mobilizacao__citacao li { font-size: .85rem; line-height: 1.6; }
+.mobilizacao__citacao li::marker { font-family: var(--fonte-mono); font-weight: 600; color: var(--ink); }
+.mobilizacao__fonte {
+  margin-top: .65rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+.mobilizacao__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-top: 1rem;
+}
+.mobilizacao__outros {
+  margin-top: .85rem;
+  font-size: .8125rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+.mobilizacao__outros strong { color: var(--ink); }
+.mobilizacao--compacta {
+  margin-top: 1rem;
+  padding: 1rem 1.1rem;
+  box-shadow: none;
+}
+.mobilizacao--compacta p {
+  font-size: .85rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.mobilizacao--compacta strong { color: var(--ink); }
+
+/* ═══ Ícones próprios (máscara CSS, sem emojis padrão do sistema) ═══ */
+:root {
+  --ic-estrela: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6z' fill='black'/%3E%3C/svg%3E");
+  --ic-casa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3C/svg%3E");
+  --ic-grade: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='3' width='7' height='7'/%3E%3Crect x='14' y='3' width='7' height='7'/%3E%3Crect x='3' y='14' width='7' height='7'/%3E%3Crect x='14' y='14' width='7' height='7'/%3E%3C/svg%3E");
+  --ic-compasso: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M15 9l-2 5-5 2 2-5z'/%3E%3C/svg%3E");
+  --ic-bandeira: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 21V4'/%3E%3Cpath d='M5 4h12l-2 4 2 4H5'/%3E%3C/svg%3E");
+  --ic-chip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='7' width='10' height='10' rx='1'/%3E%3Cpath d='M9 3v4M12 3v4M15 3v4M9 17v4M12 17v4M15 17v4M3 9h4M3 12h4M3 15h4M17 9h4M17 12h4M17 15h4'/%3E%3C/svg%3E");
+  --ic-servidor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='6' rx='1'/%3E%3Crect x='3' y='14' width='18' height='6' rx='1'/%3E%3Cpath d='M7 7h.01M7 17h.01M11 7h6M11 17h6'/%3E%3C/svg%3E");
+  --ic-livro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5c3 0 6 .5 9 2 3-1.5 6-2 9-2v14c-3 0-6 .5-9 2-3-1.5-6-2-9-2z'/%3E%3Cpath d='M12 7v14'/%3E%3C/svg%3E");
+  --ic-doc: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 2h8l4 4v16H6z'/%3E%3Cpath d='M14 2v4h4'/%3E%3Cpath d='M9 12h6M9 16h6M9 8h2'/%3E%3C/svg%3E");
+  --ic-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 11v6M12 7h.01'/%3E%3C/svg%3E");
+  --ic-busca: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E");
+  --ic-acess: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='4' r='2'/%3E%3Cpath d='M4 8h16M12 8v6M12 14l-3 7M12 14l3 7'/%3E%3C/svg%3E");
+  --ic-contraste: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='9' fill='none' stroke='black' stroke-width='2'/%3E%3Cpath d='M12 3a9 9 0 0 1 0 18z' fill='black'/%3E%3C/svg%3E");
+  --ic-lua: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 15.5A8.5 8.5 0 0 1 8.5 4 8.5 8.5 0 1 0 20 15.5z'/%3E%3C/svg%3E");
+  --ic-volume: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9v6h4l5 4V5L8 9H4z'/%3E%3Cpath d='M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12'/%3E%3C/svg%3E");
+  --ic-parar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='6' y='6' width='12' height='12' rx='1' fill='black'/%3E%3C/svg%3E");
+  --ic-pausa: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='7' y='5' width='3.5' height='14' fill='black'/%3E%3Crect x='13.5' y='5' width='3.5' height='14' fill='black'/%3E%3C/svg%3E");
+  --ic-maos: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 11V6a2 2 0 0 0-4 0v5'/%3E%3Cpath d='M14 10V4a2 2 0 0 0-4 0v6'/%3E%3Cpath d='M10 10.5V6a2 2 0 0 0-4 0v8'/%3E%3Cpath d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15'/%3E%3C/svg%3E");
+  --ic-alerta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l10 18H2z'/%3E%3Cpath d='M12 9v5M12 17h.01'/%3E%3C/svg%3E");
+}
+.kicker,
+.busca-topo__rotulo {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+}
+.kicker::before,
+.busca-topo__rotulo::before {
+  content: "";
+  flex: none;
+  width: .85em;
+  height: .85em;
+  background-color: currentColor;
+  -webkit-mask: var(--ic-estrela) center / contain no-repeat;
+  mask: var(--ic-estrela) center / contain no-repeat;
+}
+.busca-topo__rotulo::before {
+  -webkit-mask-image: var(--ic-busca);
+  mask-image: var(--ic-busca);
+}
+.painel__num,
+.doc__tipo,
+.critica__selo,
+.termo summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+}
+.doc__tipo { display: flex; }
+.critica__selo { display: inline-flex; }
+.termo summary { display: flex; }
+.painel__num::before,
+.doc__tipo::before,
+.critica__selo::before,
+.termo summary::before,
+.card__cat::before {
+  content: "";
+  flex: none;
+  width: .9em;
+  height: .9em;
+  background-color: currentColor;
+  -webkit-mask: var(--ic-estrela) center / contain no-repeat;
+  mask: var(--ic-estrela) center / contain no-repeat;
+}
+.doc__tipo::before { -webkit-mask-image: var(--ic-doc); mask-image: var(--ic-doc); }
+.critica__selo::before { -webkit-mask-image: var(--ic-alerta); mask-image: var(--ic-alerta); }
+.card__cat { display: inline-flex; align-items: center; gap: .35rem; }
+.card__cat::before { width: .7em; height: .7em; }
+
+/* Ícones nos botões da barra de acessibilidade */
+.barra-a11y__rotulo { display: inline-flex; align-items: center; gap: .4rem; }
+.barra-a11y__rotulo::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-color: currentColor;
+  -webkit-mask: var(--ic-acess) center / contain no-repeat;
+  mask: var(--ic-acess) center / contain no-repeat;
+}
+#btn-contraste::before,
+#btn-tema::before,
+#btn-leitura::before,
+#btn-ouvir::before,
+#btn-parar::before,
+#btn-movimento::before,
+#btn-libras::before {
+  content: "";
+  flex: none;
+  width: .95em;
+  height: .95em;
+  background-color: currentColor;
+  -webkit-mask: var(--ic-btn) center / contain no-repeat;
+  mask: var(--ic-btn) center / contain no-repeat;
+}
+#btn-contraste { --ic-btn: var(--ic-contraste); }
+#btn-tema { --ic-btn: var(--ic-lua); }
+#btn-leitura { --ic-btn: var(--ic-livro); }
+#btn-ouvir { --ic-btn: var(--ic-volume); }
+#btn-parar { --ic-btn: var(--ic-parar); }
+#btn-movimento { --ic-btn: var(--ic-pausa); }
+#btn-libras { --ic-btn: var(--ic-maos); }
+
+/* Ícones nas navbars (AppLivre e temas) */
+.nav a::before,
+.temas-nav a::before {
+  content: "";
+  flex: none;
+  width: .95em;
+  height: .95em;
+  background-color: currentColor;
+  -webkit-mask: var(--ic-link, var(--ic-estrela)) center / contain no-repeat;
+  mask: var(--ic-link, var(--ic-estrela)) center / contain no-repeat;
+}
+.nav a[href="/"] { --ic-link: var(--ic-casa); }
+.nav a[href="/catalogo"] { --ic-link: var(--ic-grade); }
+.nav a[href="/kit"] { --ic-link: var(--ic-estrela); }
+.nav a[href="/usos"] { --ic-link: var(--ic-compasso); }
+.nav a[href="/soberania/"] { --ic-link: var(--ic-bandeira); }
+.temas-nav a[href="/soberania/"] { --ic-link: var(--ic-casa); }
+.temas-nav a[href$="/eixos/politicas-ia/"] { --ic-link: var(--ic-chip); }
+.temas-nav a[href$="/eixos/infraestrutura/"] { --ic-link: var(--ic-servidor); }
+.temas-nav a[href$="/eixos/educacao-publica/"] { --ic-link: var(--ic-livro); }
+.temas-nav a[href*="#documentos"] { --ic-link: var(--ic-doc); }
+.temas-nav a[href$="/sobre/"] { --ic-link: var(--ic-info); }
+
+/* Celular: barra, cabeçalho e temas em uma linha rolável, mais compactos */
+@media (max-width: 760px) {
+  html { scroll-padding-top: 9rem; }
+  .barra-a11y__inner {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: .3rem;
+    padding-block: .25rem;
+    scrollbar-width: thin;
+  }
+  .barra-a11y__rotulo { display: none; }
+  .barra-a11y__botoes { flex-wrap: nowrap; }
+  .barra-a11y button { flex: none; }
+  .cabecalho__inner {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: .45rem;
+    padding-block: .35rem;
+  }
+  .logo { flex: none; font-size: 1.05rem; }
+  .nav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    min-width: 0;
+    flex: 1 1 auto;
+    padding-bottom: 2px;
+    scrollbar-width: thin;
+  }
+  .nav a { flex: none; }
+  .temas-nav__inner {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: .3rem;
+    padding-block: .3rem;
+    scrollbar-width: thin;
+  }
+  .temas-nav a { flex: none; }
+  .artigo { scroll-margin-top: 8rem; }
+}
+
+/* Leitura fácil: Atkinson/Verdana, espaçamento ampliado, linha curta */
+html[data-leitura="facil"] body {
+  font-family: Verdana, Tahoma, 'Atkinson Hyperlegible', sans-serif;
+  letter-spacing: .04em;
+  word-spacing: .12em;
+  line-height: 1.8;
+}
+html[data-leitura="facil"] .hero__linha {
+  font-family: Verdana, Tahoma, sans-serif;
+  font-style: normal;
+}
+html[data-leitura="facil"] .hero__titulo,
+html[data-leitura="facil"] .titulo-secao,
+html[data-leitura="facil"] .titulo-bloco,
+html[data-leitura="facil"] .subtitulo-bloco,
+html[data-leitura="facil"] .painel__titulo,
+html[data-leitura="facil"] .doc h3,
+html[data-leitura="facil"] .passo h3,
+html[data-leitura="facil"] .lei-destaque__titulo,
+html[data-leitura="facil"] .ia-card h3,
+html[data-leitura="facil"] .ia-card h4,
+html[data-leitura="facil"] .repo__titulo,
+html[data-leitura="facil"] .declaracao h4,
+html[data-leitura="facil"] .waico__titulo,
+html[data-leitura="facil"] .pagina-hero__titulo,
+html[data-leitura="facil"] .waico__resumo h3,
+html[data-leitura="facil"] .artigo h3,
+html[data-leitura="facil"] .card__titulo {
+  font-family: Verdana, Tahoma, sans-serif;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.35;
+}
+html[data-leitura="facil"] .termo summary { font-family: Verdana, Tahoma, sans-serif; letter-spacing: 0; }
+html[data-leitura="facil"] .hero__titulo { font-size: clamp(1.8rem, 6vw, 3.4rem); }
+html[data-leitura="facil"] .titulo-secao { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+html[data-leitura="facil"] .principal p,
+html[data-leitura="facil"] .principal li,
+html[data-leitura="facil"] .rodape p { max-width: 65ch; }
+html[data-leitura="facil"] .painel__lista li,
+html[data-leitura="facil"] .doc p,
+html[data-leitura="facil"] .card__desc,
+html[data-leitura="facil"] .critica__lista li { line-height: 1.8; }
+html[data-leitura="facil"] .card:hover,
+html[data-leitura="facil"] .card:focus-within {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-leitura="facil"] .card:hover .card__desc,
+html[data-leitura="facil"] .card:focus-within .card__desc { color: var(--texto-suave); }
+
+/* Movimento reduzido / animações pausadas */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee__trilha { animation: none !important; transform: none !important; }
+}
+html[data-movimento="off"] { scroll-behavior: auto; }
+html[data-movimento="off"] *,
+html[data-movimento="off"] *::before,
+html[data-movimento="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html[data-movimento="off"] .marquee__trilha { transform: none !important; }
+html[data-movimento="off"] .pulso::after { display: none; }
+html[data-movimento="off"] .btn,
+html[data-movimento="off"] .chip,
+html[data-movimento="off"] .card,
+html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
+
+/* Forced colors (Windows alto contraste do sistema) */
+@media (forced-colors: active) {
+  .btn, .doc, .painel, .card, .bloco, .critica, .controles, .tag, .pill, .chip, .barra-a11y button {
+    border: 1px solid ButtonText;
+  }
+  .btn--primario { background: ButtonText; color: ButtonFace; }
+  .pulso { background: Highlight; forced-color-adjust: none; }
+  .destaque { background: Highlight; color: HighlightText; box-shadow: none; forced-color-adjust: none; }
+}
+
+@media print {
+  .barra-a11y, .marquee, .pular, .controles, .chips, .grade, .vazio { display: none !important; }
+  body { background: #fff; color: #000; }
+  .card, .doc, .bloco, .critica, .painel { box-shadow: none; break-inside: avoid; }
+}
+
+/* Criação de sites e apps — complemento ao design system do AppLivre (soberania/fonte/soberania.css). */
+
+.guia-hero .hero__titulo { max-width: 100%; }
+.guia-hero__linha { max-width: 52rem; }
+
+.guia-controles {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--ink);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.guia-controles__rotulo {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.guia-controles .chips { margin-top: .25rem; }
+
+.guia-categoria { scroll-margin-top: 10rem; }
+.guia-categoria .ia-cards { margin-top: 1.1rem; }
+.guia-item { height: 100%; }
+.guia-item .link-ref { overflow-wrap: anywhere; }
+.guia-item .ia-card__meta { overflow-wrap: anywhere; }
+.guia-tag--freemium {
+  border-style: dashed;
+  background: transparent;
+}
+.guia-subgrupo { margin-top: 1.75rem; }
+.guia-subgrupo:first-of-type { margin-top: 1.25rem; }
+.guia-subgrupo > h3 {
+  font-family: var(--fonte-pixel);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+}
+
+.guia-stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr));
+  gap: .85rem;
+  margin-top: 1.1rem;
+}
+.guia-stack__item {
+  min-width: 0;
+  padding: .9rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+.guia-stack__para {
+  display: block;
+  margin-bottom: .3rem;
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.guia-stack__use {
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.guia-dica {
+  margin-top: 1rem;
+  max-width: 80ch;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--ink);
+  border-left: 6px solid var(--amarelo);
+  background: var(--superficie);
+  box-shadow: 4px 4px 0 var(--sombra);
+  font-size: .9rem;
+  line-height: 1.65;
+  color: var(--texto-suave);
+}
+.guia-dica strong { color: var(--ink); }
+
+.guia-api-auth {
+  font-family: var(--fonte-mono);
+  font-size: .75rem;
+  color: var(--texto-suave);
+}
+
+</style>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap barra-a11y__inner">
+    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
+    <div class="barra-a11y__botoes">
+      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
+      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
+      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
+      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
+      <button type="button" id="btn-parar" hidden>Parar leitura</button>
+      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
+      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
+      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
+    </div>
+  </div>
+</aside>
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<div class="topo-fixo">
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/criacao/" aria-current="page">Criação</a>
+      <a href="/soberania/">Soberania</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="temas-nav" aria-label="Seções de Criação de sites e apps">
+  <div class="wrap temas-nav__inner">
+    <a href="/criacao/" aria-current="page">Visão geral</a>
+    <a href="#stack">Stack mínimo</a>
+    <a href="#ferramentas">Ferramentas</a>
+    <a href="#apis">APIs públicas</a>
+  </div>
+</nav>
+</div>
+
+<main id="conteudo" class="wrap principal principal--waico" tabindex="-1">
+<p class="waico__trilha"><a class="link-ref" href="/">← AppLivre</a> <span aria-hidden="true">/</span> Guia de design <span aria-hidden="true">/</span> Criação de sites e apps</p>
+
+  <section class="hero guia-hero" aria-labelledby="hero-titulo">
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> Guia de design · Ferramentas grátis e open source</p>
+    <h1 id="hero-titulo" class="hero__titulo">Criação de<br><span class="destaque">sites e apps</span></h1>
+    <p class="hero__linha guia-hero__linha">Catálogo completo de ferramentas gratuitas para design de interfaces, branding, ilustração, SVGs, imagens e assets visuais. Reunimos aqui o guia de design do AppLivre: cores, tipografia, ícones, ilustrações, SVGs, imagens, mockups, conversão, acessibilidade, hospedagem e APIs públicas — com links diretos para cada ferramenta.</p>
+    <div class="hero__acoes">
+      <a class="btn btn--primario" href="#ferramentas" data-magnet>Explorar ferramentas <span aria-hidden="true">↓</span></a>
+      <a class="btn btn--contorno" href="#stack" data-magnet>Ver stack mínimo</a>
+      <span class="hero__contagem"><strong>121</strong> itens catalogados</span>
+    </div>
+    <ul class="selos" aria-label="Características do guia">
+      <li class="selo-tag selo-tag--forte">Grátis e open source</li>
+      <li class="selo-tag">Design de interfaces</li>
+      <li class="selo-tag">Sites e aplicativos</li>
+    </ul>
+
+    <form class="busca-topo" id="form-busca-guia" role="search" aria-labelledby="busca-guia-rotulo" data-no-fala>
+      <label class="busca-topo__rotulo" for="busca-guia" id="busca-guia-rotulo">Busca rápida nas ferramentas</label>
+      <div class="busca-topo__linha">
+        <input type="search" id="busca-guia" name="busca-guia" placeholder="Ex.: Coolors, ícone, SVG, hospedagem, API." autocomplete="off" aria-describedby="busca-guia-dica">
+        <button type="submit" class="btn btn--primario" data-magnet>Buscar <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="busca-topo__dica" id="busca-guia-dica">Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
+    </form>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__trilha">
+        <div class="marquee__grupo">
+          <span class="marquee__item">Coolors <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Realtime Colors <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Fontshare <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Lucide <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">unDraw <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">fffuel.co <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Photopea <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Squoosh <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Transform.tools <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Cloudflare Pages <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Unsplash <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Fontsource <i aria-hidden="true">◆</i></span>
+        </div>
+        <div class="marquee__grupo">
+          <span class="marquee__item">Coolors <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Realtime Colors <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Fontshare <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Lucide <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">unDraw <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">fffuel.co <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Photopea <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Squoosh <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Transform.tools <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Cloudflare Pages <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Unsplash <i aria-hidden="true">◆</i></span>
+          <span class="marquee__item">Fontsource <i aria-hidden="true">◆</i></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="dados-guia-titulo">
+    <div class="kicker-linha">
+      <h2 class="kicker" id="dados-guia-titulo">Dados do guia</h2>
+      <span class="kicker-linha__risco" aria-hidden="true"></span>
+    </div>
+    <dl class="stats">
+      <div class="stat"><dt>Ferramentas de design</dt><dd>94</dd></div>
+      <div class="stat"><dt>Categorias</dt><dd>15</dd></div>
+      <div class="stat"><dt>APIs públicas</dt><dd>27</dd></div>
+      <div class="stat"><dt>Ferramentas open source</dt><dd>14</dd></div>
+    </dl>
+  </section>
+
+  <section class="secao" id="stack" aria-labelledby="stack-titulo">
+    <span class="kicker">Atalho para começar</span>
+    <h2 class="titulo-secao" id="stack-titulo">Stack mínimo recomendado</h2>
+    <p class="secao__introducao">Se você está montando seu primeiro site ou aplicativo, estas combinações resolvem o essencial sem pagar nada. As escolhas abaixo seguem o guia original.</p>
+    <div class="guia-stack">
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Paleta de cores</span>
+      <p class="guia-stack__use">Coolors + Realtime Colors</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Tipografia</span>
+      <p class="guia-stack__use">Fontshare (prioritário) → Fontsource → Google Fonts (último)</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Ícones</span>
+      <p class="guia-stack__use">Lucide (já no projeto) + Phosphor</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Ilustrações</span>
+      <p class="guia-stack__use">unDraw + Open Doodles</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Backgrounds</span>
+      <p class="guia-stack__use">fffuel.co (tudo em um lugar) ou Haikei</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Fotos</span>
+      <p class="guia-stack__use">Unsplash + Pexels</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Edição de imagem</span>
+      <p class="guia-stack__use">Photopea (Photoshop grátis)</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Compressão</span>
+      <p class="guia-stack__use">TinyPNG + Squoosh</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Logos</span>
+      <p class="guia-stack__use">Hatchful + Favicon.io</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Mockups</span>
+      <p class="guia-stack__use">Shot.so</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Conversão</span>
+      <p class="guia-stack__use">Transform.tools</p>
+    </article>
+    <article class="guia-stack__item">
+      <span class="guia-stack__para">Hospedagem</span>
+      <p class="guia-stack__use">Cloudflare Pages (egress grátis)</p>
+    </article>
+    </div>
+    <p class="guia-dica"><strong>Dica:</strong> 90% do que você precisa está em fffuel.co (60+ geradores SVG) + Photopea (Photoshop no browser) + Transform.tools (conversões). Três sites resolvem a maioria dos problemas de design.</p>
+  </section>
+
+  <section class="secao" id="ferramentas" aria-labelledby="ferramentas-titulo">
+    <span class="kicker">Catálogo do guia</span>
+    <h2 class="titulo-secao" id="ferramentas-titulo">Ferramentas de design</h2>
+    <p class="secao__introducao">Filtre por categoria ou use a busca para encontrar a ferramenta certa. Os links abrem o site oficial de cada projeto em uma nova aba.</p>
+    <div class="guia-controles">
+      <span class="guia-controles__rotulo" id="filtro-cat-rotulo">Filtrar por categoria</span>
+      <div class="chips" role="group" aria-labelledby="filtro-cat-rotulo">
+          <button type="button" class="chip" data-filtro-cat="todas" data-label="Todas" aria-pressed="true">Todas · 121</button>
+          <button type="button" class="chip" data-filtro-cat="design-system-cores" data-label="Design System &amp; Cores" aria-pressed="false">Design System &amp; Cores · 9</button>
+          <button type="button" class="chip" data-filtro-cat="tipografia" data-label="Tipografia" aria-pressed="false">Tipografia · 7</button>
+          <button type="button" class="chip" data-filtro-cat="icones" data-label="Ícones" aria-pressed="false">Ícones · 9</button>
+          <button type="button" class="chip" data-filtro-cat="ilustracoes-vetores" data-label="Ilustrações &amp; Vetores" aria-pressed="false">Ilustrações &amp; Vetores · 10</button>
+          <button type="button" class="chip" data-filtro-cat="backgrounds-svgs" data-label="Backgrounds &amp; SVGs" aria-pressed="false">Backgrounds &amp; SVGs · 20</button>
+          <button type="button" class="chip" data-filtro-cat="imagens-banco-de-fotos" data-label="Imagens (Banco de Fotos)" aria-pressed="false">Imagens (Banco de Fotos) · 4</button>
+          <button type="button" class="chip" data-filtro-cat="geracao-de-imagens-com-ia" data-label="Geração de Imagens com IA" aria-pressed="false">Geração de Imagens com IA · 4</button>
+          <button type="button" class="chip" data-filtro-cat="compressao-otimizacao-de-imagens" data-label="Compressão &amp; Otimização de Imagens" aria-pressed="false">Compressão &amp; Otimização de Imagens · 3</button>
+          <button type="button" class="chip" data-filtro-cat="logos-favicons" data-label="Logos &amp; Favicons" aria-pressed="false">Logos &amp; Favicons · 4</button>
+          <button type="button" class="chip" data-filtro-cat="mockups-screenshots" data-label="Mockups &amp; Screenshots" aria-pressed="false">Mockups &amp; Screenshots · 6</button>
+          <button type="button" class="chip" data-filtro-cat="edicao-de-imagem-online" data-label="Edição de Imagem Online" aria-pressed="false">Edição de Imagem Online · 5</button>
+          <button type="button" class="chip" data-filtro-cat="conversao-entre-formatos" data-label="Conversão entre Formatos" aria-pressed="false">Conversão entre Formatos · 3</button>
+          <button type="button" class="chip" data-filtro-cat="animacoes-css-web" data-label="Animações CSS/Web" aria-pressed="false">Animações CSS/Web · 4</button>
+          <button type="button" class="chip" data-filtro-cat="acessibilidade" data-label="Acessibilidade" aria-pressed="false">Acessibilidade · 3</button>
+          <button type="button" class="chip" data-filtro-cat="hospedagem-gratuita" data-label="Hospedagem Gratuita" aria-pressed="false">Hospedagem Gratuita · 3</button>
+          <button type="button" class="chip" data-filtro-cat="apis-publicas" data-label="APIs Públicas para Designers &amp; Devs" aria-pressed="false">APIs públicas · 27</button>
+      </div>
+    </div>
+    <div class="resultado" aria-live="polite">
+      <span><strong id="guia-resultado-total">121</strong> itens exibidos</span>
+      <span class="filtros-ativos" id="guia-filtros-ativos"></span>
+    </div>
+    <div id="guia-vazio" class="vazio" hidden>
+      <p>Nenhuma ferramenta encontrada com esses filtros. Limpe a busca ou escolha outra categoria.</p>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-design-system-cores" data-cat="design-system-cores" aria-labelledby="titulo-design-system-cores">
+    <span class="kicker">Categoria 01 de 15 · 9 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-design-system-cores">Design System &amp; Cores</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="coolors paletas de cor, contraste checker, extrair cor de imagem, export css/scss/tailwind gratis (geracao ilimitada) design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://coolors.co" target="_blank" rel="noopener noreferrer">Coolors<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Paletas de cor, contraste checker, extrair cor de imagem, export CSS/SCSS/Tailwind</p>
+          <p class="ia-card__meta">Status: Grátis (geração ilimitada)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="realtime colors visualizar cores + tipografia em template ao vivo, exportar css/scss gratis design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://realtimecolors.com" target="_blank" rel="noopener noreferrer">Realtime Colors<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Visualizar cores + tipografia em template ao vivo, exportar CSS/SCSS</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/cccolor color picker hex/rgb/hsl gratis design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/cccolor" target="_blank" rel="noopener noreferrer">fffuel/cccolor<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Color picker HEX/RGB/HSL</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/pppalette gerador de paletas gratis design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/pppalette" target="_blank" rel="noopener noreferrer">fffuel/pppalette<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gerador de paletas</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="fffuel/hhhue colecao curada de paletas gratis design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/hhhue" target="_blank" rel="noopener noreferrer">fffuel/hhhue<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Coleção curada de paletas</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="css gradient gerador de gradientes css + referencia de shades gratis design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://cssgradient.io" target="_blank" rel="noopener noreferrer">CSS Gradient<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gerador de gradientes CSS + referência de shades</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="color hunt curadoria de paletas prontas gratis design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://colorhunt.co" target="_blank" rel="noopener noreferrer">Color Hunt<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Curadoria de paletas prontas</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="material design palette paletas material design gratis design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://material.io/design/color" target="_blank" rel="noopener noreferrer">Material Design Palette<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Paletas Material Design</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="design-system-cores" data-busca="tailwind css colors paleta completa tailwind gratis design system &amp; cores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://tailwindcss.com/docs/colors" target="_blank" rel="noopener noreferrer">Tailwind CSS Colors<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Paleta completa Tailwind</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-tipografia" data-cat="tipografia" aria-labelledby="titulo-tipografia">
+    <span class="kicker">Categoria 02 de 15 · 7 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-tipografia">Tipografia</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontshare fontes gratuitas de alta qualidade, varejo e display, pelo indian type foundry gratis tipografia">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.fontshare.com" target="_blank" rel="noopener noreferrer">Fontshare<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fontes gratuitas de alta qualidade, varejo e display, pelo Indian Type Foundry</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontsource fontes como pacotes npm (mais rapido que google fonts) gratis open source tipografia">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://fontsource.org" target="_blank" rel="noopener noreferrer">Fontsource<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fontes como pacotes npm (mais rápido que Google Fonts)</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="font squirrel fontes comerciais free + webkit generator gratis tipografia">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.fontsquirrel.com" target="_blank" rel="noopener noreferrer">Font Squirrel<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fontes comerciais free + webkit generator</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="fontpair combinacoes prontas de fontes google gratis tipografia">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.fontpair.co" target="_blank" rel="noopener noreferrer">FontPair<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Combinações prontas de fontes Google</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="unscreen remove fundo de video gratis tipografia">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://unscreen.com" target="_blank" rel="noopener noreferrer">Unscreen<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Remove fundo de vídeo</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="bunny fonts cdn de fontes google sem rastreamento gratis tipografia">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://bunny.net/fonts" target="_blank" rel="noopener noreferrer">Bunny Fonts<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>CDN de fontes Google sem rastreamento</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="tipografia" data-busca="google fonts centenas de fontes gratuitas, variaveis e com suporte web gratis tipografia">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fonts.google.com" target="_blank" rel="noopener noreferrer">Google Fonts<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Centenas de fontes gratuitas, variáveis e com suporte web</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-icones" data-cat="icones" aria-labelledby="titulo-icones">
+    <span class="kicker">Categoria 03 de 15 · 9 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-icones">Ícones</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="lucide ~1500 icones open source (usado no projeto) gratis open source icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://lucide.dev" target="_blank" rel="noopener noreferrer">Lucide<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>~1500 ícones open source (usado no projeto)</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="phosphor 6 estilos (regular, bold, fill, duotone, thin, light) gratis open source icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://phosphoricons.com" target="_blank" rel="noopener noreferrer">Phosphor<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>6 estilos (regular, bold, fill, duotone, thin, light)</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="heroicons icones do tailwind css (outline + solid) gratis open source icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://heroicons.com" target="_blank" rel="noopener noreferrer">Heroicons<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ícones do Tailwind CSS (outline + solid)</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="tabler ~5000 icones gratis open source icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer">Tabler<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>~5000 ícones</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="simple icons logos de marcas/tecnologias (svg puro) gratis open source icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://simpleicons.org" target="_blank" rel="noopener noreferrer">Simple Icons<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Logos de marcas/tecnologias (SVG puro)</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="iconify catalogo unificado de 200k+ icones de 150+ sets gratis open source icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://iconify.design" target="_blank" rel="noopener noreferrer">Iconify<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Catálogo unificado de 200k+ ícones de 150+ sets</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="svg repo repositorio massivo de svgs gratis (atribuicao em alguns) icones">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.svgrepo.com" target="_blank" rel="noopener noreferrer">SVG Repo<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Repositório massivo de SVGs</p>
+          <p class="ia-card__meta">Status: Grátis (atribuição em alguns)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="radix icons icones limpos estilo radix ui gratis open source icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://radix-ui.com/icons" target="_blank" rel="noopener noreferrer">Radix Icons<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ícones limpos estilo Radix UI</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="icones" data-busca="feather icons icones minimalistas (precursor do lucide) gratis open source icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://feathericons.com" target="_blank" rel="noopener noreferrer">Feather Icons<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ícones minimalistas (precursor do Lucide)</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-ilustracoes-vetores" data-cat="ilustracoes-vetores" aria-labelledby="titulo-ilustracoes-vetores">
+    <span class="kicker">Categoria 04 de 15 · 10 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-ilustracoes-vetores">Ilustrações &amp; Vetores</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="undraw ilustracoes svg com cor customizavel gratis open source ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://undraw.co" target="_blank" rel="noopener noreferrer">unDraw<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ilustrações SVG com cor customizável</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="humaaans pessoas ilustradas, combinacoes modulares gratis ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.humaaans.com" target="_blank" rel="noopener noreferrer">Humaaans<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Pessoas ilustradas, combinações modulares</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="open doodles ilustracoes hand-drawn, licenca livre gratis ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://opendoodles.com" target="_blank" rel="noopener noreferrer">Open Doodles<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ilustrações hand-drawn, licença livre</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="manypixels ilustracoes svg editaveis por cor gratis (atribuicao) ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.manypixels.co/gallery" target="_blank" rel="noopener noreferrer">ManyPixels<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ilustrações SVG editáveis por cor</p>
+          <p class="ia-card__meta">Status: Grátis (atribuição)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="ira design ilustracoes com gradiente, personagens editaveis gratis ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://iradesign.io" target="_blank" rel="noopener noreferrer">IRA Design<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ilustrações com gradiente, personagens editáveis</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="popsy ilustracoes pastel/clean gratis ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://popsy.co" target="_blank" rel="noopener noreferrer">Popsy<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ilustrações pastel/clean</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="control ilustracoes isometricas em camadas gratis ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://control.rocks" target="_blank" rel="noopener noreferrer">Control<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ilustrações isométricas em camadas</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="blush ilustracoes customizaveis por artista ️ freemium (muitas gratis) ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://blush.design" target="_blank" rel="noopener noreferrer">Blush<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ilustrações customizáveis por artista</p>
+          <p class="ia-card__meta">Status: ️ Freemium (muitas grátis)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="fffuel/dddoodle doodles hand-drawn em svg gratis ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/dddoodle" target="_blank" rel="noopener noreferrer">fffuel/dddoodle<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Doodles hand-drawn em SVG</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="ilustracoes-vetores" data-busca="fffuel/ccclaymoji emoji estilo claymorphism gratis ilustracoes &amp; vetores">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/ccclaymoji" target="_blank" rel="noopener noreferrer">fffuel/ccclaymoji<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Emoji estilo claymorphism</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-backgrounds-svgs" data-cat="backgrounds-svgs" aria-labelledby="titulo-backgrounds-svgs">
+    <span class="kicker">Categoria 05 de 15 · 20 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-backgrounds-svgs">Backgrounds &amp; SVGs</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel 60+ geradores svg: blobs, waves, isometric, noise, neon, holo, cyberpunk, glitch, grain, watercolor, arrows, spirals, grids, confetti, splatters → tudo em um site 100% gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co" target="_blank" rel="noopener noreferrer">fffuel<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>60+ geradores SVG: blobs, waves, isometric, noise, neon, holo, cyberpunk, glitch, grain, watercolor, arrows, spirals, grids, confetti, splatters → tudo em um site</p>
+          <p class="ia-card__meta">Status: 100% Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="haikei backgrounds svg unicos (waves, blobs, gradients, low poly, etc) gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://haikei.app" target="_blank" rel="noopener noreferrer">Haikei<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Backgrounds SVG únicos (waves, blobs, gradients, low poly, etc)</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="bgjar 35+ padroes svg editaveis (circuit board, dots, grid, stripes, etc) gratis (sem cadastro) backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://bgjar.com" target="_blank" rel="noopener noreferrer">BGJar<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>35+ padrões SVG editáveis (circuit board, dots, grid, stripes, etc)</p>
+          <p class="ia-card__meta">Status: Grátis (sem cadastro)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="bennett feely clippy visualizador interativo de clip-path css gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://bennettfeely.com/clippy" target="_blank" rel="noopener noreferrer">Bennett Feely Clippy<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Visualizador interativo de clip-path CSS</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="svg backgrounds padroes svg prontos para background gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.svgbackgrounds.com" target="_blank" rel="noopener noreferrer">SVG Backgrounds<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Padrões SVG prontos para background</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ssshape svg blobs customizaveis gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/ssshape" target="_blank" rel="noopener noreferrer">fffuel/ssshape<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>SVG blobs customizáveis</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/sssurf svg wave generator gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/sssurf" target="_blank" rel="noopener noreferrer">fffuel/sssurf<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>SVG wave generator</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/aaabstract backgrounds abstratos holograficos gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/aaabstract" target="_blank" rel="noopener noreferrer">fffuel/aaabstract<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Backgrounds abstratos holográficos</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/wwwatercolor backgrounds aquarela gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/wwwatercolor" target="_blank" rel="noopener noreferrer">fffuel/wwwatercolor<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Backgrounds aquarela</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/nnnoise textura noise svg gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/nnnoise" target="_blank" rel="noopener noreferrer">fffuel/nnnoise<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Textura noise SVG</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ffflux gradientes fluidos svg gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/ffflux" target="_blank" rel="noopener noreferrer">fffuel/ffflux<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gradientes fluidos SVG</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/gggrain gradientes com grao svg gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/gggrain" target="_blank" rel="noopener noreferrer">fffuel/gggrain<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gradientes com grão SVG</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/bbblurry blurry background shapes svg gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/bbblurry" target="_blank" rel="noopener noreferrer">fffuel/bbblurry<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Blurry background shapes SVG</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/hhholographic backgrounds holograficos gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/hhholographic" target="_blank" rel="noopener noreferrer">fffuel/hhholographic<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Backgrounds holográficos</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/hhhorizon backgrounds cyberpunk gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/hhhorizon" target="_blank" rel="noopener noreferrer">fffuel/hhhorizon<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Backgrounds Cyberpunk</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/mmmotif padroes isometricos 3d gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/mmmotif" target="_blank" rel="noopener noreferrer">fffuel/mmmotif<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Padrões isométricos 3D</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/qqquad arte generativa bauhaus gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/qqquad" target="_blank" rel="noopener noreferrer">fffuel/qqquad<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Arte generativa Bauhaus</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/ggglitch backgrounds glitch gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/ggglitch" target="_blank" rel="noopener noreferrer">fffuel/ggglitch<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Backgrounds glitch</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/uuunion mesh gradient generator gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/uuunion" target="_blank" rel="noopener noreferrer">fffuel/uuunion<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Mesh gradient generator</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="backgrounds-svgs" data-busca="fffuel/dddepth formas 3d geradas por ia gratis backgrounds &amp; svgs">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://fffuel.co/dddepth" target="_blank" rel="noopener noreferrer">fffuel/dddepth<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Formas 3D geradas por IA</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-imagens-banco-de-fotos" data-cat="imagens-banco-de-fotos" aria-labelledby="titulo-imagens-banco-de-fotos">
+    <span class="kicker">Categoria 06 de 15 · 4 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-imagens-banco-de-fotos">Imagens (Banco de Fotos)</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="unsplash fotos profissionais alta resolucao gratis imagens (banco de fotos)">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fotos profissionais alta resolução</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="pexels fotos + videos stock gratis imagens (banco de fotos)">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.pexels.com" target="_blank" rel="noopener noreferrer">Pexels<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fotos + vídeos stock</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="pixabay fotos + vetores + videos + musica gratis imagens (banco de fotos)">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://pixabay.com" target="_blank" rel="noopener noreferrer">Pixabay<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fotos + vetores + vídeos + música</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="imagens-banco-de-fotos" data-busca="burst (by shopify) foco em e-commerce gratis imagens (banco de fotos)">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://burst.shopify.com" target="_blank" rel="noopener noreferrer">Burst (by Shopify)<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Foco em e-commerce</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-geracao-de-imagens-com-ia" data-cat="geracao-de-imagens-com-ia" aria-labelledby="titulo-geracao-de-imagens-com-ia">
+    <span class="kicker">Categoria 07 de 15 · 4 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-geracao-de-imagens-com-ia">Geração de Imagens com IA</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="leonardo ai geracao estilo midjourney ️ freemium (150 tokens/dia gratis) geracao de imagens com ia">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://leonardo.ai" target="_blank" rel="noopener noreferrer">Leonardo AI<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Geração estilo Midjourney</p>
+          <p class="ia-card__meta">Status: ️ Freemium (150 tokens/dia grátis)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="playground ai geracao + edicao ️ freemium (geracoes diarias gratis) geracao de imagens com ia">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://playgroundai.com" target="_blank" rel="noopener noreferrer">Playground AI<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Geração + edição</p>
+          <p class="ia-card__meta">Status: ️ Freemium (gerações diárias grátis)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="clipdrop remocao de fundo, upscale, relight ️ freemium geracao de imagens com ia">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+          <h3><a class="link-ref" href="https://clipdrop.co" target="_blank" rel="noopener noreferrer">Clipdrop<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Remoção de fundo, upscale, relight</p>
+          <p class="ia-card__meta">Status: ️ Freemium</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="geracao-de-imagens-com-ia" data-busca="stable diffusion webui geracao local, 100% gratis (precisa gpu) open source geracao de imagens com ia">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noopener noreferrer">Stable Diffusion WebUI<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Geração local, 100% grátis (precisa GPU)</p>
+          <p class="ia-card__meta">Status: Open Source</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-compressao-otimizacao-de-imagens" data-cat="compressao-otimizacao-de-imagens" aria-labelledby="titulo-compressao-otimizacao-de-imagens">
+    <span class="kicker">Categoria 08 de 15 · 3 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-compressao-otimizacao-de-imagens">Compressão &amp; Otimização de Imagens</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="tinypng compressao png, jpeg, webp, avif (api disponivel) gratis (5000 imagens/mes na api) compressao &amp; otimizacao de imagens">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://tinypng.com" target="_blank" rel="noopener noreferrer">TinyPNG<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Compressão PNG, JPEG, WebP, AVIF (API disponível)</p>
+          <p class="ia-card__meta">Status: Grátis (5000 imagens/mês na API)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="squoosh compressao + redimensionamento no browser (google) gratis open source compressao &amp; otimizacao de imagens">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://squoosh.app" target="_blank" rel="noopener noreferrer">Squoosh<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Compressão + redimensionamento no browser (Google)</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="compressao-otimizacao-de-imagens" data-busca="svgomg minificacao de svg (svgo no browser) gratis open source compressao &amp; otimizacao de imagens">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://jakearchibald.github.io/svgomg" target="_blank" rel="noopener noreferrer">SVGOMG<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Minificação de SVG (SVGO no browser)</p>
+          <p class="ia-card__meta">Status: Grátis Open Source</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-logos-favicons" data-cat="logos-favicons" aria-labelledby="titulo-logos-favicons">
+    <span class="kicker">Categoria 09 de 15 · 4 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-logos-favicons">Logos &amp; Favicons</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="hatchful (shopify) gerador de logos automatico gratis logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://hatchful.shopify.com" target="_blank" rel="noopener noreferrer">Hatchful (Shopify)<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gerador de logos automático</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="favicon.io gerador de favicons (texto/emoji/imagem) gratis logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://favicon.io" target="_blank" rel="noopener noreferrer">Favicon.io<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gerador de favicons (texto/emoji/imagem)</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="realfavicongenerator favicons para todas as plataformas gratis logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://realfavicongenerator.net" target="_blank" rel="noopener noreferrer">RealFaviconGenerator<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Favicons para todas as plataformas</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="logos-favicons" data-busca="canva design generico (logos, posts, etc) ️ freemium logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+          <h3><a class="link-ref" href="https://www.canva.com" target="_blank" rel="noopener noreferrer">Canva<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Design genérico (logos, posts, etc)</p>
+          <p class="ia-card__meta">Status: ️ Freemium</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-mockups-screenshots" data-cat="mockups-screenshots" aria-labelledby="titulo-mockups-screenshots">
+    <span class="kicker">Categoria 10 de 15 · 6 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-mockups-screenshots">Mockups &amp; Screenshots</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="shot.so mockups de dispositivos, codigo, janelas gratis mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://shot.so" target="_blank" rel="noopener noreferrer">Shot.so<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Mockups de dispositivos, código, janelas</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="mockup mockup mockups realistas editaveis gratis mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://mockupmockup.com" target="_blank" rel="noopener noreferrer">Mockup Mockup<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Mockups realistas editáveis</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="previewed mockups de dispositivo 3d ️ freemium mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+          <h3><a class="link-ref" href="https://previewed.app" target="_blank" rel="noopener noreferrer">Previewed<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Mockups de dispositivo 3D</p>
+          <p class="ia-card__meta">Status: ️ Freemium</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="cleanmock mockups limpos e rapidos gratis mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://cleanmock.com" target="_blank" rel="noopener noreferrer">CleanMock<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Mockups limpos e rápidos</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="artboard studio mockups online ️ freemium mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+          <h3><a class="link-ref" href="https://artboard.studio" target="_blank" rel="noopener noreferrer">Artboard Studio<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Mockups online</p>
+          <p class="ia-card__meta">Status: ️ Freemium</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="mockups-screenshots" data-busca="device shots mockups de app stores gratis mockups &amp; screenshots">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://deviceshots.com" target="_blank" rel="noopener noreferrer">Device Shots<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Mockups de app stores</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-edicao-de-imagem-online" data-cat="edicao-de-imagem-online" aria-labelledby="titulo-edicao-de-imagem-online">
+    <span class="kicker">Categoria 11 de 15 · 5 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-edicao-de-imagem-online">Edição de Imagem Online</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="photopea photoshop completo no browser: psd, ai, figma, svg, xd, sketch — sem cadastro, sem upload, roda 100% no navegador 100% gratis edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.photopea.com" target="_blank" rel="noopener noreferrer">Photopea<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Photoshop completo no browser: PSD, AI, Figma, SVG, XD, Sketch — sem cadastro, sem upload, roda 100% no navegador</p>
+          <p class="ia-card__meta">Status: 100% Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="remove.bg remocao de fundo automatica ️ freemium edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+          <h3><a class="link-ref" href="https://www.remove.bg" target="_blank" rel="noopener noreferrer">Remove.bg<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Remoção de fundo automática</p>
+          <p class="ia-card__meta">Status: ️ Freemium</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="iloveimg redimensionar, comprimir, converter gratis edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.iloveimg.com" target="_blank" rel="noopener noreferrer">IloveIMG<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Redimensionar, comprimir, converter</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="paint.net editor de imagem desktop (windows) gratis edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.getpaint.net" target="_blank" rel="noopener noreferrer">Paint.NET<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Editor de imagem desktop (Windows)</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="edicao-de-imagem-online" data-busca="gimp photoshop open source completo open source edicao de imagem online">
+          <div class="ia-card__topo"><span class="tag tag--forte">Open Source</span></div>
+          <h3><a class="link-ref" href="https://www.gimp.org" target="_blank" rel="noopener noreferrer">GIMP<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Photoshop open source completo</p>
+          <p class="ia-card__meta">Status: Open Source</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-conversao-entre-formatos" data-cat="conversao-entre-formatos" aria-labelledby="titulo-conversao-entre-formatos">
+    <span class="kicker">Categoria 12 de 15 · 3 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-conversao-entre-formatos">Conversão entre Formatos</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="transform.tools css→tailwind, svg→jsx, json→ts, yaml→json, html→jsx, e dezenas de conversoes 100% gratis conversao entre formatos">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://transform.tools" target="_blank" rel="noopener noreferrer">Transform.tools<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>CSS→Tailwind, SVG→JSX, JSON→TS, YAML→JSON, HTML→JSX, e dezenas de conversões</p>
+          <p class="ia-card__meta">Status: 100% Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="svg to jsx svg → componente react gratis conversao entre formatos">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://svg2jsx.com" target="_blank" rel="noopener noreferrer">SVG to JSX<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>SVG → componente React</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="conversao-entre-formatos" data-busca="base64 image imagem → base64 data uri gratis conversao entre formatos">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.base64-image.de" target="_blank" rel="noopener noreferrer">Base64 Image<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Imagem → Base64 data URI</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-animacoes-css-web" data-cat="animacoes-css-web" aria-labelledby="titulo-animacoes-css-web">
+    <span class="kicker">Categoria 13 de 15 · 4 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-animacoes-css-web">Animações CSS/Web</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="cubic bezier visualizador de easing functions gratis animacoes css/web">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://cubic-bezier.com" target="_blank" rel="noopener noreferrer">Cubic Bezier<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Visualizador de easing functions</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="easing gradients gradientes com easing suave gratis animacoes css/web">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://larsenwork.com/easing-gradients" target="_blank" rel="noopener noreferrer">Easing Gradients<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gradientes com easing suave</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="animista gerador de animacoes css prontas gratis animacoes css/web">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://animista.net" target="_blank" rel="noopener noreferrer">Animista<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gerador de animações CSS prontas</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="animacoes-css-web" data-busca="keyframes.app visualizador de animacoes css ️ freemium animacoes css/web">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+          <h3><a class="link-ref" href="https://keyframes.app" target="_blank" rel="noopener noreferrer">Keyframes.app<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Visualizador de animações CSS</p>
+          <p class="ia-card__meta">Status: ️ Freemium</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-acessibilidade" data-cat="acessibilidade" aria-labelledby="titulo-acessibilidade">
+    <span class="kicker">Categoria 14 de 15 · 3 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-acessibilidade">Acessibilidade</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="webaim contrast checker verificacao de contraste wcag gratis acessibilidade">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://webaim.org/resources/contrastchecker" target="_blank" rel="noopener noreferrer">WebAIM Contrast Checker<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Verificação de contraste WCAG</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="stark plugin figma + web (contraste, daltonismo) ️ freemium acessibilidade">
+          <div class="ia-card__topo"><span class="tag guia-tag--freemium">Freemium</span></div>
+          <h3><a class="link-ref" href="https://www.getstark.co" target="_blank" rel="noopener noreferrer">Stark<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Plugin Figma + Web (contraste, daltonismo)</p>
+          <p class="ia-card__meta">Status: ️ Freemium</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="acessibilidade" data-busca="axe devtools auditoria de acessibilidade no navegador gratis acessibilidade">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.deque.com/axe/devtools" target="_blank" rel="noopener noreferrer">axe DevTools<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Auditoria de acessibilidade no navegador</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="cat-hospedagem-gratuita" data-cat="hospedagem-gratuita" aria-labelledby="titulo-hospedagem-gratuita">
+    <span class="kicker">Categoria 15 de 15 · 3 ferramentas</span>
+    <h2 class="titulo-secao" id="titulo-hospedagem-gratuita">Hospedagem Gratuita</h2>
+    <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="cloudflare pages sites estaticos + workers, egress gratis gratis hospedagem gratuita">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://pages.cloudflare.com" target="_blank" rel="noopener noreferrer">Cloudflare Pages<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Sites estáticos + Workers, egress grátis</p>
+          <p class="ia-card__meta">Status: Grátis</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="netlify sites estaticos + functions gratis (100gb/mes) hospedagem gratuita">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">Netlify<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Sites estáticos + Functions</p>
+          <p class="ia-card__meta">Status: Grátis (100GB/mês)</p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="ferramenta" data-cat="hospedagem-gratuita" data-busca="vercel next.js + sites estaticos gratis (100gb/mes) hospedagem gratuita">
+          <div class="ia-card__topo"><span class="tag">Grátis</span></div>
+          <h3><a class="link-ref" href="https://vercel.com" target="_blank" rel="noopener noreferrer">Vercel<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Next.js + sites estáticos</p>
+          <p class="ia-card__meta">Status: Grátis (100GB/mês)</p>
+        </article>
+    </div>
+  </section>
+
+  <section class="secao guia-categoria" id="apis" data-cat="apis-publicas" aria-labelledby="titulo-apis">
+    <span class="kicker">Categoria 16 de 16 · 27 APIs</span>
+    <h2 class="titulo-secao" id="titulo-apis">APIs Públicas para Designers &amp; Devs</h2>
+    
+    <div class="guia-subgrupo">
+      <h3>Arte &amp; Inspiração</h3>
+      <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="cooper hewitt acervo do smithsonian design museum apikey api arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://collection.cooperhewitt.org/api" target="_blank" rel="noopener noreferrer">Cooper Hewitt<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Acervo do Smithsonian Design Museum</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="europeana acervo de museus e galerias europeus apikey api arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://pro.europeana.eu/resources/apis/search" target="_blank" rel="noopener noreferrer">Europeana<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Acervo de museus e galerias europeus</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="harvard art museums acervo de arte harvard apikey api arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://github.com/harvardartmuseums/api-docs" target="_blank" rel="noopener noreferrer">Harvard Art Museums<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Acervo de arte Harvard</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="metropolitan museum of art acervo completo do met nenhuma api arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+          <h3><a class="link-ref" href="https://metmuseum.github.io/" target="_blank" rel="noopener noreferrer">Metropolitan Museum of Art<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Acervo completo do Met</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="rijksmuseum acervo do rijksmuseum apikey api arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://www.rijksmuseum.nl/en/api" target="_blank" rel="noopener noreferrer">Rijksmuseum<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Acervo do Rijksmuseum</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="dribbble comunidade de design oauth api arte &amp; inspiracao">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+          <h3><a class="link-ref" href="http://developer.dribbble.com/v2/" target="_blank" rel="noopener noreferrer">Dribbble<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Comunidade de design</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="guia-subgrupo">
+      <h3>Imagens &amp; Stock</h3>
+      <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="unsplash fotos profissionais (api) oauth api imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+          <h3><a class="link-ref" href="https://unsplash.com/developers" target="_blank" rel="noopener noreferrer">Unsplash<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fotos profissionais (API)</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="pexels fotos + videos stock (api) apikey api imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://www.pexels.com/api/" target="_blank" rel="noopener noreferrer">Pexels<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fotos + vídeos stock (API)</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="pixabay fotos + vetores + videos (api) apikey api imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://pixabay.com/sk/service/about/api/" target="_blank" rel="noopener noreferrer">Pixabay<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Fotos + vetores + vídeos (API)</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="flickr comunidade de fotografia oauth api imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+          <h3><a class="link-ref" href="https://www.flickr.com/services/api/" target="_blank" rel="noopener noreferrer">Flickr<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Comunidade de fotografia</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="getty images imagens profissionais oauth api imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+          <h3><a class="link-ref" href="http://developers.gettyimages.com/en/" target="_blank" rel="noopener noreferrer">Getty Images<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Imagens profissionais</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="giphy biblioteca de gifs apikey api imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://developers.giphy.com/docs/" target="_blank" rel="noopener noreferrer">Giphy<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Biblioteca de GIFs</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="imgur upload e hospedagem de imagens oauth api imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+          <h3><a class="link-ref" href="https://apidocs.imgur.com/" target="_blank" rel="noopener noreferrer">Imgur<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Upload e hospedagem de imagens</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="lorem picsum placeholders baseados em unsplash nenhuma api imagens &amp; stock">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+          <h3><a class="link-ref" href="https://picsum.photos/" target="_blank" rel="noopener noreferrer">Lorem Picsum<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Placeholders baseados em Unsplash</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="guia-subgrupo">
+      <h3>Edição &amp; Processamento</h3>
+      <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="svg.new ai para converter imagem → svg apikey api edicao &amp; processamento">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://svg.new" target="_blank" rel="noopener noreferrer">svg.new<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>AI para converter imagem → SVG</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="objectcut remove fundo de imagem via api apikey api edicao &amp; processamento">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://objectcut.com/" target="_blank" rel="noopener noreferrer">ObjectCut<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Remove fundo de imagem via API</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="screenshotlayer url de pagina → imagem apikey api edicao &amp; processamento">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://screenshotlayer.com" target="_blank" rel="noopener noreferrer">ScreenshotLayer<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>URL de página → imagem</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="rendi ffmpeg api para processamento de video apikey api edicao &amp; processamento">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://rendi.dev/" target="_blank" rel="noopener noreferrer">Rendi<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>FFmpeg API para processamento de vídeo</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="guia-subgrupo">
+      <h3>Geração de Gráficos &amp; QR Code</h3>
+      <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="image-charts graficos, qr codes e imagens nenhuma api geracao de graficos &amp; qr code">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+          <h3><a class="link-ref" href="https://www.image-charts.com/" target="_blank" rel="noopener noreferrer">Image-Charts<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gráficos, QR codes e imagens</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="quickchart graficos e charts via url nenhuma api geracao de graficos &amp; qr code">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+          <h3><a class="link-ref" href="https://quickchart.io/" target="_blank" rel="noopener noreferrer">QuickChart<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gráficos e charts via URL</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="goqr gerar e decodificar qr codes nenhuma api geracao de graficos &amp; qr code">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+          <h3><a class="link-ref" href="http://goqr.me/api/" target="_blank" rel="noopener noreferrer">GoQR<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gerar e decodificar QR codes</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="guia-subgrupo">
+      <h3>Logos &amp; Favicons</h3>
+      <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="clearbit logo logos de empresas apikey api logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://clearbit.com/docs#logo-api" target="_blank" rel="noopener noreferrer">Clearbit Logo<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Logos de empresas</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="logokit logos de marcas e criptomoedas apikey api logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://logokit.com" target="_blank" rel="noopener noreferrer">LogoKit<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Logos de marcas e criptomoedas</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="favicon.im favicon de qualquer site nenhuma api logos &amp; favicons">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+          <h3><a class="link-ref" href="https://favicon.im" target="_blank" rel="noopener noreferrer">Favicon.im<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Favicon de qualquer site</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="guia-subgrupo">
+      <h3>Fontes</h3>
+      <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="fontdownloader gerenciamento de fontes google fonts nenhuma api fontes">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">Sem autenticação</span></div>
+          <h3><a class="link-ref" href="https://fontdownloader.org/#API" target="_blank" rel="noopener noreferrer">FontDownloader<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Gerenciamento de fontes Google Fonts</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: Nenhuma</span></p>
+        </article>
+      </div>
+    </div>
+    <div class="guia-subgrupo">
+      <h3>Ícones</h3>
+      <div class="ia-cards">
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="iconfinder icones via api apikey api icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">apiKey</span></div>
+          <h3><a class="link-ref" href="https://developer.iconfinder.com" target="_blank" rel="noopener noreferrer">Iconfinder<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ícones via API</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: apiKey</span></p>
+        </article>
+        <article class="ia-card guia-item" data-item data-tipo="api" data-cat="apis-publicas" data-busca="noun project icones via api oauth api icones">
+          <div class="ia-card__topo"><span class="tag tag--forte">API</span><span class="tag">OAuth</span></div>
+          <h3><a class="link-ref" href="http://api.thenounproject.com/index.html" target="_blank" rel="noopener noreferrer">Noun Project<span class="sr-only"> (abre em nova aba)</span></a></h3>
+          <p>Ícones via API</p>
+          <p class="ia-card__meta">API pública · <span class="guia-api-auth">Auth: OAuth</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <p class="nota-fonte">Guia baseado no arquivo <strong>Guia de Design — Ferramentas Grátis &amp; Open Source</strong>. Preços, planos, licenças e disponibilidade podem mudar: confira o site oficial de cada ferramenta antes de usar. <a class="link-ref" href="#conteudo">Voltar ao topo</a>.</p>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__base">
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português.</p>
+      <nav aria-label="Navegação do rodapé">
+        <a href="/">Início</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/criacao/">Criação</a>
+        <a href="/soberania/">Soberania</a>
+        <a href="/soberania/sobre/">Sobre o portal</a>
+        <a href="#conteudo">Voltar ao topo</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Criação de sites e apps — interações da página integrada ao AppLivre.
+   Reaproveita a barra de acessibilidade do AppLivre (preferências compartilhadas com a página Soberania).
+   Sem dependências externas. Acessibilidade, magnet, leitura em voz alta, VLibras sob demanda e busca/filtros do guia. */
+(function () {
+  'use strict';
+
+  var raiz = document.documentElement;
+  var CHAVE = 'applivre-soberania:';
+  var $ = function (sel, ctx) { return (ctx || document).querySelector(sel); };
+  var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); };
+
+  function ler(chave) {
+    try { return window.localStorage.getItem(CHAVE + chave); } catch (e) { return null; }
+  }
+  function guardar(chave, valor) {
+    try { window.localStorage.setItem(CHAVE + chave, String(valor)); } catch (e) { /* modo privado */ }
+  }
+  function anunciar(msg) {
+    var el = $('#aviso-a11y');
+    if (!el) return;
+    el.textContent = '';
+    window.setTimeout(function () { el.textContent = msg; }, 40);
+  }
+
+  /* Altura real da barra de acessibilidade para posicionar o topo fixo logo abaixo. */
+  function ajustarAlturaBarra() {
+    var barra = document.querySelector('.barra-a11y');
+    if (!barra) return;
+    var altura = Math.ceil(barra.getBoundingClientRect().height);
+    if (altura > 0) raiz.style.setProperty('--altura-barra', altura + 'px');
+  }
+  ajustarAlturaBarra();
+  window.addEventListener('resize', ajustarAlturaBarra);
+  if (window.ResizeObserver) {
+    var barraObs = document.querySelector('.barra-a11y');
+    if (barraObs) new ResizeObserver(ajustarAlturaBarra).observe(barraObs);
+  }
+
+  var mediaMovimento = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  var mediaPonteiro = window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)') : { matches: false };
+
+  /* ═══ MAGNET ═══ */
+  var magnetAtual = null;
+  var rafMagnet = 0;
+  var ultimoX = 0;
+  var ultimoY = 0;
+
+  function movimentoPermitido() {
+    return !mediaMovimento.matches && raiz.getAttribute('data-movimento') !== 'off';
+  }
+  function limparMagnet(el) {
+    if (!el) return;
+    el.style.removeProperty('--mag-x');
+    el.style.removeProperty('--mag-y');
+  }
+  function resetMagnet() {
+    if (magnetAtual) { limparMagnet(magnetAtual); magnetAtual = null; }
+    if (rafMagnet) { window.cancelAnimationFrame(rafMagnet); rafMagnet = 0; }
+  }
+  function aplicarMagnet() {
+    rafMagnet = 0;
+    if (!magnetAtual) return;
+    var r = magnetAtual.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var magX = parseFloat(magnetAtual.style.getPropertyValue('--mag-x')) || 0;
+    var magY = parseFloat(magnetAtual.style.getPropertyValue('--mag-y')) || 0;
+    var centroX = r.left - magX + r.width / 2;
+    var centroY = r.top - magY + r.height / 2;
+    var forca = 5;
+    var dx = ((ultimoX - centroX) / (r.width / 2)) * forca;
+    var dy = ((ultimoY - centroY) / (r.height / 2)) * forca;
+    dx = Math.max(-forca, Math.min(forca, dx));
+    dy = Math.max(-forca, Math.min(forca, dy));
+    magnetAtual.style.setProperty('--mag-x', dx.toFixed(2) + 'px');
+    magnetAtual.style.setProperty('--mag-y', dy.toFixed(2) + 'px');
+  }
+  function aoMoverPonteiro(e) {
+    if (e.pointerType && e.pointerType !== 'mouse') return;
+    if (!mediaPonteiro.matches || !movimentoPermitido()) { resetMagnet(); return; }
+    var alvo = e.target && e.target.closest ? e.target.closest('[data-magnet]') : null;
+    if (alvo !== magnetAtual) {
+      limparMagnet(magnetAtual);
+      magnetAtual = alvo;
+    }
+    if (!magnetAtual) return;
+    ultimoX = e.clientX;
+    ultimoY = e.clientY;
+    if (!rafMagnet) rafMagnet = window.requestAnimationFrame(aplicarMagnet);
+  }
+  document.addEventListener('pointermove', aoMoverPonteiro, { passive: true });
+  document.addEventListener('pointercancel', resetMagnet);
+  window.addEventListener('blur', resetMagnet);
+  window.addEventListener('scroll', function () {
+    if (magnetAtual) { limparMagnet(magnetAtual); magnetAtual = null; }
+  }, { passive: true });
+
+  /* ═══ BARRA DE ACESSIBILIDADE ═══ */
+  var MIN_ESCALA = 0.9;
+  var MAX_ESCALA = 1.5;
+  var PASSO_ESCALA = 0.1;
+  var btnMais = $('#btn-fonte-mais');
+  var btnMenos = $('#btn-fonte-menos');
+  var saidaEscala = $('#escala-valor');
+  var escala = parseFloat(ler('escala'));
+  if (!(escala >= MIN_ESCALA && escala <= MAX_ESCALA)) escala = 1;
+
+  function aplicarEscala(anunciarMudanca) {
+    escala = Math.round(escala * 100) / 100;
+    raiz.style.setProperty('--escala-texto', String(escala));
+    if (saidaEscala) saidaEscala.textContent = Math.round(escala * 100) + '%';
+    if (btnMenos) btnMenos.disabled = escala <= MIN_ESCALA + 0.001;
+    if (btnMais) btnMais.disabled = escala >= MAX_ESCALA - 0.001;
+    guardar('escala', escala);
+    if (anunciarMudanca) anunciar('Tamanho do texto: ' + Math.round(escala * 100) + '%');
+  }
+  if (btnMais) btnMais.addEventListener('click', function () {
+    escala = Math.min(MAX_ESCALA, Math.round((escala + PASSO_ESCALA) * 100) / 100);
+    aplicarEscala(true);
+  });
+  if (btnMenos) btnMenos.addEventListener('click', function () {
+    escala = Math.max(MIN_ESCALA, Math.round((escala - PASSO_ESCALA) * 100) / 100);
+    aplicarEscala(true);
+  });
+  aplicarEscala(false);
+
+  var btnTema = $('#btn-tema');
+  function temaAtual() { return raiz.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro'; }
+  function aplicarTema(tema, avisar, persistir) {
+    if (tema !== 'escuro') tema = 'claro';
+    raiz.setAttribute('data-tema', tema);
+    if (btnTema) btnTema.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
+    if (persistir) guardar('tema', tema);
+    if (avisar) anunciar(tema === 'escuro' ? 'Tema escuro ativado' : 'Tema claro ativado');
+  }
+  if (btnTema) btnTema.addEventListener('click', function () {
+    aplicarTema(temaAtual() === 'escuro' ? 'claro' : 'escuro', true, true);
+  });
+  aplicarTema(temaAtual(), false, false);
+
+  var btnContraste = $('#btn-contraste');
+  function aplicarContraste(alto, avisar, persistir) {
+    if (alto) raiz.setAttribute('data-contraste', 'alto');
+    else raiz.removeAttribute('data-contraste');
+    if (btnContraste) btnContraste.setAttribute('aria-pressed', alto ? 'true' : 'false');
+    if (persistir) guardar('contraste', alto ? '1' : '0');
+    if (avisar) anunciar(alto ? 'Alto contraste ativado' : 'Alto contraste desativado');
+  }
+  if (btnContraste) btnContraste.addEventListener('click', function () {
+    aplicarContraste(raiz.getAttribute('data-contraste') !== 'alto', true, true);
+  });
+  aplicarContraste(raiz.getAttribute('data-contraste') === 'alto', false, false);
+
+  var btnLeitura = $('#btn-leitura');
+  function aplicarLeitura(ligada, avisar, persistir) {
+    if (ligada) raiz.setAttribute('data-leitura', 'facil');
+    else raiz.removeAttribute('data-leitura');
+    if (btnLeitura) btnLeitura.setAttribute('aria-pressed', ligada ? 'true' : 'false');
+    if (persistir) guardar('leitura', ligada ? '1' : '0');
+    if (avisar) anunciar(ligada ? 'Leitura fácil ativada' : 'Leitura fácil desativada');
+  }
+  if (btnLeitura) btnLeitura.addEventListener('click', function () {
+    aplicarLeitura(raiz.getAttribute('data-leitura') !== 'facil', true, true);
+  });
+  aplicarLeitura(raiz.getAttribute('data-leitura') === 'facil', false, false);
+
+  var btnMovimento = $('#btn-movimento');
+  function sincronizarBotaoMovimento() {
+    if (!btnMovimento) return;
+    if (mediaMovimento.matches) {
+      btnMovimento.disabled = true;
+      btnMovimento.setAttribute('aria-pressed', 'true');
+      btnMovimento.title = 'Seu sistema pede menos movimento; as animações estão desligadas.';
+    } else {
+      btnMovimento.disabled = false;
+      btnMovimento.removeAttribute('title');
+      btnMovimento.setAttribute('aria-pressed', raiz.getAttribute('data-movimento') === 'off' ? 'true' : 'false');
+    }
+  }
+  function aplicarMovimento(pausar, avisar, persistir) {
+    if (pausar) raiz.setAttribute('data-movimento', 'off');
+    else raiz.removeAttribute('data-movimento');
+    if (persistir) guardar('movimento', pausar ? 'off' : 'on');
+    sincronizarBotaoMovimento();
+    if (pausar || mediaMovimento.matches) resetMagnet();
+    if (avisar) anunciar(pausar ? 'Animações pausadas' : 'Animações ativadas');
+  }
+  if (btnMovimento) btnMovimento.addEventListener('click', function () {
+    if (mediaMovimento.matches) return;
+    aplicarMovimento(raiz.getAttribute('data-movimento') !== 'off', true, true);
+  });
+  if (mediaMovimento.addEventListener) {
+    mediaMovimento.addEventListener('change', function () {
+      sincronizarBotaoMovimento();
+      if (mediaMovimento.matches) resetMagnet();
+    });
+  }
+  sincronizarBotaoMovimento();
+
+  /* ═══ OUVIR PÁGINA ═══ */
+  var btnOuvir = $('#btn-ouvir');
+  var btnParar = $('#btn-parar');
+  var notaVoz = $('#nota-voz');
+  var sintese = (window.speechSynthesis && window.SpeechSynthesisUtterance) ? window.speechSynthesis : null;
+  var estadoFala = 'parado'; /* parado | falando | pausado */
+  var geracaoFala = 0;
+
+  function atualizarBotoesFala() {
+    if (btnOuvir) {
+      btnOuvir.setAttribute('aria-pressed', estadoFala === 'falando' ? 'true' : 'false');
+      btnOuvir.textContent = estadoFala === 'falando' ? 'Pausar leitura' : (estadoFala === 'pausado' ? 'Retomar leitura' : 'Ouvir página');
+    }
+    if (btnParar) btnParar.hidden = estadoFala === 'parado';
+  }
+  if (!sintese) {
+    if (btnOuvir) btnOuvir.hidden = true;
+    if (btnParar) btnParar.hidden = true;
+    if (notaVoz) notaVoz.hidden = false;
+  } else {
+    atualizarBotoesFala();
+  }
+
+  function coletarTextoParaFala() {
+    var main = $('#conteudo');
+    if (!main) return '';
+    var blocos = [];
+    var seletores = 'h1, h2, h3, p, li';
+    $$(seletores, main).forEach(function (el) {
+      if (el.closest('[data-no-fala]')) return;
+      if (el.closest('.sr-only, [hidden], [aria-hidden="true"]')) return;
+      if (el.querySelector(seletores)) return; /* evita repetir texto aninhado */
+      if (el.closest('.grade')) return;
+      var txt = (el.innerText || el.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt) blocos.push(txt);
+    });
+    return blocos.join('. ');
+  }
+
+  function pararFala(avisarMudanca) {
+    geracaoFala += 1;
+    if (sintese) {
+      try { sintese.cancel(); } catch (e) { /* ignorado */ }
+    }
+    estadoFala = 'parado';
+    atualizarBotoesFala();
+    if (avisarMudanca) anunciar('Leitura interrompida');
+  }
+
+  function ouvirPagina() {
+    if (!sintese) return;
+    if (estadoFala === 'falando') {
+      try { sintese.pause(); } catch (e) { /* alguns navegadores ignoram */ }
+      estadoFala = 'pausado';
+      atualizarBotoesFala();
+      anunciar('Leitura pausada');
+      return;
+    }
+    if (estadoFala === 'pausado') {
+      try { sintese.resume(); } catch (e) { /* ignorado */ }
+      estadoFala = 'falando';
+      atualizarBotoesFala();
+      anunciar('Leitura retomada');
+      return;
+    }
+    var texto = coletarTextoParaFala();
+    if (!texto) { anunciar('Nenhum texto disponível para leitura.'); return; }
+
+    pararFala(false);
+    geracaoFala += 1;
+    var minhaGeracao = geracaoFala;
+    estadoFala = 'falando';
+
+    /* Divide em blocos de até ~240 caracteres para evitar falhas em textos longos. */
+    var frases = texto.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [texto];
+    var partes = [];
+    var atual = '';
+    frases.forEach(function (frase) {
+      if (atual && (atual + frase).length > 240) {
+        partes.push(atual.trim());
+        atual = '';
+      }
+      atual += frase;
+    });
+    if (atual.trim()) partes.push(atual.trim());
+
+    partes.forEach(function (parte, indice) {
+      var fala = new SpeechSynthesisUtterance(parte);
+      fala.lang = 'pt-BR';
+      fala.rate = 1;
+      fala.pitch = 1;
+      fala.onend = function () {
+        if (minhaGeracao !== geracaoFala) return;
+        if (indice === partes.length - 1 && estadoFala === 'falando') {
+          estadoFala = 'parado';
+          atualizarBotoesFala();
+          anunciar('Leitura concluída');
+        }
+      };
+      fala.onerror = function (ev) {
+        if (minhaGeracao !== geracaoFala) return;
+        var erro = ev && ev.error ? ev.error : '';
+        if (erro === 'interrupted' || erro === 'canceled') return;
+        estadoFala = 'parado';
+        atualizarBotoesFala();
+        anunciar('Não foi possível concluir a leitura em voz alta.');
+      };
+      sintese.speak(fala);
+    });
+
+    atualizarBotoesFala();
+    anunciar('Iniciando a leitura da página.');
+  }
+
+  if (sintese && btnOuvir) btnOuvir.addEventListener('click', ouvirPagina);
+  if (sintese && btnParar) btnParar.addEventListener('click', function () { pararFala(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden && estadoFala !== 'parado') pararFala(false);
+  });
+  window.addEventListener('pagehide', function () {
+    if (estadoFala !== 'parado') pararFala(false);
+  });
+
+  /* ═══ VLIBRAS SOB DEMANDA ═══ */
+  var btnLibras = $('#btn-libras');
+  var vlibrasCarregando = false;
+  function falhaVlibras() {
+    vlibrasCarregando = false;
+    if (!btnLibras) return;
+    btnLibras.disabled = false;
+    btnLibras.setAttribute('aria-pressed', 'false');
+    btnLibras.textContent = 'Ativar VLibras';
+    anunciar('Não foi possível carregar o VLibras. Verifique a conexão com a internet.');
+  }
+  if (btnLibras) btnLibras.addEventListener('click', function () {
+    if (vlibrasCarregando) return;
+    vlibrasCarregando = true;
+    btnLibras.disabled = true;
+    btnLibras.setAttribute('aria-pressed', 'true');
+    btnLibras.textContent = 'Carregando VLibras…';
+    anunciar('Carregando o widget VLibras.');
+
+    var container = document.createElement('div');
+    container.setAttribute('vw', '');
+    container.className = 'enabled';
+    container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+    document.body.appendChild(container);
+
+    var script = document.createElement('script');
+    script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+    script.async = true;
+    script.onload = function () {
+      try {
+        if (window.VLibras && window.VLibras.Widget) {
+          new window.VLibras.Widget('https://vlibras.gov.br/app');
+          if (btnLibras) btnLibras.textContent = 'VLibras ativo';
+          anunciar('VLibras carregado. O widget aparece no canto da tela e não substitui intérpretes humanos.');
+        } else {
+          falhaVlibras();
+        }
+      } catch (e) { falhaVlibras(); }
+    };
+    script.onerror = falhaVlibras;
+    document.body.appendChild(script);
+  });
+
+
+  /* ═══ BUSCA E FILTROS DO GUIA DE DESIGN ═══ */
+  (function guiaDesign() {
+    var itens = $$('.guia-item');
+    if (!itens.length) return;
+    var categorias = $$('.guia-categoria');
+    var chips = $$('[data-filtro-cat]');
+    var busca = $('#busca-guia');
+    var form = $('#form-busca-guia');
+    var totalEl = $('#guia-resultado-total');
+    var ativosEl = $('#guia-filtros-ativos');
+    var vazio = $('#guia-vazio');
+    var catAtiva = 'todas';
+
+    function normalizar(s) {
+      return (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+    itens.forEach(function (el) {
+      el.__busca = normalizar((el.getAttribute('data-busca') || '') + ' ' + (el.textContent || ''));
+    });
+
+    function aplicar() {
+      var termo = normalizar(busca ? busca.value : '').trim();
+      var visiveis = 0;
+      itens.forEach(function (el) {
+        var okCat = catAtiva === 'todas' || el.getAttribute('data-cat') === catAtiva;
+        var okBusca = !termo || el.__busca.indexOf(termo) !== -1;
+        var mostrar = okCat && okBusca;
+        el.hidden = !mostrar;
+        if (mostrar) visiveis += 1;
+      });
+      categorias.forEach(function (sec) {
+        sec.hidden = !sec.querySelector('.guia-item:not([hidden])');
+      });
+      $$('.guia-subgrupo').forEach(function (grupo) {
+        grupo.hidden = !grupo.querySelector('.guia-item:not([hidden])');
+      });
+      if (totalEl) totalEl.textContent = String(visiveis);
+      if (vazio) vazio.hidden = visiveis !== 0;
+      if (ativosEl) {
+        var partes = [];
+        if (catAtiva !== 'todas') {
+          var ativo = chips.filter(function (b) { return b.getAttribute('data-filtro-cat') === catAtiva; })[0];
+          partes.push('Categoria: ' + (ativo ? (ativo.getAttribute('data-label') || ativo.textContent.trim()) : catAtiva));
+        }
+        if (termo) partes.push('Busca: “' + busca.value.trim() + '”');
+        ativosEl.textContent = partes.join(' · ');
+      }
+      if (termo || catAtiva !== 'todas') anunciar(visiveis + (visiveis === 1 ? ' item encontrado' : ' itens encontrados'));
+    }
+
+    chips.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        catAtiva = btn.getAttribute('data-filtro-cat') || 'todas';
+        chips.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+        aplicar();
+      });
+    });
+    if (busca) busca.addEventListener('input', aplicar);
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      aplicar();
+      var alvo = $('#ferramentas');
+      if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    aplicar();
+  })();
+
+  /* ═══ NAVEGAÇÃO INTERNA POR FETCH ═══
+     Contorna a falha de navegação HTTP/2 do domínio (ERR_HTTP2_PROTOCOL_ERROR):
+     as páginas do projeto são buscadas por fetch e trocadas no mesmo documento. */
+  (function navegacaoLocal() {
+    if (!window.history || !window.fetch || !window.DOMParser) return;
+    var carregando = false;
+    function ehInterna(url) {
+      try {
+        var u = new URL(url, location.href);
+        if (u.origin !== location.origin) return false;
+        if (u.pathname === '/soberania' || u.pathname === '/soberania/' || u.pathname.indexOf('/soberania/') === 0) return true;
+        if (u.pathname === '/criacao' || u.pathname === '/criacao/' || u.pathname.indexOf('/criacao/') === 0) return true;
+        /* Rotas gerais do AppLivre (SPA em página única): também carregadas por fetch. */
+        return u.pathname === '/' || u.pathname === '/catalogo' || u.pathname === '/kit' || u.pathname === '/usos';
+      } catch (e) { return false; }
+    }
+    function carregar(destino, empilhar, hash) {
+      if (carregando) return;
+      carregando = true;
+      var u;
+      try { u = new URL(destino, location.href); } catch (e) { carregando = false; location.href = destino; return; }
+      fetch(u.pathname + u.search, { headers: { 'Accept': 'text/html' }, cache: 'no-cache' })
+        .then(function (resposta) {
+          if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+          return resposta.text();
+        })
+        .then(function (html) {
+          if (empilhar) {
+            try { history.pushState({ soberania: true }, '', u.pathname + u.search + u.hash); } catch (e) { /* ignorado */ }
+          }
+          document.open();
+          document.write(html);
+          document.close();
+          var destinoHash = hash || u.hash;
+          window.setTimeout(function () {
+            if (destinoHash) {
+              var id = destinoHash.charAt(0) === '#' ? destinoHash.slice(1) : destinoHash;
+              var alvo = null;
+              try { alvo = document.getElementById(decodeURIComponent(id)); } catch (e) { alvo = document.getElementById(id); }
+              if (alvo) { alvo.scrollIntoView(); return; }
+            }
+            window.scrollTo(0, 0);
+          }, 50);
+        })
+        .catch(function () {
+          /* fallback: navegação normal do navegador */
+          location.href = destino;
+        })
+        .then(function () { carregando = false; });
+    }
+    document.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || (a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#') return;
+      var u;
+      try { u = new URL(a.href, location.href); } catch (err) { return; }
+      if (!ehInterna(u.href)) return;
+      if (u.pathname === location.pathname && u.search === location.search) return; /* âncora na mesma página */
+      e.preventDefault();
+      carregar(u.href, true, u.hash);
+    });
+    window.addEventListener('popstate', function () {
+      if (!ehInterna(location.href)) return;
+      carregar(location.href, false, location.hash);
+    });
+  })();
+})();
+
+</script>
+</body>
+</html>

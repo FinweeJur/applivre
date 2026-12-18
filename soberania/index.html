@@ -2542,6 +2542,7 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
       <a href="/catalogo">Catálogo</a>
       <a href="/kit">Kit sugerido</a>
       <a href="/usos">Usos</a>
+      <a href="/criacao/">Criação</a>
       <a href="/soberania/" aria-current="page">Soberania</a>
     </nav>
   </div>
@@ -4070,6 +4071,7 @@ window.PROJETOS = [
         var u = new URL(url, location.href);
         if (u.origin !== location.origin) return false;
         if (u.pathname === '/soberania' || u.pathname === '/soberania/' || u.pathname.indexOf('/soberania/') === 0) return true;
+        if (u.pathname === '/criacao' || u.pathname === '/criacao/' || u.pathname.indexOf('/criacao/') === 0) return true;
         /* Rotas gerais do AppLivre (SPA em página única): também carregadas por fetch. */
         return u.pathname === '/' || u.pathname === '/catalogo' || u.pathname === '/kit' || u.pathname === '/usos';
       } catch (e) { return false; }

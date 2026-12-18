@@ -1,0 +1,35 @@
+# Criação de sites e apps - guia de design integrado ao AppLivre
+
+Seção estática servida em `https://applivre.pages.dev/criacao/`, ao lado de Soberania e do catálogo de apps abertos.
+
+## Arquivos
+
+- `index.html` - **página final autocontida**: CSS, dados e JavaScript embutidos no próprio HTML. A única requisição externa é o Google Fonts (como nas demais páginas do AppLivre); não há sub-recursos do domínio.
+- `fonte/extrair-guia.mjs` - converte o guia Markdown de origem (`guiadesign.md`) em dados estruturados.
+- `fonte/dados.mjs` - catálogo estruturado: 15 categorias de ferramentas (94 itens), 27 APIs públicas em 7 subgrupos, stack mínimo recomendado e dica final.
+- `fonte/criacao.css` - complemento ao design system do AppLivre (reaproveita `soberania/fonte/soberania.css`).
+- `fonte/criacao.js` - barra de acessibilidade (preferências compartilhadas com Soberania), busca, filtros por categoria, magnet, leitura em voz alta, VLibras sob demanda e navegação interna por fetch.
+- `fonte/gerar.mjs` - gera `index.html` com CSS e JS inline; com `--home <caminho>` também aplica o patch idempotente do menu "Criação" e do interceptador de cliques na home inline do AppLivre.
+
+## Como editar
+
+1. Atualize o guia Markdown de origem (ou edite `fonte/dados.mjs`).
+2. Regenere os dados e a página:
+
+```bash
+node criacao/fonte/extrair-guia.mjs "C:/Users/teste/Documents/Obsidian Vault/guias/guiadesign.md"
+node criacao/fonte/gerar.mjs
+```
+
+3. Para atualizar a home inline de deploy:
+
+```bash
+node criacao/fonte/gerar.mjs --home "C:/Users/teste/AppData/Local/Temp/opencode/applivre-dist/index.html"
+```
+
+## Integração
+
+- Menu principal: `Início`, `Catálogo`, `Kit sugerido`, `Usos`, `Criação`, `Soberania`.
+- A home inline do AppLivre ganhou o link `/criacao/` e o interceptador de cliques também trata `/criacao/` por fetch (contorno do `ERR_HTTP2_PROTOCOL_ERROR`).
+- As páginas do Soberania também apontam para `/criacao/` no menu e na navegação por fetch.
+- A página tem barra de acessibilidade, temas claro/escuro, alto contraste, leitura fácil, busca em tempo real, filtros por categoria e layout sem rolagem lateral em 320, 390 e 1440 px.

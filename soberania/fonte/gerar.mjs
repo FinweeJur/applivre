@@ -132,6 +132,7 @@ ${BARRA_A11Y}
       <a href="/catalogo">Catálogo</a>
       <a href="/kit">Kit sugerido</a>
       <a href="/usos">Usos</a>
+      <a href="/criacao/">Criação</a>
       <a href="/soberania/" aria-current="page">Soberania</a>
     </nav>
   </div>
@@ -151,6 +152,7 @@ ${conteudo}
       <nav aria-label="Navegação do rodapé">
         <a href="/">Início</a>
         <a href="/catalogo">Catálogo</a>
+        <a href="/criacao/">Criação</a>
         <a href="/soberania/">Soberania</a>
         <a href="/soberania/sobre/">Sobre o portal</a>
         <a href="#conteudo">Voltar ao topo</a>
