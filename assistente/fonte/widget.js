@@ -656,16 +656,20 @@
       radioPlay.setAttribute('aria-label', 'Tocar estação');
       radioPlay.setAttribute('title', 'Tocar');
       radioNome.textContent = 'Escolha uma estação';
+      radioNome.removeAttribute('title');
       radioMetaEl.textContent = ESTACOES.length + ' estações verificadas' + (RADIO_VERIFICADO ? ' em ' + dataBR(RADIO_VERIFICADO) : '') + '.';
+      radioMetaEl.removeAttribute('title');
       atualizarAcoesLinhas();
       return;
     }
     radioNome.textContent = e.nome;
+    radioNome.setAttribute('title', e.nome);
     var meta = (TIPOS[e.tipo] || e.tipo) + ' · ' + localEstacao(e) + (e.frequencia ? ' · ' + e.frequencia : '');
     if (estado === 'carregando') meta = 'Sintonizando… · ' + meta;
     else if (estado === 'parado' && radioMetaEl.getAttribute('data-erro') === '1') meta = 'Não foi possível tocar esta estação. Tente outra.';
     else if (e.programacao) meta += ' · ' + e.programacao;
     radioMetaEl.textContent = meta;
+    radioMetaEl.setAttribute('title', meta);
     radioPlay.innerHTML = ic(tocandoRadio ? 'pause' : 'play');
     radioPlay.setAttribute('aria-label', tocandoRadio ? 'Pausar ' + e.nome : 'Tocar ' + e.nome);
     radioPlay.setAttribute('title', tocandoRadio ? 'Pausar' : 'Tocar');
