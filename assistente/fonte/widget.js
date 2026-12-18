@@ -323,6 +323,7 @@
   }
 
   function montarSugestoes() {
+    chatSug.appendChild(criar('span', 'aa-sug-titulo', 'Perguntas sugeridas'));
     SUGESTOES.forEach(function (q) {
       var b = criar('button', 'aa-sug', q);
       b.type = 'button';
@@ -342,9 +343,13 @@
     chatMsgs.appendChild(linha);
   }
 
+  function sincronizarPainelAberto() {
+    root.classList.toggle('aa-painel-aberto', !chatPanel.hidden || !radioPanel.hidden);
+  }
   function abrirChat() {
     fecharRadio(false);
     chatPanel.hidden = false;
+    sincronizarPainelAberto();
     chatFab.setAttribute('aria-expanded', 'true');
     chatFab.setAttribute('aria-label', 'Fechar Assistente AppLivre');
     try { chatInput.focus({ preventScroll: true }); } catch (e) {}
@@ -352,6 +357,7 @@
   function fecharChat(devolverFoco) {
     if (chatPanel.hidden) return;
     chatPanel.hidden = true;
+    sincronizarPainelAberto();
     chatFab.setAttribute('aria-expanded', 'false');
     chatFab.setAttribute('aria-label', 'Abrir Assistente AppLivre');
     pararFala();
@@ -627,12 +633,14 @@
   function abrirRadio() {
     fecharChat(false);
     radioPanel.hidden = false;
+    sincronizarPainelAberto();
     radioFab.setAttribute('aria-expanded', 'true');
     try { radioClose.focus({ preventScroll: true }); } catch (e) {}
   }
   function fecharRadio(devolverFoco) {
     if (radioPanel.hidden) return;
     radioPanel.hidden = true;
+    sincronizarPainelAberto();
     radioFab.setAttribute('aria-expanded', 'false');
     if (devolverFoco) { try { radioFab.focus({ preventScroll: true }); } catch (e) {} }
   }
