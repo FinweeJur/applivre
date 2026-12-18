@@ -97,6 +97,7 @@ Disallow: /api/
 Crawl-delay: 1
 
 Sitemap: ${BASE}/sitemap.xml
+Sitemap: ${BASE}/sitemap-index.xml
 `;
 escrever('robots.txt', robots);
 
@@ -130,6 +131,17 @@ ${paginas.map((p) => `  <url>
 </urlset>
 `;
 escrever('sitemap.xml', sitemap);
+
+// ───────── sitemap-index.xml (índice para buscadores que preferem sitemap index) ─────────
+const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${BASE}/sitemap.xml</loc>
+    <lastmod>${ATUALIZADO}</lastmod>
+  </sitemap>
+</sitemapindex>
+`;
+escrever('sitemap-index.xml', sitemapIndex);
 
 // ───────── llms.txt ─────────
 const llms = `# AppLivre
@@ -361,7 +373,7 @@ const idxDist = process.argv.indexOf('--dist');
 if (idxDist >= 0) {
   const dist = process.argv[idxDist + 1];
   if (!dist) throw new Error('Informe a pasta de deploy após --dist.');
-  const arquivos = ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '_headers', 'LICENSE', path.join('licenca', 'index.html')];
+  const arquivos = ['robots.txt', 'sitemap.xml', 'sitemap-index.xml', 'llms.txt', 'llms-full.txt', '_headers', 'LICENSE', path.join('licenca', 'index.html')];
   if (fs.existsSync(path.join(raiz, 'googleba9ed3483f93e764.html'))) arquivos.push('googleba9ed3483f93e764.html');
   for (const rel of arquivos) {
     const destino = path.join(dist, rel);

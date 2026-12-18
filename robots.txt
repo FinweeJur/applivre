@@ -63,3 +63,4 @@ Disallow: /api/
 Crawl-delay: 1
 
 Sitemap: https://applivre.pages.dev/sitemap.xml
+Sitemap: https://applivre.pages.dev/sitemap-index.xml
