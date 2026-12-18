@@ -274,6 +274,7 @@
   function perguntar(pergunta) {
     pergunta = String(pergunta || '').replace(/\s+/g, ' ').trim();
     if (!pergunta || pergunta.length < 3 || carregandoChat) return;
+    if (chatSug && !chatSug.hidden) chatSug.hidden = true;
     pararFala();
     var respostaA11y = executarComandoAcessibilidade(pergunta);
     if (respostaA11y) {
