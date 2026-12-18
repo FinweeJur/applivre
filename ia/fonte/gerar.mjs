@@ -294,6 +294,10 @@ function patchHome(arquivo) {
     home = home.slice(0, idx) + tags + home.slice(idx);
     mudou = true;
   }
+  if (!home.includes('google-site-verification')) {
+    home = home.replace('</head>', () => '    <meta name="google-site-verification" content="eXd1SoEvDfz5jatVmu3DCPc6n3uGlGSucqg2N5x80FI" />\n</head>');
+    mudou = true;
+  }
   if (!home.includes('property="og:title"')) {
     const seo = `    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#FFD400">
@@ -358,6 +362,7 @@ if (idxDist >= 0) {
   const dist = process.argv[idxDist + 1];
   if (!dist) throw new Error('Informe a pasta de deploy após --dist.');
   const arquivos = ['robots.txt', 'sitemap.xml', 'llms.txt', 'llms-full.txt', '_headers', 'LICENSE', path.join('licenca', 'index.html')];
+  if (fs.existsSync(path.join(raiz, 'googleba9ed3483f93e764.html'))) arquivos.push('googleba9ed3483f93e764.html');
   for (const rel of arquivos) {
     const destino = path.join(dist, rel);
     fs.mkdirSync(path.dirname(destino), { recursive: true });
