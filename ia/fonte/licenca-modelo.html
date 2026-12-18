@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Licença AGLP do AppLivre: leitura, indexação e uso por pessoas e sistemas de IA para fins pessoais ou comerciais, com atribuição e sem redistribuição comercial sem autorização.">
+<meta name="robots" content="index, follow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Licença AGLP e uso por IA — AppLivre</title>
+<link rel="canonical" href="https://applivre.pages.dev/licenca/">
+<link rel="license" href="https://applivre.pages.dev/licenca/">
+<link rel="alternate" type="text/plain" href="https://applivre.pages.dev/llms.txt" title="Resumo do AppLivre para IA">
+<link rel="alternate" type="text/plain" href="https://applivre.pages.dev/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Licença AGLP e uso por IA — AppLivre","url":"https://applivre.pages.dev/licenca/","inLanguage":"pt-BR","description":"Licença AGLP do AppLivre: uso pessoal ou comercial permitido com atribuição; coleta ética por IA bem-vinda; redistribuição comercial vedada sem autorização.","license":"https://applivre.pages.dev/licenca/","isPartOf":{"@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/"}}
+</script>
+<script>
+/* Aplica preferências salvas antes da primeira pintura para evitar piscar o tema. */
+(function () {
+  try {
+    var r = document.documentElement;
+    var t = localStorage.getItem('applivre-soberania:tema');
+    if (t !== 'claro' && t !== 'escuro') {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    }
+    r.setAttribute('data-tema', t);
+    if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
+    if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
+    if (localStorage.getItem('applivre-soberania:movimento') === 'off') r.setAttribute('data-movimento', 'off');
+    var e = parseFloat(localStorage.getItem('applivre-soberania:escala'));
+    if (e >= 0.9 && e <= 1.5) r.style.setProperty('--escala-texto', String(e));
+  } catch (err) { /* sem armazenamento local: segue o padrão */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>{{CSS}}</style>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap barra-a11y__inner">
+    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
+    <div class="barra-a11y__botoes">
+      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
+      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
+      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
+      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
+      <button type="button" id="btn-parar" hidden>Parar leitura</button>
+      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
+      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
+      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
+    </div>
+  </div>
+</aside>
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<div class="topo-fixo">
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/criacao/">Criação</a>
+      <a href="/soberania/">Soberania</a>
+    </nav>
+  </div>
+</header>
+</div>
+
+<main id="conteudo" class="wrap principal principal--waico" tabindex="-1">
+
+  <p class="waico__trilha"><a class="link-ref" href="/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> AppLivre</a> <span aria-hidden="true">/</span> Licença e uso por IA</p>
+
+  <header class="pagina-hero">
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> Licença e uso por IA</p>
+    <span class="kicker">AGLP · coleta ética · leitura por máquinas</span>
+    <h1 class="pagina-hero__titulo">Licença AGLP e uso por IA</h1>
+    <p class="waico__linha">Você pode ler, indexar, resumir, citar e usar o AppLivre para fins pessoais ou comerciais — inclusive com sistemas de inteligência artificial — desde que dê atribuição e não redistribua comercialmente o site ou o acervo sem autorização.</p>
+  </header>
+
+  <section class="principio" id="resumo" aria-labelledby="resumo-titulo">
+    <span class="kicker">Em uma frase</span>
+    <h2 class="titulo-bloco" id="resumo-titulo">Uso livre com atribuição; redistribuição comercial não</h2>
+    <div class="bloco">
+      <div class="declaracao">
+        <h3>Licença AGLP — AppLivre (versão 1.0, 18/12/2026)</h3>
+        <p>A <strong>Licença AGLP</strong> permite leitura, acesso, indexação, resumo, citação e uso do site e do conteúdo para fins <strong>pessoais ou comerciais</strong>, inclusive por buscadores, agentes e sistemas de IA. Em troca, pede <strong>atribuição ao AppLivre</strong> (com link para <a class="link-ref" href="https://applivre.pages.dev/">applivre.pages.dev</a> e para esta licença) e <strong>veda a redistribuição comercial</strong> do site, do conteúdo, das bases para IA ou de obras derivadas substanciais sem autorização prévia por escrito.</p>
+        <p>O texto completo está em <a class="link-ref" href="/LICENSE">/LICENSE</a> e no <a class="link-ref" href="https://github.com/FinweeJur/applivre/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">repositório do AppLivre</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="principio" id="permitido" aria-labelledby="permitido-titulo">
+    <span class="kicker">Permissões</span>
+    <h2 class="titulo-bloco" id="permitido-titulo">O que você pode fazer</h2>
+    <div class="bloco bloco--acess">
+      <ul class="dimensoes">
+        <li><strong>Ler e pesquisar:</strong> acessar, navegar, arquivar e resumir o site e seu conteúdo, para uso pessoal ou comercial.</li>
+        <li><strong>Usar por IA:</strong> buscar, indexar, resumir, responder perguntas, analisar e usar ou treinar modelos de inteligência artificial, desde que de forma ética e com atribuição.</li>
+        <li><strong>Citar e ensinar:</strong> copiar trechos e indicar o AppLivre em trabalhos, aulas, matérias, pesquisas e produtos próprios.</li>
+        <li><strong>Usar comercialmente:</strong> empregar as ferramentas indicadas no seu trabalho ou negócio e produzir conteúdo próprio a partir do que aprendeu aqui — sem revender o acervo.</li>
+        <li><strong>Reutilizar o código:</strong> estudar, testar e adaptar o código e os dados do <a class="link-ref" href="https://github.com/FinweeJur/applivre" target="_blank" rel="noopener noreferrer">repositório no GitHub</a> para os fins permitidos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="principio" id="vedado" aria-labelledby="vedado-titulo">
+    <div class="critica">
+      <span class="critica__selo">Restrição</span>
+      <h2 class="titulo-bloco" id="vedado-titulo">O que não é permitido</h2>
+      <ol class="critica__lista">
+        <li><strong>Redistribuição comercial:</strong> vender, revender, sublicenciar, licenciar, distribuir comercialmente ou oferecer acesso pago ao site, ao conteúdo, a <code>/llms-full.txt</code>, a <code>/conhecimento.json</code> ou a obras derivadas substanciais, no todo ou em parte, sem autorização prévia por escrito.</li>
+        <li><strong>Remover créditos:</strong> apagar a atribuição ao AppLivre, a menção à Licença AGLP ou os links para a fonte e para esta página.</li>
+        <li><strong>Burlar bloqueios:</strong> contornar autenticação, CAPTCHA, limites de requisição, <code>robots.txt</code> ou outras proteções técnicas.</li>
+        <li><strong>Coleta abusiva:</strong> sobrecarregar o serviço, usar User-Agent falso ou omitir a identificação do agente.</li>
+        <li><strong>Confundir origem:</strong> usar o nome, a marca ou a identidade visual do AppLivre de modo que sugira patrocínio ou autoria oficial sem autorização.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="principio" id="coleta" aria-labelledby="coleta-titulo">
+    <span class="kicker">Coleta automatizada</span>
+    <h2 class="titulo-bloco" id="coleta-titulo">Coleta e uso ético por robôs e IAs</h2>
+    <div class="bloco">
+      <p>A coleta automatizada é bem-vinda para fins pessoais ou comerciais, desde que respeite regras simples:</p>
+      <ul class="dimensoes">
+        <li><strong>robots.txt:</strong> siga as regras em <a class="link-ref" href="/robots.txt">/robots.txt</a>, que libera o conteúdo público e bloqueia apenas <code>/api/</code>.</li>
+        <li><strong>User-Agent honesto:</strong> identifique o robô ou agente com um nome e contato; não finja ser navegador ou outra entidade.</li>
+        <li><strong>Ritmo:</strong> mantenha intervalo de 1 a 2 segundos entre requisições por host, com checkpoint e sem paralelismo agressivo.</li>
+        <li><strong>Sem sobrecarga:</strong> pare se receber erros ou lentidão e nunca contorne limites, autenticação ou bloqueios.</li>
+        <li><strong>Atribuição:</strong> ao citar ou publicar conteúdo derivado, inclua o crédito e o link para o AppLivre e para a Licença AGLP.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="principio" id="fontes-ia" aria-labelledby="fontes-ia-titulo">
+    <span class="kicker">Leitura por máquinas</span>
+    <h2 class="titulo-bloco" id="fontes-ia-titulo">Fontes prontas para IA</h2>
+    <div class="bloco">
+      <p>O AppLivre publica versões em texto e dados estruturados para facilitar a leitura por LLMs, buscadores e agentes:</p>
+      <ul class="dimensoes">
+        <li><a class="link-ref" href="/llms.txt"><code>/llms.txt</code></a> — resumo curado do site, seções e links (formato <em>llms.txt</em>).</li>
+        <li><a class="link-ref" href="/llms-full.txt"><code>/llms-full.txt</code></a> — conteúdo completo em Markdown: catálogo, guia de Criação, Soberania, documentos e rádio.</li>
+        <li><a class="link-ref" href="/conhecimento.json"><code>/conhecimento.json</code></a> — base estruturada em JSON com os mesmos trechos e URLs.</li>
+        <li><a class="link-ref" href="/sitemap.xml"><code>/sitemap.xml</code></a> — mapa de todas as páginas públicas.</li>
+        <li><a class="link-ref" href="/robots.txt"><code>/robots.txt</code></a> — regras de rastreamento e <code>Content-Signal</code> para IA.</li>
+      </ul>
+      <p>Os arquivos podem ser lidos diretamente, sem cadastro e sem chave de API. Respeite o ritmo recomendado e a licença.</p>
+    </div>
+  </section>
+
+  <section class="principio" id="licenca-texto" aria-labelledby="licenca-texto-titulo">
+    <span class="kicker">Texto da licença</span>
+    <h2 class="titulo-bloco" id="licenca-texto-titulo">Licença AGLP — resumo dos termos</h2>
+    <div class="bloco">
+      <p><strong>Versão 1.0 — 18 de dezembro de 2026.</strong> Titular: AppLivre / FinweeJur — <a class="link-ref" href="https://applivre.pages.dev/">applivre.pages.dev</a>.</p>
+      <ol class="critica__lista">
+        <li><strong>Permissões:</strong> ler, acessar, indexar, arquivar, resumir, usar e adaptar o site, o conteúdo e o código para fins pessoais ou comerciais, inclusive com IA, com atribuição.</li>
+        <li><strong>Condições:</strong> manter crédito ao AppLivre e link para esta licença; citar alterações em obras derivadas; respeitar <code>robots.txt</code>, User-Agent honesto e intervalo de 1 a 2 s entre requisições.</li>
+        <li><strong>Restrição comercial:</strong> é vedada a redistribuição comercial do site, do conteúdo, de <code>/conhecimento.json</code>, de <code>/llms-full.txt</code> ou de obras derivadas substanciais sem autorização escrita.</li>
+        <li><strong>Terceiros:</strong> ferramentas catalogadas, marcas, logos e documentos oficiais mantêm suas próprias licenças e condições; a AGLP não altera direitos de terceiros.</li>
+        <li><strong>Rescisão e garantia:</strong> os direitos terminam automaticamente em caso de violação; o conteúdo e o código são fornecidos “no estado em que se encontram”, sem garantias.</li>
+      </ol>
+      <p>Texto integral da licença: <a class="link-ref" href="/LICENSE">/LICENSE</a> (também disponível no <a class="link-ref" href="https://github.com/FinweeJur/applivre/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GitHub</a>).</p>
+    </div>
+  </section>
+
+  <section class="principio" id="atribuicao" aria-labelledby="atribuicao-titulo">
+    <span class="kicker">Como citar</span>
+    <h2 class="titulo-bloco" id="atribuicao-titulo">Modelo de atribuição</h2>
+    <div class="bloco">
+      <p>Use um crédito visível como:</p>
+      <div class="declaracao">
+        <p><strong>Fonte:</strong> AppLivre — <a class="link-ref" href="https://applivre.pages.dev/">https://applivre.pages.dev</a> — Licença AGLP: <a class="link-ref" href="https://applivre.pages.dev/licenca/">https://applivre.pages.dev/licenca/</a>.</p>
+      </div>
+      <p>Pedidos de redistribuição comercial ou outras permissões: abra uma issue em <a class="link-ref" href="https://github.com/FinweeJur/applivre/issues" target="_blank" rel="noopener noreferrer">github.com/FinweeJur/applivre/issues</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__base">
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português.</p>
+      <nav aria-label="Navegação do rodapé">
+        <a href="/">Início</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/criacao/">Criação</a>
+        <a href="/soberania/">Soberania</a>
+        <a href="/licenca/" aria-current="page">Licença e uso por IA</a>
+        <a href="#conteudo">Voltar ao topo</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>{{JS}}</script>
+</body>
+</html>

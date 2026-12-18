@@ -63,9 +63,9 @@ const totalCriacaoApis = GUIA.secoes.find((s) => Array.isArray(s.categorias))?.t
 add('resumo', 'Resumo do AppLivre nas condições atuais (18/12/2026)', '/', `
 O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto.
 Situação atual do catálogo: ${totalApps} ferramentas catalogadas em 10 categorias (${appsFree} gratuitas, ${appsOpen} open source, ${appsSemCadastro} sem cadastro, ${appsBrasil} brasileiras).
-Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/) e Soberania Tecnológica BR (/soberania/).
+Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/) e Licença e uso por IA (/licenca/).
 O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com ${ESTACOES.length} estações públicas, universitárias, comunitárias e populares verificadas em ${RADIO_VERIFICADO_EM}).
-Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras.
+Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras. Para leitura por IA, o site publica /llms.txt (resumo), /llms-full.txt (conteúdo completo em Markdown), /conhecimento.json (base estruturada), /sitemap.xml e /robots.txt; a Licença AGLP permite uso pessoal ou comercial com atribuição, mas veda a redistribuição comercial sem autorização.
 `);
 
 // ───────── Páginas e funcionalidades ─────────
@@ -107,6 +107,10 @@ O Assistente AppLivre é um chatbot flutuante com IA que conhece o conteúdo do 
 
 add('funcionalidade', 'Rádio AppLivre (player de rádio)', '#radio', `
 O Rádio AppLivre é um player flutuante com ${ESTACOES.length} estações de rádio verificadas (streams HTTPS mp3, aac ou ogg que tocam direto no navegador). Reúne rádios públicas federais, universitárias, comunitárias e populares do Brasil e da América Latina, com lista agrupada por categoria (com efeito de proximidade e dica de descrição ao passar o mouse), play/pause, estação anterior/próxima, medidor de volume em líquido e botão de mudo. Toca em segundo plano enquanto você navega; não faz autoplay (o play nasce de um clique). Dados conferidos em ${RADIO_VERIFICADO_EM}, copiados do acervo do Controle Popular.
+`);
+
+add('funcionalidade', 'Licença AGLP, uso por IA e coleta ética', '/licenca/', `
+O AppLivre usa a Licença AGLP (versão 1.0, 18/12/2026): permite ler, acessar, indexar, resumir, citar e usar o site e o conteúdo para fins pessoais ou comerciais, inclusive por sistemas de inteligência artificial, desde que com atribuição ao AppLivre (https://applivre.pages.dev) e link para a licença. É vedada a redistribuição comercial — vender, revender, sublicenciar ou distribuir comercialmente o site, o conteúdo, as bases /llms-full.txt e /conhecimento.json ou obras derivadas substanciais — sem autorização prévia por escrito. A coleta automatizada é bem-vinda quando ética: respeitar robots.txt, usar User-Agent honesto, manter 1 a 2 segundos entre requisições por host e não burlar login, CAPTCHA, limites ou bloqueios. A página /licenca/ traz o resumo e o texto; o repositório tem o arquivo LICENSE. Recursos para IA: /llms.txt, /llms-full.txt, /conhecimento.json, /sitemap.xml e /robots.txt. Ferramentas, marcas e documentos oficiais de terceiros mantêm suas próprias licenças.
 `);
 
 // ───────── Catálogo de 312 aplicativos ─────────

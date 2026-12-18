@@ -27,6 +27,7 @@ node criacao/fonte/extrair-guia.mjs # se o guia mudar
 node criacao/fonte/gerar.mjs
 node soberania/fonte/gerar.mjs
 node criacao/fonte/gerar.mjs --home "C:/Users/teste/AppData/Local/Temp/opencode/applivre-dist/index.html"
+node ia/fonte/gerar.mjs --dist "C:/Users/teste/AppData/Local/Temp/opencode/applivre-dist"
 ```
 
 O widget é injetado automaticamente nos geradores de Criação e Soberania e no patch `--home` (marcadores `<!-- AA-WIDGET-INICIO -->` / `<!-- AA-WIDGET-FIM -->`). O `_worker.js` deve ser copiado para a raiz do diretório de deploy.

@@ -350,6 +350,9 @@ const html = `<!DOCTYPE html>
 <meta name="robots" content="index, follow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
+<link rel="license" href="/licenca/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do AppLivre para IA">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
 <title>Criação de sites e apps — Guia de design — AppLivre</title>
 <link rel="icon" href="${FAVICON}">
 ${PREF_SCRIPT}
@@ -417,6 +420,7 @@ ${conteudo}
         <a href="/criacao/">Criação</a>
         <a href="/soberania/">Soberania</a>
         <a href="/soberania/sobre/">Sobre o portal</a>
+        <a href="/licenca/">Licença e uso por IA</a>
         <a href="#conteudo">Voltar ao topo</a>
       </nav>
     </div>

@@ -1,0 +1,78 @@
+LICENÇA AGLP — APPLIVRE
+Versão 1.0 — 18 de dezembro de 2026
+Titular: AppLivre / FinweeJur — https://applivre.pages.dev
+Licença oficial: https://applivre.pages.dev/licenca/
+
+RESUMO (não substitui o texto abaixo)
+Você pode ler, acessar, indexar, resumir, citar, compartilhar links e usar o
+AppLivre para fins pessoais ou comerciais, inclusive com sistemas de
+inteligência artificial, desde que dê atribuição ao AppLivre, mantenha esta
+licença e não redistribua comercialmente o site, o conteúdo, a base de
+conhecimento ou obras derivadas substanciais sem autorização escrita.
+
+1. PERMISSÕES
+Sujeito aos termos desta licença, é concedido a qualquer pessoa ou organização,
+gratuitamente, o direito de:
+a) acessar, ler, navegar, indexar, arquivar e resumir o site e seu conteúdo,
+   inclusive por buscadores, agentes e sistemas de inteligência artificial;
+b) usar o conteúdo para fins pessoais ou comerciais, incluindo pesquisa,
+   jornalismo, educação, desenvolvimento de produtos e uso ou treinamento por
+   modelos de inteligência artificial;
+c) copiar, citar e adaptar trechos para uso próprio ou interno, inclusive
+   comercial, desde que mantidas a atribuição e esta licença;
+d) estudar, testar e reutilizar o código e os dados do repositório
+   https://github.com/FinweeJur/applivre para os fins permitidos aqui.
+
+2. CONDIÇÕES
+a) Atribuição: dê crédito visível ao AppLivre (https://applivre.pages.dev),
+   cite a Licença AGLP e inclua link para https://applivre.pages.dev/licenca/
+   em cópias, citações, obras derivadas e trechos substanciais.
+b) Coleta ética: respeite o robots.txt, use User-Agent honesto, mantenha o
+   intervalo recomendado de 1 a 2 segundos entre requisições por host, não
+   burle autenticação, CAPTCHA, limites ou bloqueios e não sobrecarregue o
+   serviço.
+c) Dados de terceiros: ferramentas catalogadas, marcas, logos e documentos
+   oficiais mantêm suas próprias licenças e condições; esta licença não altera
+   direitos de terceiros.
+
+3. RESTRIÇÃO DE REDISTRIBUIÇÃO COMERCIAL
+É vedado vender, revender, sublicenciar, licenciar, distribuir comercialmente
+ou oferecer acesso pago ao site, ao seu conteúdo, à base de conhecimento
+(/conhecimento.json, /llms-full.txt) ou a obras derivadas substanciais, no todo
+ou em parte, sem autorização prévia por escrito do titular. O uso comercial do
+próprio usuário (ler, pesquisar, usar as ferramentas indicadas, produzir
+conteúdo próprio ou operar serviço próprio que não revenda o acervo) é
+permitido nos termos das seções 1 e 2.
+
+4. OBRAS DERIVADAS
+Obras derivadas permitidas devem indicar as alterações, manter atribuição ao
+AppLivre e incluir esta licença ou link para ela.
+
+5. RESCISÃO
+Os direitos desta licença terminam automaticamente em caso de violação dos
+termos. Ao cessar a violação, os direitos podem ser restabelecidos mediante
+autorização ou cumprimento integral.
+
+6. ISENÇÃO DE GARANTIAS
+O site, o conteúdo e o código são fornecidos "no estado em que se encontram",
+sem garantias de qualquer tipo, expressas ou implícitas. O titular não se
+responsabiliza por danos decorrentes do uso.
+
+7. AUTORIZAÇÕES ESPECÍFICAS
+Pedidos de redistribuição comercial ou outras permissões:
+https://github.com/FinweeJur/applivre/issues
+
+---
+ENGLISH SUMMARY
+
+AGLP License — AppLivre, version 1.0 (18 December 2026).
+You may access, read, index, summarize, cite, and use AppLivre for personal or
+commercial purposes, including by AI systems, provided you give attribution to
+AppLivre (https://applivre.pages.dev) and include a link to this license.
+Commercial redistribution, resale, sublicensing, or paid access to the site,
+its content, the knowledge base (`/conhecimento.json`, `/llms-full.txt`), or
+substantial derivative works is prohibited without prior written permission.
+Automated collection must respect robots.txt, use an honest User-Agent, keep
+1–2 seconds between requests per host, and never bypass authentication,
+CAPTCHAs, rate limits, or blocks. Third-party tools, trademarks, and official
+documents keep their own licenses. Provided "as is", without warranties.

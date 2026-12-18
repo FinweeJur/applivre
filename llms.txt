@@ -1,0 +1,54 @@
+# AppLivre
+
+> Diretório em português de ferramentas gratuitas e de código aberto: 312 aplicativos em 10 categorias, 6 kits sugeridos, 23 receitas de usos, guia de Criação de sites e apps (94 ferramentas e 27 APIs públicas), portal Soberania Tecnológica BR (89 projetos, 3 eixos, 4 documentos em texto integral e Acordo WAICO) e Rádio AppLivre com 52 estações verificadas.
+
+- Site: https://applivre.pages.dev/
+- Idioma: pt-BR
+- Licença: AGLP v1.0 — uso pessoal ou comercial permitido com atribuição; vedada a redistribuição comercial sem autorização — https://applivre.pages.dev/licenca/
+- Contato: https://github.com/FinweeJur/applivre/issues
+- Atualizado em: 2026-12-18
+
+## Páginas principais
+
+- [Início](https://applivre.pages.dev/): visão geral, contagens do catálogo, vitrine Em destaque, Kits sugeridos e como usar.
+- [Catálogo](https://applivre.pages.dev/catalogo): as 312 ferramentas, com busca, filtros por categoria, dificuldade e características (grátis, open source, sem cadastro, brasileira).
+- [Kit sugerido](https://applivre.pages.dev/kit): 6 kits prontos (Estudante, Escritório & Produtividade, Criador de Conteúdo, Desenvolvedor, Privacidade & Segurança, Vida Digital BR).
+- [Usos e automação](https://applivre.pages.dev/usos): 23 receitas passo a passo para combinar ferramentas.
+- [Criação de sites e apps](https://applivre.pages.dev/criacao/): guia de design em linguagem simples com 94 ferramentas, 27 APIs públicas, stack mínimo, legendas para leigos e etiquetas de custo/licença.
+- [Soberania Tecnológica BR](https://applivre.pages.dev/soberania/): catálogo vivo de 89 projetos, políticas públicas, infraestrutura e tecnologia da educação pública.
+- [Licença AGLP e uso por IA](https://applivre.pages.dev/licenca/): permissões, restrições, coleta ética e atribuição.
+
+## Soberania Tecnológica BR
+
+- [Visão geral](https://applivre.pages.dev/soberania/): catálogo, filtros, busca e destaques de IA brasileira.
+- [Sobre o portal](https://applivre.pages.dev/soberania/sobre/): horizonte político, acessibilidade, LGPD e revisão crítica.
+- [Políticas de IA](https://applivre.pages.dev/soberania/eixos/politicas-ia/): eixo temático.
+- [Infraestrutura](https://applivre.pages.dev/soberania/eixos/infraestrutura/): eixo temático.
+- [Tecnologia da educação pública](https://applivre.pages.dev/soberania/eixos/educacao-publica/): eixo temático.
+- [Acordo WAICO — texto integral](https://applivre.pages.dev/soberania/waico/): Acordo sobre a Organização Mundial de Cooperação em Inteligência Artificial (MSC 878/2026).
+- [PL 2338/2023 — texto integral](https://applivre.pages.dev/soberania/documentos/pl-2338/): projeto de lei de governança de IA no Brasil.
+- [CAPES 494/2026 — texto integral](https://applivre.pages.dev/soberania/documentos/capes-494/): portaria.
+- [CNPq 3.004/2026 — texto integral](https://applivre.pages.dev/soberania/documentos/cnpq-3004/): resolução.
+- [Parecer CNE/CP 15/2026 — texto integral](https://applivre.pages.dev/soberania/documentos/mec-ia/): diretrizes de IA na educação.
+
+## Rádio AppLivre
+
+Player flutuante com 52 estações de rádio públicas federais, universitárias, comunitárias e populares (Brasil e América Latina/África/Ásia), streams HTTPS verificados em 2026-10-03. Abre pelo botão de rádio em qualquer página; lista agrupada por categoria, play/pause, anterior/próxima, volume e mudo; sem autoplay.
+
+## Fontes para IA
+
+- [llms.txt](https://applivre.pages.dev/llms.txt): este resumo curado.
+- [llms-full.txt](https://applivre.pages.dev/llms-full.txt): conteúdo completo em Markdown, com catálogo, guia, Soberania, documentos e rádio.
+- [conhecimento.json](https://applivre.pages.dev/conhecimento.json): base estruturada em JSON (1145 trechos com título, URL e texto).
+- [sitemap.xml](https://applivre.pages.dev/sitemap.xml): mapa das páginas públicas.
+- [robots.txt](https://applivre.pages.dev/robots.txt): regras de rastreamento e Content-Signal.
+- [LICENSE](https://applivre.pages.dev/LICENSE): texto integral da Licença AGLP.
+
+## Coleta e uso ético
+
+Leitura, indexação, resumo e uso por buscadores, agentes e sistemas de IA são permitidos para fins pessoais ou comerciais, com atribuição ao AppLivre e link para a licença. Respeite o robots.txt, use User-Agent honesto, mantenha 1 a 2 segundos entre requisições por host e não burle autenticação, CAPTCHA, limites ou bloqueios. É vedada a redistribuição comercial do site, do conteúdo, de /conhecimento.json, de /llms-full.txt ou de obras derivadas substanciais sem autorização prévia por escrito.
+
+## Optional
+
+- [Repositório no GitHub](https://github.com/FinweeJur/applivre): código-fonte e issues.
+- [Licença AGLP — página](https://applivre.pages.dev/licenca/): resumo humano e modelo de atribuição.
