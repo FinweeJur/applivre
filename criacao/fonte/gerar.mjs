@@ -423,6 +423,40 @@ ${navTemas}
 ${conteudo}
 </main>
 
+<!-- REDE-APPLIVRE-INICIO -->
+<section class="wrap rede-applivre" aria-labelledby="rede-applivre-titulo">
+  <div class="rede-applivre__cab">
+    <span class="kicker">Rede AppLivre</span>
+    <h2 class="titulo-bloco" id="rede-applivre-titulo">Continue explorando</h2>
+    <p class="rede-applivre__intro">Os guias, o portal de soberania e a licença se conectam: ferramenta aberta, política pública e uso ético andam juntos.</p>
+  </div>
+  <div class="rede-applivre__grade">
+    <a class="rede-card" href="/soberania/">
+      <span class="rede-card__selo"><span class="icone-px icone-px--estrela" aria-hidden="true"></span> Portal</span>
+      <strong>Soberania Tecnológica BR</strong>
+      <p>89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.</p>
+      <ul class="rede-card__itens"><li>89 projetos</li><li>Documentos</li><li>WAICO</li></ul>
+      <span class="rede-card__acao">Abrir portal <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+    </a>
+    <a class="rede-card" href="/licenca/">
+      <span class="rede-card__selo"><span class="icone-px icone-px--info" aria-hidden="true"></span> Licença e IA</span>
+      <strong>Licença AGLP e uso por IA</strong>
+      <p>Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.</p>
+      <ul class="rede-card__itens"><li>/llms.txt</li><li>/robots.txt</li><li>Uso ético</li></ul>
+      <span class="rede-card__acao">Ver licença e regras <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+    </a>
+    <a class="rede-card" href="/catalogo">
+      <span class="rede-card__selo"><span class="icone-px icone-px--busca" aria-hidden="true"></span> Catálogo e rádio</span>
+      <strong>Catálogo, kits e rádio</strong>
+      <p>312 ferramentas gratuitas e open source, 6 kits, 23 receitas de usos e o Rádio AppLivre com 52 estações para ouvir enquanto navega.</p>
+      <ul class="rede-card__itens"><li>312 ferramentas</li><li>6 kits</li><li>52 rádios</li></ul>
+      <span class="rede-card__acao">Ir ao catálogo <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+    </a>
+  </div>
+  <p class="rede-applivre__dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página.</p>
+</section>
+<!-- REDE-APPLIVRE-FIM -->
+
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__base">

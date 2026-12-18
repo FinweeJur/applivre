@@ -2565,7 +2565,43 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 .btn .icone-px, .btn-link .icone-px, .btn-fonte .icone-px { width: .95em; height: .95em; }
 .link-ref .icone-px { margin-right: .25rem; }
 .card__estrelas { display: inline-flex; align-items: center; gap: .25rem; }
-
+/* ═══════════ Rede AppLivre — referências cruzadas entre as subpáginas ═══════════ */
+.rede-applivre { padding-top: 2rem; padding-bottom: 2.5rem; }
+.rede-applivre__cab { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.15rem; }
+.rede-applivre__intro { margin: 0; max-width: 72ch; font-size: .92rem; line-height: 1.55; color: var(--texto-suave); }
+.rede-applivre__grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.rede-card {
+  display: flex; flex-direction: column; gap: .45rem; padding: 1rem 1.05rem;
+  border: 2px solid var(--ink); background: var(--superficie); color: var(--ink);
+  text-decoration: none; box-shadow: 4px 4px 0 var(--sombra);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.rede-card:hover, .rede-card:focus-visible {
+  background: var(--amarelo); color: #111111; transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--sombra);
+}
+.rede-card:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.rede-card__selo {
+  display: inline-flex; align-items: center; gap: .3rem; align-self: flex-start;
+  padding: .12rem .4rem; border: 1px solid currentColor; font-family: var(--fonte-mono);
+  font-size: .65rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+}
+.rede-card strong { font-family: var(--fonte-pixel); font-size: .82rem; line-height: 1.45; text-transform: uppercase; }
+.rede-card p { margin: 0; font-size: .82rem; line-height: 1.5; color: var(--texto-suave); }
+.rede-card:hover p, .rede-card:hover .rede-card__itens li { color: #111111; }
+.rede-card__itens { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: .15rem 0 0; padding: 0; }
+.rede-card__itens li {
+  font-family: var(--fonte-mono); font-size: .62rem; line-height: 1.4;
+  padding: .08rem .35rem; border: 1px solid currentColor;
+}
+.rede-card__acao {
+  margin-top: auto; padding-top: .55rem; display: inline-flex; align-items: center; gap: .3rem;
+  font-family: var(--fonte-mono); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .02em;
+}
+.rede-applivre__dica { margin: 1rem 0 0; font-family: var(--fonte-mono); font-size: .7rem; line-height: 1.55; color: var(--texto-suave); }
+@media (max-width: 820px) { .rede-applivre__grade { grid-template-columns: 1fr; } }
+html[data-contraste="alto"] .rede-card { border-color: #FFFFFF; background: #000000; color: #FFFFFF; }
+html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-card:focus-visible { background: #FFFF00; color: #000000; border-color: #000000; }
 </style>
 </head>
 <body>
@@ -2852,6 +2888,40 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
   </section>
 
 </main>
+
+<!-- REDE-APPLIVRE-INICIO -->
+<section class="wrap rede-applivre" aria-labelledby="rede-applivre-titulo">
+  <div class="rede-applivre__cab">
+    <span class="kicker">Rede AppLivre</span>
+    <h2 class="titulo-bloco" id="rede-applivre-titulo">Continue explorando</h2>
+    <p class="rede-applivre__intro">Os guias, o portal de soberania e a licença se conectam: ferramenta aberta, política pública e uso ético andam juntos.</p>
+  </div>
+  <div class="rede-applivre__grade">
+    <a class="rede-card" href="/criacao/">
+      <span class="rede-card__selo"><span class="icone-px icone-px--pincel" aria-hidden="true"></span> Guia de design</span>
+      <strong>Criação de sites e apps</strong>
+      <p>94 ferramentas gratuitas e 27 APIs públicas, stack mínimo e guia de design em linguagem simples para montar seu site ou app sem pagar caro.</p>
+      <ul class="rede-card__itens"><li>94 ferramentas</li><li>27 APIs</li><li>Stack mínimo</li></ul>
+      <span class="rede-card__acao">Abrir guia <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+    </a>
+    <a class="rede-card" href="/licenca/">
+      <span class="rede-card__selo"><span class="icone-px icone-px--info" aria-hidden="true"></span> Licença e IA</span>
+      <strong>Licença AGLP e uso por IA</strong>
+      <p>Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.</p>
+      <ul class="rede-card__itens"><li>/llms.txt</li><li>/robots.txt</li><li>Uso ético</li></ul>
+      <span class="rede-card__acao">Ver licença e regras <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+    </a>
+    <a class="rede-card" href="/catalogo">
+      <span class="rede-card__selo"><span class="icone-px icone-px--busca" aria-hidden="true"></span> Catálogo e rádio</span>
+      <strong>Catálogo, kits e rádio</strong>
+      <p>312 ferramentas gratuitas e open source, 6 kits, 23 receitas de usos e o Rádio AppLivre com 52 estações para ouvir enquanto navega.</p>
+      <ul class="rede-card__itens"><li>312 ferramentas</li><li>6 kits</li><li>52 rádios</li></ul>
+      <span class="rede-card__acao">Ir ao catálogo <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+    </a>
+  </div>
+  <p class="rede-applivre__dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página.</p>
+</section>
+<!-- REDE-APPLIVRE-FIM -->
 
 <footer class="rodape">
   <div class="wrap">
@@ -4337,7 +4407,83 @@ html.aa-pagina-home[data-movimento="off"] *::after { animation: none !important;
 html.aa-com-iframe, html.aa-com-iframe body { overflow: hidden !important; }
 html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(style):not(link):not(template) { display: none !important; }
 
-@media print { #aa-root, #aa-nav-frame, .aa-a11y-barra { display: none !important; } }
+/* ═══════════ Rede AppLivre na home SPA ═══════════ */
+#aa-home-integra {
+  --hi-bg: #FFF5EE;
+  --hi-surface: #FFFFFF;
+  --hi-ink: #111111;
+  --hi-muted: #453F39;
+  --hi-yellow: #FFD400;
+  --hi-shadow: #111111;
+  --hi-focus: #0044CC;
+  border-top: 1px solid var(--hi-ink);
+  background: var(--hi-bg);
+  color: var(--hi-ink);
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+html[data-tema="escuro"] #aa-home-integra {
+  --hi-bg: #141210; --hi-surface: #1D1A17; --hi-ink: #FFF5EE; --hi-muted: #D9D0C6;
+  --hi-yellow: #FFD400; --hi-shadow: #FFF5EE; --hi-focus: #FFD400;
+}
+html[data-contraste="alto"] #aa-home-integra {
+  --hi-bg: #000000; --hi-surface: #000000; --hi-ink: #FFFFFF; --hi-muted: #FFFFFF;
+  --hi-yellow: #FFFF00; --hi-shadow: #FFFFFF; --hi-focus: #00FFFF;
+}
+#aa-home-integra .aa-hi-inner { max-width: 1024px; width: 100%; margin: 0 auto; padding: 2.25rem 1rem 3rem; }
+#aa-home-integra .aa-hi-cab { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.15rem; }
+#aa-home-integra .aa-hi-kicker {
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; font-size: .7rem;
+  font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--hi-muted);
+}
+#aa-home-integra h2 {
+  margin: 0; font-family: 'Silkscreen', 'Courier New', monospace; font-size: 1.05rem;
+  font-weight: 700; line-height: 1.4; text-transform: uppercase; color: var(--hi-ink);
+}
+#aa-home-integra .aa-hi-cab p { margin: 0; max-width: 72ch; font-size: .92rem; line-height: 1.55; color: var(--hi-muted); }
+#aa-home-integra .aa-hi-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+#aa-home-integra .aa-hi-card {
+  display: flex; flex-direction: column; gap: .45rem; padding: 1rem 1.05rem;
+  border: 2px solid var(--hi-ink); background: var(--hi-surface); color: var(--hi-ink);
+  text-decoration: none; box-shadow: 4px 4px 0 var(--hi-shadow);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+#aa-home-integra .aa-hi-card:hover,
+#aa-home-integra .aa-hi-card:focus-visible {
+  background: var(--hi-yellow); color: #111111; transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--hi-shadow);
+}
+#aa-home-integra .aa-hi-card:focus-visible { outline: 3px solid var(--hi-focus); outline-offset: 2px; }
+#aa-home-integra .aa-hi-selo {
+  display: inline-flex; align-items: center; gap: .3rem; align-self: flex-start;
+  padding: .12rem .4rem; border: 1px solid currentColor;
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; font-size: .65rem;
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+}
+#aa-home-integra .aa-hi-selo .aa-pi { font-size: .95em; }
+#aa-home-integra .aa-hi-card strong {
+  font-family: 'Silkscreen', 'Courier New', monospace; font-size: .82rem; line-height: 1.45; text-transform: uppercase;
+}
+#aa-home-integra .aa-hi-card p { margin: 0; font-size: .82rem; line-height: 1.5; color: var(--hi-muted); }
+#aa-home-integra .aa-hi-card:hover p,
+#aa-home-integra .aa-hi-card:hover ul li { color: #111111; }
+#aa-home-integra .aa-hi-card ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: .15rem 0 0; padding: 0; }
+#aa-home-integra .aa-hi-card ul li {
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; font-size: .62rem;
+  line-height: 1.4; padding: .08rem .35rem; border: 1px solid currentColor;
+}
+#aa-home-integra .aa-hi-acao {
+  margin-top: auto; padding-top: .55rem; display: inline-flex; align-items: center; gap: .3rem;
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; font-size: .7rem;
+  font-weight: 600; letter-spacing: .02em; text-transform: uppercase;
+}
+#aa-home-integra .aa-hi-acao .aa-pi { font-size: .95em; }
+#aa-home-integra .aa-hi-dica {
+  margin: 1rem 0 0; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .7rem; line-height: 1.55; color: var(--hi-muted);
+}
+@media (max-width: 820px) { #aa-home-integra .aa-hi-grade { grid-template-columns: 1fr; } }
+
+@media print { #aa-root, #aa-nav-frame, .aa-a11y-barra, #aa-home-integra { display: none !important; } }
 </style>
 <script data-assistente-dados>window.__AA_ESTACOES=[{"id":"radio-nacional-rio","nome":"Rádio Nacional do Rio de Janeiro","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"1130 AM","programacao":"MPB, samba, jornalismo e esporte","descricao":"Rádio pública da EBC, no ar desde 1936; serviço ao cidadão e música brasileira.","stream":"https://radionacionalrio-stream.ebc.com.br/ebc/radionacionalriodejaneiro/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-amazonia","nome":"Rádio Nacional da Amazônia","tipo":"federal","regiao":"Norte","pais":"BR","paisNome":"Brasil","cidade":"Brasília","frequencia":"6180 kHz (onda curta)","programacao":"Jornalismo, música regional e cidadania","descricao":"Leva informação e serviço às comunidades ribeirinhas e rurais da Amazônia.","stream":"https://radionacionalamazonia-stream.ebc.com.br/ebc/radionacionalamazonia/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-brasilia","nome":"Rádio Nacional de Brasília","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"96.1 FM","programacao":"MPB, jornalismo e prestação de serviço","descricao":"Emissora pública da EBC na capital federal.","stream":"https://radionacionalfm-stream.ebc.com.br/ebc/radionacionalfm/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-alto-solimoes","nome":"Rádio Nacional do Alto Solimões","tipo":"federal","regiao":"Norte","pais":"BR","paisNome":"Brasil","uf":"AM","cidade":"Tabatinga","frequencia":"670 kHz","programacao":"Jornalismo regional e cultura amazônica","descricao":"Emissora pública da EBC na tríplice fronteira Brasil, Colômbia e Peru.","stream":"https://radionacionalaltosolimoes-stream.ebc.com.br/ebc/radionacionalaltosolimoes/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-mec-fm","nome":"Rádio MEC FM","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"99.3 FM","programacao":"Música clássica, instrumental e jazz","descricao":"Rádio pública da EBC dedicada à música de concerto e à cultura.","stream":"https://radiomecfm-stream.ebc.com.br/ebc/radiomecfm/playlist.m3u8","formato":"hls","site":"https://radiomec.ebc.com.br/","logo":"https://radiomec.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-mec-am","nome":"Rádio MEC AM","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"800 AM","programacao":"Música, educação e radiodramaturgia","descricao":"A mais antiga emissora do Brasil (1923), hoje gerida pela EBC.","stream":"https://radiomec-stream.ebc.com.br/ebc/radiomec/playlist.m3u8","formato":"hls","site":"https://radiomec.ebc.com.br/","logo":"https://radiomec.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-camara","nome":"Rádio Câmara","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"96.9 FM","programacao":"Jornalismo legislativo e música brasileira","descricao":"Emissora da Câmara dos Deputados; acompanha o trabalho legislativo.","stream":"https://stream3.camara.gov.br/radiocamara1t64/manifest.m3u8","formato":"hls","site":"https://www.camara.leg.br/radio/","logo":"https://www.camara.leg.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-senado","nome":"Rádio Senado","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"91.9 FM","programacao":"Jornalismo legislativo e música","descricao":"Emissora do Senado Federal; cobre votações, comissões e audiências.","stream":"https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8","formato":"hls","site":"https://www12.senado.leg.br/radiosenado","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufmg-educativa","nome":"Rádio UFMG Educativa","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Belo Horizonte","frequencia":"104.5 FM","programacao":"Música brasileira, cultura e educação","descricao":"Emissora da Universidade Federal de Minas Gerais, ligada à formação cidadã.","stream":"https://www3.ufmg.br/streamingradioaovivo/aovivo.mp3","formato":"mp3","site":"https://www.ufmg.br/comunicacao/radio-ufmg-educativa/","logo":"https://www.ufmg.br/favicon.ico","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufrj","nome":"Rádio UFRJ","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","programacao":"Música, ciência e cultura","descricao":"Emissora da Universidade Federal do Rio de Janeiro.","stream":"https://servidor21.brlogic.com:7712/live","formato":"mp3","site":"https://radio.ufrj.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-usp","nome":"Rádio USP","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"São Paulo","frequencia":"93.7 FM","programacao":"Música clássica, jazz e cultura","descricao":"Emissora da Universidade de São Paulo.","stream":"https://flow.emm.usp.br:8008/radiousp-128.mp3","formato":"mp3","site":"https://jornal.usp.br/radio/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufvjm","nome":"Rádio Universitária 99.7 FM (UFVJM)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Diamantina","frequencia":"99.7 FM","programacao":"Música, cultura regional e extensão","descricao":"Emissora da Universidade Federal dos Vales do Jequitinhonha e Mucuri, no Alto Jequitinhonha.","stream":"https://radio.garden/api/ara/content/listen/NBaC2vIa/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-universitaria-99-7-fm-ufvjm/NBaC2vIa","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufop","nome":"Rádio UFOP 103.5 FM","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Mariana","frequencia":"103.5 FM","programacao":"Música, cultura e jornalismo universitário","descricao":"Emissora da Universidade Federal de Ouro Preto, na região dos Inconfidentes.","stream":"https://radio.garden/api/ara/content/listen/Wze7tSY1/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-ufop-103-5-fm/Wze7tSY1","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufv","nome":"Rádio Universitária 100.7 FM (UFV)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Viçosa","frequencia":"100.7 FM","programacao":"Música, educação e extensão rural","descricao":"Emissora da Universidade Federal de Viçosa, na Zona da Mata mineira.","stream":"https://radio.garden/api/ara/content/listen/pb1zPC0G/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-universitaria-fm-100-7/pb1zPC0G","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufu","nome":"Rádio Universitária 107.5 FM (UFU)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Uberlândia","frequencia":"107.5 FM","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal de Uberlândia, no Triângulo Mineiro.","stream":"https://servidor33.brlogic.com:7006/live","formato":"aac","site":"https://www.ufu.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufes","nome":"Universitária 104.7 FM (UFES)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"ES","cidade":"Vitória","frequencia":"104.7 FM","programacao":"Música, cultura e jornalismo","descricao":"Emissora da Universidade Federal do Espírito Santo.","stream":"https://everest.radionanet.com:8990/stream","formato":"mp3","site":"https://www.ufes.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufg","nome":"Rádio Universitária UFG","tipo":"universitaria","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"GO","cidade":"Goiânia","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal de Goiás.","stream":"https://streaming.ufg.br:8443/radiouniversitaria","formato":"aac","site":"https://radio.ufg.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufal","nome":"Rádio UFAL","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"AL","cidade":"Maceió","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal de Alagoas.","stream":"https://directradios.net/proxy/ufal?mp=/stream","formato":"mp3","site":"https://www.ufal.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufc","nome":"Rádio Universitária 107.9 FM (UFC)","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"CE","cidade":"Fortaleza","frequencia":"107.9 FM","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal do Ceará.","stream":"https://radio.garden/api/ara/content/listen/CB-dhyZV/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universitaria-fm-107-9/CB-dhyZV","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufdpar","nome":"Rádio Universitária UFDPar","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PI","cidade":"Parnaíba","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal do Delta do Parnaíba, no litoral do Piauí.","stream":"https://radio.garden/api/ara/content/listen/5P4kx2Bu/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universitaria-ufd-par/5P4kx2Bu","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufpb","nome":"Universidade FM 105.1 (UFPB)","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"Patos","frequencia":"105.1 FM","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal da Paraíba, no sertão paraibano.","stream":"https://radio.garden/api/ara/content/listen/QQmPYkiU/channel.mp3","formato":"aac","site":"https://radio.garden/listen/universidade-fm-105-1/QQmPYkiU","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufpel","nome":"Rádio Universidade AM 1160 (UFPel)","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"RS","cidade":"Pelotas","frequencia":"1160 AM","programacao":"Música, cultura e informação","descricao":"Emissora da Universidade Federal de Pelotas.","stream":"https://radio.garden/api/ara/content/listen/mycJhvB2/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universidade-am-1160/mycJhvB2","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufms","nome":"Rádio Educativa UFMS","tipo":"universitaria","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"MS","cidade":"Campo Grande","programacao":"Música, educação e cultura","descricao":"Emissora da Universidade Federal de Mato Grosso do Sul.","stream":"https://radio.garden/api/ara/content/listen/vJV74IgR/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-educativa-ufms/vJV74IgR","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufscar","nome":"Rádio UFSCar 95.3 FM","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"São Carlos","frequencia":"95.3 FM","programacao":"Música, ciência e cultura","descricao":"Emissora da Universidade Federal de São Carlos.","stream":"https://radio.garden/api/ara/content/listen/d8BXRQos/channel.mp3","formato":"ogg","site":"https://radio.garden/listen/radio-ufs-car-95-3-fm/d8BXRQos","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufcg","nome":"Web Rádio UFCG Conecta","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"Campina Grande","programacao":"Música, cultura e produção estudantil","descricao":"Web rádio da Universidade Federal de Campina Grande.","stream":"https://radio.garden/api/ara/content/listen/UufypBoG/channel.mp3","formato":"aac","site":"https://radio.garden/listen/web-radio-ufcg-conecta/UufypBoG","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-uff","nome":"Rádio Pop Goiaba (UFF)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Niterói","programacao":"Música independente e produção estudantil","descricao":"Rádio da Universidade Federal Fluminense, feita no curso de Comunicação.","stream":"https://radio.garden/api/ara/content/listen/tTxCph6T/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-pop-goiaba-uff/tTxCph6T","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-udesc","nome":"Rádio UDESC FM 100.1","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"SC","cidade":"Florianópolis","frequencia":"100.1 FM","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade do Estado de Santa Catarina.","stream":"https://radio.garden/api/ara/content/listen/OoNClJ3c/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-udesc-fm-100-1/OoNClJ3c","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufabc","nome":"Web Rádio UFABC","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"Santo André","programacao":"Música e produção universitária","descricao":"Web rádio da Universidade Federal do ABC.","stream":"https://radio.garden/api/ara/content/listen/2w6sZC7l/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/web-radio-ufabc-electronic-mix/2w6sZC7l","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-uel","nome":"UEL FM 107.9","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"PR","cidade":"Londrina","frequencia":"107.9 FM","programacao":"Música, jornalismo e cultura","descricao":"Emissora da Universidade Estadual de Londrina.","stream":"https://radio.garden/api/ara/content/listen/Ugy0RBwG/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/uel-fm-107-9/Ugy0RBwG","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-favela","nome":"Autêntica Favela FM (Rádio Favela)","tipo":"comunitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Belo Horizonte","frequencia":"106.7 FM","programacao":"Funk, rap, samba e música periférica","descricao":"Nasceu em 1981 no Aglomerado da Serra; é uma das rádios comunitárias mais conhecidas do Brasil.","stream":"https://radio.garden/api/ara/content/listen/9nuoTjkL/channel.mp3","formato":"mp3","site":"https://www.autenticafavelafm106-7.com","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-brasil-de-fato","nome":"Rádio Brasil de Fato","tipo":"comunitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","cidade":"Nacional","programacao":"Jornalismo popular, cultura e música","descricao":"Rádio do veículo de comunicação popular Brasil de Fato; já tocava no portal.","stream":"https://s09.hstbr.net:8238/live","formato":"mp3","site":"https://www.brasildefato.com.br/","logo":"https://www.brasildefato.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-rebelde","nome":"Radio Rebelde","tipo":"popular","regiao":"America Latina","pais":"CU","paisNome":"Cuba","cidade":"Havana","frequencia":"96.7 FM","programacao":"Música cubana, son, notícias","descricao":"Emissora pública cubana, fundada em 1958 na Sierra Maestra.","stream":"https://icecast.teveo.cu/kHKL7tWd","formato":"mp3","site":"https://www.radiorebelde.cu/","logo":"https://www.radiorebelde.cu/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-argentina","nome":"LRA1 Radio Nacional Argentina","tipo":"popular","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Buenos Aires","frequencia":"870 AM","programacao":"Jornalismo, tango e folclore","descricao":"Emissora pública argentina, a mais antiga do país (1937).","stream":"https://sa.mp3.icecast.magma.edge-access.net/sc_rad1","formato":"mp3","site":"https://www.radionacional.com.ar/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fm-la-tribu","nome":"FM La Tribu","tipo":"comunitaria","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Buenos Aires","frequencia":"88.7 FM","programacao":"Música independente e cultura livre","descricao":"Rádio comunitária cooperativa de Buenos Aires, referência de mídia livre.","stream":"https://icecast.zeclogiccloud.com.de/fmlatribu","formato":"mp3","site":"https://fmlatribu.com/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-cuyum","nome":"Radio Comunitaria Cuyum","tipo":"comunitaria","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Mendoza","programacao":"Comunicação popular e música","descricao":"Emissora comunitária da rede Liberaturadio, em Mendoza.","stream":"https://radios.liberaturadio.org/Cuyum","formato":"mp3","site":"https://radios.liberaturadio.org/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-yaravi","nome":"Radio Yaraví","tipo":"comunitaria","regiao":"America Latina","pais":"PE","paisNome":"Peru","cidade":"Arequipa","frequencia":"107.7 FM","programacao":"Música andina, cumbia e cultura","descricao":"Emissora popular de Arequipa, com programação andina.","stream":"https://tupanel.info/stream/radioyaravi/stream","formato":"aac","site":"https://www.radioyaravi.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-cumbia-mix","nome":"Radio Cumbia Mix","tipo":"popular","regiao":"America Latina","pais":"PE","paisNome":"Peru","cidade":"Lima","programacao":"Cumbia, chicha e música tropical","descricao":"Rádio peruana dedicada à cumbia e à música tropical.","stream":"https://mdstrm.com/audio/6598b6ab95a235085823b24f/icecast.audio","formato":"aac","site":"https://radiocumbiamix.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"lm-radio-mocambique","nome":"LM Radio Moçambique","tipo":"popular","regiao":"Africa","pais":"MZ","paisNome":"Moçambique","cidade":"Maputo","frequencia":"105.0 FM","programacao":"Música moçambicana, marrabenta e jornalismo","descricao":"Emissora moçambicana com música local e informação.","stream":"https://edge.iono.fm/xice/392_medium.mp3","formato":"mp3","site":"https://lmradio.co.mz/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"timtimol-fm","nome":"Timtimol FM","tipo":"comunitaria","regiao":"Africa","pais":"SN","paisNome":"Senegal","cidade":"Ourossogui","frequencia":"91.9 FM","programacao":"Música africana, mbalax e informação comunitária","descricao":"Rádio comunitária do norte do Senegal.","stream":"https://stream.zeno.fm/4yx608hnu1duv","formato":"mp3","site":"https://zeno.fm/radio/timtimol-fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"oroko-radio","nome":"Oroko Radio","tipo":"comunitaria","regiao":"Africa","pais":"GH","paisNome":"Gana","cidade":"Acra","programacao":"Afrobeat, música africana e eletrônica","descricao":"Rádio independente de Acra, plataforma de música africana.","stream":"https://oroko-radio.radiocult.fm/stream","formato":"mp3","site":"https://oroko-radio.radiocult.fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"helderberg-fm","nome":"Helderberg FM","tipo":"comunitaria","regiao":"Africa","pais":"ZA","paisNome":"África do Sul","cidade":"Somerset West","frequencia":"93.9 FM","programacao":"Música e programação comunitária","descricao":"Rádio comunitária da região do Cabo Ocidental.","stream":"https://helderberg.highquality.radiostream.co.za/","formato":"mp3","site":"https://www.helderbergfm.co.za/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"lagosjump-radio","nome":"LagosJump Radio","tipo":"popular","regiao":"Africa","pais":"NG","paisNome":"Nigéria","cidade":"Lagos","programacao":"Afrobeats e música africana","descricao":"Rádio nigeriana de música afro contemporânea.","stream":"https://radio.lagosjumpradio.com/listen/lagosjump_radio/radio.mp3","formato":"mp3","site":"https://lagosjumpradio.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-alhara","nome":"Radio Al Hara","tipo":"comunitaria","regiao":"Asia e Caribe","pais":"PS","paisNome":"Palestina","cidade":"Ramallah","programacao":"Música árabe, música livre e cultura","descricao":"Rádio independente palestina, com programação musical e cultural.","stream":"https://n02.radiojar.com/78cxy6wkxtzuv","formato":"mp3","site":"https://www.radioalhara.net/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"irie-fm","nome":"Irie FM","tipo":"popular","regiao":"Asia e Caribe","pais":"JM","paisNome":"Jamaica","cidade":"Ocho Rios","frequencia":"105.1 FM","programacao":"Reggae, dancehall e cultura jamaicana","descricao":"Emissora jamaicana dedicada ao reggae.","stream":"https://stream.iriefm.net:8008/stream","formato":"mp3","site":"https://iriefm.net/","logo":"https://iriefm.net/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fe-y-alegria-puerto-la-cruz","nome":"Fe y Alegría Puerto La Cruz 101.3 FM","tipo":"comunitaria","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","cidade":"Puerto La Cruz","frequencia":"101.3 FM","programacao":"Educação popular e programação comunitária","descricao":"Emissora da rede Fe y Alegría, de educação popular na Venezuela.","stream":"https://radio.garden/api/ara/content/listen/6L79J6xl/channel.mp3","formato":"mp3","site":"https://radios.feyalegrianoticias.com/puerto-la-cruz/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fe-y-alegria-maracaibo","nome":"Fe y Alegría Maracaibo 88.1 FM","tipo":"comunitaria","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","cidade":"Maracaibo","frequencia":"88.1 FM","programacao":"Educação popular e programação comunitária","descricao":"Emissora da rede Fe y Alegría, de educação popular na Venezuela.","stream":"https://radio.garden/api/ara/content/listen/oynXOcov/channel.mp3","formato":"mp3","site":"https://radios.feyalegrianoticias.com/maracaibo-fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-folclorllanero","nome":"Radio Folclorllanero","tipo":"popular","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","programacao":"Joropo, música llanera e folclore venezuelano","descricao":"Rádio dedicada ao joropo e à música llanera da Venezuela.","stream":"https://stream.zeno.fm/hcvjvmprjveuv","formato":"mp3","site":"https://www.radiofolclorllanero.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-gurupa","nome":"Rádio Comunitária de Gurupá 87.9 FM","tipo":"comunitaria","regiao":"Norte","pais":"BR","paisNome":"Brasil","uf":"PA","cidade":"Gurupá","frequencia":"87.9 FM","programacao":"Programação comunitária ribeirinha","descricao":"Rádio comunitária de Gurupá, no Marajó (PA).","stream":"https://radio.garden/api/ara/content/listen/BDGUBB5D/channel.mp3","formato":"mp3","site":"https://radiocomunitariagurupa87.minharadio.fm","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-voz-popular","nome":"Rádio Comunitária Voz Popular","tipo":"comunitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"João Pessoa","programacao":"Programação comunitária e popular","descricao":"Rádio comunitária do Instituto Voz Popular, na Paraíba.","stream":"https://radio.garden/api/ara/content/listen/19QyXe1G/channel.mp3","formato":"mp3","site":"https://institutovozpopular.webnode.page","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"portal-roots-reggae","nome":"Portal Roots Reggae","tipo":"popular","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"MA","cidade":"São Luís","programacao":"Reggae, dancehall e cultura jamaicana","descricao":"Rádio de reggae de São Luís (MA), capital do reggae brasileiro.","stream":"https://radio.garden/api/ara/content/listen/xTBSA1nh/channel.mp3","formato":"mp3","site":"https://portalradiorootsreggae.blogspot.com","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-clube-fm-recife","nome":"Rádio Clube de Pernambuco 99.1 FM","tipo":"popular","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PE","cidade":"Recife","frequencia":"99.1 FM","programacao":"Forró, brega e música regional pernambucana","descricao":"Emissora FM do Recife (PE) com música regional e programas de estúdio; publica o sinal ao vivo na internet.","stream":"https://radio.saopaulo01.com.br/8016/stream","formato":"aac","site":"https://clubepe.fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-aconchego","nome":"Rádio Comunitária Aconchego","tipo":"comunitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PE","cidade":"Recife","programacao":"Comunicação comunitária, saúde integral e cultura local","descricao":"Rádio livre e comunitária do bairro do Engenho do Meio, no Recife (PE); pauta direitos, saúde integral e comunicação popular.","stream":"https://fm.radioaconchego.org","formato":"mp3","site":"https://radioaconchego.org/","logo":"https://radioaconchego.org/files/2015/03/cropped-cropped-5617042203_961643d1a0_o-180x180.jpg","transcrevivel":true,"verificadoEm":"2026-10-03"}];window.__AA_RADIO_VERIFICADO="2026-10-03";</script>
 <script data-assistente>/* Assistente AppLivre + Rádio AppLivre — interações autocontidas, sem dependências.
@@ -6140,8 +6286,76 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
     });
   }
 
+  /* ═══════════ REDE APPLIVRE NA HOME ═══════════
+     Mostra na rota inicial da home SPA os três caminhos do site (Criação,
+     Soberania e Licença/IA) com referências cruzadas; nas demais rotas SPA
+     a seção é removida e o React segue dono do conteúdo. */
+  function iniciarIntegracaoHome() {
+    if (!doc.getElementById('root')) return;
+    var secao = null;
+    var agendado = 0;
+    function estaNaHome() {
+      var p = location.pathname;
+      return p === '/' || p === '/index.html';
+    }
+    function cartao(href, selo, icone, titulo, desc, itens, acao) {
+      return '<a class="aa-hi-card" href="' + href + '">' +
+        '<span class="aa-hi-selo">' + ic(icone) + selo + '</span>' +
+        '<strong>' + titulo + '</strong>' +
+        '<p>' + desc + '</p>' +
+        '<ul>' + itens.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' +
+        '<span class="aa-hi-acao">' + acao + ic('next') + '</span>' +
+      '</a>';
+    }
+    function montarSecao() {
+      var el = doc.createElement('section');
+      el.id = 'aa-home-integra';
+      el.setAttribute('aria-labelledby', 'aa-home-integra-titulo');
+      el.innerHTML =
+        '<div class="aa-hi-inner">' +
+          '<div class="aa-hi-cab">' +
+            '<span class="aa-hi-kicker">Rede AppLivre</span>' +
+            '<h2 id="aa-home-integra-titulo">Explore o AppLivre</h2>' +
+            '<p>Três caminhos que se conectam: aprenda a criar, entenda a soberania tecnológica e saiba como usar e citar o conteúdo.</p>' +
+          '</div>' +
+          '<div class="aa-hi-grade">' +
+            cartao('/criacao/', 'Guia de design', 'spark', 'Criação de sites e apps', '94 ferramentas gratuitas e 27 APIs públicas, stack mínimo e guia de design em linguagem simples para montar seu site ou app sem pagar caro.', ['94 ferramentas', '27 APIs', 'Stack mínimo'], 'Abrir guia') +
+            cartao('/soberania/', 'Portal', 'info', 'Soberania Tecnológica BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
+            cartao('/licenca/', 'Licença e IA', 'check', 'Licença AGLP e uso por IA', 'Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.', ['/llms.txt', '/robots.txt', 'Uso ético'], 'Ver licença e regras') +
+          '</div>' +
+          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página.</p>' +
+        '</div>';
+      return el;
+    }
+    function sincronizar() {
+      agendado = 0;
+      var root = doc.getElementById('root');
+      if (!root) return;
+      var footer = root.querySelector('footer');
+      if (!footer || !footer.parentNode) return;
+      if (!estaNaHome()) {
+        if (secao && secao.parentNode) secao.parentNode.removeChild(secao);
+        return;
+      }
+      if (!secao) secao = montarSecao();
+      if (secao.parentNode !== footer.parentNode || secao.nextElementSibling !== footer) {
+        footer.parentNode.insertBefore(secao, footer);
+      }
+    }
+    function agendar() {
+      if (agendado) return;
+      agendado = window.requestAnimationFrame(sincronizar);
+    }
+    var raiz = doc.getElementById('root');
+    if (window.MutationObserver) new MutationObserver(agendar).observe(raiz, { childList: true, subtree: true });
+    window.addEventListener('popstate', agendar);
+    doc.addEventListener('click', function () { window.setTimeout(agendar, 80); });
+    sincronizar();
+  }
+
   montarBarraA11yHome(doc, window);
   iniciarNavegacaoPersistente();
+  iniciarIntegracaoHome();
 
   /* Fecha painéis com Esc e pausa fala ao sair */
   doc.addEventListener('keydown', function (e) {

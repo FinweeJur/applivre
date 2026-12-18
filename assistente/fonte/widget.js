@@ -1798,8 +1798,76 @@
     });
   }
 
+  /* ═══════════ REDE APPLIVRE NA HOME ═══════════
+     Mostra na rota inicial da home SPA os três caminhos do site (Criação,
+     Soberania e Licença/IA) com referências cruzadas; nas demais rotas SPA
+     a seção é removida e o React segue dono do conteúdo. */
+  function iniciarIntegracaoHome() {
+    if (!doc.getElementById('root')) return;
+    var secao = null;
+    var agendado = 0;
+    function estaNaHome() {
+      var p = location.pathname;
+      return p === '/' || p === '/index.html';
+    }
+    function cartao(href, selo, icone, titulo, desc, itens, acao) {
+      return '<a class="aa-hi-card" href="' + href + '">' +
+        '<span class="aa-hi-selo">' + ic(icone) + selo + '</span>' +
+        '<strong>' + titulo + '</strong>' +
+        '<p>' + desc + '</p>' +
+        '<ul>' + itens.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' +
+        '<span class="aa-hi-acao">' + acao + ic('next') + '</span>' +
+      '</a>';
+    }
+    function montarSecao() {
+      var el = doc.createElement('section');
+      el.id = 'aa-home-integra';
+      el.setAttribute('aria-labelledby', 'aa-home-integra-titulo');
+      el.innerHTML =
+        '<div class="aa-hi-inner">' +
+          '<div class="aa-hi-cab">' +
+            '<span class="aa-hi-kicker">Rede AppLivre</span>' +
+            '<h2 id="aa-home-integra-titulo">Explore o AppLivre</h2>' +
+            '<p>Três caminhos que se conectam: aprenda a criar, entenda a soberania tecnológica e saiba como usar e citar o conteúdo.</p>' +
+          '</div>' +
+          '<div class="aa-hi-grade">' +
+            cartao('/criacao/', 'Guia de design', 'spark', 'Criação de sites e apps', '94 ferramentas gratuitas e 27 APIs públicas, stack mínimo e guia de design em linguagem simples para montar seu site ou app sem pagar caro.', ['94 ferramentas', '27 APIs', 'Stack mínimo'], 'Abrir guia') +
+            cartao('/soberania/', 'Portal', 'info', 'Soberania Tecnológica BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
+            cartao('/licenca/', 'Licença e IA', 'check', 'Licença AGLP e uso por IA', 'Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.', ['/llms.txt', '/robots.txt', 'Uso ético'], 'Ver licença e regras') +
+          '</div>' +
+          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página.</p>' +
+        '</div>';
+      return el;
+    }
+    function sincronizar() {
+      agendado = 0;
+      var root = doc.getElementById('root');
+      if (!root) return;
+      var footer = root.querySelector('footer');
+      if (!footer || !footer.parentNode) return;
+      if (!estaNaHome()) {
+        if (secao && secao.parentNode) secao.parentNode.removeChild(secao);
+        return;
+      }
+      if (!secao) secao = montarSecao();
+      if (secao.parentNode !== footer.parentNode || secao.nextElementSibling !== footer) {
+        footer.parentNode.insertBefore(secao, footer);
+      }
+    }
+    function agendar() {
+      if (agendado) return;
+      agendado = window.requestAnimationFrame(sincronizar);
+    }
+    var raiz = doc.getElementById('root');
+    if (window.MutationObserver) new MutationObserver(agendar).observe(raiz, { childList: true, subtree: true });
+    window.addEventListener('popstate', agendar);
+    doc.addEventListener('click', function () { window.setTimeout(agendar, 80); });
+    sincronizar();
+  }
+
   montarBarraA11yHome(doc, window);
   iniciarNavegacaoPersistente();
+  iniciarIntegracaoHome();
 
   /* Fecha painéis com Esc e pausa fala ao sair */
   doc.addEventListener('keydown', function (e) {

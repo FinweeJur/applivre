@@ -2517,3 +2517,40 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 .btn .icone-px, .btn-link .icone-px, .btn-fonte .icone-px { width: .95em; height: .95em; }
 .link-ref .icone-px { margin-right: .25rem; }
 .card__estrelas { display: inline-flex; align-items: center; gap: .25rem; }
+/* ═══════════ Rede AppLivre — referências cruzadas entre as subpáginas ═══════════ */
+.rede-applivre { padding-top: 2rem; padding-bottom: 2.5rem; }
+.rede-applivre__cab { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.15rem; }
+.rede-applivre__intro { margin: 0; max-width: 72ch; font-size: .92rem; line-height: 1.55; color: var(--texto-suave); }
+.rede-applivre__grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.rede-card {
+  display: flex; flex-direction: column; gap: .45rem; padding: 1rem 1.05rem;
+  border: 2px solid var(--ink); background: var(--superficie); color: var(--ink);
+  text-decoration: none; box-shadow: 4px 4px 0 var(--sombra);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.rede-card:hover, .rede-card:focus-visible {
+  background: var(--amarelo); color: #111111; transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--sombra);
+}
+.rede-card:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; }
+.rede-card__selo {
+  display: inline-flex; align-items: center; gap: .3rem; align-self: flex-start;
+  padding: .12rem .4rem; border: 1px solid currentColor; font-family: var(--fonte-mono);
+  font-size: .65rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+}
+.rede-card strong { font-family: var(--fonte-pixel); font-size: .82rem; line-height: 1.45; text-transform: uppercase; }
+.rede-card p { margin: 0; font-size: .82rem; line-height: 1.5; color: var(--texto-suave); }
+.rede-card:hover p, .rede-card:hover .rede-card__itens li { color: #111111; }
+.rede-card__itens { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: .15rem 0 0; padding: 0; }
+.rede-card__itens li {
+  font-family: var(--fonte-mono); font-size: .62rem; line-height: 1.4;
+  padding: .08rem .35rem; border: 1px solid currentColor;
+}
+.rede-card__acao {
+  margin-top: auto; padding-top: .55rem; display: inline-flex; align-items: center; gap: .3rem;
+  font-family: var(--fonte-mono); font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .02em;
+}
+.rede-applivre__dica { margin: 1rem 0 0; font-family: var(--fonte-mono); font-size: .7rem; line-height: 1.55; color: var(--texto-suave); }
+@media (max-width: 820px) { .rede-applivre__grade { grid-template-columns: 1fr; } }
+html[data-contraste="alto"] .rede-card { border-color: #FFFFFF; background: #000000; color: #FFFFFF; }
+html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-card:focus-visible { background: #FFFF00; color: #000000; border-color: #000000; }
