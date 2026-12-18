@@ -4416,75 +4416,244 @@ html[data-contraste="alto"] #aa-root {
 }
 .aa-nota a { color: inherit; font-weight: 600; }
 
-/* Rádio */
-.aa-radio-topo { flex: none; padding: .75rem .9rem .65rem; border-bottom: 2px solid var(--aa-ink); background: var(--aa-surface); }
-.aa-radio-atual { display: flex; flex-direction: column; gap: .2rem; }
-.aa-radio-nome { font-family: 'Silkscreen', 'Courier New', monospace; font-size: .82rem; line-height: 1.4; text-transform: uppercase; overflow-wrap: anywhere; }
-.aa-radio-meta { font-family: 'IBM Plex Mono', monospace; font-size: .7rem; line-height: 1.45; color: var(--aa-muted); overflow-wrap: anywhere; }
-.aa-radio-ctrl { display: flex; align-items: center; gap: .5rem; margin-top: .65rem; }
+/* Rádio — Índice de rádios no desenho do player do Controle Popular:
+   duas colunas (lista agrupada por categoria + medidor de volume com líquido),
+   canto arredondado, borda fina, hover com barra de proximidade e dica com a
+   descrição. Cores seguem os tokens do CP (claro/escuro/alto contraste);
+   ícones são Pixelarticons e a fonte é a do AppLivre. */
+.aa-radio-panel,
+.aa-radio-tip {
+  --ar-bg: #f7f8fa;
+  --ar-surface: #ffffff;
+  --ar-surface-2: #f0f2f6;
+  --ar-text: #0e1726;
+  --ar-text-soft: #4a5568;
+  --ar-primary: #12467b;
+  --ar-primary-ink: #ffffff;
+  --ar-primary-soft: #e8edf3;
+  --ar-link: #12467b;
+  --ar-border: #e2e8f0;
+  --ar-focus: #12467b;
+}
+html[data-tema="escuro"] #aa-root .aa-radio-panel,
+html[data-tema="escuro"] #aa-root .aa-radio-tip {
+  --ar-bg: #0b1220;
+  --ar-surface: #141c2b;
+  --ar-surface-2: #1b2536;
+  --ar-text: #e6eaf0;
+  --ar-text-soft: #a0aec0;
+  --ar-primary: #4a90d9;
+  --ar-primary-ink: #08111e;
+  --ar-primary-soft: #1f2c3e;
+  --ar-link: #7db8f0;
+  --ar-border: #26303f;
+  --ar-focus: #4a90d9;
+}
+html[data-contraste="alto"] #aa-root .aa-radio-panel,
+html[data-contraste="alto"] #aa-root .aa-radio-tip {
+  --ar-bg: #000000;
+  --ar-surface: #000000;
+  --ar-surface-2: #000000;
+  --ar-text: #ffffff;
+  --ar-text-soft: #ffffff;
+  --ar-primary: #ffff00;
+  --ar-primary-ink: #000000;
+  --ar-primary-soft: #333300;
+  --ar-link: #ffff00;
+  --ar-border: #ffffff;
+  --ar-focus: #00ffff;
+}
+#aa-root .aa-panel.aa-radio-panel {
+  width: min(23rem, calc(100vw - 1rem));
+  height: min(34.5rem, calc(100dvh - 7.5rem));
+  max-height: calc(100dvh - 7.5rem);
+  border: 1px solid var(--ar-border);
+  border-radius: 1rem;
+  background: var(--ar-surface);
+  color: var(--ar-text);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+  overflow: hidden;
+}
+.aa-radio-shell { display: flex; flex-direction: row; width: 100%; height: 100%; min-height: 0; }
+.aa-radio-col { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0; }
+.aa-radio-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .55rem .82rem; border-bottom: 1px solid var(--ar-border);
+  background: var(--ar-primary-soft);
+}
+.aa-radio-head__titulo {
+  display: flex; align-items: center; gap: .375rem; margin: 0; min-width: 0;
+  font-size: .75rem; font-weight: 600; line-height: 1.35; color: var(--ar-text); white-space: nowrap;
+}
+.aa-radio-head__ic { display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 14px; line-height: 1; }
+.aa-radio-head__conta {
+  margin-left: auto; flex: none; font-size: .75rem; font-weight: 600; line-height: 1.35;
+  color: var(--ar-link); white-space: nowrap;
+}
+.aa-radio-fechar {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--ar-text-soft); font-size: 15px; line-height: 1;
+  transition: background-color .15s ease, color .15s ease;
+}
+.aa-radio-fechar:hover { background: var(--ar-surface-2); color: var(--ar-primary); }
+
+.aa-radio-tools {
+  flex: none; display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .82rem; border-bottom: 1px solid var(--ar-border); background: var(--ar-surface);
+}
+.aa-radio-atual { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .1rem; }
+.aa-radio-nome {
+  font-size: .75rem; font-weight: 600; line-height: 1.35; color: var(--ar-text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.aa-radio-meta {
+  font-size: .75rem; line-height: 1.35; color: var(--ar-text-soft);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.aa-radio-ctrl { flex: none; display: flex; align-items: center; gap: .25rem; }
 .aa-rbtn {
   display: inline-flex; align-items: center; justify-content: center; flex: none;
-  width: 44px; height: 44px; padding: 0; border: 2px solid var(--aa-ink);
-  background: var(--aa-bg); color: var(--aa-ink); font-size: 19px;
+  width: 32px; height: 32px; padding: 0; border: 1px solid var(--ar-border); border-radius: 999px;
+  background: var(--ar-surface); color: var(--ar-text-soft); font-size: 15px; line-height: 1;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, opacity .15s ease;
 }
-.aa-rbtn:hover { background: var(--aa-yellow); color: #111111; }
-.aa-rbtn--play { width: 50px; height: 50px; background: var(--aa-yellow); color: #111111; box-shadow: 2px 2px 0 var(--aa-shadow); font-size: 21px; }
-.aa-rbtn--play:hover { background: var(--aa-ink); color: var(--aa-bg); }
-.aa-radio-volume { display: inline-flex; align-items: center; gap: .35rem; margin-left: auto; min-width: 0; }
-.aa-radio-volume input[type="range"] { width: 86px; max-width: 22vw; min-width: 52px; accent-color: var(--aa-ink); min-height: 34px; }
-.aa-radio-volume .aa-rbtn { width: 38px; height: 38px; font-size: 17px; }
+.aa-rbtn:hover { background: var(--ar-surface-2); color: var(--ar-primary); }
+.aa-rbtn--play { width: 36px; height: 36px; border-color: var(--ar-primary); background: var(--ar-primary); color: var(--ar-primary-ink); font-size: 16px; }
+.aa-rbtn--play:hover { background: var(--ar-primary); color: var(--ar-primary-ink); opacity: .88; }
+.aa-radio-panel .aa-rbtn:focus-visible,
+.aa-radio-panel .aa-radio-fechar:focus-visible,
+.aa-radio-panel .aa-estacao:focus-visible,
+.aa-radio-panel .aa-radio-mute:focus-visible { outline: 3px solid var(--ar-focus); outline-offset: 2px; }
 
-.aa-radio-filtros { flex: none; display: flex; flex-direction: column; gap: .5rem; padding: .65rem .9rem; border-bottom: 1px solid var(--aa-ink); background: var(--aa-bg); }
-.aa-radio-busca input {
-  width: 100%; min-height: 40px; padding: .4rem .6rem; border: 1px solid var(--aa-ink);
-  background: var(--aa-surface); color: var(--aa-ink); font-size: .8125rem;
-}
-.aa-chips { display: flex; flex-wrap: wrap; gap: .3rem; }
-.aa-chip {
-  min-height: 34px; padding: .22rem .55rem; border: 1px solid var(--aa-ink); border-radius: 999px;
-  background: var(--aa-bg); color: var(--aa-ink);
-  font-family: 'IBM Plex Mono', monospace; font-size: .675rem; font-weight: 500; line-height: 1.3;
-}
-.aa-chip:hover { background: var(--aa-yellow); color: #111111; }
-.aa-chip[aria-pressed="true"] { background: var(--aa-ink); color: var(--aa-bg); font-weight: 700; border-width: 2px; box-shadow: 2px 2px 0 var(--aa-yellow); }
 .aa-radio-lista {
-  flex: 1 1 auto; overflow-y: auto; margin: 0; padding: .5rem; list-style: none;
-  display: flex; flex-direction: column; gap: .35rem; background: var(--aa-bg); scrollbar-width: thin;
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: .5rem; background: var(--ar-surface); scrollbar-width: thin;
+}
+.aa-radio-grupo { margin-bottom: .375rem; }
+.aa-radio-grupo:last-child { margin-bottom: 0; }
+.aa-radio-grupo__titulo {
+  margin: 0; padding: .25rem; font-size: .75rem; font-weight: 700; line-height: 1.4;
+  letter-spacing: .025em; text-transform: uppercase; color: var(--ar-text-soft);
+}
+.aa-radio-grupo__lista { list-style: none; margin: 0; padding: 0; }
+.aa-radio-item { position: relative; }
+.aa-radio-item[data-aa-prox] { --aa-prox: 0; }
+.aa-radio-item[data-aa-prox] > .aa-estacao { transform: translateX(calc(var(--aa-prox) * 4px)); }
+.aa-radio-item[data-aa-prox]::after {
+  content: ""; position: absolute; left: 1px; top: 22%; bottom: 22%; width: 2px; border-radius: 1px;
+  background: var(--ar-primary); opacity: calc(var(--aa-prox) * .9);
+  transform: scaleY(calc(.25 + var(--aa-prox) * .75)); transform-origin: center;
+  pointer-events: none; z-index: 1;
 }
 .aa-estacao {
-  width: 100%; display: flex; align-items: center; gap: .55rem; text-align: left;
-  min-height: 50px; padding: .5rem .6rem; border: 1px solid var(--aa-ink);
-  background: var(--aa-surface); color: var(--aa-ink);
+  width: 100%; display: flex; align-items: center; gap: .5rem; text-align: left;
+  min-height: 35px; padding: .4rem .375rem; border: 0; border-radius: .5rem;
+  background: transparent; color: var(--ar-text); font-size: .75rem; line-height: 1.4;
+  transition: background-color .15s ease;
 }
-.aa-estacao:hover { background: var(--aa-yellow); color: #111111; }
-.aa-estacao[aria-pressed="true"] { border-width: 2px; box-shadow: 3px 3px 0 var(--aa-yellow); background: var(--aa-bg); }
-.aa-estacao__icone { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border: 1px solid var(--aa-ink); background: var(--aa-yellow); color: #111111; font-size: 15px; }
-.aa-estacao__txt { min-width: 0; display: flex; flex-direction: column; gap: .1rem; }
-.aa-estacao__nome { font-size: .8125rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
-.aa-estacao__meta { font-family: 'IBM Plex Mono', monospace; font-size: .65rem; line-height: 1.35; color: var(--aa-muted); overflow-wrap: anywhere; }
-.aa-estacao:hover .aa-estacao__meta { color: #111111; }
-.aa-radio-vazio { padding: .8rem .6rem; font-size: .8125rem; color: var(--aa-muted); }
+.aa-estacao:hover { background: var(--ar-surface-2); }
+.aa-estacao.is-ativa { background: var(--ar-primary-soft); }
+.aa-estacao__logo {
+  flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ar-border); border-radius: .5rem; background: var(--ar-surface-2);
+  color: var(--ar-primary); font-size: .5625rem; font-weight: 700; line-height: 1; letter-spacing: -.02em;
+  text-transform: uppercase;
+}
+.aa-estacao__nome { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aa-estacao__status { flex: none; font-size: .75rem; font-weight: 500; color: var(--ar-link); white-space: nowrap; }
+.aa-estacao__local {
+  flex: none; font-size: .6875rem; font-weight: 600; line-height: 1.3; color: var(--ar-text-soft);
+  white-space: nowrap; letter-spacing: .02em;
+}
+.aa-estacao__acao { flex: none; font-size: 12px; color: var(--ar-text-soft); }
+.aa-estacao.is-tocando .aa-estacao__acao { color: var(--ar-link); }
+.aa-radio-vazio { margin: 0; padding: .8rem .6rem; font-size: .75rem; color: var(--ar-text-soft); }
+
+.aa-radio-side {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .75rem; padding: .5rem; border-left: 1px solid var(--ar-border); background: var(--ar-surface);
+}
+.aa-radio-mute {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--ar-text-soft); font-size: 16px; line-height: 1;
+  transition: color .15s ease, background-color .15s ease;
+}
+.aa-radio-mute:hover { color: var(--ar-primary); background: var(--ar-surface-2); }
+.aa-radio-vol-label {
+  font-size: .75rem; font-weight: 500; line-height: 1.2; font-variant-numeric: tabular-nums;
+  color: var(--ar-text-soft);
+}
+.aa-slosh {
+  position: relative; width: 56px; height: 300px; border-radius: 14px; overflow: clip;
+  isolation: isolate; background: var(--ar-surface-2); color: var(--ar-text);
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1;
+  outline: none; user-select: none; -webkit-user-select: none; touch-action: none;
+  -webkit-tap-highlight-color: transparent; cursor: ns-resize;
+}
+.aa-slosh:focus-visible { outline: 3px solid var(--ar-focus); outline-offset: 2px; }
+.aa-slosh__valor {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  color: var(--ar-text-soft);
+}
+.aa-slosh__liquido { position: absolute; inset: 0; background: var(--ar-primary); clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+.aa-slosh__liquido .aa-slosh__valor { color: var(--ar-primary-ink); }
+.aa-slosh__marcas {
+  position: absolute; right: 0; bottom: 0; width: 22%; height: 100%;
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--ar-text) 22%, transparent) 0 1px, transparent 1px);
+  background-size: 100% calc(100% / 4); background-repeat: repeat-y; background-position: bottom;
+  pointer-events: none;
+}
+.aa-slosh__marca {
+  position: absolute; top: 0; right: 10%; left: 10%; height: 2px; margin-top: -1px; border-radius: 1px;
+  background: currentColor; opacity: 0; transition: opacity .15s ease; pointer-events: none;
+}
+.aa-slosh[data-held="true"] .aa-slosh__marca { opacity: 1; }
+
+.aa-radio-tip {
+  position: fixed; z-index: 1500; width: 13rem; max-width: calc(100vw - 1rem);
+  padding: .4rem .55rem; border: 1px solid var(--ar-border); border-radius: .5rem;
+  background: var(--ar-surface); color: var(--ar-text); font-size: .75rem; line-height: 1.35;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
+  pointer-events: none;
+}
 
 /* Alto contraste / leitura fácil / movimento reduzido */
 html[data-contraste="alto"] #aa-root .aa-fab,
 html[data-contraste="alto"] #aa-root .aa-selo,
-html[data-contraste="alto"] #aa-root .aa-form button,
-html[data-contraste="alto"] #aa-root .aa-rbtn--play { color: #000000; }
+html[data-contraste="alto"] #aa-root .aa-form button { color: #000000; }
+html[data-contraste="alto"] #aa-root .aa-estacao.is-ativa { outline: 2px solid var(--ar-primary); outline-offset: -2px; }
+html[data-contraste="alto"] #aa-root .aa-radio-item[data-aa-prox]::after,
+html[data-movimento="off"] #aa-root .aa-radio-item[data-aa-prox]::after { display: none; }
+html[data-contraste="alto"] #aa-root .aa-radio-item[data-aa-prox] > .aa-estacao,
+html[data-movimento="off"] #aa-root .aa-radio-item[data-aa-prox] > .aa-estacao { transform: none; }
 html[data-leitura="facil"] #aa-root .aa-bolha { line-height: 1.72; letter-spacing: .01em; }
 
+@media (max-height: 560px) {
+  .aa-slosh { height: 170px; }
+}
 @media (max-width: 520px) {
   .aa-panel { right: .5rem; width: calc(100vw - 1rem); bottom: calc(max(.75rem, env(safe-area-inset-bottom)) + 62px); }
-  .aa-chat, .aa-radio-panel { height: min(46rem, calc(100dvh - 10rem)); }
+  .aa-chat { height: min(46rem, calc(100dvh - 10rem)); }
+  #aa-root .aa-panel.aa-radio-panel { width: min(23rem, calc(100vw - 1rem)); height: min(34.5rem, calc(100dvh - 8.5rem)); max-height: calc(100dvh - 8.5rem); }
   .aa-sugestoes { max-height: 8.5rem; gap: .25rem; padding-inline: .55rem; }
   .aa-sug { font-size: .6rem; padding: .24rem .38rem; }
   .aa-fab { right: .75rem; width: 52px; height: 52px; }
   .aa-fab--radio { bottom: calc(max(.75rem, env(safe-area-inset-bottom)) + 62px); }
-  .aa-radio-volume input[type="range"] { width: 70px; }
+  .aa-radio-tools { padding: .5rem .65rem; gap: .35rem; }
+  .aa-rbtn { width: 28px; height: 28px; font-size: 14px; }
+  .aa-rbtn--play { width: 32px; height: 32px; font-size: 15px; }
   .aa-head h2 { font-size: .8rem; }
   .aa-bolha { font-size: .84rem; }
 }
+@media (max-width: 360px) {
+  .aa-radio-head__conta { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
   #aa-root *, #aa-root *::before, #aa-root *::after { animation: none !important; transition: none !important; }
+  #aa-root .aa-radio-item[data-aa-prox]::after { display: none; }
+  #aa-root .aa-radio-item[data-aa-prox] > .aa-estacao { transform: none; }
 }
 html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::before { animation: none !important; transition: none !important; }
 @media print { #aa-root { display: none !important; } }
@@ -4500,7 +4669,7 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
   var doc = document;
   var ESTACOES = Array.isArray(window.__AA_ESTACOES) ? window.__AA_ESTACOES : [];
   var RADIO_VERIFICADO = window.__AA_RADIO_VERIFICADO || '';
-  var TIPOS = { federal: 'Federal', universitaria: 'Universitária', comunitaria: 'Comunitária', popular: 'Popular' };
+  var TIPOS = { federal: 'Pública federal', universitaria: 'Universitária', comunitaria: 'Comunitária', popular: 'Popular' };
   var SUGESTOES = [
     'O que é o AppLivre e como usar?',
     'Qual ferramenta gratuita edita vídeo?',
@@ -4549,14 +4718,37 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
       '<p class="aa-nota">Respostas de IA a partir do conteúdo do site; a IA pode errar — confira as fontes. <a href="/soberania/sobre/">Sobre o portal</a></p>' +
     '</section>' +
     '<section class="aa-panel aa-radio-panel" id="aa-radio-panel" role="dialog" aria-labelledby="aa-radio-titulo" hidden>' +
-      '<div class="aa-head"><div class="aa-head__marca"><span class="aa-selo" aria-hidden="true">' + ic('radio') + '</span><div class="aa-head__texto"><span class="aa-kicker">Rádio · ' + ESTACOES.length + ' estações</span><h2 id="aa-radio-titulo">Rádio AppLivre</h2></div></div><button type="button" class="aa-fechar" id="aa-radio-close" aria-label="Fechar Rádio AppLivre">' + ic('close') + '</button></div>' +
-      '<div class="aa-radio-topo"><div class="aa-radio-atual"><span class="aa-radio-nome" id="aa-radio-nome">Carregando estações…</span><span class="aa-radio-meta" id="aa-radio-meta"></span></div>' +
-        '<div class="aa-radio-ctrl"><button type="button" class="aa-rbtn" id="aa-radio-prev" aria-label="Estação anterior">' + ic('prev') + '</button><button type="button" class="aa-rbtn aa-rbtn--play" id="aa-radio-play" aria-label="Tocar estação">' + ic('play') + '</button><button type="button" class="aa-rbtn" id="aa-radio-next" aria-label="Próxima estação">' + ic('next') + '</button>' +
-          '<div class="aa-radio-volume"><button type="button" class="aa-rbtn" id="aa-radio-mute" aria-label="Silenciar rádio" aria-pressed="false">' + ic('volume') + '</button><input type="range" id="aa-radio-volume" min="0" max="1" step="0.05" value="0.8" aria-label="Volume da rádio"></div></div></div>' +
-      '<div class="aa-radio-filtros"><div class="aa-chips" id="aa-radio-chips" role="group" aria-label="Filtrar rádio por tipo"></div><div class="aa-radio-busca"><label class="aa-sr" for="aa-radio-busca">Buscar estação de rádio</label><input type="search" id="aa-radio-busca" placeholder="Buscar estação, cidade ou tema..." autocomplete="off"></div></div>' +
-      '<ul class="aa-radio-lista" id="aa-radio-lista" aria-label="Estações de rádio"></ul>' +
+      '<div class="aa-radio-shell">' +
+        '<div class="aa-radio-col">' +
+          '<div class="aa-radio-head">' +
+            '<h2 class="aa-radio-head__titulo" id="aa-radio-titulo"><span class="aa-radio-head__ic" aria-hidden="true">' + ic('radio') + '</span>Índice de rádios</h2>' +
+            '<span class="aa-radio-head__conta">' + ESTACOES.length + ' estações</span>' +
+            '<button type="button" class="aa-radio-fechar" id="aa-radio-close" aria-label="Fechar Rádio AppLivre" title="Fechar">' + ic('close') + '</button>' +
+          '</div>' +
+          '<div class="aa-radio-tools">' +
+            '<div class="aa-radio-atual"><span class="aa-radio-nome" id="aa-radio-nome">Carregando estações…</span><span class="aa-radio-meta" id="aa-radio-meta"></span></div>' +
+            '<div class="aa-radio-ctrl">' +
+              '<button type="button" class="aa-rbtn" id="aa-radio-prev" aria-label="Estação anterior" title="Estação anterior">' + ic('prev') + '</button>' +
+              '<button type="button" class="aa-rbtn aa-rbtn--play" id="aa-radio-play" aria-label="Tocar estação" title="Tocar">' + ic('play') + '</button>' +
+              '<button type="button" class="aa-rbtn" id="aa-radio-next" aria-label="Próxima estação" title="Próxima estação">' + ic('next') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="aa-radio-lista" id="aa-radio-lista" role="region" aria-label="Estações de rádio"></div>' +
+        '</div>' +
+        '<div class="aa-radio-side">' +
+          '<button type="button" class="aa-radio-mute" id="aa-radio-mute" aria-label="Silenciar rádio" aria-pressed="false" title="Silenciar">' + ic('volume') + '</button>' +
+          '<div class="aa-slosh" id="aa-radio-volume" role="slider" tabindex="0" aria-label="Volume da rádio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-orientation="vertical">' +
+            '<span class="aa-slosh__valor" aria-hidden="true">80%</span>' +
+            '<div class="aa-slosh__liquido" aria-hidden="true"><span class="aa-slosh__valor">80%</span></div>' +
+            '<div class="aa-slosh__marcas" aria-hidden="true"></div>' +
+            '<div class="aa-slosh__marca" aria-hidden="true"></div>' +
+          '</div>' +
+          '<span class="aa-radio-vol-label" id="aa-radio-vol-label" aria-hidden="true">80%</span>' +
+        '</div>' +
+      '</div>' +
       '<audio id="aa-audio" preload="none"></audio>' +
     '</section>' +
+    '<div class="aa-radio-tip" id="aa-radio-tip" role="tooltip" hidden></div>' +
     '<div class="aa-sr" id="aa-status" role="status" aria-live="polite"></div>';
 
   if (!doc.body) { doc.addEventListener('DOMContentLoaded', function () { doc.body.appendChild(root); }); }
@@ -4904,7 +5096,10 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     botoes[proximo].focus();
   });
 
-  /* ═══════════ RÁDIO ═══════════ */
+  /* ═══════════ RÁDIO ═══════════
+     Índice no mesmo desenho do player do Controle Popular: cabeçalho, lista
+     agrupada por categoria (com efeito de proximidade e dica no hover) e
+     coluna de volume com medidor de líquido. Mantém play e anterior/próxima. */
   var radioFab = $('#aa-radio-fab');
   var radioPanel = $('#aa-radio-panel');
   var radioClose = $('#aa-radio-close');
@@ -4914,10 +5109,9 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
   var radioPrev = $('#aa-radio-prev');
   var radioNext = $('#aa-radio-next');
   var radioMute = $('#aa-radio-mute');
-  var radioVolume = $('#aa-radio-volume');
-  var radioChips = $('#aa-radio-chips');
-  var radioBusca = $('#aa-radio-busca');
+  var radioVolLabel = $('#aa-radio-vol-label');
   var radioLista = $('#aa-radio-lista');
+  var radioTip = $('#aa-radio-tip');
   var audio = $('#aa-audio');
   var radioIndicador = $('#aa-radio-indicator');
   var estacaoAtualId = null;
@@ -4927,11 +5121,22 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
   var hlsCarregandoPromise = null;
   var timerSintonizando = null;
   var ESTACAO_PADRAO = 'radio-brasil-de-fato';
-  var tipoAtivo = 'todas';
   var volumeRadio = parseFloat(lerLS('applivre-radio:volume', '0.8'));
   if (!(volumeRadio >= 0 && volumeRadio <= 1)) volumeRadio = 0.8;
   var mudoRadio = lerLS('applivre-radio:mudo', '0') === '1';
   var estacaoSalva = lerLS('applivre-radio:estacao', '');
+  var linhasRadio = {};
+  var ORDEM_TIPOS = ['federal', 'universitaria', 'comunitaria', 'popular'];
+  var ROTULO_GRUPO = { federal: 'Pública federal', universitaria: 'Universitária', comunitaria: 'Comunitária', popular: 'Popular' };
+  var ORDEM_REGIOES = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul', 'America Latina', 'Africa', 'Asia e Caribe'];
+  var NOME_ESTADO = {
+    AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará',
+    DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão',
+    MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará',
+    PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro',
+    RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima',
+    SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins'
+  };
 
   function acharEstacao(id) {
     for (var i = 0; i < ESTACOES.length; i++) if (ESTACOES[i].id === id) return ESTACOES[i];
@@ -4940,64 +5145,166 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
   function localEstacao(e) {
     return [e.cidade, e.uf, e.paisNome].filter(Boolean).join(', ');
   }
-  function filtradas() {
-    var termo = normalizar(radioBusca.value || '').trim();
-    return ESTACOES.filter(function (e) {
-      if (tipoAtivo !== 'todas' && e.tipo !== tipoAtivo) return false;
-      if (!termo) return true;
-      return normalizar([e.nome, e.tipo, TIPOS[e.tipo], e.cidade, e.uf, e.paisNome, e.regiao, e.programacao, e.descricao].join(' ')).indexOf(termo) !== -1;
-    });
+  function localCurto(e) {
+    var pais = String(e.pais || '').toUpperCase();
+    if (pais === 'BR') {
+      var uf = e.uf ? String(e.uf).toUpperCase() : '';
+      return uf ? 'BR · ' + uf : 'BR';
+    }
+    return pais || String(e.paisNome || '').slice(0, 2).toUpperCase();
   }
-  function montarChipsRadio() {
-    var tipos = ['todas', 'federal', 'universitaria', 'comunitaria', 'popular'];
-    tipos.forEach(function (tipo) {
-      var total = tipo === 'todas' ? ESTACOES.length : ESTACOES.filter(function (e) { return e.tipo === tipo; }).length;
-      if (tipo !== 'todas' && !total) return;
-      var b = criar('button', 'aa-chip', (tipo === 'todas' ? 'Todas' : TIPOS[tipo]) + ' · ' + total);
-      b.type = 'button';
-      b.setAttribute('data-tipo', tipo);
-      b.setAttribute('aria-pressed', tipo === tipoAtivo ? 'true' : 'false');
-      b.addEventListener('click', function () {
-        tipoAtivo = tipo;
-        Array.prototype.slice.call(radioChips.querySelectorAll('button')).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        renderListaRadio();
-      });
-      radioChips.appendChild(b);
+  function iniciaisEstacao(nome) {
+    var limpo = String(nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9\s]/g, ' ');
+    var palavras = limpo.split(/\s+/).filter(function (p) {
+      return p.length > 0 && !/^(de|da|do|das|dos|fm|am|radio)$/i.test(p);
     });
+    var letras = palavras.length === 1
+      ? palavras[0].slice(0, 2).toUpperCase()
+      : palavras.slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('');
+    if (!letras) letras = limpo.replace(/\s+/g, '').slice(0, 2).toUpperCase();
+    return letras || 'R';
   }
+  function nomeDoEstado(e) {
+    var uf = e.uf ? String(e.uf).trim().toUpperCase() : '';
+    return uf ? (NOME_ESTADO[uf] || uf) : '\uffff';
+  }
+  function compararEstacoes(a, b) {
+    var ra = ORDEM_REGIOES.indexOf(a.regiao), rb = ORDEM_REGIOES.indexOf(b.regiao);
+    if (ra !== rb) return ra - rb;
+    if (a.pais === 'BR' && b.pais === 'BR') {
+      var ea = nomeDoEstado(a), eb = nomeDoEstado(b);
+      if (ea !== eb) return ea.localeCompare(eb, 'pt-BR');
+    } else if (a.pais !== b.pais) {
+      return String(a.paisNome || a.pais).localeCompare(String(b.paisNome || b.pais), 'pt-BR');
+    }
+    return String(a.nome).localeCompare(String(b.nome), 'pt-BR');
+  }
+  var ESTACOES_ORDENADAS = ESTACOES.slice().sort(function (a, b) {
+    var ta = ORDEM_TIPOS.indexOf(a.tipo), tb = ORDEM_TIPOS.indexOf(b.tipo);
+    if (ta !== tb) return (ta === -1 ? 99 : ta) - (tb === -1 ? 99 : tb);
+    return compararEstacoes(a, b);
+  });
+
+  /* Dica (hover tip) com a descrição da estação, como no Controle Popular:
+     abre após 1 s no mouse e na hora no teclado; some ao sair, clicar ou rolar. */
+  var tipTimer = null;
+  var tipBotao = null;
+  function posicionarTooltipRadio(botao) {
+    if (!radioTip || !botao) return;
+    var r = botao.getBoundingClientRect();
+    var tw = radioTip.offsetWidth || 208;
+    var th = radioTip.offsetHeight || 48;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(8, Math.min(r.left, vw - tw - 8));
+    var top = r.top - th - 6;
+    if (top < 8) top = r.bottom + 6;
+    if (top + th > vh - 8) top = Math.max(8, vh - th - 8);
+    radioTip.style.left = Math.round(left) + 'px';
+    radioTip.style.top = Math.round(top) + 'px';
+  }
+  function esconderTooltipRadio() {
+    if (tipTimer) { window.clearTimeout(tipTimer); tipTimer = null; }
+    if (tipBotao) { tipBotao.removeAttribute('aria-describedby'); tipBotao = null; }
+    if (radioTip) radioTip.hidden = true;
+  }
+  function mostrarTooltipRadio(id, botao) {
+    var e = acharEstacao(id);
+    if (!e || !radioTip || !botao) return;
+    if (tipTimer) { window.clearTimeout(tipTimer); tipTimer = null; }
+    if (tipBotao && tipBotao !== botao) tipBotao.removeAttribute('aria-describedby');
+    tipBotao = botao;
+    radioTip.textContent = e.descricao || e.programacao || e.nome;
+    radioTip.hidden = false;
+    botao.setAttribute('aria-describedby', 'aa-radio-tip');
+    posicionarTooltipRadio(botao);
+  }
+  function agendarTooltipRadio(id, botao) {
+    if (tipTimer) window.clearTimeout(tipTimer);
+    tipTimer = window.setTimeout(function () {
+      tipTimer = null;
+      mostrarTooltipRadio(id, botao);
+    }, 1000);
+  }
+
   function renderListaRadio() {
-    var lista = filtradas();
     radioLista.textContent = '';
-    if (!lista.length) {
-      var liVazio = doc.createElement('li');
-      liVazio.className = 'aa-radio-vazio';
-      liVazio.textContent = 'Nenhuma estação encontrada com esse filtro. Tente outro tipo ou limpe a busca.';
-      radioLista.appendChild(liVazio);
+    linhasRadio = {};
+    if (!ESTACOES_ORDENADAS.length) {
+      radioLista.appendChild(criar('p', 'aa-radio-vazio', 'Nenhuma estação disponível.'));
       return;
     }
-    lista.forEach(function (e) {
-      var li = doc.createElement('li');
-      var b = doc.createElement('button');
-      b.type = 'button';
-      b.className = 'aa-estacao';
-      b.setAttribute('data-id', e.id);
-      b.setAttribute('aria-pressed', e.id === estacaoAtualId ? 'true' : 'false');
-      var icone = criar('span', 'aa-estacao__icone');
-      icone.innerHTML = ic('radio');
-      var txt = criar('span', 'aa-estacao__txt');
-      txt.appendChild(criar('span', 'aa-estacao__nome', e.nome));
-      txt.appendChild(criar('span', 'aa-estacao__meta', (TIPOS[e.tipo] || e.tipo) + ' · ' + localEstacao(e) + (e.frequencia ? ' · ' + e.frequencia : '') + ' · ' + e.formato.toUpperCase()));
-      b.appendChild(icone);
-      b.appendChild(txt);
-      b.addEventListener('click', function () { tocarEstacao(e.id); });
-      li.appendChild(b);
-      radioLista.appendChild(li);
+    ORDEM_TIPOS.forEach(function (tipo) {
+      var grupo = ESTACOES_ORDENADAS.filter(function (e) { return e.tipo === tipo; });
+      if (!grupo.length) return;
+      var bloco = criar('div', 'aa-radio-grupo');
+      bloco.appendChild(criar('p', 'aa-radio-grupo__titulo', ROTULO_GRUPO[tipo] || TIPOS[tipo] || tipo));
+      var ul = doc.createElement('ul');
+      ul.className = 'aa-radio-grupo__lista';
+      grupo.forEach(function (e) {
+        var li = doc.createElement('li');
+        li.className = 'aa-radio-item';
+        li.setAttribute('data-aa-prox', '');
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'aa-estacao';
+        b.setAttribute('data-id', e.id);
+        b.setAttribute('aria-label', e.nome + ' — ' + localEstacao(e));
+        var logo = criar('span', 'aa-estacao__logo', iniciaisEstacao(e.nome));
+        logo.setAttribute('aria-hidden', 'true');
+        var nome = criar('span', 'aa-estacao__nome', e.nome);
+        var status = criar('span', 'aa-estacao__status', 'Sintonizando…');
+        status.hidden = true;
+        var local = criar('span', 'aa-estacao__local', localCurto(e));
+        local.setAttribute('aria-hidden', 'true');
+        var acao = criar('span', 'aa-estacao__acao aa-pi aa-i--play');
+        acao.setAttribute('aria-hidden', 'true');
+        b.appendChild(logo);
+        b.appendChild(nome);
+        b.appendChild(status);
+        b.appendChild(local);
+        b.appendChild(acao);
+        b.addEventListener('pointerdown', esconderTooltipRadio);
+        b.addEventListener('mouseenter', function () { agendarTooltipRadio(e.id, b); });
+        b.addEventListener('mouseleave', esconderTooltipRadio);
+        b.addEventListener('focus', function () { mostrarTooltipRadio(e.id, b); });
+        b.addEventListener('blur', esconderTooltipRadio);
+        b.addEventListener('click', function () { esconderTooltipRadio(); tocarEstacao(e.id); });
+        li.appendChild(b);
+        ul.appendChild(li);
+        linhasRadio[e.id] = { botao: b, status: status, acao: acao };
+      });
+      bloco.appendChild(ul);
+      radioLista.appendChild(bloco);
     });
   }
   function atualizarSelecaoRadio() {
-    Array.prototype.slice.call(radioLista.querySelectorAll('.aa-estacao')).forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-id') === estacaoAtualId ? 'true' : 'false');
+    Object.keys(linhasRadio).forEach(function (id) {
+      var linha = linhasRadio[id];
+      var ativa = id === estacaoAtualId;
+      linha.botao.classList.toggle('is-ativa', ativa);
+      if (ativa) linha.botao.setAttribute('aria-current', 'true');
+      else linha.botao.removeAttribute('aria-current');
     });
+  }
+  function atualizarAcoesLinhas() {
+    Object.keys(linhasRadio).forEach(function (id) {
+      var linha = linhasRadio[id];
+      var ativa = id === estacaoAtualId;
+      var tocando = ativa && tocandoRadio;
+      var carregando = ativa && sintonizando;
+      linha.status.hidden = !carregando;
+      linha.botao.classList.toggle('is-tocando', tocando);
+      linha.botao.classList.toggle('is-sintonizando', carregando);
+      linha.acao.className = 'aa-estacao__acao aa-pi ' + (tocando ? 'aa-i--pause' : 'aa-i--play');
+    });
+  }
+  function garantirLinhaVisivel(id) {
+    var linha = linhasRadio[id];
+    if (!linha) return;
+    var lr = radioLista.getBoundingClientRect();
+    var br = linha.botao.getBoundingClientRect();
+    if (br.top < lr.top + 4) radioLista.scrollTop -= (lr.top + 4 - br.top) + 26;
+    else if (br.bottom > lr.bottom - 4) radioLista.scrollTop += (br.bottom - lr.bottom + 4) + 26;
   }
   function atualizarBotoesRadio(estado) {
     // estado: 'parado' | 'carregando' | 'tocando' | 'pausado'
@@ -5008,8 +5315,10 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     if (!e) {
       radioPlay.innerHTML = ic('play');
       radioPlay.setAttribute('aria-label', 'Tocar estação');
+      radioPlay.setAttribute('title', 'Tocar');
       radioNome.textContent = 'Escolha uma estação';
       radioMetaEl.textContent = ESTACOES.length + ' estações verificadas' + (RADIO_VERIFICADO ? ' em ' + dataBR(RADIO_VERIFICADO) : '') + '.';
+      atualizarAcoesLinhas();
       return;
     }
     radioNome.textContent = e.nome;
@@ -5020,9 +5329,11 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     radioMetaEl.textContent = meta;
     radioPlay.innerHTML = ic(tocandoRadio ? 'pause' : 'play');
     radioPlay.setAttribute('aria-label', tocandoRadio ? 'Pausar ' + e.nome : 'Tocar ' + e.nome);
+    radioPlay.setAttribute('title', tocandoRadio ? 'Pausar' : 'Tocar');
     radioFab.setAttribute('aria-label', tocandoRadio ? 'Rádio AppLivre: tocando ' + e.nome + ' — abrir player' : 'Abrir Rádio AppLivre');
+    atualizarAcoesLinhas();
   }
-  function selecionarEstacao(id, salvar) {
+  function selecionarEstacao(id, salvar, rolarLinha) {
     var e = acharEstacao(id);
     if (!e) return;
     estacaoAtualId = e.id;
@@ -5030,6 +5341,7 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     if (salvar !== false) salvarLS('applivre-radio:estacao', e.id);
     atualizarSelecaoRadio();
     atualizarBotoesRadio(tocandoRadio ? 'tocando' : 'parado');
+    if (rolarLinha) garantirLinhaVisivel(e.id);
   }
   function destruirHls() {
     if (hlsPlayer) {
@@ -5076,7 +5388,7 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     });
     return hlsCarregandoPromise;
   }
-  function tocarEstacao(id) {
+  function tocarEstacao(id, rolarLinha) {
     var e = acharEstacao(id);
     if (!e) return;
     if (estacaoAtualId === e.id && tocandoRadio) {
@@ -5088,9 +5400,10 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     if (estacaoAtualId === e.id && sintonizando) return;
     estacaoAtualId = e.id;
     salvarLS('applivre-radio:estacao', e.id);
-    atualizarSelecaoRadio();
     radioMetaEl.setAttribute('data-erro', '0');
+    atualizarSelecaoRadio();
     atualizarBotoesRadio('carregando');
+    if (rolarLinha) garantirLinhaVisivel(e.id);
     anunciar('Sintonizando ' + e.nome + '.');
     pararAudioRadio();
     limparTimerSintonizando();
@@ -5158,6 +5471,7 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
   }
   function fecharRadio(devolverFoco) {
     if (radioPanel.hidden) return;
+    esconderTooltipRadio();
     radioPanel.hidden = true;
     sincronizarPainelAberto();
     radioFab.setAttribute('aria-expanded', 'false');
@@ -5167,8 +5481,8 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
   radioClose.addEventListener('click', function () { fecharRadio(true); });
   radioPlay.addEventListener('click', function () {
     if (!estacaoAtualId) {
-      var lista = filtradas();
-      if (lista.length) tocarEstacao(lista[0].id);
+      var primeira = ESTACOES_ORDENADAS[0];
+      if (primeira) tocarEstacao(primeira.id, true);
       return;
     }
     if (tocandoRadio) {
@@ -5180,57 +5494,318 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     }
   });
   function vizinha(delta) {
-    var lista = filtradas();
-    if (!lista.length) lista = ESTACOES;
+    var lista = ESTACOES_ORDENADAS;
+    if (!lista.length) return null;
     var idx = -1;
     for (var i = 0; i < lista.length; i++) if (lista[i].id === estacaoAtualId) { idx = i; break; }
     if (idx === -1) idx = delta > 0 ? -1 : 0;
     var prox = (idx + delta + lista.length) % lista.length;
     return lista[prox];
   }
-  radioPrev.addEventListener('click', function () { var e = vizinha(-1); if (e) tocarEstacao(e.id); });
-  radioNext.addEventListener('click', function () { var e = vizinha(1); if (e) tocarEstacao(e.id); });
+  radioPrev.addEventListener('click', function () { var e = vizinha(-1); if (e) tocarEstacao(e.id, true); });
+  radioNext.addEventListener('click', function () { var e = vizinha(1); if (e) tocarEstacao(e.id, true); });
+
+  /* Volume com medidor de líquido (adaptação do Slosh Gauge do Controle Popular). */
+  function nivelVolumeAtual() {
+    return mudoRadio ? 0 : Math.round(volumeRadio * 100);
+  }
+  function atualizarUIvolume() {
+    var n = Math.round(volumeRadio * 100);
+    var exib = (mudoRadio || volumeRadio === 0) ? 'mudo' : n + '%';
+    if (radioVolLabel) radioVolLabel.textContent = exib;
+    audio.volume = volumeRadio;
+    audio.muted = mudoRadio;
+    if (radioMute) {
+      radioMute.setAttribute('aria-pressed', mudoRadio ? 'true' : 'false');
+      radioMute.setAttribute('aria-label', mudoRadio ? 'Reativar som da rádio' : 'Silenciar rádio');
+      radioMute.setAttribute('title', mudoRadio ? 'Ativar som' : 'Silenciar');
+      var nomeIcone = (mudoRadio || volumeRadio === 0) ? 'mute' : 'volume';
+      if (radioMute.getAttribute('data-icone') !== nomeIcone) {
+        radioMute.innerHTML = ic(nomeIcone);
+        radioMute.setAttribute('data-icone', nomeIcone);
+      }
+    }
+  }
+  function aoMudarVolume(n) {
+    n = Math.max(0, Math.min(100, Math.round(n)));
+    volumeRadio = n / 100;
+    if (n > 0) mudoRadio = false;
+    atualizarUIvolume();
+    if (sloshVolume) sloshVolume.definir(nivelVolumeAtual());
+    salvarLS('applivre-radio:volume', volumeRadio.toFixed(2));
+    salvarLS('applivre-radio:mudo', mudoRadio ? '1' : '0');
+  }
+  var sloshVolume = (function () {
+    var raiz = $('#aa-radio-volume');
+    if (!raiz) return null;
+    var liquido = raiz.querySelector('.aa-slosh__liquido');
+    var marca = raiz.querySelector('.aa-slosh__marca');
+    var textos = raiz.querySelectorAll('.aa-slosh__valor');
+    var passoH = 1 / 120, dtMax = 0.05, ganhoInclinacao = 0.07, inclinacaoMax = 30;
+    var repousoPos = 0.05, repousoVel = 2, passo = 2, grande = 10, faixa = 10;
+    var viscosidade = 0.15, salpicos = 0.42, inclinacao = 0.45;
+    var sim = { x: 0, v: 0, L: 0, raf: 0, ultimo: 0 };
+    var pegada = null;
+    function limitar(v, a, b) { return Math.min(b, Math.max(a, v)); }
+    function reduzido() {
+      var porPref = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return porPref || doc.documentElement.getAttribute('data-movimento') === 'off';
+    }
+    function pintar() {
+      var W = raiz.offsetWidth || 56;
+      var Hh = raiz.offsetHeight || 300;
+      var th = reduzido() ? 0 : limitar(inclinacao * sim.v * ganhoInclinacao, -inclinacaoMax, inclinacaoMax);
+      var inclinar = (Math.tan((th * Math.PI) / 180) * W) / 2;
+      var topo = 100 - sim.x;
+      if (liquido) liquido.style.clipPath = 'polygon(0 calc(' + topo + '% + ' + inclinar + 'px), 100% calc(' + topo + '% - ' + inclinar + 'px), 100% 100%, 0 100%)';
+      if (marca) marca.style.transform = 'translateY(' + ((100 - sim.L) * Hh) / 100 + 'px)';
+    }
+    function anunciar() {
+      var n = Math.round(sim.L);
+      var s = n + '%';
+      raiz.setAttribute('aria-valuenow', String(n));
+      Array.prototype.slice.call(textos).forEach(function (t) { t.textContent = s; });
+    }
+    function bater(agora) {
+      var s = sim;
+      var dt = s.ultimo ? Math.min((agora - s.ultimo) / 1000, dtMax) : passoH;
+      s.ultimo = agora;
+      if (reduzido()) {
+        s.x = s.L;
+        s.v = 0;
+      } else {
+        var k = 1224 - 1044 * viscosidade;
+        var zeta = 0.26 - 0.17 * viscosidade;
+        var c = 2 * zeta * Math.sqrt(k);
+        var nPassos = Math.ceil(dt / passoH), h = dt / nPassos;
+        for (; nPassos > 0; nPassos -= 1) {
+          s.v = s.v * Math.exp(-c * h) + k * (s.L - s.x) * h;
+          s.x += s.v * h;
+          if (s.x > 100) { s.x = 100; s.v = -s.v * salpicos; }
+          else if (s.x < 0) { s.x = 0; s.v = -s.v * salpicos; }
+        }
+        if (!pegada && Math.abs(s.L - s.x) < repousoPos && Math.abs(s.v) < repousoVel) {
+          s.x = s.L;
+          s.v = 0;
+        }
+      }
+      pintar();
+      var estacionado = !pegada && s.x === s.L && s.v === 0;
+      if (estacionado) {
+        s.raf = 0;
+        s.ultimo = 0;
+      } else {
+        s.raf = window.requestAnimationFrame(bater);
+      }
+    }
+    function acordar() {
+      if (!sim.raf) sim.raf = window.requestAnimationFrame(bater);
+    }
+    function definir(L, instantaneo) {
+      var s = sim;
+      s.L = limitar(L, 0, 100);
+      if (instantaneo) { s.x = s.L; s.v = 0; }
+      anunciar();
+      pintar();
+      acordar();
+    }
+    function nivelEm(clientY, g) {
+      var h = raiz.offsetHeight || g.rect.height;
+      return limitar(((g.rect.bottom - clientY) / g.escala / h) * 100, 0, 100);
+    }
+    function reportar() {
+      var g = pegada;
+      var n = Math.round(sim.L);
+      if (g && n !== g.enviado) {
+        g.enviado = n;
+        aoMudarVolume(n);
+      }
+    }
+    function pressionar(e) {
+      if (pegada || e.button !== 0) return;
+      var rect = raiz.getBoundingClientRect();
+      var escala = rect.height / (raiz.offsetHeight || rect.height) || 1;
+      var yMarca = rect.top + ((100 - sim.L) / 100) * rect.height;
+      var g = {
+        id: e.pointerId, rect: rect, escala: escala,
+        faixa: Math.abs(e.clientY - yMarca) <= faixa * escala,
+        agarre: null, inicio: sim.L, enviado: NaN
+      };
+      pegada = g;
+      try { raiz.setPointerCapture(e.pointerId); } catch (err) {}
+      raiz.setAttribute('data-held', 'true');
+      if (g.faixa) {
+        acordar();
+      } else {
+        definir(nivelEm(e.clientY, g));
+        reportar();
+      }
+    }
+    function mover(e) {
+      var g = pegada;
+      if (!g || g.id !== e.pointerId) return;
+      var em = nivelEm(e.clientY, g);
+      if (g.faixa && g.agarre === null) {
+        g.agarre = sim.L - em;
+        return;
+      }
+      definir(em + (g.agarre || 0));
+      reportar();
+    }
+    function soltar(e, motivo) {
+      var g = pegada;
+      if (!g || g.id !== e.pointerId) return;
+      pegada = null;
+      try { raiz.releasePointerCapture(e.pointerId); } catch (err) {}
+      raiz.removeAttribute('data-held');
+      if (motivo === 'escape') {
+        definir(g.inicio, true);
+        aoMudarVolume(Math.round(g.inicio));
+      } else {
+        acordar();
+      }
+    }
+    function tecla(e) {
+      if (e.key === 'Escape') {
+        if (pegada) soltar({ pointerId: pegada.id }, 'escape');
+        return;
+      }
+      var L = sim.L;
+      var d = e.shiftKey ? grande : passo;
+      var mapa = {
+        ArrowUp: L + d, ArrowRight: L + d, ArrowDown: L - d, ArrowLeft: L - d,
+        PageUp: L + grande, PageDown: L - grande, Home: 0, End: 100
+      };
+      if (!(e.key in mapa)) return;
+      e.preventDefault();
+      var proximo = mapa[e.key];
+      definir(proximo, true);
+      aoMudarVolume(Math.round(proximo));
+    }
+    raiz.addEventListener('pointerdown', pressionar);
+    raiz.addEventListener('pointermove', mover);
+    raiz.addEventListener('pointerup', function (e) { soltar(e); });
+    raiz.addEventListener('pointercancel', function (e) { soltar(e, 'cancelar'); });
+    raiz.addEventListener('lostpointercapture', function (e) { soltar(e, 'cancelar'); });
+    raiz.addEventListener('keydown', tecla);
+    window.addEventListener('resize', pintar);
+    return { definir: definir, acordar: acordar };
+  })();
+
   radioMute.addEventListener('click', function () {
     mudoRadio = !mudoRadio;
-    audio.muted = mudoRadio;
-    radioMute.setAttribute('aria-pressed', mudoRadio ? 'true' : 'false');
-    radioMute.setAttribute('aria-label', mudoRadio ? 'Reativar som da rádio' : 'Silenciar rádio');
-    radioMute.innerHTML = ic(mudoRadio ? 'mute' : 'volume');
+    atualizarUIvolume();
+    if (sloshVolume) sloshVolume.definir(nivelVolumeAtual());
     salvarLS('applivre-radio:mudo', mudoRadio ? '1' : '0');
     anunciar(mudoRadio ? 'Rádio sem som.' : 'Som da rádio ativado.');
   });
-  radioVolume.value = String(volumeRadio);
-  radioVolume.addEventListener('input', function () {
-    volumeRadio = Math.max(0, Math.min(1, parseFloat(radioVolume.value) || 0));
-    audio.volume = volumeRadio;
-    if (volumeRadio > 0 && mudoRadio) {
-      mudoRadio = false;
-      audio.muted = false;
-      radioMute.setAttribute('aria-pressed', 'false');
-      radioMute.innerHTML = ic('volume');
-      salvarLS('applivre-radio:mudo', '0');
+
+  /* Efeito de proximidade na lista (LineSidebar do Controle Popular): o item
+     sob o ponteiro acende a barra de acento e desliza 4 px. Desligado no
+     toque, em prefers-reduced-motion e quando as animações estão pausadas. */
+  function iniciarProximidadeRadio() {
+    if (!radioLista || !window.matchMedia) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cont = radioLista;
+    var itens = [], atuais = [], alvos = [];
+    var ponteiro = null, raf = 0, ultimo = 0;
+    var raio = 100, tau = 0.1;
+    function curva(p) { return p * p * (3 - 2 * p); }
+    function movimentoPausado() {
+      return doc.documentElement.getAttribute('data-movimento') === 'off';
     }
-    salvarLS('applivre-radio:volume', volumeRadio.toFixed(2));
+    function medir() {
+      var agora = Array.prototype.slice.call(cont.querySelectorAll('[data-aa-prox]'));
+      if (agora.length !== itens.length || agora.some(function (el, i) { return el !== itens[i]; })) {
+        atuais = agora.map(function (_, i) { return atuais[i] || 0; });
+        alvos = agora.map(function (_, i) { return alvos[i] || 0; });
+        itens = agora;
+      }
+    }
+    function quadro(agora) {
+      var dt = Math.min((agora - ultimo) / 1000, 0.05);
+      ultimo = agora;
+      var k = 1 - Math.exp(-dt / tau);
+      medir();
+      if (movimentoPausado()) {
+        for (var z = 0; z < itens.length; z += 1) {
+          atuais[z] = 0; alvos[z] = 0;
+          itens[z].style.setProperty('--aa-prox', '0');
+        }
+        raf = 0;
+        return;
+      }
+      var r = cont.getBoundingClientRect();
+      var dentro = !!ponteiro && ponteiro.x >= r.left && ponteiro.x <= r.right && ponteiro.y >= r.top && ponteiro.y <= r.bottom;
+      if (!dentro || !ponteiro) {
+        for (var i = 0; i < itens.length; i += 1) alvos[i] = 0;
+      } else {
+        var sob = -1;
+        for (var j = 0; j < itens.length; j += 1) {
+          var rj = itens[j].getBoundingClientRect();
+          if (ponteiro.x >= rj.left && ponteiro.x <= rj.right && ponteiro.y >= rj.top && ponteiro.y <= rj.bottom) {
+            sob = j;
+            break;
+          }
+        }
+        for (var q = 0; q < itens.length; q += 1) {
+          if (sob >= 0) { alvos[q] = q === sob ? 1 : 0; continue; }
+          var ri = itens[q].getBoundingClientRect();
+          var dx = Math.max(ri.left - ponteiro.x, 0, ponteiro.x - ri.right);
+          var dy = Math.max(ri.top - ponteiro.y, 0, ponteiro.y - ri.bottom);
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          alvos[q] = curva(Math.max(0, 1 - dist / raio));
+        }
+      }
+      var mexendo = false;
+      for (var m = 0; m < itens.length; m += 1) {
+        var alvo = alvos[m] || 0, atual = atuais[m] || 0;
+        var proximo = atual + (alvo - atual) * k;
+        var parado = Math.abs(alvo - proximo) < 0.0015;
+        var valor = parado ? alvo : proximo;
+        atuais[m] = valor;
+        itens[m].style.setProperty('--aa-prox', valor.toFixed(4));
+        if (!parado) mexendo = true;
+      }
+      raf = mexendo ? window.requestAnimationFrame(quadro) : 0;
+    }
+    function acordar() {
+      if (movimentoPausado()) return;
+      if (!raf) {
+        ultimo = window.performance ? window.performance.now() : Date.now();
+        raf = window.requestAnimationFrame(quadro);
+      }
+    }
+    document.addEventListener('pointermove', function (e) {
+      ponteiro = { x: e.clientX, y: e.clientY };
+      acordar();
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { ponteiro = null; acordar(); });
+    window.addEventListener('blur', function () { ponteiro = null; acordar(); });
+    radioLista.addEventListener('scroll', acordar, { passive: true });
+  }
+
+  radioLista.addEventListener('scroll', function () {
+    if (radioTip && !radioTip.hidden && tipBotao) posicionarTooltipRadio(tipBotao);
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (radioTip && !radioTip.hidden && tipBotao) posicionarTooltipRadio(tipBotao);
   });
-  radioBusca.addEventListener('input', renderListaRadio);
 
-  audio.volume = volumeRadio;
-  audio.muted = mudoRadio;
-  radioMute.setAttribute('aria-pressed', mudoRadio ? 'true' : 'false');
-  radioMute.innerHTML = ic(mudoRadio ? 'mute' : 'volume');
-  radioMute.setAttribute('aria-label', mudoRadio ? 'Reativar som da rádio' : 'Silenciar rádio');
-
-  montarChipsRadio();
   montarSugestoes();
   boasVindas();
+  renderListaRadio();
   if (ESTACOES.length) {
-    var inicial = acharEstacao(estacaoSalva) || acharEstacao(ESTACAO_PADRAO) || ESTACOES.filter(function (e) { return e.formato !== 'hls'; })[0] || ESTACOES[0];
+    var inicial = acharEstacao(estacaoSalva) || acharEstacao(ESTACAO_PADRAO) || ESTACOES_ORDENADAS.filter(function (e) { return e.formato !== 'hls'; })[0] || ESTACOES_ORDENADAS[0];
     selecionarEstacao(inicial.id, false);
   } else {
     atualizarBotoesRadio('parado');
     radioNome.textContent = 'Nenhuma estação disponível';
   }
-  renderListaRadio();
+  atualizarUIvolume();
+  if (sloshVolume) sloshVolume.definir(nivelVolumeAtual(), true);
+  iniciarProximidadeRadio();
 
   /* Comandos de acessibilidade pelo chat (mesmos recursos da barra do topo). */
   function escalaAtual() {

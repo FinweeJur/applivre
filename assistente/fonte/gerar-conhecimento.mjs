@@ -106,7 +106,7 @@ O Assistente AppLivre é um chatbot flutuante com IA que conhece o conteúdo do 
 `);
 
 add('funcionalidade', 'Rádio AppLivre (player de rádio)', '#radio', `
-O Rádio AppLivre é um player flutuante com ${ESTACOES.length} estações de rádio verificadas (streams HTTPS mp3, aac ou ogg que tocam direto no navegador). Reúne rádios públicas, universitárias, comunitárias e populares do Brasil e da América Latina, com filtro por tipo, busca, play/pause, próxima/anterior, volume e mudo. Toca em segundo plano enquanto você navega; não faz autoplay (o play nasce de um clique). Dados conferidos em ${RADIO_VERIFICADO_EM}, copiados do acervo do Controle Popular.
+O Rádio AppLivre é um player flutuante com ${ESTACOES.length} estações de rádio verificadas (streams HTTPS mp3, aac ou ogg que tocam direto no navegador). Reúne rádios públicas federais, universitárias, comunitárias e populares do Brasil e da América Latina, com lista agrupada por categoria (com efeito de proximidade e dica de descrição ao passar o mouse), play/pause, estação anterior/próxima, medidor de volume em líquido e botão de mudo. Toca em segundo plano enquanto você navega; não faz autoplay (o play nasce de um clique). Dados conferidos em ${RADIO_VERIFICADO_EM}, copiados do acervo do Controle Popular.
 `);
 
 // ───────── Catálogo de 312 aplicativos ─────────
