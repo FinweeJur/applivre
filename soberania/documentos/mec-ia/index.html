@@ -4746,6 +4746,44 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     Array.prototype.slice.call(chatSug.querySelectorAll('button')).forEach(function (b) { b.disabled = travar; });
   }
 
+  function enviarPerguntaAPI(pergunta) {
+    var urls = ['/api/chat', '/api/chat/'];
+    var maxTentativas = 3;
+    function esperar(i) {
+      return new Promise(function (resolve) { window.setTimeout(resolve, 600 + i * 900); });
+    }
+    function tentar(i) {
+      var ctrl = new AbortController();
+      var timer = window.setTimeout(function () { ctrl.abort(); }, 35000);
+      return fetch(urls[i % urls.length], {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ pergunta: pergunta, pathname: location.pathname }),
+        cache: 'no-store',
+        credentials: 'same-origin',
+        signal: ctrl.signal
+      }).then(function (resp) {
+        return resp.json().catch(function () {
+          return { erro: 'Resposta inválida do servidor.' };
+        }).then(function (dados) {
+          window.clearTimeout(timer);
+          if (resp.status >= 500 && i + 1 < maxTentativas) {
+            return esperar(i).then(function () { return tentar(i + 1); });
+          }
+          return { ok: resp.ok, dados: dados };
+        });
+      }).catch(function (err) {
+        window.clearTimeout(timer);
+        if (err && err.name === 'AbortError') throw err;
+        if (i + 1 < maxTentativas) {
+          return esperar(i).then(function () { return tentar(i + 1); });
+        }
+        throw err;
+      });
+    }
+    return tentar(0);
+  }
+
   function perguntar(pergunta) {
     pergunta = String(pergunta || '').replace(/\s+/g, ' ').trim();
     if (!pergunta || pergunta.length < 3 || carregandoChat) return;
@@ -4768,18 +4806,7 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
     travarChat(true);
     adicionarMensagemUsuario(pergunta);
     var carregando = adicionarCarregando();
-    var ctrl = new AbortController();
-    var timer = window.setTimeout(function () { ctrl.abort(); }, 50000);
-    fetch('/api/chat', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pergunta: pergunta, pathname: location.pathname }),
-      signal: ctrl.signal
-    }).then(function (resp) {
-      return resp.json().then(function (j) { return { ok: resp.ok, dados: j }; }).catch(function () {
-        return { ok: false, dados: { erro: 'Resposta inválida do servidor.' } };
-      });
-    }).then(function (r) {
+    enviarPerguntaAPI(pergunta).then(function (r) {
       if (carregando && carregando.parentNode) carregando.parentNode.removeChild(carregando);
       if (!r.ok || r.dados.erro) {
         adicionarErro(r.dados.erro || 'Não consegui responder agora. Tente de novo em instantes.');
@@ -4791,9 +4818,8 @@ html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::be
       if (carregando && carregando.parentNode) carregando.parentNode.removeChild(carregando);
       adicionarErro(err && err.name === 'AbortError'
         ? 'A consulta demorou demais. Tente uma pergunta mais curta ou de novo em instantes.'
-        : 'Não consegui conectar ao assistente agora. Verifique sua conexão e tente de novo.');
+        : '🔌 Não consegui conectar ao assistente agora (falha de rede). Já tentei 3 vezes. Isso costuma ser temporário: tente de novo em alguns segundos ou recarregue a página com Ctrl+F5.');
     }).finally(function () {
-      window.clearTimeout(timer);
       travarChat(false);
     });
   }
