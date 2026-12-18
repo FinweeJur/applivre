@@ -518,14 +518,14 @@
     if (p.estrelas) {
       var estrelas = document.createElement('span');
       estrelas.className = 'card__estrelas';
-      estrelas.textContent = '★ ' + formatarNumero(p.estrelas);
+      estrelas.textContent = ''; var iconeEstrela = document.createElement('span'); iconeEstrela.className = 'icone-px icone-px--estrela'; iconeEstrela.setAttribute('aria-hidden', 'true'); estrelas.appendChild(iconeEstrela); estrelas.appendChild(document.createTextNode(' ' + formatarNumero(p.estrelas)));
       estrelas.setAttribute('aria-label', formatarNumero(p.estrelas) + ' estrelas no GitHub');
       rodape.appendChild(estrelas);
     }
     var abrir = document.createElement('span');
     abrir.className = 'card__abrir';
     abrir.setAttribute('aria-hidden', 'true');
-    abrir.textContent = 'Abrir ↗';
+    abrir.textContent = 'Abrir '; var iconeAbrir = document.createElement('span'); iconeAbrir.className = 'icone-px icone-px--externo'; iconeAbrir.setAttribute('aria-hidden', 'true'); abrir.appendChild(iconeAbrir);
     rodape.appendChild(abrir);
     card.appendChild(rodape);
 
@@ -671,7 +671,7 @@
       origem: 'BR',
       desc: 'Motor de inferência com atenção esparsa que roda contextos de 64k+ tokens em CPU comum, sem GPU; artigo na Scientific Reports e arXiv. Desenvolvido na Universidade Federal de Uberlândia.',
       tags: ['Inferência eficiente', 'Longo contexto', 'Pesquisa', 'Modelo aberto'],
-      meta: 'Apache-2.0 · Python · ★ 74'
+      meta: 'Apache-2.0 · Python · 74 estrelas'
     },
     {
       nome: 'llm-br',

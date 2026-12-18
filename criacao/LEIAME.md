@@ -7,7 +7,7 @@ Seção estática servida em `https://applivre.pages.dev/criacao/`, ao lado de S
 - `index.html` - **página final autocontida**: CSS, dados e JavaScript embutidos no próprio HTML. A única requisição externa é o Google Fonts (como nas demais páginas do AppLivre); não há sub-recursos do domínio.
 - `fonte/extrair-guia.mjs` - converte o guia Markdown de origem (`guiadesign.md`) em dados estruturados.
 - `fonte/dados.mjs` - catálogo estruturado: 15 categorias de ferramentas (94 itens), 27 APIs públicas em 7 subgrupos, stack mínimo recomendado e dica final.
-- `fonte/criacao.css` - complemento ao design system do AppLivre (reaproveita `soberania/fonte/soberania.css`), com emojis, legendas explicativas e etiquetas.
+- `fonte/criacao.css` - complemento ao design system do AppLivre (reaproveita `soberania/fonte/soberania.css`), com ícones Pixelarticons, legendas explicativas e etiquetas.
 - `fonte/criacao.js` - barra de acessibilidade (preferências compartilhadas com Soberania), busca, filtros por categoria, magnet, leitura em voz alta, VLibras sob demanda e navegação interna por fetch.
 - `fonte/home-pixelarticons.css` - ícones Pixelarticons (MIT) do menu principal da home SPA do AppLivre.
 - `fonte/gerar.mjs` - gera `index.html` com CSS e JS inline; com `--home <caminho>` também aplica o patch idempotente do menu "Criação", do interceptador de cliques e dos ícones Pixelarticons na home inline do AppLivre.

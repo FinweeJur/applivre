@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GUIA } from './dados.mjs';
+import { injetarWidget } from '../../assistente/fonte/widget.mjs';
 
 const fonte = path.dirname(fileURLToPath(import.meta.url));
 const raizCriacao = path.join(fonte, '..');
@@ -35,7 +36,6 @@ const PREF_SCRIPT = `<script>
 })();
 </script>`;
 
-const emoji = (c) => `<span class="emoji" aria-hidden="true">${c}</span>`;
 const pi = (nome) => `<span class="pi pi--${nome}" aria-hidden="true"></span>`;
 
 const PI_SECOES = ['cores', 'tipografia', 'icones', 'ilustracoes', 'fundos', 'fotos', 'ia', 'compressao', 'logos', 'maquetes', 'edicao', 'conversao', 'animacoes', 'acessibilidade', 'hospedagem'];
@@ -210,7 +210,7 @@ const apiHtml = secaoApi ? `<section class="secao guia-categoria" id="apis" data
     <span class="kicker">Categoria 16 de 16 · ${totalApis} APIs</span>
     <h2 class="titulo-secao" id="titulo-apis">${pi('apis')} APIs públicas</h2>
     <p class="guia-legenda"><strong>API:</strong> é uma “porta de entrada” que permite um programa pedir dados ou serviços a outro programa automaticamente. As APIs abaixo são gratuitas (muitas sem cadastro) e ajudam a integrar imagens, cores, ícones e outros recursos direto no seu código. No fim de cada cartão, <strong>Auth</strong> indica como o serviço pede autorização: <strong>Nenhuma</strong> dispensa cadastro; <strong>apiKey</strong> pede uma chave de acesso (um código secreto da sua conta); <strong>OAuth</strong> usa login autorizado em outro serviço.</p>
-    ${secaoApi.descricao ? `<p class="secao__introducao">${esc(secaoApi.descricao)} ${emoji('💡')}</p>` : ''}
+    ${secaoApi.descricao ? `<p class="secao__introducao">${esc(secaoApi.descricao)}</p>` : ''}
     ${secaoApi.categorias.map((cat, ci) => {
       const tituloPt = GRUPOS_API_PT[ci] || cat.titulo;
       return `<div class="guia-subgrupo">
@@ -238,7 +238,7 @@ const marqueeItens = [
   ['unDraw', 'ilustracoes'], ['fffuel.co', 'fundos'], ['Photopea', 'edicao'], ['Squoosh', 'compressao'],
   ['Transform.tools', 'conversao'], ['Cloudflare Pages', 'hospedagem'], ['Unsplash', 'fotos'], ['Fontsource', 'tipografia']
 ];
-const marqueeGrupo = marqueeItens.map(([n, ic]) => `<span class="marquee__item">${pi(ic)} ${esc(n)} <span aria-hidden="true">✦</span></span>`).join('\n          ');
+const marqueeGrupo = marqueeItens.map(([n, ic]) => `<span class="marquee__item">${pi(ic)} ${esc(n)} ${pi('animacoes')}</span>`).join('\n          ');
 
 const navTemas = `<nav class="temas-nav" aria-label="Seções de Criação de sites e apps">
   <div class="wrap temas-nav__inner">
@@ -249,12 +249,12 @@ const navTemas = `<nav class="temas-nav" aria-label="Seções de Criação de si
   </div>
 </nav>`;
 
-const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppLivre</a> <span aria-hidden="true">/</span> Guia de design <span aria-hidden="true">/</span> Criação de sites e apps</p>
+const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/"><span class="pi pi--voltar" aria-hidden="true"></span> AppLivre</a> <span aria-hidden="true">/</span> Guia de design <span aria-hidden="true">/</span> Criação de sites e apps</p>
 
   <section class="hero guia-hero" aria-labelledby="hero-titulo">
     <p class="selo"><span class="pulso" aria-hidden="true"></span> ${pi('pincel')} Guia de design · ${pi('check')} Ferramentas grátis e open source</p>
     <h1 id="hero-titulo" class="hero__titulo">Criação de<br><span class="destaque">sites e apps</span> ${pi('stack')}</h1>
-    <p class="hero__linha guia-hero__linha">Guia de design do AppLivre em linguagem simples: ferramentas gratuitas para cuidar da aparência e do funcionamento de sites e aplicativos — cores e sistema visual, tipografia (fontes), ícones, ilustrações e desenhos vetoriais (SVGs), fotos, geração de imagens por inteligência artificial, maquetes, edição, conversão de formatos, acessibilidade, hospedagem e APIs públicas, com links diretos para cada ferramenta. ${emoji('🎨')} ${emoji('💡')} ${emoji('🚀')}</p>
+    <p class="hero__linha guia-hero__linha">Guia de design do AppLivre em linguagem simples: ferramentas gratuitas para cuidar da aparência e do funcionamento de sites e aplicativos — cores e sistema visual, tipografia (fontes), ícones, ilustrações e desenhos vetoriais (SVGs), fotos, geração de imagens por inteligência artificial, maquetes, edição, conversão de formatos, acessibilidade, hospedagem e APIs públicas, com links diretos para cada ferramenta.</p>
     <div class="hero__acoes">
       <a class="btn btn--primario" href="#ferramentas" data-magnet>${pi('busca')} Explorar ferramentas ${pi('seta')}</a>
       <a class="btn btn--contorno" href="#stack" data-magnet>${pi('stack')} Ver stack mínimo</a>
@@ -272,7 +272,7 @@ const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppL
         <input type="search" id="busca-guia" name="busca-guia" placeholder="Ex.: cores, fonte, ícone, desenho vetorial, hospedagem." autocomplete="off" aria-describedby="busca-guia-dica">
         <button type="submit" class="btn btn--primario" data-magnet>${pi('busca')} Buscar ${pi('seta')}</button>
       </div>
-      <p class="busca-topo__dica" id="busca-guia-dica">${emoji('💡')} Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
+      <p class="busca-topo__dica" id="busca-guia-dica">Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
     </form>
 
     <div class="marquee" aria-hidden="true">
@@ -304,7 +304,7 @@ const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppL
     <span class="kicker">Atalho para começar</span>
     <h2 class="titulo-secao" id="stack-titulo">${pi('stack')} Stack mínimo recomendado</h2>
     <p class="guia-legenda"><strong>O que é “stack”?</strong> Em tecnologia, stack (em português, pilha) é o conjunto de ferramentas e serviços que você combina para montar um projeto. O <strong>stack mínimo recomendado</strong> é a lista enxuta que cobre o essencial para começar sem pagar nada: uma escolha para cada necessidade.</p>
-    <p class="secao__introducao">Se você está montando seu primeiro site ou aplicativo, estas combinações resolvem o essencial sem pagar nada. As escolhas abaixo seguem o guia original. ${emoji('🚀')} ${emoji('✨')}</p>
+    <p class="secao__introducao">Se você está montando seu primeiro site ou aplicativo, estas combinações resolvem o essencial sem pagar nada. As escolhas abaixo seguem o guia original.</p>
     <div class="guia-stack">
     ${stackHtml}
     </div>
@@ -314,7 +314,7 @@ const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppL
   <section class="secao" id="ferramentas" aria-labelledby="ferramentas-titulo">
     <span class="kicker">Catálogo do guia</span>
     <h2 class="titulo-secao" id="ferramentas-titulo">${pi('pincel')} Ferramentas de design</h2>
-    <p class="secao__introducao">Filtre por categoria ou use a busca para encontrar a ferramenta certa. Os links abrem o site oficial de cada projeto em uma nova aba. ${emoji('😉')} ${emoji('🔗')}</p>
+    <p class="secao__introducao">Filtre por categoria ou use a busca para encontrar a ferramenta certa. Os links abrem o site oficial de cada projeto em uma nova aba.</p>
     <ul class="guia-etiquetas" aria-label="Legenda das etiquetas de custo e licença">
       <li><span class="tag">${pi('check')} Grátis</span> <span>pode usar sem pagar; os limites estão descritos no cartão.</span></li>
       <li><span class="tag tag--forte">${pi('coracao')} Open Source</span> <span>código aberto: o programa pode ser estudado, modificado e redistribuído.</span></li>
@@ -339,7 +339,7 @@ const conteudo = `<p class="waico__trilha"><a class="link-ref" href="/">← AppL
 
   ${apiHtml}
 
-  <p class="nota-fonte">${pi('info')} Guia baseado no arquivo <strong>Guia de Design — Ferramentas Grátis &amp; Open Source</strong>. Preços, planos, licenças e disponibilidade podem mudar: confira o site oficial de cada ferramenta antes de usar. ${emoji('🔗')} <a class="link-ref" href="#conteudo">Voltar ao topo</a>.</p>`;
+  <p class="nota-fonte">${pi('info')} Guia baseado no arquivo <strong>Guia de Design — Ferramentas Grátis &amp; Open Source</strong>. Preços, planos, licenças e disponibilidade podem mudar: confira o site oficial de cada ferramenta antes de usar. <span class="pi pi--subir" aria-hidden="true"></span> <a class="link-ref" href="#conteudo">Voltar ao topo</a>.</p>`;
 
 const html = `<!DOCTYPE html>
 <html lang="pt-BR" data-tema="claro">
@@ -410,7 +410,7 @@ ${conteudo}
 <footer class="rodape">
   <div class="wrap">
     <div class="rodape__base">
-      <p>AppLivre — ferramentas gratuitas e de código aberto, em português. Feito com ${emoji('💚')} pela comunidade.</p>
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português. Feito pela comunidade.</p>
       <nav aria-label="Navegação do rodapé">
         <a href="/">Início</a>
         <a href="/catalogo">Catálogo</a>
@@ -431,8 +431,9 @@ ${js.replace(/<\/script/gi, '<\\/script')}
 `;
 
 const destino = path.join(raizCriacao, 'index.html');
-fs.writeFileSync(destino, html, 'utf8');
-console.log('criacao/index.html gerado:', Buffer.byteLength(html), 'bytes');
+const htmlFinal = injetarWidget(html);
+fs.writeFileSync(destino, htmlFinal, 'utf8');
+console.log('criacao/index.html gerado:', Buffer.byteLength(htmlFinal), 'bytes');
 
 // ───────── Patch idempotente da home inline do AppLivre (dist) ─────────
 // A home é um SPA pré-compilado em página única; adicionamos o link "Criação"
@@ -458,6 +459,7 @@ if (process.argv.includes('--home')) {
   if (pixelRe.test(home)) home = home.replace(pixelRe, () => pixelBlock);
   else if (home.includes('</head>')) home = home.replace('</head>', () => pixelBlock + '</head>');
   else console.warn('Aviso: </head> não encontrado na home inline para inserir os ícones.');
+  home = injetarWidget(home);
   fs.writeFileSync(alvo, home, 'utf8');
   console.log('home inline atualizada:', alvo);
 }

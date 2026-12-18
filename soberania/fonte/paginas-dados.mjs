@@ -386,7 +386,7 @@ export const DOCUMENTOS = [
         html: `<div class="mobilizacao">
         <p class="mobilizacao__chamada"><strong>Pressão popular:</strong> a Câmara pode votar o PL 2338/2023 e entidades estão convocando a marcar parlamentares nos comentários da publicação. Esta é uma mobilização da sociedade civil, transcrita da publicação abaixo.</p>
         <blockquote class="mobilizacao__citacao" cite="https://www.instagram.com/reel/Dg-w643RK9a/">
-          <p>🚨 HOJE a Câmara pode votar a lei de inteligência artificial, e ela corre o risco de já nascer caduca.</p>
+          <p>HOJE a Câmara pode votar a lei de inteligência artificial, e ela corre o risco de já nascer caduca.</p>
           <p>O projeto é de 2023. De lá pra cá, as IAs mudaram MUITO: pandemia de ciberataques e uma emergência matemática que ameaça a criptografia que protege o Pix, os bancos e os dados do Estado.</p>
           <p>É sobre segurança nacional e soberania.</p>
           <p>O mínimo que a lei precisa ter:</p>
@@ -397,12 +397,12 @@ export const DOCUMENTOS = [
             <li>Capacidade científica e tecnológica própria, sem depender das big techs.</li>
           </ol>
           <p>Ontem eu pedi ao @lulaoficial emergência cibernética. Hoje a pressão é no Congresso.</p>
-          <p>👇 MARCA OS CONGRESSISTAS NOS COMENTÁRIOS (lista no comentário fixado). Compartilha.</p>
+          <p>MARCA OS CONGRESSISTAS NOS COMENTÁRIOS (lista no comentário fixado). Compartilha.</p>
         </blockquote>
         <p class="mobilizacao__fonte">Publicação de mobilização recente (texto transcrito). “HOJE” refere-se à data da publicação; confirme a pauta e a tramitação atualizada nas páginas oficiais da Câmara antes de participar.</p>
         <div class="mobilizacao__acoes">
-          <a class="btn btn--primario" href="https://www.instagram.com/reel/Dg-w643RK9a/?avpt=MWN6ZGx0dWVtaHoxeQ==" target="_blank" rel="noopener noreferrer" data-magnet>Abrir publicação no Instagram <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
-          <a class="btn btn--contorno" href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262" target="_blank" rel="noopener noreferrer" data-magnet>Ver pauta e tramitação oficial <span aria-hidden="true">↗</span><span class="sr-only"> (abre em nova aba)</span></a>
+          <a class="btn btn--primario" href="https://www.instagram.com/reel/Dg-w643RK9a/?avpt=MWN6ZGx0dWVtaHoxeQ==" target="_blank" rel="noopener noreferrer" data-magnet>Abrir publicação no Instagram <span class="icone-px icone-px--externo" aria-hidden="true"></span><span class="sr-only"> (abre em nova aba)</span></a>
+          <a class="btn btn--contorno" href="https://www.camara.leg.br/proposicoesWeb/fichadetramitacao?idProposicao=2487262" target="_blank" rel="noopener noreferrer" data-magnet>Ver pauta e tramitação oficial <span class="icone-px icone-px--externo" aria-hidden="true"></span><span class="sr-only"> (abre em nova aba)</span></a>
         </div>
         <p class="mobilizacao__outros"><strong>Outras formas de participar:</strong> acompanhe a tramitação na Câmara, envie ideias e opine no Portal e-Cidadania (Senado) e leia o texto e os pareceres — os canais oficiais estão logo abaixo.</p>
       </div>`

@@ -2,6 +2,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EIXOS, DOCUMENTOS } from './paginas-dados.mjs';
+import { injetarWidget } from '../../assistente/fonte/widget.mjs';
 
 const fonte = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.join(fonte, '..');
@@ -20,7 +21,7 @@ function inlineCssJs(html, corpoJs) {
   const inline = '<script>\n' + corpoJs.replace(/<\/script/gi, '<\\/script') + '\n</script>';
   // Usa função como replacement para preservar sequências como $$ do JavaScript.
   html = html.replace(alvoJs, () => inline);
-  return html.replace(/\n{3,}/g, '\n\n');
+  return injetarWidget(html.replace(/\n{3,}/g, '\n\n'));
 }
 
 function montar({ modelo, saida, incluirDados }) {
@@ -193,7 +194,7 @@ function renderEixo(e) {
     </section>`;
   }).join('\n\n  ');
 
-  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> Temas <span aria-hidden="true">/</span> ${esc(e.titulo)}</p>
+  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> Temas <span aria-hidden="true">/</span> ${esc(e.titulo)}</p>
 
   <header class="pagina-hero">
     <p class="selo"><span class="pulso" aria-hidden="true"></span> Eixo temático</p>
@@ -251,7 +252,7 @@ function renderDoc(d) {
   let atalhoTexto = '';
   if (fs.existsSync(textoPath)) {
     const fragmento = fs.readFileSync(textoPath, 'utf8').trim();
-    atalhoTexto = `\n    <p class="texto-oficial__atalho"><a class="btn-link" href="#texto-oficial">Ler o texto oficial integral <span aria-hidden="true">↓</span></a></p>`;
+    atalhoTexto = `\n    <p class="texto-oficial__atalho"><a class="btn-link" href="#texto-oficial">Ler o texto oficial integral <span class="icone-px icone-px--baixo" aria-hidden="true"></span></a></p>`;
     textoIntegral = `
   <section class="secao" id="texto-oficial" aria-labelledby="texto-oficial-titulo">
     <span class="kicker">Transcrição integral</span>
@@ -263,7 +264,7 @@ ${fragmento}
   </section>`;
   }
 
-  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/">← Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Normas e projetos de lei</a> <span aria-hidden="true">/</span> ${esc(d.kicker)}</p>
+  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Normas e projetos de lei</a> <span aria-hidden="true">/</span> ${esc(d.kicker)}</p>
 
   <header class="pagina-hero">
     <p class="selo"><span class="pulso" aria-hidden="true"></span> Documento · página própria</p>

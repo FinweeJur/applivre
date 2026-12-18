@@ -1,20 +1,9 @@
 /* Criação de sites e apps — complemento ao design system do AppLivre (soberania/fonte/soberania.css). */
 
-.emoji {
-  display: inline-block;
-  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 1;
-  vertical-align: baseline;
-}
 .guia-hero .selo { display: inline-block; max-width: 100%; }
 .guia-hero .selo .pulso { margin-right: .45rem; vertical-align: middle; }
 .kicker { display: block; }
 .kicker::before { display: inline-block; vertical-align: middle; margin-right: .4rem; }
-.hero__titulo .emoji { font-size: .78em; }
-.guia-stack__para .emoji { margin-right: .35rem; font-size: 1rem; }
-.marquee__item .emoji { margin-right: .25rem; font-size: .95em; }
 .busca-topo__linha input { min-width: 0; }
 .guia-hero .hero__titulo { max-width: 100%; }
 .guia-hero__linha { max-width: 52rem; }
@@ -224,3 +213,15 @@
 .marquee__item .pi { width: 1.05em; height: 1.05em; margin-right: .3rem; vertical-align: -0.16em; }
 .ia-card__meta .pi { width: 1.05em; height: 1.05em; margin-right: .15em; vertical-align: -0.16em; }
 .guia-subgrupo > h3 .pi { width: 1em; height: 1em; margin-right: .35rem; vertical-align: -0.12em; }
+
+/* Pixelarticons extras para setas e estrelas (MIT) */
+:root {
+  --pi-voltar: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M20%2011v2H4v-2zM8%2013v2H6v-2zm2%202v2H8v-2zm2%202v2h-2v-2zm-4-6V9H6v2z%22%2F%3E%3Cpath%20d%3D%22M10%2015V7H8v8zm2%202V5h-2v12z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pi-proximo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M4%2011v2h16v-2zm12%202v2h2v-2zm-2%202v2h2v-2zm-2%202v2h2v-2zm4-6V9h2v2z%22%2F%3E%3Cpath%20d%3D%22M14%2015V7h2v8zm-2%202V5h2v12z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pi-subir: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M11%2020h2V4h-2zm2-12h2V6h-2zm2%202h2V8h-2zm2%202h2v-2h-2zm-6-4H9V6h2z%22%2F%3E%3Cpath%20d%3D%22M15%2010H7V8h8zm2%202H5v-2h12z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pi-estrela: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M5%2020h3v2H3v-6h2zm16%202h-5v-2h3v-4h2zm-11-2H8v-2h2zm6%200h-2v-2h2zm-2-2h-4v-2h4zm-7-2H5v-3h2zm12%200h-2v-3h2zM5%2013H3v-2h2zm16%200h-2v-2h2zM9%209H3v2H1V7h8zm14%202h-2V9h-6V7h8zM11%207H9V3h2zm4%200h-2V3h2zm-2-4h-2V1h2z%22%2F%3E%3C%2Fsvg%3E");
+}
+.pi--voltar { -webkit-mask-image: var(--pi-voltar); mask-image: var(--pi-voltar); }
+.pi--proximo { -webkit-mask-image: var(--pi-proximo); mask-image: var(--pi-proximo); }
+.pi--subir { -webkit-mask-image: var(--pi-subir); mask-image: var(--pi-subir); }
+.pi--estrela { -webkit-mask-image: var(--pi-estrela); mask-image: var(--pi-estrela); }

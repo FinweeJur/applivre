@@ -17,6 +17,7 @@ function limparCelula(s) {
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/`([^`]+)`/g, '$1')
     .replace(/^[✅⚠️]\s*/u, '')
+    .replace(/[\uFE0F\u200D]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }

@@ -2482,3 +2482,39 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
   body { background: #fff; color: #000; }
   .card, .doc, .bloco, .critica, .painel { box-shadow: none; break-inside: avoid; }
 }
+
+/* ═══ Ícones auxiliares Pixelarticons (MIT) para setas, estrelas e links externos ═══ */
+:root {
+  --ic-voltar: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M20%2011v2H4v-2zM8%2013v2H6v-2zm2%202v2H8v-2zm2%202v2h-2v-2zm-4-6V9H6v2z%22%2F%3E%3Cpath%20d%3D%22M10%2015V7H8v8zm2%202V5h-2v12z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-proximo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M4%2011v2h16v-2zm12%202v2h2v-2zm-2%202v2h2v-2zm-2%202v2h2v-2zm4-6V9h2v2z%22%2F%3E%3Cpath%20d%3D%22M14%2015V7h2v8zm-2%202V5h2v12z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-baixo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M13%2012h6v2h-2v2h-2v2h-2v2h-2v-2H9v-2H7v-2H5v-2h6V4h2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-cima: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M11%2020h2V4h-2zm2-12h2V6h-2zm2%202h2V8h-2zm2%202h2v-2h-2zm-6-4H9V6h2z%22%2F%3E%3Cpath%20d%3D%22M15%2010H7V8h8zm2%202H5v-2h12z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-externo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M11%205H5v2h6zM5%207H3v12h2zm12%2012H5v2h12zm2-6h-2v6h2zm-8%200H9v2h2zm2-2h-2v2h2zm2-2h-2v2h2zm2-2h-2v2h2zm2-2h-2v2h2zm2-2h-2v8h2z%22%2F%3E%3Cpath%20d%3D%22M21%203h-8v2h8z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-estrela: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M5%2020h3v2H3v-6h2zm16%202h-5v-2h3v-4h2zm-11-2H8v-2h2zm6%200h-2v-2h2zm-2-2h-4v-2h4zm-7-2H5v-3h2zm12%200h-2v-3h2zM5%2013H3v-2h2zm16%200h-2v-2h2zM9%209H3v2H1V7h8zm14%202h-2V9h-6V7h8zM11%207H9V3h2zm4%200h-2V3h2zm-2-4h-2V1h2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-alerta: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M2%2010h2v2H2zm0%204h2v-2H2zm20-4h-2v2h2zm0%204h-2v-2h2zM4%208h2v2H4zm0%208h2v-2H4zm16-8h-2v2h2zm0%208h-2v-2h2zM6%206h2v2H6zm0%2012h2v-2H6zM18%206h-2v2h2zm0%2012h-2v-2h2zM8%204h2v2H8zm0%2016h2v-2H8zm8-16h-2v2h2zm0%2016h-2v-2h2zM10%202h2v2h-2zm0%2020h2v-2h-2zm4-20h-2v2h2zm0%2020h-2v-2h2zm-3-5h2v-2h-2zm0-4h2V7h-2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-animacoes: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M11%201h2v4h-2zm0%2022h2v-4h-2zM9%205h2v4H9zm0%2014h2v-4H9zm4-14h2v4h-2zm0%2014h2v-4h-2zM5%209h4v2H5zm14%200h-4v2h4zM1%2011h4v2H1zm22%200h-4v2h4zM5%2013h4v2H5zm14%200h-4v2h4zm0-12h2v6h-2z%22%2F%3E%3Cpath%20d%3D%22M17%203h6v2h-6zM3%2017h2v2H3zm-2%202h2v2H1zm2%202h2v2H3zm2-2h2v2H5z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-info: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M4%202h16v2H4zm0%2018h16v2H4zM2%204h2v16H2zm18%200h2v16h-2zm-9%205h2V7h-2zm0%208h2v-6h-2z%22%2F%3E%3C%2Fsvg%3E");
+  --ic-pincel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M7%202h10v2H7zM5%204h2v10H5zm12-2h2v12h-2z%22%2F%3E%3Cpath%20d%3D%22M13%202h2v6h-2zM9%202h2v4H9zm-4%208h14v2H5zm2%204h10v2H7zm2%202h2v4H9zm4%200h2v4h-2zm-4%204h6v2H9z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --ic-busca: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M22%2022h-2v-2h2zm-2-2h-2v-2h2zm-6-2H6v-2h8zm4%200h-2v-2h2zM6%2016H4v-2h2zm10%200h-2v-2h2zM4%2014H2V6h2zm14%200h-2V6h2zM6%206H4V4h2zm10%200h-2V4h2zm-2-2H6V2h8z%22%2F%3E%3C%2Fsvg%3E");
+}
+.icone-px {
+  display: inline-block; flex: none; width: 1em; height: 1em;
+  vertical-align: -0.14em; background-color: currentColor;
+  -webkit-mask: var(--icone-px, none) center / contain no-repeat;
+  mask: var(--icone-px, none) center / contain no-repeat;
+}
+.icone-px--voltar { --icone-px: var(--ic-voltar); }
+.icone-px--proximo { --icone-px: var(--ic-proximo); }
+.icone-px--baixo { --icone-px: var(--ic-baixo); }
+.icone-px--cima { --icone-px: var(--ic-cima); }
+.icone-px--externo { --icone-px: var(--ic-externo); }
+.icone-px--estrela { --icone-px: var(--ic-estrela); }
+.icone-px--alerta { --icone-px: var(--ic-alerta); }
+.icone-px--animacoes { --icone-px: var(--ic-animacoes); }
+.icone-px--info { --icone-px: var(--ic-info); }
+.icone-px--pincel { --icone-px: var(--ic-pincel); }
+.icone-px--busca { --icone-px: var(--ic-busca); }
+.marquee__item i.icone-px { width: .68em; height: .68em; font-style: normal; vertical-align: 0; }
+.btn .icone-px, .btn-link .icone-px, .btn-fonte .icone-px { width: .95em; height: .95em; }
+.link-ref .icone-px { margin-right: .25rem; }
+.card__estrelas { display: inline-flex; align-items: center; gap: .25rem; }

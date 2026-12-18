@@ -1,0 +1,7 @@
+# Segredos e ambiente local — nunca versionar
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+node_modules/
