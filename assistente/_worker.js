@@ -14,23 +14,35 @@ const DEFS = {
     envKey: 'AI_API_KEY_LING'
   },
   deepseek: { rotulo: 'DeepSeek', baseUrl: 'https://api.deepseek.com', modelo: 'deepseek-v4-flash', modelos: ['deepseek-v4-flash'], envKey: 'AI_API_KEY_DEEPSEEK' },
-  maritaca: { rotulo: 'Maritaca (Sabiazinho-4)', baseUrl: 'https://chat.maritaca.ai/api', modelo: 'sabiazinho-4', modelos: ['sabiazinho-4'], envKey: 'AI_API_KEY_MARITACA' }
+  maritaca: { rotulo: 'Maritaca (Sabiazinho-4)', baseUrl: 'https://chat.maritaca.ai/api', modelo: 'sabiazinho-4', modelos: ['sabiazinho-4'], envKey: 'AI_API_KEY_MARITACA' },
+  glm: {
+    rotulo: 'GLM-4.5 Flash (grátis)',
+    baseUrl: 'https://open.bigmodel.cn/api/paas/v4',
+    modelo: 'glm-4.5-flash',
+    modelos: ['glm-4.5-flash'],
+    envKey: 'AI_API_KEY_GLM',
+    envKeyAlt: 'ZAI_API_KEY'
+  }
 };
-/* Cascata pedida pelo dono: Ling-2.6-flash primeiro → DeepSeek → Maritaca. */
-const ORDEM_PRIORIDADE = ['ling', 'deepseek', 'maritaca'];
+/* Cascata: Ling-2.6-flash → ... → DeepSeek → Maritaca → GLM-4.5 Flash (grátis). */
+const ORDEM_PRIORIDADE = ['ling', 'deepseek', 'maritaca', 'glm'];
 
 function idDoAmbienteGenerico(env) {
   const base = String(env.AI_BASE_URL || '').toLowerCase();
   if (base.includes('deepseek')) return 'deepseek';
   if (base.includes('ling')) return 'ling';
+  if (base.includes('bigmodel') || base.includes('zhipu') || base.includes('glm')) return 'glm';
   return 'maritaca';
 }
+function chaveEspecifica(def, env) {
+  return String(env[def.envKey] || (def.envKeyAlt ? env[def.envKeyAlt] : '') || '').trim();
+}
 function temAlgumaVariante(env) {
-  return ORDEM_PRIORIDADE.some((id) => String(env[DEFS[id].envKey] || '').trim().length > 0);
+  return ORDEM_PRIORIDADE.some((id) => chaveEspecifica(DEFS[id], env).length > 0);
 }
 function provedorConfigurado(id, env) {
   const def = DEFS[id];
-  const especifica = String(env[def.envKey] || '').trim();
+  const especifica = chaveEspecifica(def, env);
   if (especifica) return { id, rotulo: def.rotulo, baseUrl: def.baseUrl, modelo: def.modelo, modelos: def.modelos || [def.modelo], apiKey: especifica };
   if (temAlgumaVariante(env)) return null;
   if (id !== idDoAmbienteGenerico(env)) return null;
