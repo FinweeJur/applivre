@@ -14,10 +14,10 @@ Seção estática servida em `https://applivre.pages.dev/criacao/`, ao lado de S
 
 ## Conteúdo e linguagem
 
-- Emojis nas categorias, etiquetas, botões, stack e destaques (sempre com `aria-hidden` para não atrapalhar leitores de tela).
+- **Ícones = Pixelarticons (MIT, via Iconify)** como máscaras CSS inline: categorias, chips, etiquetas de status, botões, stack, marquee, estatísticas, menu principal, temas, barra de acessibilidade, busca e seções. Nenhum emoji é usado como ícone de interface.
+- **Emojis** ficam apenas como acentos expressivos no texto corrido (hero, dicas, notas e rodapé), sempre com `aria-hidden`.
 - Legenda em linguagem simples em cada categoria (explica Design System, SVG, Background, mockup, favicon, API etc.) e preferência por termos em português.
 - Explicação de "stack mínimo recomendado", da legenda Grátis / Open Source / Freemium e dos tipos de autenticação das APIs (Nenhuma, apiKey e OAuth).
-- Ícones de interface em Pixelarticons (MIT, via Iconify) como máscaras CSS inline: menu principal, temas, barra de acessibilidade, busca e ícones de seção.
 
 ## Como editar
 
