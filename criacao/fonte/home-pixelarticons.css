@@ -6,6 +6,7 @@
   --pix-compasso: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M18%2022H6v-2h12zM6%2020H4v-2h2zm14%200h-2v-2h2zm-10-4h2v2h-2v1H8v-9h2zm-6%202H2V6h2zm18%200h-2V6h2zm-8-2h-2v-2h2zm2-2h-2V8h-2V6h2V5h2zm-3-1h-2v-2h2zm-1-3h-2V8h2zM6%206H4V4h2zm14%200h-2V4h2zm-2-2H6V2h12z%22%2F%3E%3C%2Fsvg%3E");
   --pix-bandeira: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M4%202h2v20H4z%22%2F%3E%3Cpath%20d%3D%22M4%204h16v2H4zm12%202h2v2h-2zm-2%202h2v2h-2zm2%202h2v2h-2zM4%2012h16v2H4z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
   --pix-pincel: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M7%202h10v2H7zM5%204h2v10H5zm12-2h2v12h-2z%22%2F%3E%3Cpath%20d%3D%22M13%202h2v6h-2zM9%202h2v4H9zm-4%208h14v2H5zm2%204h10v2H7zm2%202h2v4H9zm4%200h2v4h-2zm-4%204h6v2H9z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --pix-info: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M4%202h16v2H4zm0%2018h16v2H4zM2%204h2v16H2zm18%200h2v16h-2zm-9%205h2V7h-2zm0%208h2v-6h-2z%22%2F%3E%3C%2Fsvg%3E");
 }
 header nav a { display: inline-flex; align-items: center; gap: .35rem; }
 header nav a::before {
@@ -23,3 +24,4 @@ header nav a[href="/kit"] { --pix-link: var(--pix-estrela); }
 header nav a[href="/usos"] { --pix-link: var(--pix-compasso); }
 header nav a[href="/criacao/"] { --pix-link: var(--pix-pincel); }
 header nav a[href="/soberania/"] { --pix-link: var(--pix-bandeira); }
+header nav a[href="/temas/"] { --pix-link: var(--pix-info); }

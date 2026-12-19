@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Temas visuais do AppLivre: Claro, Escuro, Alto contraste e seis paletas de bioma (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal e Manguebeat), com contraste WCAG medido e escolha salva no navegador.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFD400">
+<title>Temas visuais — AppLivre</title>
+<link rel="canonical" href="https://applivre.pages.dev/temas/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AppLivre">
+<meta property="og:title" content="Temas visuais — AppLivre">
+<meta property="og:description" content="Nove paletas para o AppLivre: seis biomas brasileiros e três modos base, com contraste WCAG medido. Escolha e experimente na hora.">
+<meta property="og:url" content="https://applivre.pages.dev/temas/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Temas visuais — AppLivre">
+<meta name="twitter:description" content="Seis temas de bioma e três modos base com contraste medido para ler o AppLivre com conforto.">
+<link rel="license" href="/licenca/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do AppLivre para IA">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Temas visuais — AppLivre","description":"Temas visuais do AppLivre: Claro, Escuro, Alto contraste e seis paletas de bioma com contraste WCAG medido.","url":"https://applivre.pages.dev/temas/","inLanguage":"pt-BR","license":"https://applivre.pages.dev/licenca/","isPartOf":{"@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/"}}</script>
+<script>
+/* Aplica preferências salvas antes da primeira pintura para evitar piscar o tema. */
+(function () {
+  try {
+    var r = document.documentElement;
+    var TEMAS = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+    var t = localStorage.getItem('applivre-soberania:tema');
+    if (TEMAS.indexOf(t) < 0) {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    }
+    r.setAttribute('data-tema', t);
+    if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
+    if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
+    if (localStorage.getItem('applivre-soberania:movimento') === 'off') r.setAttribute('data-movimento', 'off');
+    var e = parseFloat(localStorage.getItem('applivre-soberania:escala'));
+    if (e >= 0.9 && e <= 1.5) r.style.setProperty('--escala-texto', String(e));
+  } catch (err) { /* sem armazenamento local: segue o padrão */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>{{CSS}}</style>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<div class="topo-fixo">
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/criacao/">Criação</a>
+      <a href="/soberania/">Soberania</a>
+      <a href="/temas/" aria-current="page">Temas</a>
+    </nav>
+  </div>
+</header>
+
+<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap barra-a11y__inner">
+    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
+    <div class="barra-a11y__botoes">
+      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
+      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
+      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
+      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
+      <button type="button" id="btn-parar" hidden>Parar leitura</button>
+      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
+      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
+      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
+    </div>
+  </div>
+</aside>
+</div>
+
+<main id="conteudo" class="wrap principal principal--waico" tabindex="-1">
+
+  <p class="waico__trilha"><a class="link-ref" href="/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> AppLivre</a> <span aria-hidden="true">/</span> Temas visuais</p>
+
+  <header class="pagina-hero">
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> Temas visuais</p>
+    <span class="kicker">Biomas do Brasil + modos base · contraste medido</span>
+    <h1 class="pagina-hero__titulo">Temas do AppLivre</h1>
+    <p class="waico__linha">Escolha a paleta que deixa a leitura mais confortável para você: seis temas inspirados em biomas brasileiros e três modos base, todos com contraste WCAG medido e salvos neste navegador, sem cadastro.</p>
+    <p class="temas-status" id="tema-status" role="status" aria-live="polite"><span>Tema atual:</span> <strong id="tema-atual-nome">Claro</strong> <span>· a escolha vale para todas as páginas do AppLivre.</span></p>
+  </header>
+
+  <section class="principio" id="temas" aria-labelledby="temas-titulo">
+    <span class="kicker">Escolha o tema</span>
+    <h2 class="titulo-bloco" id="temas-titulo">Nove paletas, um só conteúdo</h2>
+    <div class="temas-grade">{{CARDS}}</div>
+    <p class="temas-nota">Os seis biomas usam a mesma família de cores do Controle Popular (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal e Manguebeat), adaptada aos tokens do AppLivre; Claro, Escuro e Alto contraste são os modos base do portal. O tema fica salvo no seu aparelho e pode ser trocado também pela barra de acessibilidade ou pelo assistente (“tema pequi”, “tema escuro”).</p>
+  </section>
+
+  <section class="principio" id="como-funciona" aria-labelledby="como-titulo">
+    <span class="kicker">Como funciona</span>
+    <h2 class="titulo-bloco" id="como-titulo">Contraste medido, escolha sua</h2>
+    <div class="bloco">
+      <ul class="dimensoes">
+        <li><strong>Contraste real:</strong> cada par texto/superfície, texto suave e anel de foco é medido pela fórmula de luminância relativa do WCAG 2.x; os números de cada cartão vêm dessa medição.</li>
+        <li><strong>Salvo no aparelho:</strong> a preferência fica em <code>localStorage</code> e acompanha você em Início, Criação, Soberania, Licença, Rádio e Assistente, sem login nem cookies.</li>
+        <li><strong>Barra de acessibilidade:</strong> os botões Tema escuro/claro e Alto contraste continuam funcionando; o seletor desta página e a barra usam a mesma chave de preferência.</li>
+        <li><strong>Assistente AppLivre:</strong> peça no chat “tema claro”, “tema escuro”, “tema pequi”, “tema cerrado”, “tema mata atlântica”, “tema caatinga”, “tema pantanal” ou “tema manguebeat”.</li>
+        <li><strong>Prévia fiel:</strong> cada cartão mostra as cores nomeadas (fundo, superfície, tinta, destaque e primária) e um mini-exemplo de interface antes de você aplicar o tema.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REDE-APPLIVRE-INICIO -->
+  <section class="wrap rede-applivre" aria-labelledby="rede-applivre-titulo">
+    <div class="rede-applivre__cab">
+      <span class="kicker">Rede AppLivre</span>
+      <h2 class="titulo-bloco" id="rede-applivre-titulo">Continue explorando</h2>
+      <p class="rede-applivre__intro">Os guias, o portal de soberania e a licença se conectam: ferramenta aberta, política pública e uso ético andam juntos.</p>
+    </div>
+    <div class="rede-applivre__grade">
+      <a class="rede-card" href="/criacao/">
+        <span class="rede-card__selo"><span class="icone-px icone-px--pincel" aria-hidden="true"></span> Guia de design</span>
+        <strong>Criação de sites e apps</strong>
+        <p>94 ferramentas gratuitas e 27 APIs públicas, stack mínimo e guia de design em linguagem simples para montar seu site ou app sem pagar caro.</p>
+        <ul class="rede-card__itens"><li>94 ferramentas</li><li>27 APIs</li><li>Stack mínimo</li></ul>
+        <span class="rede-card__acao">Abrir guia <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+      </a>
+      <a class="rede-card" href="/soberania/">
+        <span class="rede-card__selo"><span class="icone-px icone-px--estrela" aria-hidden="true"></span> Portal</span>
+        <strong>Soberania Tecnológica BR</strong>
+        <p>89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.</p>
+        <ul class="rede-card__itens"><li>89 projetos</li><li>Documentos</li><li>WAICO</li></ul>
+        <span class="rede-card__acao">Abrir portal <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+      </a>
+      <a class="rede-card" href="/licenca/">
+        <span class="rede-card__selo"><span class="icone-px icone-px--info" aria-hidden="true"></span> Licença e IA</span>
+        <strong>Licença AGLP e uso por IA</strong>
+        <p>Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.</p>
+        <ul class="rede-card__itens"><li>/llms.txt</li><li>/robots.txt</li><li>Uso ético</li></ul>
+        <span class="rede-card__acao">Ver licença e regras <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+      </a>
+    </div>
+    <p class="rede-applivre__dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página.</p>
+  </section>
+  <!-- REDE-APPLIVRE-FIM -->
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__base">
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português.</p>
+      <nav aria-label="Navegação do rodapé">
+        <a href="/">Início</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/criacao/">Criação</a>
+        <a href="/soberania/">Soberania</a>
+        <a href="/temas/" aria-current="page">Temas</a>
+        <a href="/licenca/">Licença e uso por IA</a>
+        <a href="#conteudo">Voltar ao topo</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>{{JS}}</script>
+<script data-temas-seletor>
+(function () {
+  var raiz = document.documentElement;
+  var TEMAS = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+  var NOMES = { claro: 'Claro', escuro: 'Escuro', pequi: 'Pequi', cerrado: 'Cerrado', 'mata-atlantica': 'Mata Atlântica', caatinga: 'Caatinga', pantanal: 'Pantanal', manguebeat: 'Manguebeat', alto: 'Alto contraste' };
+  var botoes = Array.prototype.slice.call(document.querySelectorAll('[data-tema-opcao]'));
+  var nomeEl = document.getElementById('tema-atual-nome');
+  function atual() {
+    if (raiz.getAttribute('data-contraste') === 'alto') return 'alto';
+    var t = raiz.getAttribute('data-tema');
+    return TEMAS.indexOf(t) >= 0 ? t : 'claro';
+  }
+  function salvar(chave, valor) {
+    try { localStorage.setItem('applivre-soberania:' + chave, String(valor)); } catch (e) { /* modo privado */ }
+  }
+  function aplicar(id) {
+    if (id === 'alto') {
+      raiz.setAttribute('data-contraste', 'alto');
+      salvar('contraste', '1');
+    } else {
+      if (raiz.getAttribute('data-contraste') === 'alto') {
+        raiz.removeAttribute('data-contraste');
+        salvar('contraste', '0');
+      }
+      raiz.setAttribute('data-tema', id);
+      salvar('tema', id);
+    }
+    sincronizar(true);
+  }
+  function sincronizar(avisar) {
+    var cur = atual();
+    botoes.forEach(function (b) {
+      var on = b.getAttribute('data-tema-opcao') === cur;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? 'Tema em uso' : 'Usar tema';
+      var card = b.closest('.tema-card');
+      if (card) {
+        if (on) card.setAttribute('data-em-uso', 'true'); else card.removeAttribute('data-em-uso');
+      }
+    });
+    if (nomeEl) nomeEl.textContent = NOMES[cur] || cur;
+    var btnContraste = document.getElementById('btn-contraste');
+    if (btnContraste) btnContraste.setAttribute('aria-pressed', cur === 'alto' ? 'true' : 'false');
+    var btnTema = document.getElementById('btn-tema');
+    if (btnTema) btnTema.setAttribute('aria-pressed', raiz.getAttribute('data-tema') === 'escuro' ? 'true' : 'false');
+    if (avisar) {
+      var status = document.getElementById('aviso-a11y');
+      if (status) {
+        status.textContent = '';
+        setTimeout(function () { status.textContent = 'Tema ' + (NOMES[cur] || cur) + ' aplicado.'; }, 40);
+      }
+    }
+  }
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () { aplicar(b.getAttribute('data-tema-opcao')); });
+  });
+  if (window.MutationObserver) {
+    new MutationObserver(function () { sincronizar(false); }).observe(raiz, { attributes: true, attributeFilter: ['data-tema', 'data-contraste'] });
+  }
+  sincronizar(false);
+})();
+</script>
+</body>
+</html>

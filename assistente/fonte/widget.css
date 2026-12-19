@@ -5,6 +5,46 @@
 /* Esconde o chatbot antigo embutido na home (substituído por este widget global). */
 [aria-label="Abrir chat"] { display: none !important; }
 
+/* Tokens dos temas visuais (usados pelo widget, pelo Rádio e pela home).
+   As seis paletas de bioma seguem a mesma família de cores do Controle Popular;
+   os contrastes são medidos no gerador de /temas. */
+html[data-tema="claro"] {
+  --aa-t-bg: #FFF5EE; --aa-t-surface: #FFFFFF; --aa-t-ink: #111111; --aa-t-muted: #453F39;
+  --aa-t-yellow: #FFD400; --aa-t-focus: #0044CC; --aa-t-shadow: #111111;
+}
+html[data-tema="escuro"] {
+  --aa-t-bg: #141210; --aa-t-surface: #1D1A17; --aa-t-ink: #FFF5EE; --aa-t-muted: #D9D0C6;
+  --aa-t-yellow: #FFD400; --aa-t-focus: #FFD400; --aa-t-shadow: #FFF5EE;
+}
+html[data-tema="pequi"] {
+  --aa-t-bg: #0d0b08; --aa-t-surface: #171310; --aa-t-ink: #f7f0e6; --aa-t-muted: #cbbda9;
+  --aa-t-yellow: #e4b33c; --aa-t-focus: #e4b33c; --aa-t-shadow: #f7f0e6;
+}
+html[data-tema="cerrado"] {
+  --aa-t-bg: #1a1208; --aa-t-surface: #231a0f; --aa-t-ink: #f5e6d0; --aa-t-muted: #c4a882;
+  --aa-t-yellow: #ffc300; --aa-t-focus: #ffc300; --aa-t-shadow: #f5e6d0;
+}
+html[data-tema="mata-atlantica"] {
+  --aa-t-bg: #0a1208; --aa-t-surface: #111a0f; --aa-t-ink: #e8f0e4; --aa-t-muted: #a8c4a0;
+  --aa-t-yellow: #ffd700; --aa-t-focus: #ffd700; --aa-t-shadow: #e8f0e4;
+}
+html[data-tema="caatinga"] {
+  --aa-t-bg: #161007; --aa-t-surface: #1e170c; --aa-t-ink: #f7ede1; --aa-t-muted: #cbb696;
+  --aa-t-yellow: #eab308; --aa-t-focus: #eab308; --aa-t-shadow: #f7ede1;
+}
+html[data-tema="pantanal"] {
+  --aa-t-bg: #071318; --aa-t-surface: #0e1e24; --aa-t-ink: #e0f2fe; --aa-t-muted: #93c5fd;
+  --aa-t-yellow: #f59e0b; --aa-t-focus: #38bdf8; --aa-t-shadow: #e0f2fe;
+}
+html[data-tema="manguebeat"] {
+  --aa-t-bg: #0c1310; --aa-t-surface: #161f19; --aa-t-ink: #f5f0e4; --aa-t-muted: #cdbfa8;
+  --aa-t-yellow: #f2b705; --aa-t-focus: #ffcb47; --aa-t-shadow: #f5f0e4;
+}
+html[data-contraste="alto"] {
+  --aa-t-bg: #000000; --aa-t-surface: #000000; --aa-t-ink: #FFFFFF; --aa-t-muted: #FFFFFF;
+  --aa-t-yellow: #FFFF00; --aa-t-focus: #00FFFF; --aa-t-shadow: #FFFFFF;
+}
+
 #aa-root {
   --aa-bg: #FFF5EE;
   --aa-surface: #FFFFFF;
@@ -16,14 +56,20 @@
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--aa-ink);
 }
-html[data-tema="escuro"] #aa-root {
-  --aa-bg: #141210;
-  --aa-surface: #1D1A17;
-  --aa-ink: #FFF5EE;
-  --aa-muted: #D9D0C6;
-  --aa-yellow: #FFD400;
-  --aa-focus: #FFD400;
-  --aa-shadow: #FFF5EE;
+html[data-tema="escuro"] #aa-root,
+html[data-tema="pequi"] #aa-root,
+html[data-tema="cerrado"] #aa-root,
+html[data-tema="mata-atlantica"] #aa-root,
+html[data-tema="caatinga"] #aa-root,
+html[data-tema="pantanal"] #aa-root,
+html[data-tema="manguebeat"] #aa-root {
+  --aa-bg: var(--aa-t-bg);
+  --aa-surface: var(--aa-t-surface);
+  --aa-ink: var(--aa-t-ink);
+  --aa-muted: var(--aa-t-muted);
+  --aa-yellow: var(--aa-t-yellow);
+  --aa-focus: var(--aa-t-focus);
+  --aa-shadow: var(--aa-t-shadow);
 }
 html[data-contraste="alto"] #aa-root {
   --aa-bg: #000000;
@@ -265,6 +311,29 @@ html[data-tema="escuro"] #aa-root .aa-radio-tip {
   --ar-primary: var(--aa-yellow);
   --ar-primary-ink: #111111;
   --ar-primary-soft: #3A3312;
+  --ar-link: var(--aa-yellow);
+  --ar-border: var(--aa-ink);
+  --ar-focus: var(--aa-focus);
+}
+html[data-tema="pequi"] #aa-root .aa-radio-panel,
+html[data-tema="cerrado"] #aa-root .aa-radio-panel,
+html[data-tema="mata-atlantica"] #aa-root .aa-radio-panel,
+html[data-tema="caatinga"] #aa-root .aa-radio-panel,
+html[data-tema="pantanal"] #aa-root .aa-radio-panel,
+html[data-tema="manguebeat"] #aa-root .aa-radio-panel,
+html[data-tema="pequi"] #aa-root .aa-radio-tip,
+html[data-tema="cerrado"] #aa-root .aa-radio-tip,
+html[data-tema="mata-atlantica"] #aa-root .aa-radio-tip,
+html[data-tema="caatinga"] #aa-root .aa-radio-tip,
+html[data-tema="pantanal"] #aa-root .aa-radio-tip,
+html[data-tema="manguebeat"] #aa-root .aa-radio-tip {
+  --ar-surface: var(--aa-surface);
+  --ar-surface-2: var(--aa-bg);
+  --ar-text: var(--aa-ink);
+  --ar-text-soft: var(--aa-muted);
+  --ar-primary: var(--aa-yellow);
+  --ar-primary-ink: #111111;
+  --ar-primary-soft: color-mix(in srgb, var(--aa-yellow) 22%, var(--aa-surface));
   --ar-link: var(--aa-yellow);
   --ar-border: var(--aa-ink);
   --ar-focus: var(--aa-focus);
@@ -529,27 +598,37 @@ html.aa-pagina-home .aa-a11y-barra { position: sticky; top: var(--aa-home-header
   .aa-a11y-barra .aa-a11y-rotulo { display: none; }
 }
 
-/* Temas e recursos de acessibilidade aplicados à home SPA (Tailwind compilado) */
-html.aa-pagina-home[data-tema="escuro"] {
+/* Temas e recursos de acessibilidade aplicados à home SPA (Tailwind compilado).
+   Qualquer tema escuro (Escuro ou biomas) usa os mesmos tokens --aa-t-*. */
+html.aa-pagina-home {
+  --hi-bg: var(--aa-t-bg, #FFF5EE);
+  --hi-surface: var(--aa-t-surface, #FFFFFF);
+  --hi-ink: var(--aa-t-ink, #111111);
+  --hi-muted: var(--aa-t-muted, #453F39);
+  --hi-yellow: var(--aa-t-yellow, #FFD400);
+  --hi-shadow: var(--aa-t-shadow, #111111);
+  --hi-focus: var(--aa-t-focus, #0044CC);
+}
+html.aa-pagina-home:not([data-tema="claro"]) {
   --background: 20 13% 7%; --foreground: 35 50% 96%; --card: 30 9% 10%; --card-foreground: 35 50% 96%;
   --popover: 30 9% 10%; --popover-foreground: 35 50% 96%; --primary: 35 50% 96%; --primary-foreground: 0 0% 7%;
   --secondary: 51 100% 50%; --secondary-foreground: 0 0% 7%; --muted: 25 12% 14%; --muted-foreground: 25 25% 82%;
   --accent: 51 100% 50%; --accent-foreground: 0 0% 7%; --border: 35 50% 96%; --input: 35 50% 96%; --ring: 51 100% 50%;
   color-scheme: dark;
 }
-html.aa-pagina-home[data-tema="escuro"],
-html.aa-pagina-home[data-tema="escuro"] body { background-color: #141210 !important; color: #FFF5EE !important; }
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-creme"],
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-white"],
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-card"],
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-background"] { background-color: #1D1A17 !important; }
-html.aa-pagina-home[data-tema="escuro"] [class*="text-ink"],
-html.aa-pagina-home[data-tema="escuro"] [class*="text-foreground"],
-html.aa-pagina-home[data-tema="escuro"] [class*="text-black"] { color: #FFF5EE !important; }
-html.aa-pagina-home[data-tema="escuro"] [class*="border-ink"],
-html.aa-pagina-home[data-tema="escuro"] .border-border { border-color: #FFF5EE !important; }
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-amarelo"] { background-color: #FFD400 !important; color: #111111 !important; border-color: #111111 !important; }
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-amarelo"] * { color: #111111 !important; }
+html.aa-pagina-home:not([data-tema="claro"]),
+html.aa-pagina-home:not([data-tema="claro"]) body { background-color: var(--hi-bg) !important; color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-creme"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-white"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-card"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-background"] { background-color: var(--hi-surface) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-ink"],
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-foreground"],
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-black"] { color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class*="border-ink"],
+html.aa-pagina-home:not([data-tema="claro"]) .border-border { border-color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-amarelo"] { background-color: var(--hi-yellow) !important; color: #111111 !important; border-color: #111111 !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-amarelo"] * { color: #111111 !important; }
 html.aa-pagina-home[data-contraste="alto"],
 html.aa-pagina-home[data-contraste="alto"] body { background-color: #000000 !important; color: #FFFFFF !important; }
 html.aa-pagina-home[data-contraste="alto"] [class~="bg-creme"],
@@ -579,25 +658,17 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
 
 /* ═══════════ Rede AppLivre na home SPA ═══════════ */
 #aa-home-integra {
-  --hi-bg: #FFF5EE;
-  --hi-surface: #FFFFFF;
-  --hi-ink: #111111;
-  --hi-muted: #453F39;
-  --hi-yellow: #FFD400;
-  --hi-shadow: #111111;
-  --hi-focus: #0044CC;
+  --hi-bg: var(--aa-t-bg, #FFF5EE);
+  --hi-surface: var(--aa-t-surface, #FFFFFF);
+  --hi-ink: var(--aa-t-ink, #111111);
+  --hi-muted: var(--aa-t-muted, #453F39);
+  --hi-yellow: var(--aa-t-yellow, #FFD400);
+  --hi-shadow: var(--aa-t-shadow, #111111);
+  --hi-focus: var(--aa-t-focus, #0044CC);
   border-top: 1px solid var(--hi-ink);
   background: var(--hi-bg);
   color: var(--hi-ink);
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-html[data-tema="escuro"] #aa-home-integra {
-  --hi-bg: #141210; --hi-surface: #1D1A17; --hi-ink: #FFF5EE; --hi-muted: #D9D0C6;
-  --hi-yellow: #FFD400; --hi-shadow: #FFF5EE; --hi-focus: #FFD400;
-}
-html[data-contraste="alto"] #aa-home-integra {
-  --hi-bg: #000000; --hi-surface: #000000; --hi-ink: #FFFFFF; --hi-muted: #FFFFFF;
-  --hi-yellow: #FFFF00; --hi-shadow: #FFFFFF; --hi-focus: #00FFFF;
 }
 #aa-home-integra .aa-hi-inner { max-width: 1024px; width: 100%; margin: 0 auto; padding: 2.25rem 1rem 3rem; }
 #aa-home-integra .aa-hi-cab { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.15rem; }
@@ -651,6 +722,8 @@ html[data-contraste="alto"] #aa-home-integra {
   margin: 1rem 0 0; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
   font-size: .7rem; line-height: 1.55; color: var(--hi-muted);
 }
+#aa-home-integra .aa-hi-dica a { color: var(--hi-ink); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+#aa-home-integra .aa-hi-dica a:hover { background: var(--hi-yellow); color: #111111; }
 @media (max-width: 820px) { #aa-home-integra .aa-hi-grade { grid-template-columns: 1fr; } }
 
 @media print { #aa-root, #aa-nav-frame, .aa-a11y-barra, #aa-home-integra { display: none !important; } }

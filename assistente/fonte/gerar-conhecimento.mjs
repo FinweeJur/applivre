@@ -63,7 +63,7 @@ const totalCriacaoApis = GUIA.secoes.find((s) => Array.isArray(s.categorias))?.t
 add('resumo', 'Resumo do AppLivre nas condições atuais (18/12/2026)', '/', `
 O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto.
 Situação atual do catálogo: ${totalApps} ferramentas catalogadas em 10 categorias (${appsFree} gratuitas, ${appsOpen} open source, ${appsSemCadastro} sem cadastro, ${appsBrasil} brasileiras).
-Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/) e Licença e uso por IA (/licenca/).
+Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/).
 O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com ${ESTACOES.length} estações públicas, universitárias, comunitárias e populares verificadas em ${RADIO_VERIFICADO_EM}).
 Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras. Para leitura por IA, o site publica /llms.txt (resumo), /llms-full.txt (conteúdo completo em Markdown), /conhecimento.json (base estruturada), /sitemap.xml e /robots.txt; a Licença AGLP permite uso pessoal ou comercial com atribuição, mas veda a redistribuição comercial sem autorização.
 `);
@@ -94,6 +94,10 @@ Guia de Design do AppLivre em linguagem simples para criação de sites e aplica
 
 add('pagina', 'Soberania Tecnológica BR (/soberania/)', '/soberania/', `
 Seção do AppLivre com um catálogo vivo de repositórios, políticas públicas, aquisições e tecnologia universitária brasileira, com prioridade para software livre, acessibilidade e soberania digital. Tem 89 projetos catalogados, 3 eixos temáticos (Políticas Públicas de IA, Infraestrutura, Tecnologia da Educação Pública), 4 documentos normativos com transcrição integral, a página do Acordo WAICO e a página Sobre o portal. Possui busca, filtros, tags de repositórios de IA e barra de acessibilidade.
+`);
+
+add('pagina', 'Temas visuais (/temas/)', '/temas/', `
+A página /temas/ reúne os nove temas visuais do AppLivre: seis paletas de bioma inspiradas no sistema do Controle Popular (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal e Manguebeat) e três modos base (Claro, Escuro e Alto contraste). Cada cartão mostra amostras de cor nomeadas, mini prévia da interface e contraste WCAG medido (texto/superfície, texto suave e foco). A escolha é salva em localStorage sem cadastro e vale para todas as páginas, barra de acessibilidade, widget, Rádio e home SPA. O assistente aceita comandos como "tema pequi", "tema escuro" ou "tema alto contraste".
 `);
 
 add('funcionalidade', 'Barra de acessibilidade e recursos de acessibilidade', '/soberania/sobre/', `

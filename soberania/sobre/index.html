@@ -30,7 +30,7 @@
   try {
     var r = document.documentElement;
     var t = localStorage.getItem('applivre-soberania:tema');
-    if (t !== 'claro' && t !== 'escuro') {
+    if (['claro','escuro','pequi','cerrado','mata-atlantica','caatinga','pantanal','manguebeat'].indexOf(t) < 0) {
       t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
     }
     r.setAttribute('data-tema', t);
@@ -55,11 +55,14 @@
   --bg: #FFF5EE;
   --ink: #111111;
   --superficie: #FFFFFF;
+  --superficie-2: #FFFBF2;
   --texto-suave: #453F39;
   --amarelo: #FFD400;
   --amarelo-seguro: #FFD400;
   --sombra: #111111;
   --foco: #0044CC;
+  --tema-primario: #FFD400;
+  --tema-primario-ink: #111111;
   --fonte-sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fonte-pixel: 'Silkscreen', 'Courier New', monospace;
   --fonte-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
@@ -67,19 +70,114 @@
   --escala-texto: 1;
 }
 
+/* Tema Claro (padrão) e variantes escuras: só tokens; nenhuma regra de layout. */
+html[data-tema="claro"] { color-scheme: light; }
+
 html[data-tema="escuro"] {
   --bg: #141210;
   --ink: #FFF5EE;
   --superficie: #1D1A17;
+  --superficie-2: #141210;
   --texto-suave: #D9D0C6;
   --sombra: #FFF5EE;
   --foco: #FFD400;
+  --tema-primario: #FFD400;
+  --tema-primario-ink: #111111;
+  color-scheme: dark;
 }
 
-html[data-leitura="facil"]:not([data-contraste="alto"]) {
+/* Temas de bioma (paletas adaptadas do sistema de temas do Controle Popular).
+   Contrastes medidos no gerador de /temas (WCAG 2.x, luminância relativa). */
+html[data-tema="pequi"] {
+  --bg: #0d0b08;
+  --ink: #f7f0e6;
+  --superficie: #171310;
+  --superficie-2: #1e1915;
+  --texto-suave: #cbbda9;
+  --amarelo: #e4b33c;
+  --amarelo-seguro: #e4b33c;
+  --sombra: #f7f0e6;
+  --foco: #e4b33c;
+  --tema-primario: #f2701d;
+  --tema-primario-ink: #140d06;
+  color-scheme: dark;
+}
+html[data-tema="cerrado"] {
+  --bg: #1a1208;
+  --ink: #f5e6d0;
+  --superficie: #231a0f;
+  --superficie-2: #2c2114;
+  --texto-suave: #c4a882;
+  --amarelo: #ffc300;
+  --amarelo-seguro: #ffc300;
+  --sombra: #f5e6d0;
+  --foco: #ffc300;
+  --tema-primario: #c97b5a;
+  --tema-primario-ink: #1a0e06;
+  color-scheme: dark;
+}
+html[data-tema="mata-atlantica"] {
+  --bg: #0a1208;
+  --ink: #e8f0e4;
+  --superficie: #111a0f;
+  --superficie-2: #182114;
+  --texto-suave: #a8c4a0;
+  --amarelo: #ffd700;
+  --amarelo-seguro: #ffd700;
+  --sombra: #e8f0e4;
+  --foco: #ffd700;
+  --tema-primario: #3a6b35;
+  --tema-primario-ink: #ffffff;
+  color-scheme: dark;
+}
+html[data-tema="caatinga"] {
+  --bg: #161007;
+  --ink: #f7ede1;
+  --superficie: #1e170c;
+  --superficie-2: #271f12;
+  --texto-suave: #cbb696;
+  --amarelo: #eab308;
+  --amarelo-seguro: #eab308;
+  --sombra: #f7ede1;
+  --foco: #eab308;
+  --tema-primario: #d97724;
+  --tema-primario-ink: #180e04;
+  color-scheme: dark;
+}
+html[data-tema="pantanal"] {
+  --bg: #071318;
+  --ink: #e0f2fe;
+  --superficie: #0e1e24;
+  --superficie-2: #162930;
+  --texto-suave: #93c5fd;
+  --amarelo: #f59e0b;
+  --amarelo-seguro: #f59e0b;
+  --sombra: #e0f2fe;
+  --foco: #38bdf8;
+  --tema-primario: #0284c7;
+  --tema-primario-ink: #ffffff;
+  color-scheme: dark;
+}
+html[data-tema="manguebeat"] {
+  --bg: #0c1310;
+  --ink: #f5f0e4;
+  --superficie: #161f19;
+  --superficie-2: #1e2a22;
+  --texto-suave: #cdbfa8;
+  --amarelo: #f2b705;
+  --amarelo-seguro: #f2b705;
+  --sombra: #f5f0e4;
+  --foco: #ffcb47;
+  --tema-primario: #ee5b3b;
+  --tema-primario-ink: #1a0a06;
+  color-scheme: dark;
+}
+
+html[data-leitura="facil"][data-tema="claro"]:not([data-contraste="alto"]) {
   --bg: #FFFBF2;
   --ink: #111111;
   --superficie: #FFF8EA;
+  --superficie-2: #FFFBF2;
   --texto-suave: #3B352F;
   --sombra: #111111;
   --foco: #0044CC;
@@ -89,10 +187,15 @@ html[data-contraste="alto"] {
   --bg: #000000;
   --ink: #FFFFFF;
   --superficie: #000000;
+  --superficie-2: #000000;
   --texto-suave: #FFFFFF;
   --amarelo: #FFFF00;
+  --amarelo-seguro: #FFFF00;
   --sombra: #FFFFFF;
   --foco: #00FFFF;
+  --tema-primario: #FFFF00;
+  --tema-primario-ink: #000000;
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -2385,6 +2488,7 @@ html[data-contraste="alto"] .temas-nav a[aria-current="page"] {
 .nav a[href="/usos"] { --ic-link: var(--ic-compasso); }
 .nav a[href="/criacao/"] { --ic-link: var(--ic-pincel); }
 .nav a[href="/soberania/"] { --ic-link: var(--ic-bandeira); }
+.nav a[href="/temas/"] { --ic-link: var(--ic-livro); }
 .temas-nav a[href="/soberania/"] { --ic-link: var(--ic-casa); }
 .temas-nav a[href="/criacao/"] { --ic-link: var(--ic-casa); }
 .temas-nav a[href="#stack"] { --ic-link: var(--ic-ferramenta); }
@@ -2602,6 +2706,68 @@ html[data-movimento="off"] .doc { --mag-x: 0px; --mag-y: 0px; }
 @media (max-width: 820px) { .rede-applivre__grade { grid-template-columns: 1fr; } }
 html[data-contraste="alto"] .rede-card { border-color: #FFFFFF; background: #000000; color: #FFFFFF; }
 html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-card:focus-visible { background: #FFFF00; color: #000000; border-color: #000000; }
+/* ═══════════ Página /temas — seletor de temas visuais ═══════════ */
+.temas-status {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
+  margin: .25rem 0 0; padding: .4rem .6rem; border: 1px solid var(--ink);
+  background: var(--superficie); box-shadow: 3px 3px 0 var(--sombra);
+  font-family: var(--fonte-mono); font-size: .72rem; line-height: 1.5; color: var(--texto-suave);
+}
+.temas-status strong { color: var(--ink); }
+.temas-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1rem; }
+@media (max-width: 900px) { .temas-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .temas-grade { grid-template-columns: 1fr; } }
+.tema-card {
+  display: flex; flex-direction: column; gap: .65rem; padding: .85rem;
+  border: 2px solid var(--ink); background: var(--superficie); color: var(--ink);
+  box-shadow: 4px 4px 0 var(--sombra);
+}
+.tema-card[data-em-uso="true"] { box-shadow: 6px 6px 0 var(--amarelo); }
+.tema-preview {
+  border: 1px solid var(--tp-border); background: var(--tp-bg); color: var(--tp-ink);
+  font-family: var(--fonte-sans); overflow: hidden;
+}
+.tema-preview__topo {
+  display: flex; justify-content: space-between; align-items: center; gap: .4rem;
+  padding: .35rem .5rem; border-bottom: 1px solid var(--tp-border); background: var(--tp-bg);
+  font-family: var(--fonte-pixel); font-size: .58rem; line-height: 1.2; color: var(--tp-ink);
+}
+.tema-preview__chip {
+  padding: .18rem .32rem; border: 1px solid var(--tp-border);
+  background: var(--tp-surface); color: var(--tp-ink); font-family: var(--fonte-mono); font-size: .58rem;
+}
+.tema-preview__corpo { display: flex; flex-direction: column; gap: .35rem; padding: .65rem .55rem .7rem; background: var(--tp-surface); }
+.tema-preview__corpo strong { font-family: var(--fonte-pixel); font-size: .66rem; line-height: 1.4; text-transform: uppercase; color: var(--tp-ink); }
+.tema-preview__corpo p { margin: 0; font-size: .66rem; line-height: 1.45; color: var(--tp-soft); }
+.tema-preview__btn {
+  align-self: flex-start; padding: .18rem .45rem; border: 1px solid var(--tp-border);
+  background: var(--tp-accent); color: var(--tp-accent-ink);
+  font-family: var(--fonte-mono); font-size: .58rem; font-weight: 700; text-transform: uppercase;
+}
+.tema-preview__barra { display: flex; gap: .25rem; padding: .3rem .5rem; background: var(--tp-bg); border-top: 1px solid var(--tp-border); }
+.tema-preview__barra span { flex: 1; height: 5px; background: var(--tp-soft); opacity: .65; }
+.tema-preview__barra span:nth-child(2) { background: var(--tp-brand); opacity: 1; }
+.tema-preview__barra span:nth-child(3) { background: var(--tp-accent); opacity: 1; }
+.tema-card__info { display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+.tema-card__info .kicker { font-size: .62rem; color: var(--texto-suave); }
+.tema-card h3 { margin: 0; font-family: var(--fonte-pixel); font-size: .82rem; line-height: 1.35; text-transform: uppercase; }
+.tema-card__info p { margin: 0; font-size: .78rem; line-height: 1.5; color: var(--texto-suave); }
+.tema-swatches {
+  list-style: none; display: flex; flex-wrap: wrap; gap: .3rem .55rem;
+  margin: .15rem 0 0; padding: 0; font-family: var(--fonte-mono); font-size: .6rem; color: var(--texto-suave);
+}
+.tema-swatches li { display: inline-flex; align-items: center; gap: .25rem; }
+.tema-swatches span { display: inline-block; width: .75rem; height: .75rem; border: 1px solid var(--ink); }
+.tema-card__info .tema-medida { font-family: var(--fonte-mono); font-size: .62rem; line-height: 1.5; color: var(--texto-suave); }
+.tema-card__btn {
+  margin-top: .45rem; align-self: flex-start;
+  background: var(--bg); color: var(--ink); border-color: var(--ink);
+  box-shadow: 3px 3px 0 var(--sombra);
+}
+.tema-card__btn:hover { background: var(--amarelo); color: #111111; border-color: #111111; }
+.tema-card__btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: 3px 3px 0 var(--amarelo); }
+.temas-nota { margin-top: .8rem; font-family: var(--fonte-mono); font-size: .68rem; line-height: 1.55; color: var(--texto-suave); }
+
 </style>
 </head>
 <body>
@@ -2621,6 +2787,7 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
       <a href="/usos">Usos</a>
       <a href="/criacao/">Criação</a>
       <a href="/soberania/" aria-current="page">Soberania</a>
+      <a href="/temas/">Temas</a>
     </nav>
   </div>
 </header>
@@ -2781,6 +2948,7 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
         <a href="/">Início</a>
         <a href="/catalogo">Catálogo</a>
         <a href="/soberania/">Soberania</a>
+      <a href="/temas/">Temas</a>
         <a href="/soberania/sobre/">Sobre o portal</a>
         <a href="/licenca/">Licença e uso por IA</a>
         <a href="#conteudo">Voltar ao topo</a>
@@ -2915,13 +3083,18 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
   aplicarEscala(false);
 
   var btnTema = $('#btn-tema');
-  function temaAtual() { return raiz.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro'; }
+  var TEMAS_VISUAIS = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+  var NOMES_TEMAS = { claro: 'Claro', escuro: 'Escuro', pequi: 'Pequi', cerrado: 'Cerrado', 'mata-atlantica': 'Mata Atlântica', caatinga: 'Caatinga', pantanal: 'Pantanal', manguebeat: 'Manguebeat' };
+  function temaAtual() {
+    var t = raiz.getAttribute('data-tema');
+    return TEMAS_VISUAIS.indexOf(t) >= 0 ? t : 'claro';
+  }
   function aplicarTema(tema, avisar, persistir) {
-    if (tema !== 'escuro') tema = 'claro';
+    if (TEMAS_VISUAIS.indexOf(tema) < 0) tema = 'claro';
     raiz.setAttribute('data-tema', tema);
     if (btnTema) btnTema.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
     if (persistir) guardar('tema', tema);
-    if (avisar) anunciar(tema === 'escuro' ? 'Tema escuro ativado' : 'Tema claro ativado');
+    if (avisar) anunciar('Tema ' + (NOMES_TEMAS[tema] || tema) + ' ativado');
   }
   if (btnTema) btnTema.addEventListener('click', function () {
     aplicarTema(temaAtual() === 'escuro' ? 'claro' : 'escuro', true, true);
@@ -3685,6 +3858,46 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 /* Esconde o chatbot antigo embutido na home (substituído por este widget global). */
 [aria-label="Abrir chat"] { display: none !important; }
 
+/* Tokens dos temas visuais (usados pelo widget, pelo Rádio e pela home).
+   As seis paletas de bioma seguem a mesma família de cores do Controle Popular;
+   os contrastes são medidos no gerador de /temas. */
+html[data-tema="claro"] {
+  --aa-t-bg: #FFF5EE; --aa-t-surface: #FFFFFF; --aa-t-ink: #111111; --aa-t-muted: #453F39;
+  --aa-t-yellow: #FFD400; --aa-t-focus: #0044CC; --aa-t-shadow: #111111;
+}
+html[data-tema="escuro"] {
+  --aa-t-bg: #141210; --aa-t-surface: #1D1A17; --aa-t-ink: #FFF5EE; --aa-t-muted: #D9D0C6;
+  --aa-t-yellow: #FFD400; --aa-t-focus: #FFD400; --aa-t-shadow: #FFF5EE;
+}
+html[data-tema="pequi"] {
+  --aa-t-bg: #0d0b08; --aa-t-surface: #171310; --aa-t-ink: #f7f0e6; --aa-t-muted: #cbbda9;
+  --aa-t-yellow: #e4b33c; --aa-t-focus: #e4b33c; --aa-t-shadow: #f7f0e6;
+}
+html[data-tema="cerrado"] {
+  --aa-t-bg: #1a1208; --aa-t-surface: #231a0f; --aa-t-ink: #f5e6d0; --aa-t-muted: #c4a882;
+  --aa-t-yellow: #ffc300; --aa-t-focus: #ffc300; --aa-t-shadow: #f5e6d0;
+}
+html[data-tema="mata-atlantica"] {
+  --aa-t-bg: #0a1208; --aa-t-surface: #111a0f; --aa-t-ink: #e8f0e4; --aa-t-muted: #a8c4a0;
+  --aa-t-yellow: #ffd700; --aa-t-focus: #ffd700; --aa-t-shadow: #e8f0e4;
+}
+html[data-tema="caatinga"] {
+  --aa-t-bg: #161007; --aa-t-surface: #1e170c; --aa-t-ink: #f7ede1; --aa-t-muted: #cbb696;
+  --aa-t-yellow: #eab308; --aa-t-focus: #eab308; --aa-t-shadow: #f7ede1;
+}
+html[data-tema="pantanal"] {
+  --aa-t-bg: #071318; --aa-t-surface: #0e1e24; --aa-t-ink: #e0f2fe; --aa-t-muted: #93c5fd;
+  --aa-t-yellow: #f59e0b; --aa-t-focus: #38bdf8; --aa-t-shadow: #e0f2fe;
+}
+html[data-tema="manguebeat"] {
+  --aa-t-bg: #0c1310; --aa-t-surface: #161f19; --aa-t-ink: #f5f0e4; --aa-t-muted: #cdbfa8;
+  --aa-t-yellow: #f2b705; --aa-t-focus: #ffcb47; --aa-t-shadow: #f5f0e4;
+}
+html[data-contraste="alto"] {
+  --aa-t-bg: #000000; --aa-t-surface: #000000; --aa-t-ink: #FFFFFF; --aa-t-muted: #FFFFFF;
+  --aa-t-yellow: #FFFF00; --aa-t-focus: #00FFFF; --aa-t-shadow: #FFFFFF;
+}
+
 #aa-root {
   --aa-bg: #FFF5EE;
   --aa-surface: #FFFFFF;
@@ -3696,14 +3909,20 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
   color: var(--aa-ink);
 }
-html[data-tema="escuro"] #aa-root {
-  --aa-bg: #141210;
-  --aa-surface: #1D1A17;
-  --aa-ink: #FFF5EE;
-  --aa-muted: #D9D0C6;
-  --aa-yellow: #FFD400;
-  --aa-focus: #FFD400;
-  --aa-shadow: #FFF5EE;
+html[data-tema="escuro"] #aa-root,
+html[data-tema="pequi"] #aa-root,
+html[data-tema="cerrado"] #aa-root,
+html[data-tema="mata-atlantica"] #aa-root,
+html[data-tema="caatinga"] #aa-root,
+html[data-tema="pantanal"] #aa-root,
+html[data-tema="manguebeat"] #aa-root {
+  --aa-bg: var(--aa-t-bg);
+  --aa-surface: var(--aa-t-surface);
+  --aa-ink: var(--aa-t-ink);
+  --aa-muted: var(--aa-t-muted);
+  --aa-yellow: var(--aa-t-yellow);
+  --aa-focus: var(--aa-t-focus);
+  --aa-shadow: var(--aa-t-shadow);
 }
 html[data-contraste="alto"] #aa-root {
   --aa-bg: #000000;
@@ -3945,6 +4164,29 @@ html[data-tema="escuro"] #aa-root .aa-radio-tip {
   --ar-primary: var(--aa-yellow);
   --ar-primary-ink: #111111;
   --ar-primary-soft: #3A3312;
+  --ar-link: var(--aa-yellow);
+  --ar-border: var(--aa-ink);
+  --ar-focus: var(--aa-focus);
+}
+html[data-tema="pequi"] #aa-root .aa-radio-panel,
+html[data-tema="cerrado"] #aa-root .aa-radio-panel,
+html[data-tema="mata-atlantica"] #aa-root .aa-radio-panel,
+html[data-tema="caatinga"] #aa-root .aa-radio-panel,
+html[data-tema="pantanal"] #aa-root .aa-radio-panel,
+html[data-tema="manguebeat"] #aa-root .aa-radio-panel,
+html[data-tema="pequi"] #aa-root .aa-radio-tip,
+html[data-tema="cerrado"] #aa-root .aa-radio-tip,
+html[data-tema="mata-atlantica"] #aa-root .aa-radio-tip,
+html[data-tema="caatinga"] #aa-root .aa-radio-tip,
+html[data-tema="pantanal"] #aa-root .aa-radio-tip,
+html[data-tema="manguebeat"] #aa-root .aa-radio-tip {
+  --ar-surface: var(--aa-surface);
+  --ar-surface-2: var(--aa-bg);
+  --ar-text: var(--aa-ink);
+  --ar-text-soft: var(--aa-muted);
+  --ar-primary: var(--aa-yellow);
+  --ar-primary-ink: #111111;
+  --ar-primary-soft: color-mix(in srgb, var(--aa-yellow) 22%, var(--aa-surface));
   --ar-link: var(--aa-yellow);
   --ar-border: var(--aa-ink);
   --ar-focus: var(--aa-focus);
@@ -4209,27 +4451,37 @@ html.aa-pagina-home .aa-a11y-barra { position: sticky; top: var(--aa-home-header
   .aa-a11y-barra .aa-a11y-rotulo { display: none; }
 }
 
-/* Temas e recursos de acessibilidade aplicados à home SPA (Tailwind compilado) */
-html.aa-pagina-home[data-tema="escuro"] {
+/* Temas e recursos de acessibilidade aplicados à home SPA (Tailwind compilado).
+   Qualquer tema escuro (Escuro ou biomas) usa os mesmos tokens --aa-t-*. */
+html.aa-pagina-home {
+  --hi-bg: var(--aa-t-bg, #FFF5EE);
+  --hi-surface: var(--aa-t-surface, #FFFFFF);
+  --hi-ink: var(--aa-t-ink, #111111);
+  --hi-muted: var(--aa-t-muted, #453F39);
+  --hi-yellow: var(--aa-t-yellow, #FFD400);
+  --hi-shadow: var(--aa-t-shadow, #111111);
+  --hi-focus: var(--aa-t-focus, #0044CC);
+}
+html.aa-pagina-home:not([data-tema="claro"]) {
   --background: 20 13% 7%; --foreground: 35 50% 96%; --card: 30 9% 10%; --card-foreground: 35 50% 96%;
   --popover: 30 9% 10%; --popover-foreground: 35 50% 96%; --primary: 35 50% 96%; --primary-foreground: 0 0% 7%;
   --secondary: 51 100% 50%; --secondary-foreground: 0 0% 7%; --muted: 25 12% 14%; --muted-foreground: 25 25% 82%;
   --accent: 51 100% 50%; --accent-foreground: 0 0% 7%; --border: 35 50% 96%; --input: 35 50% 96%; --ring: 51 100% 50%;
   color-scheme: dark;
 }
-html.aa-pagina-home[data-tema="escuro"],
-html.aa-pagina-home[data-tema="escuro"] body { background-color: #141210 !important; color: #FFF5EE !important; }
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-creme"],
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-white"],
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-card"],
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-background"] { background-color: #1D1A17 !important; }
-html.aa-pagina-home[data-tema="escuro"] [class*="text-ink"],
-html.aa-pagina-home[data-tema="escuro"] [class*="text-foreground"],
-html.aa-pagina-home[data-tema="escuro"] [class*="text-black"] { color: #FFF5EE !important; }
-html.aa-pagina-home[data-tema="escuro"] [class*="border-ink"],
-html.aa-pagina-home[data-tema="escuro"] .border-border { border-color: #FFF5EE !important; }
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-amarelo"] { background-color: #FFD400 !important; color: #111111 !important; border-color: #111111 !important; }
-html.aa-pagina-home[data-tema="escuro"] [class~="bg-amarelo"] * { color: #111111 !important; }
+html.aa-pagina-home:not([data-tema="claro"]),
+html.aa-pagina-home:not([data-tema="claro"]) body { background-color: var(--hi-bg) !important; color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-creme"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-white"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-card"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-background"] { background-color: var(--hi-surface) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-ink"],
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-foreground"],
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-black"] { color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class*="border-ink"],
+html.aa-pagina-home:not([data-tema="claro"]) .border-border { border-color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-amarelo"] { background-color: var(--hi-yellow) !important; color: #111111 !important; border-color: #111111 !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-amarelo"] * { color: #111111 !important; }
 html.aa-pagina-home[data-contraste="alto"],
 html.aa-pagina-home[data-contraste="alto"] body { background-color: #000000 !important; color: #FFFFFF !important; }
 html.aa-pagina-home[data-contraste="alto"] [class~="bg-creme"],
@@ -4259,25 +4511,17 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
 
 /* ═══════════ Rede AppLivre na home SPA ═══════════ */
 #aa-home-integra {
-  --hi-bg: #FFF5EE;
-  --hi-surface: #FFFFFF;
-  --hi-ink: #111111;
-  --hi-muted: #453F39;
-  --hi-yellow: #FFD400;
-  --hi-shadow: #111111;
-  --hi-focus: #0044CC;
+  --hi-bg: var(--aa-t-bg, #FFF5EE);
+  --hi-surface: var(--aa-t-surface, #FFFFFF);
+  --hi-ink: var(--aa-t-ink, #111111);
+  --hi-muted: var(--aa-t-muted, #453F39);
+  --hi-yellow: var(--aa-t-yellow, #FFD400);
+  --hi-shadow: var(--aa-t-shadow, #111111);
+  --hi-focus: var(--aa-t-focus, #0044CC);
   border-top: 1px solid var(--hi-ink);
   background: var(--hi-bg);
   color: var(--hi-ink);
   font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
-}
-html[data-tema="escuro"] #aa-home-integra {
-  --hi-bg: #141210; --hi-surface: #1D1A17; --hi-ink: #FFF5EE; --hi-muted: #D9D0C6;
-  --hi-yellow: #FFD400; --hi-shadow: #FFF5EE; --hi-focus: #FFD400;
-}
-html[data-contraste="alto"] #aa-home-integra {
-  --hi-bg: #000000; --hi-surface: #000000; --hi-ink: #FFFFFF; --hi-muted: #FFFFFF;
-  --hi-yellow: #FFFF00; --hi-shadow: #FFFFFF; --hi-focus: #00FFFF;
 }
 #aa-home-integra .aa-hi-inner { max-width: 1024px; width: 100%; margin: 0 auto; padding: 2.25rem 1rem 3rem; }
 #aa-home-integra .aa-hi-cab { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.15rem; }
@@ -4331,6 +4575,8 @@ html[data-contraste="alto"] #aa-home-integra {
   margin: 1rem 0 0; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
   font-size: .7rem; line-height: 1.55; color: var(--hi-muted);
 }
+#aa-home-integra .aa-hi-dica a { color: var(--hi-ink); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+#aa-home-integra .aa-hi-dica a:hover { background: var(--hi-yellow); color: #111111; }
 @media (max-width: 820px) { #aa-home-integra .aa-hi-grade { grid-template-columns: 1fr; } }
 
 @media print { #aa-root, #aa-nav-frame, .aa-a11y-barra, #aa-home-integra { display: none !important; } }
@@ -5632,20 +5878,23 @@ html[data-contraste="alto"] #aa-home-integra {
         : '🌤️ Alto contraste desativado. As cores voltaram ao padrão do site.';
     }
 
-    if (/tema escuro|modo escuro|tema claro|modo claro|trocar tema|alternar tema|mudar tema|outro tema/.test(n)) {
-      var querEscuro;
-      if (/(desativ|deslig|tirar|remov)/.test(n)) querEscuro = false;
-      else if (/tema escuro|modo escuro|noturno/.test(n)) querEscuro = true;
-      else if (/tema claro|modo claro/.test(n)) querEscuro = false;
-      else querEscuro = htmlEl.getAttribute('data-tema') !== 'escuro';
-      var atualEscuro = htmlEl.getAttribute('data-tema') === 'escuro';
+    var mTema = n.match(/\btema\s+(claro|escuro|pequi|cerrado|mata atlantica|caatinga|pantanal|manguebeat)\b/) || n.match(/\bmodo\s+(claro|escuro)\b/);
+    if (mTema || /trocar tema|alternar tema|mudar tema|outro tema/.test(n)) {
+      var TEMAS_CMD = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+      var NOMES_CMD = { claro: 'Claro', escuro: 'Escuro', pequi: 'Pequi', cerrado: 'Cerrado', 'mata-atlantica': 'Mata Atlântica', caatinga: 'Caatinga', pantanal: 'Pantanal', manguebeat: 'Manguebeat' };
+      var alvoTema = mTema ? mTema[1].replace(/ /g, '-') : null;
+      if (alvoTema && TEMAS_CMD.indexOf(alvoTema) < 0) alvoTema = null;
+      if (!alvoTema && /(desativ|deslig|tirar|remov)/.test(n)) alvoTema = 'claro';
+      if (!alvoTema) alvoTema = htmlEl.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+      var atualTema = htmlEl.getAttribute('data-tema') || 'claro';
       var btnTema = d.getElementById('btn-tema');
-      if (btnTema && !btnTema.disabled && atualEscuro !== querEscuro) btnTema.click();
-      else if (atualEscuro !== querEscuro) {
-        htmlEl.setAttribute('data-tema', querEscuro ? 'escuro' : 'claro');
-        salvarLS('applivre-soberania:tema', querEscuro ? 'escuro' : 'claro');
+      if (btnTema && !btnTema.disabled && (alvoTema === 'claro' || alvoTema === 'escuro') && atualTema !== alvoTema) btnTema.click();
+      else {
+        htmlEl.setAttribute('data-tema', alvoTema);
+        salvarLS('applivre-soberania:tema', alvoTema);
       }
-      return querEscuro ? '🌙 Tema escuro ativado! Para voltar, peça "tema claro".' : '☀️ Tema claro ativado! Para mudar, peça "tema escuro".';
+      if (btnTema) btnTema.setAttribute('aria-pressed', alvoTema === 'escuro' ? 'true' : 'false');
+      return '🎨 Tema ' + (NOMES_CMD[alvoTema] || alvoTema) + ' ativado! Para trocar, peça "tema claro", "tema escuro" ou o nome de um bioma (pequi, cerrado, mata atlântica, caatinga, pantanal, manguebeat).';
     }
 
     if (/leitura facil|leitura simples|modo leitura/.test(n)) {
@@ -5755,7 +6004,8 @@ html[data-contraste="alto"] #aa-home-integra {
     }
     try {
       var tema = lerPref('tema', '');
-      if (tema !== 'claro' && tema !== 'escuro') {
+      var TEMAS_HOME = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+      if (TEMAS_HOME.indexOf(tema) < 0) {
         tema = (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) ? 'escuro' : 'claro';
       }
       htmlEl.setAttribute('data-tema', tema);
@@ -6173,7 +6423,7 @@ html[data-contraste="alto"] #aa-home-integra {
             cartao('/soberania/', 'Portal', 'info', 'Soberania Tecnológica BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
             cartao('/licenca/', 'Licença e IA', 'check', 'Licença AGLP e uso por IA', 'Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.', ['/llms.txt', '/robots.txt', 'Uso ético'], 'Ver licença e regras') +
           '</div>' +
-          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página.</p>' +
+          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página. <a href="/temas/">Escolher tema visual</a> (biomas, escuro ou alto contraste).</p>' +
         '</div>';
       return el;
     }

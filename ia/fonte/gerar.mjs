@@ -118,6 +118,7 @@ const paginas = [
   { loc: '/soberania/documentos/mec-ia/', prioridade: '0.7', freq: 'monthly' },
   { loc: '/soberania/waico/', prioridade: '0.8', freq: 'monthly' },
   { loc: '/soberania/sobre/', prioridade: '0.6', freq: 'monthly' },
+  { loc: '/temas/', prioridade: '0.8', freq: 'monthly' },
   { loc: '/licenca/', prioridade: '0.7', freq: 'monthly' }
 ];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -162,6 +163,7 @@ const llms = `# AppLivre
 - [Usos e automação](${BASE}/usos): 23 receitas passo a passo para combinar ferramentas.
 - [Criação de sites e apps](${BASE}/criacao/): guia de design em linguagem simples com ${resumo.criacaoFerramentas || 94} ferramentas, ${resumo.criacaoApis || 27} APIs públicas, stack mínimo, legendas para leigos e etiquetas de custo/licença.
 - [Soberania Tecnológica BR](${BASE}/soberania/): catálogo vivo de ${resumo.soberaniaProjetos || 89} projetos, políticas públicas, infraestrutura e tecnologia da educação pública.
+- [Temas visuais](${BASE}/temas/): nove paletas com contraste WCAG medido — seis biomas (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal, Manguebeat) e três modos base (Claro, Escuro, Alto contraste) — com seletor salvo no navegador.
 - [Licença AGLP e uso por IA](${BASE}/licenca/): permissões, restrições, coleta ética e atribuição.
 
 ## Soberania Tecnológica BR
@@ -288,6 +290,13 @@ function patchHome(arquivo) {
   }
   let home = fs.readFileSync(arquivo, 'utf8');
   let mudou = false;
+  // Aceita os seis temas de bioma no script anti-flash de versões antigas da home.
+  const velhoPref = "if(t!=='claro'&&t!=='escuro')";
+  const novoPref = "if(['claro','escuro','pequi','cerrado','mata-atlantica','caatinga','pantanal','manguebeat'].indexOf(t)<0)";
+  if (home.includes(velhoPref)) {
+    home = home.split(velhoPref).join(novoPref);
+    mudou = true;
+  }
   // Remove JSON-LD WebSite duplicado de patches antigos (mantém só o primeiro).
   const ldRe = /<script type="application\/ld\+json">\{"@context":"https:\/\/schema\.org","@type":"WebSite","name":"AppLivre","url":"https:\/\/applivre\.pages\.dev\/"[^<]*<\/script>\n?/g;
   const lds = home.match(ldRe);
@@ -325,11 +334,16 @@ function patchHome(arquivo) {
     <meta name="twitter:description" content="Ferramentas gratuitas e de código aberto em português, com guia de criação, Soberania Tecnológica BR e rádio.">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/","inLanguage":"pt-BR","description":"Diretório em português de ferramentas gratuitas e de código aberto.","license":"https://applivre.pages.dev/licenca/"}</script>
     <script data-a11y-pref>
-(function(){try{var r=document.documentElement;var t=localStorage.getItem('applivre-soberania:tema');if(t!=='claro'&&t!=='escuro'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';}r.setAttribute('data-tema',t);if(localStorage.getItem('applivre-soberania:contraste')==='1')r.setAttribute('data-contraste','alto');if(localStorage.getItem('applivre-soberania:leitura')==='1')r.setAttribute('data-leitura','facil');if(localStorage.getItem('applivre-soberania:movimento')==='off')r.setAttribute('data-movimento','off');var e=parseFloat(localStorage.getItem('applivre-soberania:escala'));if(e>=0.9&&e<=1.5)r.style.setProperty('--escala-texto',String(e));}catch(err){}})();
+(function(){try{var r=document.documentElement;var t=localStorage.getItem('applivre-soberania:tema');if(['claro','escuro','pequi','cerrado','mata-atlantica','caatinga','pantanal','manguebeat'].indexOf(t)<0){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';}r.setAttribute('data-tema',t);if(localStorage.getItem('applivre-soberania:contraste')==='1')r.setAttribute('data-contraste','alto');if(localStorage.getItem('applivre-soberania:leitura')==='1')r.setAttribute('data-leitura','facil');if(localStorage.getItem('applivre-soberania:movimento')==='off')r.setAttribute('data-movimento','off');var e=parseFloat(localStorage.getItem('applivre-soberania:escala'));if(e>=0.9&&e<=1.5)r.style.setProperty('--escala-texto',String(e));}catch(err){}})();
 </script>
 `;
     const idx = home.lastIndexOf('</head>');
     home = home.slice(0, idx) + seo + home.slice(idx);
+    mudou = true;
+  }
+  const nsLic = '<li><a href="/licenca/">Licença AGLP e uso por IA</a></li>';
+  if (home.includes(nsLic) && !home.includes('<li><a href="/temas/">Temas visuais')) {
+    home = home.replace(nsLic, '<li><a href="/temas/">Temas visuais</a></li>\n        ' + nsLic);
     mudou = true;
   }
   if (!home.includes('AA-NOSCRIPT')) {
@@ -342,6 +356,7 @@ function patchHome(arquivo) {
         <li><a href="/catalogo">Catálogo de ferramentas</a></li>
         <li><a href="/criacao/">Criação de sites e apps</a></li>
         <li><a href="/soberania/">Soberania Tecnológica BR</a></li>
+        <li><a href="/temas/">Temas visuais (biomas, claro, escuro e alto contraste)</a></li>
         <li><a href="/licenca/">Licença AGLP e uso por IA</a></li>
       </ul>
       <p>Para leitura por IA: <a href="/llms.txt">/llms.txt</a>, <a href="/llms-full.txt">/llms-full.txt</a> e <a href="/conhecimento.json">/conhecimento.json</a>.</p>
@@ -374,6 +389,7 @@ if (idxDist >= 0) {
   const dist = process.argv[idxDist + 1];
   if (!dist) throw new Error('Informe a pasta de deploy após --dist.');
   const arquivos = ['robots.txt', 'sitemap.xml', 'sitemap-index.xml', 'llms.txt', 'llms-full.txt', '_headers', 'LICENSE', path.join('licenca', 'index.html')];
+  if (fs.existsSync(path.join(raiz, 'temas', 'index.html'))) arquivos.push(path.join('temas', 'index.html'));
   if (fs.existsSync(path.join(raiz, 'googleba9ed3483f93e764.html'))) arquivos.push('googleba9ed3483f93e764.html');
   for (const rel of arquivos) {
     const destino = path.join(dist, rel);

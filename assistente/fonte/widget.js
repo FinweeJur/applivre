@@ -1294,20 +1294,23 @@
         : '🌤️ Alto contraste desativado. As cores voltaram ao padrão do site.';
     }
 
-    if (/tema escuro|modo escuro|tema claro|modo claro|trocar tema|alternar tema|mudar tema|outro tema/.test(n)) {
-      var querEscuro;
-      if (/(desativ|deslig|tirar|remov)/.test(n)) querEscuro = false;
-      else if (/tema escuro|modo escuro|noturno/.test(n)) querEscuro = true;
-      else if (/tema claro|modo claro/.test(n)) querEscuro = false;
-      else querEscuro = htmlEl.getAttribute('data-tema') !== 'escuro';
-      var atualEscuro = htmlEl.getAttribute('data-tema') === 'escuro';
+    var mTema = n.match(/\btema\s+(claro|escuro|pequi|cerrado|mata atlantica|caatinga|pantanal|manguebeat)\b/) || n.match(/\bmodo\s+(claro|escuro)\b/);
+    if (mTema || /trocar tema|alternar tema|mudar tema|outro tema/.test(n)) {
+      var TEMAS_CMD = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+      var NOMES_CMD = { claro: 'Claro', escuro: 'Escuro', pequi: 'Pequi', cerrado: 'Cerrado', 'mata-atlantica': 'Mata Atlântica', caatinga: 'Caatinga', pantanal: 'Pantanal', manguebeat: 'Manguebeat' };
+      var alvoTema = mTema ? mTema[1].replace(/ /g, '-') : null;
+      if (alvoTema && TEMAS_CMD.indexOf(alvoTema) < 0) alvoTema = null;
+      if (!alvoTema && /(desativ|deslig|tirar|remov)/.test(n)) alvoTema = 'claro';
+      if (!alvoTema) alvoTema = htmlEl.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+      var atualTema = htmlEl.getAttribute('data-tema') || 'claro';
       var btnTema = d.getElementById('btn-tema');
-      if (btnTema && !btnTema.disabled && atualEscuro !== querEscuro) btnTema.click();
-      else if (atualEscuro !== querEscuro) {
-        htmlEl.setAttribute('data-tema', querEscuro ? 'escuro' : 'claro');
-        salvarLS('applivre-soberania:tema', querEscuro ? 'escuro' : 'claro');
+      if (btnTema && !btnTema.disabled && (alvoTema === 'claro' || alvoTema === 'escuro') && atualTema !== alvoTema) btnTema.click();
+      else {
+        htmlEl.setAttribute('data-tema', alvoTema);
+        salvarLS('applivre-soberania:tema', alvoTema);
       }
-      return querEscuro ? '🌙 Tema escuro ativado! Para voltar, peça "tema claro".' : '☀️ Tema claro ativado! Para mudar, peça "tema escuro".';
+      if (btnTema) btnTema.setAttribute('aria-pressed', alvoTema === 'escuro' ? 'true' : 'false');
+      return '🎨 Tema ' + (NOMES_CMD[alvoTema] || alvoTema) + ' ativado! Para trocar, peça "tema claro", "tema escuro" ou o nome de um bioma (pequi, cerrado, mata atlântica, caatinga, pantanal, manguebeat).';
     }
 
     if (/leitura facil|leitura simples|modo leitura/.test(n)) {
@@ -1417,7 +1420,8 @@
     }
     try {
       var tema = lerPref('tema', '');
-      if (tema !== 'claro' && tema !== 'escuro') {
+      var TEMAS_HOME = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+      if (TEMAS_HOME.indexOf(tema) < 0) {
         tema = (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) ? 'escuro' : 'claro';
       }
       htmlEl.setAttribute('data-tema', tema);
@@ -1835,7 +1839,7 @@
             cartao('/soberania/', 'Portal', 'info', 'Soberania Tecnológica BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
             cartao('/licenca/', 'Licença e IA', 'check', 'Licença AGLP e uso por IA', 'Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.', ['/llms.txt', '/robots.txt', 'Uso ético'], 'Ver licença e regras') +
           '</div>' +
-          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página.</p>' +
+          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página. <a href="/temas/">Escolher tema visual</a> (biomas, escuro ou alto contraste).</p>' +
         '</div>';
       return el;
     }

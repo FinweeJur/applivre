@@ -123,13 +123,18 @@
   aplicarEscala(false);
 
   var btnTema = $('#btn-tema');
-  function temaAtual() { return raiz.getAttribute('data-tema') === 'escuro' ? 'escuro' : 'claro'; }
+  var TEMAS_VISUAIS = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+  var NOMES_TEMAS = { claro: 'Claro', escuro: 'Escuro', pequi: 'Pequi', cerrado: 'Cerrado', 'mata-atlantica': 'Mata Atlântica', caatinga: 'Caatinga', pantanal: 'Pantanal', manguebeat: 'Manguebeat' };
+  function temaAtual() {
+    var t = raiz.getAttribute('data-tema');
+    return TEMAS_VISUAIS.indexOf(t) >= 0 ? t : 'claro';
+  }
   function aplicarTema(tema, avisar, persistir) {
-    if (tema !== 'escuro') tema = 'claro';
+    if (TEMAS_VISUAIS.indexOf(tema) < 0) tema = 'claro';
     raiz.setAttribute('data-tema', tema);
     if (btnTema) btnTema.setAttribute('aria-pressed', tema === 'escuro' ? 'true' : 'false');
     if (persistir) guardar('tema', tema);
-    if (avisar) anunciar(tema === 'escuro' ? 'Tema escuro ativado' : 'Tema claro ativado');
+    if (avisar) anunciar('Tema ' + (NOMES_TEMAS[tema] || tema) + ' ativado');
   }
   if (btnTema) btnTema.addEventListener('click', function () {
     aplicarTema(temaAtual() === 'escuro' ? 'claro' : 'escuro', true, true);

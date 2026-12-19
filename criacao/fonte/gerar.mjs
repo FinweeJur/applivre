@@ -25,7 +25,7 @@ const PREF_SCRIPT = `<script>
   try {
     var r = document.documentElement;
     var t = localStorage.getItem('applivre-soberania:tema');
-    if (t !== 'claro' && t !== 'escuro') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    if (['claro','escuro','pequi','cerrado','mata-atlantica','caatinga','pantanal','manguebeat'].indexOf(t) < 0) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
     r.setAttribute('data-tema', t);
     if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
     if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
@@ -393,6 +393,7 @@ ${cssExtra}
       <a href="/usos">Usos</a>
       <a href="/criacao/" aria-current="page">Criação</a>
       <a href="/soberania/">Soberania</a>
+      <a href="/temas/">Temas</a>
     </nav>
   </div>
 </header>
@@ -466,6 +467,7 @@ ${conteudo}
         <a href="/catalogo">Catálogo</a>
         <a href="/criacao/">Criação</a>
         <a href="/soberania/">Soberania</a>
+      <a href="/temas/">Temas</a>
         <a href="/soberania/sobre/">Sobre o portal</a>
         <a href="/licenca/">Licença e uso por IA</a>
         <a href="#conteudo">Voltar ao topo</a>
@@ -495,10 +497,14 @@ if (process.argv.includes('--home')) {
   let home = fs.readFileSync(alvo, 'utf8');
   const sobLink = 'c.jsx("a",{href:"/soberania/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"Soberania"})';
   const criLink = 'c.jsx("a",{href:"/criacao/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"Criação"})';
+  const temasLink = 'c.jsx("a",{href:"/temas/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"Temas"})';
   if (home.includes(sobLink) && !home.includes(criLink)) {
     home = home.replace(sobLink, criLink + ',' + sobLink);
   } else if (!home.includes(sobLink)) {
     console.warn('Aviso: link de Soberania não encontrado na home inline.');
+  }
+  if (home.includes(sobLink) && !home.includes(temasLink)) {
+    home = home.replace(sobLink, sobLink + ',' + temasLink);
   }
   const antigoCondition = "if (!(href === '/soberania/' || href === '/soberania' || href.indexOf('/soberania/') === 0)) return;";
   const novoCondition = "if (!(href === '/soberania/' || href === '/soberania' || href.indexOf('/soberania/') === 0 || href === '/criacao/' || href === '/criacao' || href.indexOf('/criacao/') === 0)) return;";

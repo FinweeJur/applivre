@@ -73,7 +73,7 @@ const PREF_SCRIPT = `<script>
   try {
     var r = document.documentElement;
     var t = localStorage.getItem('applivre-soberania:tema');
-    if (t !== 'claro' && t !== 'escuro') t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    if (['claro','escuro','pequi','cerrado','mata-atlantica','caatinga','pantanal','manguebeat'].indexOf(t) < 0) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
     r.setAttribute('data-tema', t);
     if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
     if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
@@ -179,6 +179,7 @@ ${BARRA_A11Y}
       <a href="/usos">Usos</a>
       <a href="/criacao/">Criação</a>
       <a href="/soberania/" aria-current="page">Soberania</a>
+      <a href="/temas/">Temas</a>
     </nav>
   </div>
 </header>
@@ -220,6 +221,7 @@ ${REDE_APPLIVRE}
         <a href="/catalogo">Catálogo</a>
         <a href="/criacao/">Criação</a>
         <a href="/soberania/">Soberania</a>
+      <a href="/temas/">Temas</a>
         <a href="/soberania/sobre/">Sobre o portal</a>
         <a href="/licenca/">Licença e uso por IA</a>
         <a href="#conteudo">Voltar ao topo</a>

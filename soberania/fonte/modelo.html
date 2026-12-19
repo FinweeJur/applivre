@@ -30,7 +30,7 @@
   try {
     var r = document.documentElement;
     var t = localStorage.getItem('applivre-soberania:tema');
-    if (t !== 'claro' && t !== 'escuro') {
+    if (['claro','escuro','pequi','cerrado','mata-atlantica','caatinga','pantanal','manguebeat'].indexOf(t) < 0) {
       t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
     }
     r.setAttribute('data-tema', t);
@@ -64,6 +64,7 @@
       <a href="/usos">Usos</a>
       <a href="/criacao/">Criação</a>
       <a href="/soberania/" aria-current="page">Soberania</a>
+      <a href="/temas/">Temas</a>
     </nav>
   </div>
 </header>
