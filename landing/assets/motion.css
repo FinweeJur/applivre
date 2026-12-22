@@ -1,0 +1,189 @@
+/* Kit de animações para site — vanilla, sem dependências.
+   Carregue ANTES do CSS do projeto ou importe com @layer. */
+
+:root {
+  --motion-dur: 620ms;
+  --motion-dur-fast: 200ms;
+  --motion-ease: cubic-bezier(.22, 1, .36, 1);
+  --motion-ease-in: cubic-bezier(.16, 1, .3, 1);
+  --motion-stagger: 80ms;
+  --motion-reveal-y: 26px;
+  --motion-reveal-blur: 6px;
+}
+
+html { scroll-behavior: smooth; }
+
+/* Reveals: só ficam ocultos quando o JS ativou (classe motion-js). Sem JS,
+   o conteúdo aparece normal. */
+.motion-js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-reveal-y), 0);
+  transition:
+    opacity var(--motion-dur) var(--motion-ease),
+    transform var(--motion-dur) var(--motion-ease),
+    filter var(--motion-dur) var(--motion-ease),
+    clip-path var(--motion-dur) var(--motion-ease);
+  transition-delay: calc(var(--i, 0) * var(--motion-stagger));
+  will-change: opacity, transform;
+}
+.motion-js [data-reveal="fade"] { transform: none; }
+.motion-js [data-reveal="up"] { transform: translate3d(0, var(--motion-reveal-y), 0); }
+.motion-js [data-reveal="down"] { transform: translate3d(0, calc(var(--motion-reveal-y) * -1), 0); }
+.motion-js [data-reveal="left"] { transform: translate3d(calc(var(--motion-reveal-y) * -1.4), 0, 0); }
+.motion-js [data-reveal="right"] { transform: translate3d(calc(var(--motion-reveal-y) * 1.4), 0, 0); }
+.motion-js [data-reveal="scale"] { transform: scale(.94); }
+.motion-js [data-reveal="blur"] {
+  transform: translate3d(0, 12px, 0);
+  filter: blur(var(--motion-reveal-blur));
+}
+.motion-js [data-reveal="clip"] {
+  transform: none;
+  opacity: 1;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 820ms var(--motion-ease);
+  transition-delay: calc(var(--i, 0) * var(--motion-stagger));
+}
+.motion-js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  clip-path: inset(0 0 0 0);
+  will-change: auto;
+}
+
+/* Stagger automático: marque o pai com data-stagger e os filhos com data-reveal
+   (ou use [data-stagger] > * diretamente). O JS atribui --i = índice. */
+.motion-stagger > * { --motion-step: 1; }
+
+/* Parallax: o JS calcula o deslocamento em px em --parallax-y. Use em camadas
+   decorativas, NUNCA no container de texto principal. */
+[data-parallax] {
+  transform: translate3d(0, var(--parallax-y, 0px), 0);
+  will-change: transform;
+}
+
+/* Barra/indicador de progresso de rolagem da página (0 → 1). */
+[data-motion-progress] {
+  --progress: 0;
+  transform: scaleX(var(--progress));
+  transform-origin: left center;
+}
+[data-motion-progress="vertical"] {
+  transform: scaleY(var(--progress));
+  transform-origin: top center;
+}
+
+/* Vídeo scroll-driven: seção alta + palco sticky com o vídeo. */
+.motion-scroll-video {
+  position: relative;
+  height: var(--scroll-video-height, 220vh);
+  background: var(--motion-video-bg, #0b0d10);
+}
+.motion-scroll-video__sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.motion-scroll-video video,
+.motion-scroll-video canvas,
+.motion-scroll-video__poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.motion-scroll-video__poster { z-index: 0; }
+.motion-scroll-video video { z-index: 1; }
+.motion-scroll-video canvas { z-index: 1; display: none; }
+.motion-js [data-scroll-sequence] canvas { display: block; }
+.motion-scroll-video__content {
+  position: relative;
+  z-index: 2;
+  width: min(1200px, 92vw);
+  margin: 0 auto;
+  color: #fff;
+}
+.motion-scroll-video__content::before {
+  content: "";
+  position: absolute;
+  inset: -18% -8%;
+  z-index: -1;
+  background: radial-gradient(60% 60% at 30% 50%, rgba(0, 0, 0, .55), transparent 70%);
+  pointer-events: none;
+}
+/* Sem JS, sem motion-js ou reduced: o palco fica estático e mostra o pôster. */
+.motion-js .motion-scroll-video[data-scroll-video] video { opacity: 1; }
+
+/* Fundo em loop (autoplay decorativo opcional) */
+.motion-bg-loop video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Tilt (cartões, mockups). O JS escreve --rx/--ry em graus. */
+[data-tilt] {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 180ms ease-out;
+  transform-style: preserve-3d;
+}
+[data-tilt].is-tilting { transition: transform 60ms linear; }
+
+/* Botão/elemento magnético: o JS escreve --mx/--my em px. */
+[data-magnetic] {
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transition: transform 220ms var(--motion-ease);
+}
+
+/* Cursor glow: um elemento fixo criado pelo JS. */
+.motion-cursor-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 340px;
+  height: 340px;
+  margin: -170px 0 0 -170px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 240ms ease;
+  background: radial-gradient(circle, var(--motion-glow, rgba(255, 255, 255, .16)) 0%, transparent 68%);
+  mix-blend-mode: screen;
+  will-change: transform;
+}
+.motion-cursor-glow.is-active { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .motion-cursor-glow { display: none; } }
+
+/* Marquee simples e leve */
+@keyframes motion-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+.motion-marquee { overflow: hidden; }
+.motion-marquee__track { display: flex; width: max-content; gap: var(--gap, 2rem); animation: motion-marquee var(--marquee-dur, 28s) linear infinite; }
+.motion-marquee:hover .motion-marquee__track,
+.motion-marquee:focus-within .motion-marquee__track { animation-play-state: paused; }
+
+/* Respeito absoluto à preferência do sistema. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; }
+  [data-parallax], [data-tilt], [data-magnetic] { transform: none !important; }
+  .motion-scroll-video { height: auto !important; }
+  .motion-scroll-video__sticky { position: relative; height: 100svh; }
+  .motion-scroll-video video, .motion-scroll-video canvas { display: none !important; }
+  .motion-cursor-glow { display: none !important; }
+  .motion-marquee__track { animation: none !important; }
+}
