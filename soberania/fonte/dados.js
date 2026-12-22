@@ -1,4 +1,4 @@
-/* Catálogo Soberania Tecnológica BR — dados extraídos da página original (curadoria FinweeJur).
+/* Catálogo SoberanIA TecnologIA BR — dados extraídos da página original (curadoria FinweeJur).
    Cada item: nome, descrição, categoria, tags, status, linguagem, estrelas, livre, acessível, url. */
 window.PROJETOS = [
   // ═══ ACESSIBILIDADE ═══
@@ -30,7 +30,7 @@ window.PROJETOS = [
   {nome:"Controle Popular · Judiciário",desc:"Mapeia nomeações e aposentadorias nos tribunais brasileiros: calendário, vagas em aberto, perfis dos indicados.",cat:"Transparência e Cívico",tags:["judiciário","cívico","dados abertos"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
   {nome:"Controle Popular · Paraopeba",desc:"Acompanha a reparação de Brumadinho mês a mês: auditoria FGV/AECOM, perícia UFMG, execução do Acordo, repasses por município.",cat:"Transparência e Cívico",tags:["reparação","Paraopeba","dados públicos"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
   {nome:"Controle Popular · Ambiental",desc:"Pauta ambiental e mineral de MG: COPAM, licenciamento, barragens, legislação unificada, Acordo de Mariana, observatório Vale S.A.",cat:"Transparência e Cívico",tags:["ambiental","MG","mineração","dados abertos"],status:"No ar",lang:"—",estrelas:null,livre:false,acessivel:false,url:"https://controlepopular.com.br"},
-  {nome:"Acervo Soberania Tecnológica",desc:"Arquitetura curatorial e ciência aberta para relacionar tecnologias, políticas públicas e territórios. Interface pública publicada.",cat:"Transparência e Cívico",tags:["ciência aberta","curadoria","políticas públicas"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/takwaratec/acervo-soberania-tecnologica"},
+  {nome:"Acervo SoberanIA TecnologIA",desc:"Arquitetura curatorial e ciência aberta para relacionar tecnologias, políticas públicas e territórios. Interface pública publicada.",cat:"Transparência e Cívico",tags:["ciência aberta","curadoria","políticas públicas"],status:"No ar",lang:"—",estrelas:null,livre:true,acessivel:false,url:"https://github.com/takwaratec/acervo-soberania-tecnologica"},
   {nome:"Serenata de Amor",desc:"Robô que usa inteligência artificial para auditar gastos públicos e combater a corrupção.",cat:"Transparência e Cívico",tags:["IA","transparência","gastos públicos","controle social"],status:"No ar",lang:"Python",estrelas:4632,livre:true,acessivel:false,url:"https://github.com/okfn-brasil/serenata-de-amor"},
 
   // ═══ DADOS PÚBLICOS E GEOESPACIAL ═══

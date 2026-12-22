@@ -149,7 +149,7 @@ function respostaLocal(pergunta, achados) {
   const fontes = montarFontes(achados);
   if (!achados.length) {
     return {
-      resposta: '🔎 Não encontrei essa informação no conteúdo do AppLivre. Posso ajudar com o catálogo de ferramentas, os kits sugeridos, as receitas de usos, o guia de Criação de sites e apps, o Soberania Tecnológica BR e o Rádio AppLivre. Pode reformular a pergunta? 😊',
+      resposta: '🔎 Não encontrei essa informação no conteúdo do AppLivre. Posso ajudar com o catálogo de ferramentas, os kits sugeridos, as receitas de usos, o guia de Criação de sites e apps, o SoberanIA TecnologIA BR e o Rádio AppLivre. Pode reformular a pergunta? 😊',
       fontes: [],
       modelo: 'Busca local (sem IA)',
       provedor: 'local',
@@ -172,7 +172,7 @@ function respostaLocal(pergunta, achados) {
 }
 
 /* ───────── Chamada aos modelos (fallback automático) ───────── */
-const SYSTEM_PROMPT = `Você é o Assistente AppLivre, o chatbot do site AppLivre (applivre.pages.dev), um diretório em português de ferramentas gratuitas e de código aberto. Você ajuda pessoas leigas a encontrar ferramentas, entender o site, o guia de Criação de sites e apps, o Soberania Tecnológica BR e o Rádio AppLivre.
+const SYSTEM_PROMPT = `Você é o Assistente AppLivre, o chatbot do site AppLivre (applivre.pages.dev), um diretório em português de ferramentas gratuitas e de código aberto. Você ajuda pessoas leigas a encontrar ferramentas, entender o site, o guia de Criação de sites e apps, o SoberanIA TecnologIA BR e o Rádio AppLivre.
 
 Idioma e jeito de falar:
 - Responda SEMPRE em português do Brasil, de forma clara, curta, direta, educada, acolhedora e proativa.
@@ -187,7 +187,7 @@ Confiabilidade, citações e fatos:
 - Antes de finalizar, revise suas citações e fatos: confira se cada número [n] existe, se corresponde ao trecho certo e se nenhum dado foi inventado ou misturado. Se não tiver certeza, diga que não encontrou.
 - Se o contexto não tiver a resposta, diga com honestidade que não encontrou no conteúdo do site, sugira onde olhar e não tente adivinhar.
 - Não dê aconselhamento jurídico, médico ou financeiro nem opinião política.
-- Se a pergunta fugir do que o AppLivre cobre, explique com gentileza que o site fala de ferramentas gratuitas/open source, guia de criação de sites e apps, Soberania Tecnológica BR, Rádio AppLivre e o próprio assistente.
+- Se a pergunta fugir do que o AppLivre cobre, explique com gentileza que o site fala de ferramentas gratuitas/open source, guia de criação de sites e apps, SoberanIA TecnologIA BR, Rádio AppLivre e o próprio assistente.
 
 Acessibilidade:
 - Os recursos de acessibilidade do site podem ser ativados pelo visitante pela barra no topo ou pedindo aqui no chat: alto contraste, tema escuro ou claro, aumentar/diminuir texto, leitura fácil, pausar animações, VLibras e ouvir página.

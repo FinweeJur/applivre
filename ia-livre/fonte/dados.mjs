@@ -67,7 +67,7 @@ export const ESCADA = [
   ['Fine-tuning LoRA/QLoRA', 'Um “post-it” sobre o modelo. GPU de 8 a 16 GB ou Colab, de horas a um dia. Para formato, tom e uso de ferramentas.'],
   ['Destilação', 'Um modelo grande ensina um pequeno com exemplos sintéticos. Para tarefas estreitas e rápidas.'],
   ['Pré-treino continuado', 'Bilhões de tokens do seu domínio, várias GPUs por dias. Exemplo: o corpus jurídico brasileiro do Sabiá-4.'],
-  ['Pré-treino do zero', 'Cluster e meses. Soberania máxima e pesquisa de base, como o Tucano 2.']
+  ['Pré-treino do zero', 'Cluster e meses. SoberanIA máxima e pesquisa de base, como o Tucano 2.']
 ];
 
 export const RECEITA_MODELO = [

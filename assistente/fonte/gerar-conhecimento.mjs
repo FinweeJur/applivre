@@ -64,7 +64,7 @@ const totalCriacaoApis = GUIA.secoes.find((s) => Array.isArray(s.categorias))?.t
 add('resumo', 'Resumo do AppLivre nas condições atuais (18/12/2026)', '/', `
 O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto.
 Situação atual do catálogo: ${totalApps} ferramentas catalogadas em 10 categorias (${appsFree} gratuitas, ${appsOpen} open source, ${appsSemCadastro} sem cadastro, ${appsBrasil} brasileiras).
-Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/), Kits de IA livre (/ia-livre/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/).
+Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), SoberanIA TecnologIA BR (/soberania/), Kits de IA livre (/ia-livre/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/).
 O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com ${ESTACOES.length} estações públicas, universitárias, comunitárias e populares verificadas em ${RADIO_VERIFICADO_EM}).
 Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras. Para leitura por IA, o site publica /llms.txt (resumo), /llms-full.txt (conteúdo completo em Markdown), /conhecimento.json (base estruturada), /sitemap.xml e /robots.txt; a Licença AGLP permite uso pessoal ou comercial com atribuição, mas veda a redistribuição comercial sem autorização.
 `);
@@ -93,7 +93,7 @@ add('pagina', 'Criação de sites e apps (/criacao/)', '/criacao/', `
 Guia de Design do AppLivre em linguagem simples para criação de sites e aplicativos. Reúne ${totalCriacaoFerramentas} ferramentas gratuitas/open source em 15 categorias e ${totalCriacaoApis} APIs públicas em 7 grupos, além do Stack mínimo recomendado. Tem busca em tempo real, filtros por categoria, etiquetas Grátis/Open Source/Freemium explicadas, legendas para leigos em cada categoria, e ícones Pixelarticons. Explica termos como Design System, SVG, Background, mockup, favicon, API, apiKey e OAuth.
 `);
 
-add('pagina', 'Soberania Tecnológica BR (/soberania/)', '/soberania/', `
+add('pagina', 'SoberanIA TecnologIA BR (/soberania/)', '/soberania/', `
 Seção do AppLivre com um catálogo vivo de repositórios, políticas públicas, aquisições e tecnologia universitária brasileira, com prioridade para software livre, acessibilidade e soberania digital. Tem 89 projetos catalogados, 3 eixos temáticos (Políticas Públicas de IA, Infraestrutura, Tecnologia da Educação Pública), 4 documentos normativos com transcrição integral, a página do Acordo WAICO e a página Sobre o portal. Possui busca, filtros, tags de repositórios de IA e barra de acessibilidade.
 `);
 
@@ -121,7 +121,7 @@ Além da barra, dá para pedir esses recursos ao Assistente AppLivre pelo chat: 
 `);
 
 add('funcionalidade', 'Assistente AppLivre (chatbot)', '#assistente', `
-O Assistente AppLivre é um chatbot flutuante com IA que conhece o conteúdo do próprio site: catálogo de ${totalApps} ferramentas, kits, receitas de usos, guia de Criação de sites e apps, projetos e documentos de Soberania Tecnológica BR e as estações do Rádio AppLivre. Abre com perguntas pré-sugeridas; responde sempre em português, de forma educada, proativa e acessível, com emojis moderados, citações [n] revisadas, links das fontes e explicação de termos técnicos logo depois de usá-los. Pode ativar recursos de acessibilidade pelo chat (alto contraste, tema, tamanho do texto, leitura fácil, animações, VLibras e ouvir página). Quando a IA não está disponível, mostra uma resposta determinística com o que encontrou na base local, sem inventar.
+O Assistente AppLivre é um chatbot flutuante com IA que conhece o conteúdo do próprio site: catálogo de ${totalApps} ferramentas, kits, receitas de usos, guia de Criação de sites e apps, projetos e documentos de SoberanIA TecnologIA BR e as estações do Rádio AppLivre. Abre com perguntas pré-sugeridas; responde sempre em português, de forma educada, proativa e acessível, com emojis moderados, citações [n] revisadas, links das fontes e explicação de termos técnicos logo depois de usá-los. Pode ativar recursos de acessibilidade pelo chat (alto contraste, tema, tamanho do texto, leitura fácil, animações, VLibras e ouvir página). Quando a IA não está disponível, mostra uma resposta determinística com o que encontrou na base local, sem inventar.
 `);
 
 add('funcionalidade', 'Rádio AppLivre (player de rádio)', '#radio', `
@@ -203,19 +203,19 @@ add('criacao', 'Stack mínimo recomendado para criação de sites e apps', '/cri
 O que é stack: em tecnologia, stack (pilha) é o conjunto de ferramentas e serviços que você combina para montar um projeto. O stack mínimo recomendado do guia de design é: ${GUIA.stack.map((s) => `${s.para}: ${s.use}`).join(' | ')}.
 `);
 
-// ───────── Soberania Tecnológica BR ─────────
-const projetosSoberania = (() => {
+// ───────── SoberanIA TecnologIA BR ─────────
+const projetosSoberanIA = (() => {
   const codigo = fs.readFileSync(path.join(raiz, 'soberania', 'fonte', 'dados.js'), 'utf8');
   const janela = {};
   new Function('window', codigo)(janela);
   return janela.PROJETOS || [];
 })();
 
-add('soberania', 'Soberania Tecnológica BR — visão geral', '/soberania/', `
-Soberania Tecnológica BR é uma seção do AppLivre com ${projetosSoberania.length} projetos catalogados, 3 eixos temáticos, 4 documentos normativos com transcrição integral e a página WAICO. Prioriza software livre, acessibilidade, políticas públicas, infraestrutura, educação pública e tecnologia universitária brasileira. Tem busca, filtros, tags e páginas próprias por eixo e documento.
+add('soberania', 'SoberanIA TecnologIA BR — visão geral', '/soberania/', `
+SoberanIA TecnologIA BR é uma seção do AppLivre com ${projetosSoberanIA.length} projetos catalogados, 3 eixos temáticos, 4 documentos normativos com transcrição integral e a página WAICO. Prioriza software livre, acessibilidade, políticas públicas, infraestrutura, educação pública e tecnologia universitária brasileira. Tem busca, filtros, tags e páginas próprias por eixo e documento.
 `);
 
-for (const p of projetosSoberania) {
+for (const p of projetosSoberanIA) {
   add('projeto-soberania', `${p.nome} — ${p.cat}`, p.url, `
 ${p.nome}. Categoria: ${p.cat}. ${p.desc} Situação: ${p.status || 'não informada'}. ${p.livre ? 'Software livre. ' : ''}${p.acessivel ? 'Acessível. ' : ''}${p.tags?.length ? `Tags: ${p.tags.join(', ')}. ` : ''}${p.url ? `Link: ${p.url}.` : ''}
 `);
@@ -271,8 +271,8 @@ WAICO é a Organização Mundial de Cooperação em Inteligência Artificial. O 
 const waicoMain = htmlWaico.match(/<div class="waico__texto"[\s\S]*?<\/div>\s*<\/section>/);
 if (waicoMain) chunksDeTexto(waicoMain[0], 'texto-oficial', 'Acordo WAICO', '/soberania/waico/');
 
-add('pagina', 'Sobre o portal Soberania Tecnológica BR', '/soberania/sobre/', `
-A página Sobre o portal reúne Horizonte político, Compromisso com acessibilidade, Conformidade (LGPD e ética) e Revisão crítica. Explica a curadoria e o compromisso do portal Soberania Tecnológica BR.
+add('pagina', 'Sobre o portal SoberanIA TecnologIA BR', '/soberania/sobre/', `
+A página Sobre o portal reúne Horizonte político, Compromisso com acessibilidade, Conformidade (LGPD e ética) e Revisão crítica. Explica a curadoria e o compromisso do portal SoberanIA TecnologIA BR.
 `);
 
 // ───────── Rádio AppLivre ─────────
@@ -291,7 +291,7 @@ const conhecimento = {
     categorias: Object.keys(CATEGORIAS_PT).length,
     criacaoFerramentas: totalCriacaoFerramentas,
     criacaoApis: totalCriacaoApis,
-    soberaniaProjetos: projetosSoberania.length,
+    soberaniaProjetos: projetosSoberanIA.length,
     radioEstacoes: ESTACOES.length,
     chunks: chunks.length
   },

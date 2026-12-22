@@ -220,7 +220,7 @@ export const EIXOS = [
   {
     slug: 'educacao-publica',
     navKey: 'eixo3',
-    kicker: 'Tecnologia da educação pública',
+    kicker: 'TecnologIA da educação pública',
     titulo: 'Tecnologia da Educação Pública',
     subtitulo: 'Modelos em português, hardware livre, saúde, genômica e software científico produzidos em universidades, institutos federais e redes públicas de ensino brasileiras.',
     meta: ['Atualizado em 17/12/2026', 'Exemplos categorizados'],

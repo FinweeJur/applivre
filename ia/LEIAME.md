@@ -5,9 +5,9 @@ Arquivos que facilitam a leitura do AppLivre por buscadores, agentes e sistemas 
 ## Arquivos gerados na raiz
 
 - `robots.txt` — regras de rastreamento com `Content-Signal: search=yes, ai-input=yes, ai-train=yes`; libera o conteúdo público (`Allow: /`), bloqueia apenas `/api/`, permite explicitamente buscadores e agentes de IA e aponta o `sitemap.xml`. Também registra a coleta ética (User-Agent honesto, 1–2 s entre requisições) e a Licença AGLP.
-- `sitemap.xml` — URLs públicas do site (home SPA, Criação, Soberania, eixos, documentos, WAICO, Sobre e Licença).
-- `llms.txt` — resumo curado no formato [llms.txt](https://llmstxt.org/): visão geral, páginas principais, Soberania, rádio, fontes para IA e regras de coleta/licença.
-- `llms-full.txt` — conteúdo completo em Markdown gerado a partir de `assistente/fonte/conhecimento.json` (catálogo, kits, usos, guia de Criação, Soberania, documentos em texto integral e rádio).
+- `sitemap.xml` — URLs públicas do site (home SPA, Criação, SoberanIA, eixos, documentos, WAICO, Sobre e Licença).
+- `llms.txt` — resumo curado no formato [llms.txt](https://llmstxt.org/): visão geral, páginas principais, SoberanIA, rádio, fontes para IA e regras de coleta/licença.
+- `llms-full.txt` — conteúdo completo em Markdown gerado a partir de `assistente/fonte/conhecimento.json` (catálogo, kits, usos, guia de Criação, SoberanIA, documentos em texto integral e rádio).
 - `licenca/index.html` — página autocontida da Licença AGLP e do uso por IA (mesmo design system, barra de acessibilidade, temas e widget do AppLivre).
 - `_headers` — cabeçalhos do Cloudflare Pages: `Link` para `llms.txt`, `llms-full.txt` e licença; `Content-Type` e CORS para os arquivos de leitura por IA.
 - `LICENSE` — texto integral da Licença AGLP v1.0 (português e resumo em inglês).

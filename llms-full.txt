@@ -2,7 +2,7 @@
 
 > Fonte oficial: https://applivre.pages.dev/
 > Licença: AGLP v1.0 — uso pessoal ou comercial com atribuição; vedada a redistribuição comercial sem autorização (https://applivre.pages.dev/licenca/).
-> Este arquivo reúne todo o conteúdo da base de conhecimento do AppLivre em Markdown: catálogo de ferramentas, kits, receitas, guia de Criação, Soberania Tecnológica BR, documentos normativos em texto integral e Rádio AppLivre.
+> Este arquivo reúne todo o conteúdo da base de conhecimento do AppLivre em Markdown: catálogo de ferramentas, kits, receitas, guia de Criação, SoberanIA TecnologIA BR, documentos normativos em texto integral e Rádio AppLivre.
 > Resumo curado e links: https://applivre.pages.dev/llms.txt · Versão JSON: https://applivre.pages.dev/conhecimento.json · Atualizado em: 2026-12-22
 
 ## Como citar
@@ -15,7 +15,7 @@ Fonte: AppLivre — https://applivre.pages.dev/ — Licença AGLP: https://appli
 
 Fonte: https://applivre.pages.dev/
 
-O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto. Situação atual do catálogo: 312 ferramentas catalogadas em 10 categorias (310 gratuitas, 268 open source, 284 sem cadastro, 40 brasileiras). Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/), Kits de IA livre (/ia-livre/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/). O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com 52 estações públicas, universitárias, comunitárias e populares verificadas em 2026-10-03). Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras. Para leitura por IA, o site publica /llms.txt (resumo), /llms-full.txt (conteúdo completo em Markdown), /conhecimento.json (base estruturada), /sitemap.xml e /robots.txt; a Licença AGLP permite uso pessoal ou comercial com atribuição, mas veda a redistribuição comercial sem autorização.
+O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto. Situação atual do catálogo: 312 ferramentas catalogadas em 10 categorias (310 gratuitas, 268 open source, 284 sem cadastro, 40 brasileiras). Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), SoberanIA TecnologIA BR (/soberania/), Kits de IA livre (/ia-livre/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/). O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com 52 estações públicas, universitárias, comunitárias e populares verificadas em 2026-10-03). Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras. Para leitura por IA, o site publica /llms.txt (resumo), /llms-full.txt (conteúdo completo em Markdown), /conhecimento.json (base estruturada), /sitemap.xml e /robots.txt; a Licença AGLP permite uso pessoal ou comercial com atribuição, mas veda a redistribuição comercial sem autorização.
 
 ## Página inicial do AppLivre (/)
 
@@ -47,7 +47,7 @@ Fonte: https://applivre.pages.dev/criacao/
 
 Guia de Design do AppLivre em linguagem simples para criação de sites e aplicativos. Reúne 94 ferramentas gratuitas/open source em 15 categorias e 27 APIs públicas em 7 grupos, além do Stack mínimo recomendado. Tem busca em tempo real, filtros por categoria, etiquetas Grátis/Open Source/Freemium explicadas, legendas para leigos em cada categoria, e ícones Pixelarticons. Explica termos como Design System, SVG, Background, mockup, favicon, API, apiKey e OAuth.
 
-## Soberania Tecnológica BR (/soberania/)
+## SoberanIA TecnologIA BR (/soberania/)
 
 Fonte: https://applivre.pages.dev/soberania/
 
@@ -81,7 +81,7 @@ Todas as páginas do site têm barra de acessibilidade fixa com: A− e A+ para 
 
 Fonte: https://applivre.pages.dev/#assistente
 
-O Assistente AppLivre é um chatbot flutuante com IA que conhece o conteúdo do próprio site: catálogo de 312 ferramentas, kits, receitas de usos, guia de Criação de sites e apps, projetos e documentos de Soberania Tecnológica BR e as estações do Rádio AppLivre. Abre com perguntas pré-sugeridas; responde sempre em português, de forma educada, proativa e acessível, com emojis moderados, citações [n] revisadas, links das fontes e explicação de termos técnicos logo depois de usá-los. Pode ativar recursos de acessibilidade pelo chat (alto contraste, tema, tamanho do texto, leitura fácil, animações, VLibras e ouvir página). Quando a IA não está disponível, mostra uma resposta determinística com o que encontrou na base local, sem inventar.
+O Assistente AppLivre é um chatbot flutuante com IA que conhece o conteúdo do próprio site: catálogo de 312 ferramentas, kits, receitas de usos, guia de Criação de sites e apps, projetos e documentos de SoberanIA TecnologIA BR e as estações do Rádio AppLivre. Abre com perguntas pré-sugeridas; responde sempre em português, de forma educada, proativa e acessível, com emojis moderados, citações [n] revisadas, links das fontes e explicação de termos técnicos logo depois de usá-los. Pode ativar recursos de acessibilidade pelo chat (alto contraste, tema, tamanho do texto, leitura fácil, animações, VLibras e ouvir página). Quando a IA não está disponível, mostra uma resposta determinística com o que encontrou na base local, sem inventar.
 
 ## Rádio AppLivre (player de rádio)
 
@@ -95,11 +95,11 @@ Fonte: https://applivre.pages.dev/licenca/
 
 O AppLivre usa a Licença AGLP (versão 1.0, 18/12/2026): permite ler, acessar, indexar, resumir, citar e usar o site e o conteúdo para fins pessoais ou comerciais, inclusive por sistemas de inteligência artificial, desde que com atribuição ao AppLivre (https://applivre.pages.dev) e link para a licença. É vedada a redistribuição comercial — vender, revender, sublicenciar ou distribuir comercialmente o site, o conteúdo, as bases /llms-full.txt e /conhecimento.json ou obras derivadas substanciais — sem autorização prévia por escrito. A coleta automatizada é bem-vinda quando ética: respeitar robots.txt, usar User-Agent honesto, manter 1 a 2 segundos entre requisições por host e não burlar login, CAPTCHA, limites ou bloqueios. A página /licenca/ traz o resumo e o texto; o repositório tem o arquivo LICENSE. Recursos para IA: /llms.txt, /llms-full.txt, /conhecimento.json, /sitemap.xml e /robots.txt. Ferramentas, marcas e documentos oficiais de terceiros mantêm suas próprias licenças.
 
-## Sobre o portal Soberania Tecnológica BR
+## Sobre o portal SoberanIA TecnologIA BR
 
 Fonte: https://applivre.pages.dev/soberania/sobre/
 
-A página Sobre o portal reúne Horizonte político, Compromisso com acessibilidade, Conformidade (LGPD e ética) e Revisão crítica. Explica a curadoria e o compromisso do portal Soberania Tecnológica BR.
+A página Sobre o portal reúne Horizonte político, Compromisso com acessibilidade, Conformidade (LGPD e ética) e Revisão crítica. Explica a curadoria e o compromisso do portal SoberanIA TecnologIA BR.
 
 # Catálogo de aplicativos
 
@@ -3119,13 +3119,13 @@ Fonte: https://applivre.pages.dev/criacao/#stack
 
 O que é stack: em tecnologia, stack (pilha) é o conjunto de ferramentas e serviços que você combina para montar um projeto. O stack mínimo recomendado do guia de design é: Paleta de cores: Coolors + Realtime Colors | Tipografia: Fontshare (prioritário) → Fontsource → Google Fonts (último) | Ícones: Lucide (já no projeto) + Phosphor | Ilustrações: unDraw + Open Doodles | Backgrounds: fffuel.co (tudo em um lugar) ou Haikei | Fotos: Unsplash + Pexels | Edição de imagem: Photopea (Photoshop grátis) | Compressão: TinyPNG + Squoosh | Logos: Hatchful + Favicon.io | Mockups: Shot.so | Conversão: Transform.tools | Hospedagem: Cloudflare Pages (egress grátis).
 
-# Soberania Tecnológica BR
+# SoberanIA TecnologIA BR
 
-## Soberania Tecnológica BR — visão geral
+## SoberanIA TecnologIA BR — visão geral
 
 Fonte: https://applivre.pages.dev/soberania/
 
-Soberania Tecnológica BR é uma seção do AppLivre com 89 projetos catalogados, 3 eixos temáticos, 4 documentos normativos com transcrição integral e a página WAICO. Prioriza software livre, acessibilidade, políticas públicas, infraestrutura, educação pública e tecnologia universitária brasileira. Tem busca, filtros, tags e páginas próprias por eixo e documento.
+SoberanIA TecnologIA BR é uma seção do AppLivre com 89 projetos catalogados, 3 eixos temáticos, 4 documentos normativos com transcrição integral e a página WAICO. Prioriza software livre, acessibilidade, políticas públicas, infraestrutura, educação pública e tecnologia universitária brasileira. Tem busca, filtros, tags e páginas próprias por eixo e documento.
 
 ## VLibras (Suíte) — Acessibilidade
 
@@ -3259,11 +3259,11 @@ Fonte: https://controlepopular.com.br
 
 Controle Popular · Ambiental. Categoria: Transparência e Cívico. Pauta ambiental e mineral de MG: COPAM, licenciamento, barragens, legislação unificada, Acordo de Mariana, observatório Vale S.A. Situação: No ar. Tags: ambiental, MG, mineração, dados abertos. Link: https://controlepopular.com.br.
 
-## Acervo Soberania Tecnológica — Transparência e Cívico
+## Acervo SoberanIA TecnologIA — Transparência e Cívico
 
 Fonte: https://github.com/takwaratec/acervo-soberania-tecnologica
 
-Acervo Soberania Tecnológica. Categoria: Transparência e Cívico. Arquitetura curatorial e ciência aberta para relacionar tecnologias, políticas públicas e territórios. Interface pública publicada. Situação: No ar. Software livre. Tags: ciência aberta, curadoria, políticas públicas. Link: https://github.com/takwaratec/acervo-soberania-tecnologica.
+Acervo SoberanIA TecnologIA. Categoria: Transparência e Cívico. Arquitetura curatorial e ciência aberta para relacionar tecnologias, políticas públicas e territórios. Interface pública publicada. Situação: No ar. Software livre. Tags: ciência aberta, curadoria, políticas públicas. Link: https://github.com/takwaratec/acervo-soberania-tecnologica.
 
 ## Serenata de Amor — Transparência e Cívico
 
@@ -5683,7 +5683,7 @@ VI – Autonomia pedagógica das instituições de ensino Assegura às institui�
 
 Fonte: https://applivre.pages.dev/soberania/documentos/mec-ia/#texto-oficial
 
-VII – Soberania científica e desenvolvimento de soluções nacionais Incentiva o fortalecimento da capacidade científica, tecnológica e institucional do país para o desenvolvimento, a avaliação, a adaptação e a governança de soluções de IA voltadas à educação, promovendo a produção de conhecimento e de tecnologias alinhadas às necessidades, à diversidade e aos objetivos estratégicos da educação brasileira (BRASIL, 2021). A soberania científica e tecnológica pressupõe o fortalecimento dos ecossistemas nacionais de pesquisa, inovação e cooperação entre instituições de ensino, centros de pesquisa, setor público e setor produtivo, favorecendo a criação e o aperfeiçoamento de soluções compatíveis com os contextos educacionais do país. Esse princípio estimula a formação de capacidades nacionais para compreender, adaptar, avaliar e utilizar criticamente tecnologias de IA, contribuindo para reduzir dependências tecnológicas, ampliar a autonomia institucional e assegurar que sua incorporação aos processos educacionais ocorra em consonância com os interesses públicos, a diversidade cultural e as finalidades da educação. O desenvolvimento e a adoção de soluções interoperáveis, auditáveis e compatíveis com padrões abertos constituem diretriz relevante para o fortalecimento da soberania científica e tecnológica, preservada a autonomia dos sistemas de ensino e das instituições educacionais.
+VII – SoberanIA científica e desenvolvimento de soluções nacionais Incentiva o fortalecimento da capacidade científica, tecnológica e institucional do país para o desenvolvimento, a avaliação, a adaptação e a governança de soluções de IA voltadas à educação, promovendo a produção de conhecimento e de tecnologias alinhadas às necessidades, à diversidade e aos objetivos estratégicos da educação brasileira (BRASIL, 2021). A soberania científica e tecnológica pressupõe o fortalecimento dos ecossistemas nacionais de pesquisa, inovação e cooperação entre instituições de ensino, centros de pesquisa, setor público e setor produtivo, favorecendo a criação e o aperfeiçoamento de soluções compatíveis com os contextos educacionais do país. Esse princípio estimula a formação de capacidades nacionais para compreender, adaptar, avaliar e utilizar criticamente tecnologias de IA, contribuindo para reduzir dependências tecnológicas, ampliar a autonomia institucional e assegurar que sua incorporação aos processos educacionais ocorra em consonância com os interesses públicos, a diversidade cultural e as finalidades da educação. O desenvolvimento e a adoção de soluções interoperáveis, auditáveis e compatíveis com padrões abertos constituem diretriz relevante para o fortalecimento da soberania científica e tecnológica, preservada a autonomia dos sistemas de ensino e das instituições educacionais.
 
 ## Diretrizes para uso de IA na educação brasileira (parte 27)
 

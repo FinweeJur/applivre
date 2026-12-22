@@ -1,6 +1,6 @@
 # AppLivre
 
-> Diretório em português de ferramentas gratuitas e de código aberto: 312 aplicativos em 10 categorias, 6 kits sugeridos, 23 receitas de usos, 17 kits de IA livre para ONGs e pequenas empresas, guia de Criação de sites e apps (94 ferramentas e 27 APIs públicas), portal Soberania Tecnológica BR (89 projetos, 3 eixos, 4 documentos em texto integral e Acordo WAICO) e Rádio AppLivre com 52 estações verificadas.
+> Diretório em português de ferramentas gratuitas e de código aberto: 312 aplicativos em 10 categorias, 6 kits sugeridos, 23 receitas de usos, 17 kits de IA livre para ONGs e pequenas empresas, guia de Criação de sites e apps (94 ferramentas e 27 APIs públicas), portal SoberanIA TecnologIA BR (89 projetos, 3 eixos, 4 documentos em texto integral e Acordo WAICO) e Rádio AppLivre com 52 estações verificadas.
 
 - Site: https://applivre.pages.dev/
 - Idioma: pt-BR
@@ -15,18 +15,18 @@
 - [Kit sugerido](https://applivre.pages.dev/kit): 6 kits prontos (Estudante, Escritório & Produtividade, Criador de Conteúdo, Desenvolvedor, Privacidade & Segurança, Vida Digital BR).
 - [Usos e automação](https://applivre.pages.dev/usos): 23 receitas passo a passo para combinar ferramentas.
 - [Criação de sites e apps](https://applivre.pages.dev/criacao/): guia de design em linguagem simples com 94 ferramentas, 27 APIs públicas, stack mínimo, legendas para leigos e etiquetas de custo/licença.
-- [Soberania Tecnológica BR](https://applivre.pages.dev/soberania/): catálogo vivo de 89 projetos, políticas públicas, infraestrutura e tecnologia da educação pública.
+- [SoberanIA TecnologIA BR](https://applivre.pages.dev/soberania/): catálogo vivo de 89 projetos, políticas públicas, infraestrutura e tecnologia da educação pública.
 - [Kits de IA livre](https://applivre.pages.dev/ia-livre/): kits de automação com IA de código aberto para ONGs e pequenas empresas, com semáforo de privacidade, filtros por setor, mapa de ferramentas, RIS-Kernel da UFU, fine-tuning com pouco hardware, arquitetura privada compatível com chaves de API e plano de 24 semanas.
 - [Temas visuais](https://applivre.pages.dev/temas/): nove paletas com contraste WCAG medido — seis biomas (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal, Manguebeat) e três modos base (Claro, Escuro, Alto contraste) — com seletor salvo no navegador.
 - [Licença AGLP e uso por IA](https://applivre.pages.dev/licenca/): permissões, restrições, coleta ética e atribuição.
 
-## Soberania Tecnológica BR
+## SoberanIA TecnologIA BR
 
 - [Visão geral](https://applivre.pages.dev/soberania/): catálogo, filtros, busca e destaques de IA brasileira.
 - [Sobre o portal](https://applivre.pages.dev/soberania/sobre/): horizonte político, acessibilidade, LGPD e revisão crítica.
 - [Políticas de IA](https://applivre.pages.dev/soberania/eixos/politicas-ia/): eixo temático.
 - [Infraestrutura](https://applivre.pages.dev/soberania/eixos/infraestrutura/): eixo temático.
-- [Tecnologia da educação pública](https://applivre.pages.dev/soberania/eixos/educacao-publica/): eixo temático.
+- [TecnologIA da educação pública](https://applivre.pages.dev/soberania/eixos/educacao-publica/): eixo temático.
 - [Acordo WAICO — texto integral](https://applivre.pages.dev/soberania/waico/): Acordo sobre a Organização Mundial de Cooperação em Inteligência Artificial (MSC 878/2026).
 - [PL 2338/2023 — texto integral](https://applivre.pages.dev/soberania/documentos/pl-2338/): projeto de lei de governança de IA no Brasil.
 - [CAPES 494/2026 — texto integral](https://applivre.pages.dev/soberania/documentos/capes-494/): portaria.
@@ -40,7 +40,7 @@ Player flutuante com 52 estações de rádio públicas federais, universitárias
 ## Fontes para IA
 
 - [llms.txt](https://applivre.pages.dev/llms.txt): este resumo curado.
-- [llms-full.txt](https://applivre.pages.dev/llms-full.txt): conteúdo completo em Markdown, com catálogo, guia, Soberania, documentos e rádio.
+- [llms-full.txt](https://applivre.pages.dev/llms-full.txt): conteúdo completo em Markdown, com catálogo, guia, SoberanIA, documentos e rádio.
 - [conhecimento.json](https://applivre.pages.dev/conhecimento.json): base estruturada em JSON (1165 trechos com título, URL e texto).
 - [sitemap.xml](https://applivre.pages.dev/sitemap.xml): mapa das páginas públicas.
 - [robots.txt](https://applivre.pages.dev/robots.txt): regras de rastreamento e Content-Signal.

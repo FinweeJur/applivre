@@ -27,9 +27,9 @@
     'Qual ferramenta gratuita edita vídeo?',
     'O que é o Rádio AppLivre e quais estações tocam?',
     'O que é o stack mínimo para criar um site?',
-    'O que é o Soberania Tecnológica BR?',
+    'O que é o SoberanIA TecnologIA BR?',
     'O que diz o PL 2338/2023 sobre IA?',
-    'Qual a diferença entre Criação e Soberania?',
+    'Qual a diferença entre Criação e SoberanIA?',
     'Como funciona o Kit Estudante?',
     'Ativar alto contraste'
   ];
@@ -399,7 +399,7 @@
     var linha = criar('div', 'aa-msg aa-msg--bot');
     var bolha = criar('div', 'aa-bolha');
     bolha.appendChild(criar('div', '', 'Oi! 👋 Sou o Assistente AppLivre, seu guia para usar o site.'));
-    var p = criar('p', '', 'Conheço o catálogo de 312 ferramentas gratuitas, os kits, as receitas de usos, o guia de Criação de sites e apps, o Soberania Tecnológica BR e o Rádio AppLivre. Escolha uma pergunta sugerida abaixo ou escreva a sua. 💡 Você também pode pedir aqui "ativar alto contraste", "aumentar o texto" ou "pausar animações".');
+    var p = criar('p', '', 'Conheço o catálogo de 312 ferramentas gratuitas, os kits, as receitas de usos, o guia de Criação de sites e apps, o SoberanIA TecnologIA BR e o Rádio AppLivre. Escolha uma pergunta sugerida abaixo ou escreva a sua. 💡 Você também pode pedir aqui "ativar alto contraste", "aumentar o texto" ou "pausar animações".');
     p.style.margin = '.45rem 0 0';
     bolha.appendChild(p);
     linha.appendChild(bolha);
@@ -1804,7 +1804,7 @@
 
   /* ═══════════ REDE APPLIVRE NA HOME ═══════════
      Mostra na rota inicial da home SPA os três caminhos do site (Criação,
-     Soberania e Licença/IA) com referências cruzadas; nas demais rotas SPA
+     SoberanIA e Licença/IA) com referências cruzadas; nas demais rotas SPA
      a seção é removida e o React segue dono do conteúdo. */
   function iniciarIntegracaoHome() {
     if (!doc.getElementById('root')) return;
@@ -1836,7 +1836,7 @@
           '</div>' +
           '<div class="aa-hi-grade">' +
             cartao('/criacao/', 'Guia de design', 'spark', 'Criação de sites e apps', '94 ferramentas gratuitas e 27 APIs públicas, stack mínimo e guia de design em linguagem simples para montar seu site ou app sem pagar caro.', ['94 ferramentas', '27 APIs', 'Stack mínimo'], 'Abrir guia') +
-            cartao('/soberania/', 'Portal', 'info', 'Soberania Tecnológica BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
+            cartao('/soberania/', 'Portal', 'info', 'SoberanIA TecnologIA BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
             cartao('/licenca/', 'Licença e IA', 'check', 'Licença AGLP e uso por IA', 'Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.', ['/llms.txt', '/robots.txt', 'Uso ético'], 'Ver licença e regras') +
           '</div>' +
           '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página. <a href="/temas/">Escolher tema visual</a> (biomas, escuro ou alto contraste).</p>' +

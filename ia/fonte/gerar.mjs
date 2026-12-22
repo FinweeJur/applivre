@@ -148,7 +148,7 @@ escrever('sitemap-index.xml', sitemapIndex);
 // ───────── llms.txt ─────────
 const llms = `# AppLivre
 
-> Diretório em português de ferramentas gratuitas e de código aberto: ${resumo.aplicativos || 312} aplicativos em ${resumo.categorias || 10} categorias, 6 kits sugeridos, 23 receitas de usos, ${chunks.filter((c) => c.tipo === 'kit-ia').length} kits de IA livre para ONGs e pequenas empresas, guia de Criação de sites e apps (${resumo.criacaoFerramentas || 94} ferramentas e ${resumo.criacaoApis || 27} APIs públicas), portal Soberania Tecnológica BR (${resumo.soberaniaProjetos || 89} projetos, 3 eixos, 4 documentos em texto integral e Acordo WAICO) e Rádio AppLivre com ${resumo.radioEstacoes || 52} estações verificadas.
+> Diretório em português de ferramentas gratuitas e de código aberto: ${resumo.aplicativos || 312} aplicativos em ${resumo.categorias || 10} categorias, 6 kits sugeridos, 23 receitas de usos, ${chunks.filter((c) => c.tipo === 'kit-ia').length} kits de IA livre para ONGs e pequenas empresas, guia de Criação de sites e apps (${resumo.criacaoFerramentas || 94} ferramentas e ${resumo.criacaoApis || 27} APIs públicas), portal SoberanIA TecnologIA BR (${resumo.soberaniaProjetos || 89} projetos, 3 eixos, 4 documentos em texto integral e Acordo WAICO) e Rádio AppLivre com ${resumo.radioEstacoes || 52} estações verificadas.
 
 - Site: ${BASE}/
 - Idioma: pt-BR
@@ -163,18 +163,18 @@ const llms = `# AppLivre
 - [Kit sugerido](${BASE}/kit): 6 kits prontos (Estudante, Escritório & Produtividade, Criador de Conteúdo, Desenvolvedor, Privacidade & Segurança, Vida Digital BR).
 - [Usos e automação](${BASE}/usos): 23 receitas passo a passo para combinar ferramentas.
 - [Criação de sites e apps](${BASE}/criacao/): guia de design em linguagem simples com ${resumo.criacaoFerramentas || 94} ferramentas, ${resumo.criacaoApis || 27} APIs públicas, stack mínimo, legendas para leigos e etiquetas de custo/licença.
-- [Soberania Tecnológica BR](${BASE}/soberania/): catálogo vivo de ${resumo.soberaniaProjetos || 89} projetos, políticas públicas, infraestrutura e tecnologia da educação pública.
+- [SoberanIA TecnologIA BR](${BASE}/soberania/): catálogo vivo de ${resumo.soberaniaProjetos || 89} projetos, políticas públicas, infraestrutura e tecnologia da educação pública.
 - [Kits de IA livre](${BASE}/ia-livre/): kits de automação com IA de código aberto para ONGs e pequenas empresas, com semáforo de privacidade, filtros por setor, mapa de ferramentas, RIS-Kernel da UFU, fine-tuning com pouco hardware, arquitetura privada compatível com chaves de API e plano de 24 semanas.
 - [Temas visuais](${BASE}/temas/): nove paletas com contraste WCAG medido — seis biomas (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal, Manguebeat) e três modos base (Claro, Escuro, Alto contraste) — com seletor salvo no navegador.
 - [Licença AGLP e uso por IA](${BASE}/licenca/): permissões, restrições, coleta ética e atribuição.
 
-## Soberania Tecnológica BR
+## SoberanIA TecnologIA BR
 
 - [Visão geral](${BASE}/soberania/): catálogo, filtros, busca e destaques de IA brasileira.
 - [Sobre o portal](${BASE}/soberania/sobre/): horizonte político, acessibilidade, LGPD e revisão crítica.
 - [Políticas de IA](${BASE}/soberania/eixos/politicas-ia/): eixo temático.
 - [Infraestrutura](${BASE}/soberania/eixos/infraestrutura/): eixo temático.
-- [Tecnologia da educação pública](${BASE}/soberania/eixos/educacao-publica/): eixo temático.
+- [TecnologIA da educação pública](${BASE}/soberania/eixos/educacao-publica/): eixo temático.
 - [Acordo WAICO — texto integral](${BASE}/soberania/waico/): Acordo sobre a Organização Mundial de Cooperação em Inteligência Artificial (MSC 878/2026).
 - [PL 2338/2023 — texto integral](${BASE}/soberania/documentos/pl-2338/): projeto de lei de governança de IA no Brasil.
 - [CAPES 494/2026 — texto integral](${BASE}/soberania/documentos/capes-494/): portaria.
@@ -188,7 +188,7 @@ Player flutuante com ${resumo.radioEstacoes || 52} estações de rádio pública
 ## Fontes para IA
 
 - [llms.txt](${BASE}/llms.txt): este resumo curado.
-- [llms-full.txt](${BASE}/llms-full.txt): conteúdo completo em Markdown, com catálogo, guia, Soberania, documentos e rádio.
+- [llms-full.txt](${BASE}/llms-full.txt): conteúdo completo em Markdown, com catálogo, guia, SoberanIA, documentos e rádio.
 - [conhecimento.json](${BASE}/conhecimento.json): base estruturada em JSON (${chunks.length} trechos com título, URL e texto).
 - [sitemap.xml](${BASE}/sitemap.xml): mapa das páginas públicas.
 - [robots.txt](${BASE}/robots.txt): regras de rastreamento e Content-Signal.
@@ -211,7 +211,7 @@ const secoes = [
   { titulo: 'Catálogo de aplicativos', tipos: ['aplicativo'] },
   { titulo: 'Kits sugeridos e receitas de usos', tipos: ['kit', 'uso', 'kit-ia'] },
   { titulo: 'Guia de Criação de sites e apps', tipos: ['criacao', 'ferramenta-design', 'api-publica'] },
-  { titulo: 'Soberania Tecnológica BR', tipos: ['soberania', 'projeto-soberania', 'eixo-soberania', 'item-soberania'] },
+  { titulo: 'SoberanIA TecnologIA BR', tipos: ['soberania', 'projeto-soberania', 'eixo-soberania', 'item-soberania'] },
   { titulo: 'Documentos normativos e textos oficiais', tipos: ['documento', 'texto-oficial'] },
   { titulo: 'Rádio AppLivre', tipos: ['radio'] }
 ];
@@ -220,7 +220,7 @@ let corpoCompleto = `# AppLivre — conteúdo completo para leitura por IA
 
 > Fonte oficial: ${BASE}/
 > Licença: AGLP v1.0 — uso pessoal ou comercial com atribuição; vedada a redistribuição comercial sem autorização (${BASE}/licenca/).
-> Este arquivo reúne todo o conteúdo da base de conhecimento do AppLivre em Markdown: catálogo de ferramentas, kits, receitas, guia de Criação, Soberania Tecnológica BR, documentos normativos em texto integral e Rádio AppLivre.
+> Este arquivo reúne todo o conteúdo da base de conhecimento do AppLivre em Markdown: catálogo de ferramentas, kits, receitas, guia de Criação, SoberanIA TecnologIA BR, documentos normativos em texto integral e Rádio AppLivre.
 > Resumo curado e links: ${BASE}/llms.txt · Versão JSON: ${BASE}/conhecimento.json · Atualizado em: ${ATUALIZADO}
 
 ## Como citar
@@ -329,11 +329,11 @@ function patchHome(arquivo) {
     <meta property="og:locale" content="pt_BR">
     <meta property="og:site_name" content="AppLivre">
     <meta property="og:title" content="AppLivre — Ferramentas gratuitas e open source">
-    <meta property="og:description" content="Diretório em português de ferramentas gratuitas e de código aberto: catálogo, kits, receitas de usos, guia de Criação de sites e apps, Soberania Tecnológica BR e Rádio AppLivre.">
+    <meta property="og:description" content="Diretório em português de ferramentas gratuitas e de código aberto: catálogo, kits, receitas de usos, guia de Criação de sites e apps, SoberanIA TecnologIA BR e Rádio AppLivre.">
     <meta property="og:url" content="https://applivre.pages.dev/">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="AppLivre — Ferramentas gratuitas e open source">
-    <meta name="twitter:description" content="Ferramentas gratuitas e de código aberto em português, com guia de criação, Soberania Tecnológica BR e rádio.">
+    <meta name="twitter:description" content="Ferramentas gratuitas e de código aberto em português, com guia de criação, SoberanIA TecnologIA BR e rádio.">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/","inLanguage":"pt-BR","description":"Diretório em português de ferramentas gratuitas e de código aberto.","license":"https://applivre.pages.dev/licenca/"}</script>
     <script data-a11y-pref>
 (function(){try{var r=document.documentElement;var t=localStorage.getItem('applivre-soberania:tema');if(['claro','escuro','pequi','cerrado','mata-atlantica','caatinga','pantanal','manguebeat'].indexOf(t)<0){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro';}r.setAttribute('data-tema',t);if(localStorage.getItem('applivre-soberania:contraste')==='1')r.setAttribute('data-contraste','alto');if(localStorage.getItem('applivre-soberania:leitura')==='1')r.setAttribute('data-leitura','facil');if(localStorage.getItem('applivre-soberania:movimento')==='off')r.setAttribute('data-movimento','off');var e=parseFloat(localStorage.getItem('applivre-soberania:escala'));if(e>=0.9&&e<=1.5)r.style.setProperty('--escala-texto',String(e));}catch(err){}})();
@@ -357,11 +357,11 @@ function patchHome(arquivo) {
   <noscript>
     <div style="max-width:64rem;margin:0 auto;padding:1rem;font-family:system-ui,sans-serif">
       <h1>AppLivre — ferramentas gratuitas e de código aberto</h1>
-      <p>Diretório em português com 312 aplicativos gratuitos e open source, guia de Criação de sites e apps, portal Soberania Tecnológica BR e Rádio AppLivre.</p>
+      <p>Diretório em português com 312 aplicativos gratuitos e open source, guia de Criação de sites e apps, portal SoberanIA TecnologIA BR e Rádio AppLivre.</p>
       <ul>
         <li><a href="/catalogo">Catálogo de ferramentas</a></li>
         <li><a href="/criacao/">Criação de sites e apps</a></li>
-        <li><a href="/soberania/">Soberania Tecnológica BR</a></li>
+        <li><a href="/soberania/">SoberanIA TecnologIA BR</a></li>
         <li><a href="/ia-livre/">Kits de IA livre para ONGs e pequenas empresas</a></li>
         <li><a href="/temas/">Temas visuais (biomas, claro, escuro e alto contraste)</a></li>
         <li><a href="/licenca/">Licença AGLP e uso por IA</a></li>

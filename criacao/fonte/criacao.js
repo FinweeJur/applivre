@@ -1,5 +1,5 @@
 /* Criação de sites e apps — interações da página integrada ao AppLivre.
-   Reaproveita a barra de acessibilidade do AppLivre (preferências compartilhadas com a página Soberania).
+   Reaproveita a barra de acessibilidade do AppLivre (preferências compartilhadas com a página SoberanIA).
    Sem dependências externas. Acessibilidade, magnet, leitura em voz alta, VLibras sob demanda e busca/filtros do guia. */
 (function () {
   'use strict';

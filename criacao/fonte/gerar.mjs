@@ -392,7 +392,7 @@ ${cssExtra}
       <a href="/kit">Kit sugerido</a>
       <a href="/usos">Usos</a>
       <a href="/criacao/" aria-current="page">Criação</a>
-      <a href="/soberania/">Soberania</a>
+      <a href="/soberania/">SoberanIA</a>
       <a href="/temas/">Temas</a>
     </nav>
   </div>
@@ -434,7 +434,7 @@ ${conteudo}
   <div class="rede-applivre__grade">
     <a class="rede-card" href="/soberania/">
       <span class="rede-card__selo"><span class="icone-px icone-px--estrela" aria-hidden="true"></span> Portal</span>
-      <strong>Soberania Tecnológica BR</strong>
+      <strong>SoberanIA TecnologIA BR</strong>
       <p>89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.</p>
       <ul class="rede-card__itens"><li>89 projetos</li><li>Documentos</li><li>WAICO</li></ul>
       <span class="rede-card__acao">Abrir portal <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
@@ -466,7 +466,7 @@ ${conteudo}
         <a href="/">Início</a>
         <a href="/catalogo">Catálogo</a>
         <a href="/criacao/">Criação</a>
-        <a href="/soberania/">Soberania</a>
+        <a href="/soberania/">SoberanIA</a>
       <a href="/temas/">Temas</a>
         <a href="/soberania/sobre/">Sobre o portal</a>
         <a href="/licenca/">Licença e uso por IA</a>
@@ -495,13 +495,13 @@ if (process.argv.includes('--home')) {
   const alvo = process.argv[process.argv.indexOf('--home') + 1];
   if (!alvo) throw new Error('Informe o caminho da home inline após --home.');
   let home = fs.readFileSync(alvo, 'utf8');
-  const sobLink = 'c.jsx("a",{href:"/soberania/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"Soberania"})';
+  const sobLink = 'c.jsx("a",{href:"/soberania/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"SoberanIA"})';
   const criLink = 'c.jsx("a",{href:"/criacao/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"Criação"})';
   const temasLink = 'c.jsx("a",{href:"/temas/",className:"inline-flex items-center whitespace-nowrap border border-ink px-3 py-1 text-sm font-medium transition-colors bg-transparent hover:bg-amarelo/40",children:"Temas"})';
   if (home.includes(sobLink) && !home.includes(criLink)) {
     home = home.replace(sobLink, criLink + ',' + sobLink);
   } else if (!home.includes(sobLink)) {
-    console.warn('Aviso: link de Soberania não encontrado na home inline.');
+    console.warn('Aviso: link de SoberanIA não encontrado na home inline.');
   }
   if (home.includes(sobLink) && !home.includes(temasLink)) {
     home = home.replace(sobLink, sobLink + ',' + temasLink);

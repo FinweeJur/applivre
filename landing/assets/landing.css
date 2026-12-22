@@ -163,7 +163,8 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
 }
 .frent-card--catalogo { grid-column: span 7; background: #FFE98A; }
 .frent-card--criacao { grid-column: span 5; }
-.frent-card--soberania { grid-column: span 12; }
+.frent-card--ia { grid-column: span 5; background: var(--paper); }
+.frent-card--soberania { grid-column: span 7; background: #F6E9DF; }
 .frent-card__top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; font-family: var(--font-mono); font-size: .76rem; text-transform: uppercase; letter-spacing: .09em; }
 .frent-card .index { border: 2px solid var(--ink); padding: 3px 8px; background: var(--paper); font-weight: 600; }
 .frent-card .tag { border-bottom: 2px solid var(--ink); }
@@ -177,7 +178,7 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
 .text-link:hover { background: var(--yellow); }
 
 /* Stats */
-.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 2px solid #4a4038; border-left: 2px solid #4a4038; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 2px solid #4a4038; border-left: 2px solid #4a4038; }
 .stats > div { padding: 20px 16px 18px; border-right: 2px solid #4a4038; border-bottom: 2px solid #4a4038; }
 .stats dt { font-family: var(--font-pixel); font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1; color: var(--yellow); margin-bottom: 8px; }
 .stats dd { margin: 0; font-size: .84rem; line-height: 1.35; color: #E9DFD6; }
@@ -201,7 +202,7 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
 .stage-bar span { display: block; height: 100%; width: 100%; background: var(--yellow); transform-origin: left center; transform: scaleX(0); }
 
 /* Modo com scroll sticky (só desktop + sem reduced motion; classe posta pelo JS) */
-.showcase.is-live .showcase__track { height: 330vh; }
+.showcase.is-live .showcase__track { height: 420vh; }
 .showcase.is-live .showcase__sticky {
   position: sticky; top: 88px; min-height: calc(100svh - 110px);
   display: flex; align-items: center; padding-bottom: 24px;
@@ -240,12 +241,12 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
 
 /* Responsivo */
 @media (max-width: 1050px) {
-  .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 900px) {
   .hero__grid { grid-template-columns: 1fr; min-height: auto; gap: 40px; }
   .hero__panel { justify-self: start; transform: none; max-width: 520px; }
-  .frent-card--catalogo, .frent-card--criacao { grid-column: span 12; }
+  .frent-card--catalogo, .frent-card--criacao, .frent-card--ia, .frent-card--soberania { grid-column: span 12; }
   .frent-card__split { grid-template-columns: 1fr; }
   .mini-list--inline { border-left: 0; border-top: 1px dashed var(--ink); padding-left: 0; padding-top: 16px; grid-template-columns: repeat(3, 1fr); }
   .showcase__grid { grid-template-columns: 1fr; }

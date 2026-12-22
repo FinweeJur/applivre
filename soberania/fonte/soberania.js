@@ -1,4 +1,4 @@
-/* Soberania Tecnológica BR — interações da página integrada ao AppLivre.
+/* SoberanIA TecnologIA BR — interações da página integrada ao AppLivre.
    Sem dependências externas. Acessibilidade, busca/filtros, magnet, leitura em voz alta e VLibras sob demanda. */
 (function () {
   'use strict';

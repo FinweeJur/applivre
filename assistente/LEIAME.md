@@ -4,7 +4,7 @@ Adiciona ao AppLivre um chatbot global (inspirado no Seu Nonô do Controle Popul
 
 ## Arquivos
 
-- `fonte/gerar-conhecimento.mjs` — monta a base de conhecimento do site em `fonte/conhecimento.json` (1.144 trechos): catálogo de 312 aplicativos, 6 kits, 23 receitas de usos, guia de Criação (94 ferramentas + 27 APIs + stack + legendas), Soberania Tecnológica BR (89 projetos, 3 eixos, 4 documentos com transcrição integral e WAICO), funcionalidades do site e 52 estações de rádio.
+- `fonte/gerar-conhecimento.mjs` — monta a base de conhecimento do site em `fonte/conhecimento.json` (1.144 trechos): catálogo de 312 aplicativos, 6 kits, 23 receitas de usos, guia de Criação (94 ferramentas + 27 APIs + stack + legendas), SoberanIA TecnologIA BR (89 projetos, 3 eixos, 4 documentos com transcrição integral e WAICO), funcionalidades do site e 52 estações de rádio.
 - `fonte/worker-template.js` + `fonte/gerar-worker.mjs` — geram `_worker.js` (Cloudflare Pages Advanced Mode), que serve os arquivos estáticos e a rota `POST /api/chat`.
   - Fallback de modelos: `Ling-2.6-flash` (Ling, primeiro) → `Ling-2.6-1T` → `Ring-2.6-1T` → `deepseek-v4-flash` (DeepSeek) → `sabiazinho-4` (Maritaca) → **`glm-4.5-flash` (GLM-4.5 Flash grátis, Z.ai/BigModel)**, com suporte à chave genérica `AI_API_KEY` + `AI_BASE_URL` + `AI_MODEL`. A chave `AI_API_KEY_LING` foi copiada do `.env.local` do Controle Popular e a `AI_API_KEY_GLM` da variável `ZAI_API_KEY` do ambiente; ambas ficam no `.env` local e nos segredos do Cloudflare Pages (o worker também aceita `ZAI_API_KEY` como alternativa). Se todos os modelos de um provedor retornarem “model is offline”, o provedor fica em cooldown de 5 minutos antes de ser tentado de novo (evita latência repetida; a DeepSeek assume a resposta).
   - Prompt com revisão obrigatória de citações e fatos (com retentativa se os marcadores `[n]` não existirem ou não baterem com as fontes), links visíveis, português do Brasil sempre, tom educado/proativo, linguagem acessível com explicação de termos técnicos e emojis moderados.
@@ -31,7 +31,7 @@ node criacao/fonte/gerar.mjs --home "C:/Users/teste/AppData/Local/Temp/opencode/
 node ia/fonte/gerar.mjs --dist "C:/Users/teste/AppData/Local/Temp/opencode/applivre-dist"
 ```
 
-O widget é injetado automaticamente nos geradores de Criação e Soberania e no patch `--home` (marcadores `<!-- AA-WIDGET-INICIO -->` / `<!-- AA-WIDGET-FIM -->`). O `_worker.js` deve ser copiado para a raiz do diretório de deploy.
+O widget é injetado automaticamente nos geradores de Criação e SoberanIA e no patch `--home` (marcadores `<!-- AA-WIDGET-INICIO -->` / `<!-- AA-WIDGET-FIM -->`). O `_worker.js` deve ser copiado para a raiz do diretório de deploy.
 
 ## Segredos e deploy
 

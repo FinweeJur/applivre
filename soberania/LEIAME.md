@@ -1,4 +1,4 @@
-# Soberania Tecnológica BR — página integrada ao AppLivre
+# SoberanIA TecnologIA BR — página integrada ao AppLivre
 
 Página estática servida em `https://applivre.pages.dev/soberania/`.
 
@@ -12,7 +12,7 @@ Página estática servida em `https://applivre.pages.dev/soberania/`.
 - `fonte/waico-modelo.html` — modelo da subpágina `waico/index.html` (Acordo WAICO: texto integral em português, transcrição fiel da MSC 878/2026 / Câmara dos Deputados, com links oficiais e acessibilidade).
 - `fonte/paginas-dados.mjs` — dados das páginas por eixo e por documento (links, textos, categorias, linha do tempo).
 - `fonte/gerar.mjs` — gera `index.html`, `waico/index.html`, as páginas de cada eixo (`eixos/*/index.html`) e de cada documento (`documentos/*/index.html`), com CSS e JS embutidos.
-- `temas-nav` em todas as páginas: botões para Visão geral, Políticas de IA, Infraestrutura, Tecnologia da educação pública, Normas e projetos de lei e Sobre o portal.
+- `temas-nav` em todas as páginas: botões para Visão geral, Políticas de IA, Infraestrutura, TecnologIA da educação pública, Normas e projetos de lei e Sobre o portal.
 - `fonte/sobre-modelo.html` — subpágina `sobre/index.html` (“Sobre o portal”) com Horizonte político, Compromisso (acessibilidade), Conformidade (LGPD/ética) e Revisão crítica, que saíram da página principal.
 - Páginas próprias: `/soberania/eixos/politicas-ia/`, `/soberania/eixos/infraestrutura/`, `/soberania/eixos/educacao-publica/`, `/soberania/documentos/pl-2338/`, `/soberania/documentos/capes-494/`, `/soberania/documentos/cnpq-3004/`, `/soberania/documentos/mec-ia/`, `/soberania/waico/` e `/soberania/sobre/`.
 - O cartão do Eixo 2 no painel tem um botão “Fonte ↗” em cada frase, apontando para a página específica; os cartões de documentos e o PL 2338/2023 têm sanfona (`details/summary`) e página própria.
@@ -53,7 +53,7 @@ node soberania/fonte/gerar.mjs
 
 A home do AppLivre é uma SPA cujo bundle é publicado à parte (Cloudflare Pages, projeto `applivre`, sem integração Git). Para publicar junto com a home, o diretório de deploy precisa conter:
 
-1. `index.html` e `assets/` da home atual (com os itens "Criação" e "Soberania" no menu apontando para `/criacao/` e `/soberania/`);
+1. `index.html` e `assets/` da home atual (com os itens "Criação" e "SoberanIA" no menu apontando para `/criacao/` e `/soberania/`);
 2. as pastas `soberania/` e `criacao/` deste repositório.
 
 ```bash

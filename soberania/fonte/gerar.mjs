@@ -48,7 +48,7 @@ const TEMAS = [
   ['visao', '/soberania/', 'Visão geral'],
   ['eixo1', '/soberania/eixos/politicas-ia/', 'Políticas de IA'],
   ['eixo2', '/soberania/eixos/infraestrutura/', 'Infraestrutura'],
-  ['eixo3', '/soberania/eixos/educacao-publica/', 'Tecnologia da educação pública'],
+  ['eixo3', '/soberania/eixos/educacao-publica/', 'TecnologIA da educação pública'],
   ['leis', '/soberania/#documentos', 'Normas e projetos de lei'],
   ['sobre', '/soberania/sobre/', 'Sobre o portal']
 ];
@@ -57,7 +57,7 @@ function navTemas(ativo) {
   const itens = TEMAS.map(([chave, url, rotulo]) =>
     `<a href="${url}"${chave === ativo ? ' aria-current="page"' : ''}>${rotulo}</a>`
   ).join('\n      ');
-  return `<nav class="temas-nav" aria-label="Temas da Soberania Tecnológica">
+  return `<nav class="temas-nav" aria-label="Temas da SoberanIA TecnologIA">
   <div class="wrap temas-nav__inner">
       ${itens}
   </div>
@@ -121,7 +121,7 @@ const REDE_APPLIVRE = `<!-- REDE-APPLIVRE-INICIO -->
 
 function paginaShell({ titulo, descricao, ativo, conteudo, caminho = '/' }) {
   const urlPagina = 'https://applivre.pages.dev' + caminho;
-  const tituloCompleto = `${titulo} — Soberania Tecnológica BR — AppLivre`;
+  const tituloCompleto = `${titulo} — SoberanIA TecnologIA BR — AppLivre`;
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -178,7 +178,7 @@ ${BARRA_A11Y}
       <a href="/kit">Kit sugerido</a>
       <a href="/usos">Usos</a>
       <a href="/criacao/">Criação</a>
-      <a href="/soberania/" aria-current="page">Soberania</a>
+      <a href="/soberania/" aria-current="page">SoberanIA</a>
       <a href="/temas/">Temas</a>
     </nav>
   </div>
@@ -220,7 +220,7 @@ ${REDE_APPLIVRE}
         <a href="/">Início</a>
         <a href="/catalogo">Catálogo</a>
         <a href="/criacao/">Criação</a>
-        <a href="/soberania/">Soberania</a>
+        <a href="/soberania/">SoberanIA</a>
       <a href="/temas/">Temas</a>
         <a href="/soberania/sobre/">Sobre o portal</a>
         <a href="/licenca/">Licença e uso por IA</a>
@@ -262,7 +262,7 @@ function renderEixo(e) {
     </section>`;
   }).join('\n\n  ');
 
-  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> Temas <span aria-hidden="true">/</span> ${esc(e.titulo)}</p>
+  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> SoberanIA TecnologIA BR</a> <span aria-hidden="true">/</span> Temas <span aria-hidden="true">/</span> ${esc(e.titulo)}</p>
 
   <header class="pagina-hero">
     <p class="selo"><span class="pulso" aria-hidden="true"></span> Eixo temático</p>
@@ -333,7 +333,7 @@ ${fragmento}
   </section>`;
   }
 
-  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> Soberania Tecnológica BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Normas e projetos de lei</a> <span aria-hidden="true">/</span> ${esc(d.kicker)}</p>
+  const conteudo = `  <p class="waico__trilha"><a class="link-ref" href="/soberania/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> SoberanIA TecnologIA BR</a> <span aria-hidden="true">/</span> <a class="link-ref" href="/soberania/#documentos">Normas e projetos de lei</a> <span aria-hidden="true">/</span> ${esc(d.kicker)}</p>
 
   <header class="pagina-hero">
     <p class="selo"><span class="pulso" aria-hidden="true"></span> Documento · página própria</p>

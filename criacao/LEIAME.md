@@ -1,6 +1,6 @@
 # Criação de sites e apps - guia de design integrado ao AppLivre
 
-Seção estática servida em `https://applivre.pages.dev/criacao/`, ao lado de Soberania e do catálogo de apps abertos.
+Seção estática servida em `https://applivre.pages.dev/criacao/`, ao lado de SoberanIA e do catálogo de apps abertos.
 
 ## Arquivos
 
@@ -8,7 +8,7 @@ Seção estática servida em `https://applivre.pages.dev/criacao/`, ao lado de S
 - `fonte/extrair-guia.mjs` - converte o guia Markdown de origem (`guiadesign.md`) em dados estruturados.
 - `fonte/dados.mjs` - catálogo estruturado: 15 categorias de ferramentas (94 itens), 27 APIs públicas em 7 subgrupos, stack mínimo recomendado e dica final.
 - `fonte/criacao.css` - complemento ao design system do AppLivre (reaproveita `soberania/fonte/soberania.css`), com ícones Pixelarticons, legendas explicativas e etiquetas.
-- `fonte/criacao.js` - barra de acessibilidade (preferências compartilhadas com Soberania), busca, filtros por categoria, magnet, leitura em voz alta, VLibras sob demanda e navegação interna por fetch.
+- `fonte/criacao.js` - barra de acessibilidade (preferências compartilhadas com SoberanIA), busca, filtros por categoria, magnet, leitura em voz alta, VLibras sob demanda e navegação interna por fetch.
 - `fonte/home-pixelarticons.css` - ícones Pixelarticons (MIT) do menu principal da home SPA do AppLivre.
 - `fonte/gerar.mjs` - gera `index.html` com CSS e JS inline; com `--home <caminho>` também aplica o patch idempotente do menu "Criação", do interceptador de cliques e dos ícones Pixelarticons na home inline do AppLivre.
 
@@ -37,7 +37,7 @@ node criacao/fonte/gerar.mjs --home "C:/Users/teste/AppData/Local/Temp/opencode/
 
 ## Integração
 
-- Menu principal: `Início`, `Catálogo`, `Kit sugerido`, `Usos`, `Criação`, `Soberania`.
+- Menu principal: `Início`, `Catálogo`, `Kit sugerido`, `Usos`, `Criação`, `SoberanIA`.
 - A home inline do AppLivre ganhou o link `/criacao/` e o interceptador de cliques também trata `/criacao/` por fetch (contorno do `ERR_HTTP2_PROTOCOL_ERROR`).
-- As páginas do Soberania também apontam para `/criacao/` no menu e na navegação por fetch.
+- As páginas do SoberanIA também apontam para `/criacao/` no menu e na navegação por fetch.
 - A página tem barra de acessibilidade, temas claro/escuro, alto contraste, leitura fácil, busca em tempo real, filtros por categoria e layout sem rolagem lateral em 320, 390 e 1440 px.
