@@ -1,7 +1,7 @@
 # ==============================================================================
 # AppLivre — Política de rastreamento, coleta e uso por IA
 # https://applivre.pages.dev/robots.txt
-# Atualizado em: 2026-12-18
+# Atualizado em: 2026-12-22
 #
 # RESUMO
 # Leitura, indexação, resumo e uso do AppLivre são bem-vindos para fins

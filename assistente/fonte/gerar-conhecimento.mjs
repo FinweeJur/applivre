@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { GUIA } from '../../criacao/fonte/dados.mjs';
 import { EIXOS, DOCUMENTOS } from '../../soberania/fonte/paginas-dados.mjs';
 import { ESTACOES, RADIO_VERIFICADO_EM } from './estacoes.mjs';
+import { KITS as KITS_IA, PRIVACIDADE as PRIV_IA, ATUALIZADO as ATUALIZADO_IA } from '../../ia-livre/fonte/dados.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.join(aqui, '..', '..');
@@ -63,7 +64,7 @@ const totalCriacaoApis = GUIA.secoes.find((s) => Array.isArray(s.categorias))?.t
 add('resumo', 'Resumo do AppLivre nas condições atuais (18/12/2026)', '/', `
 O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto.
 Situação atual do catálogo: ${totalApps} ferramentas catalogadas em 10 categorias (${appsFree} gratuitas, ${appsOpen} open source, ${appsSemCadastro} sem cadastro, ${appsBrasil} brasileiras).
-Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/).
+Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/), Kits de IA livre (/ia-livre/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/).
 O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com ${ESTACOES.length} estações públicas, universitárias, comunitárias e populares verificadas em ${RADIO_VERIFICADO_EM}).
 Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras. Para leitura por IA, o site publica /llms.txt (resumo), /llms-full.txt (conteúdo completo em Markdown), /conhecimento.json (base estruturada), /sitemap.xml e /robots.txt; a Licença AGLP permite uso pessoal ou comercial com atribuição, mas veda a redistribuição comercial sem autorização.
 `);
@@ -99,6 +100,20 @@ Seção do AppLivre com um catálogo vivo de repositórios, políticas públicas
 add('pagina', 'Temas visuais (/temas/)', '/temas/', `
 A página /temas/ reúne os nove temas visuais do AppLivre: seis paletas de bioma inspiradas no sistema do Controle Popular (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal e Manguebeat) e três modos base (Claro, Escuro e Alto contraste). Cada cartão mostra amostras de cor nomeadas, mini prévia da interface e contraste WCAG medido (texto/superfície, texto suave e foco). A escolha é salva em localStorage sem cadastro e vale para todas as páginas, barra de acessibilidade, widget, Rádio e home SPA. O assistente aceita comandos como "tema pequi", "tema escuro" ou "tema alto contraste".
 `);
+
+add('pagina', 'Kits de IA livre (/ia-livre/)', '/ia-livre/', `
+A página /ia-livre/ reúne ${KITS_IA.length} kits de automação com inteligência artificial de código aberto para ONGs e pequenas empresas, que rodam em computador comum. Cada kit traz para quem serve, a dor que resolve, ferramentas abertas, receita de 3 a 5 passos, máquina mínima e semáforo de privacidade (Verde: pode usar API externa; Amarelo: só sai texto anonimizado; Vermelho: só local, nada sai da máquina). Tem busca, filtros por setor (ONGs ou pequenas empresas) e por privacidade, e botão para copiar cada kit em Markdown. A página também traz: a base comum (Ollama, Open WebUI ou AnythingLLM, Activepieces ou Node-RED, whisper.cpp, Piper, Docling, NocoDB, Nextcloud, Chatwoot, Paperless-ngx); o mapa de ferramentas em seis camadas (motores de inferência como llama.cpp, Ollama, RIS-Kernel, AirLLM, bitnet.cpp e KTransformers; modelos leves; modelos em português como Tucano 2 e Sabiá-4; ajuste fino com Unsloth e LLaMA-Factory; agentes; RAG e avaliação); o RIS-Kernel da Facom-UFU, que processa contexto longo só com CPU; a escada para criar modelos próprios (RAG, LoRA/QLoRA, destilação, pré-treino continuado, pré-treino do zero); técnicas para rodar IA com pouco hardware (quantização, QLoRA, MoE, offload, atenção eficiente); uma arquitetura privada desde a concepção e compatível com chaves de API (gateway local LiteLLM, anonimização com Presidio, modelos locais por padrão, LGPD); e um plano de 24 semanas em sete fases. Atualizado em ${ATUALIZADO_IA.split('-').reverse().join('/')}.
+`);
+
+add('pagina', 'RIS-Kernel da UFU na seção Kits de IA livre', '/ia-livre/#ris-kernel', `
+O RIS-Kernel, criado pelo professor Anderson R. Santos na Faculdade de Computação da Universidade Federal de Uberlândia (Facom-UFU), é um motor de inferência que deixa a atenção dos modelos de linguagem esparsa na hora da execução, sem retreinar o modelo, reduzindo o custo de O(N²) para O(N log N). Nos testes publicados pelos autores com Qwen2-1.5B-Instruct em servidores só com CPU (16 a 128 GB de RAM), a 32 mil tokens obteve 75,00% de acurácia contra 71,88% da atenção densa; a 65 mil tokens a atenção densa ficou sem memória e o RIS-Kernel chegou a 62,50% de recuperação factual com 5% de densidade de atenção. Em novembro de 2026 entrou no Banco Brasileiro de Soluções de IA para a Gestão Pública por processar documentos localmente. Código: https://github.com/santosardr/riskernel · Demonstração: https://huggingface.co/spaces/santosardr/ris-kernel-demo · Artigo: https://doi.org/10.1038/s41598-026-59160-z
+`);
+
+for (const k of KITS_IA) {
+  add('kit-ia', `Kit de IA livre: ${k.nome}`, `/ia-livre/#${k.id}`, `
+Kit de IA livre para ${k.setor === 'ONG' ? 'ONGs' : 'pequenas empresas'} (${k.ramo}). Dor que resolve: ${k.dor} Ferramentas: ${k.ferramentas}. Receita: ${k.passos.map((p, i) => `${i + 1}. ${p}`).join(' ')} Máquina mínima: ${k.maquina}. Privacidade: ${PRIV_IA[k.priv].nome} (${PRIV_IA[k.priv].texto}).
+`);
+}
 
 add('funcionalidade', 'Barra de acessibilidade e recursos de acessibilidade', '/soberania/sobre/', `
 Todas as páginas do site têm barra de acessibilidade fixa com: A− e A+ para tamanho do texto (90% a 150%), Alto contraste, Tema escuro/claro, Leitura fácil, Ouvir página (leitura em voz alta com pausar/retomar/parar), Pausar animações e Ativar VLibras sob demanda. As preferências ficam salvas no próprio navegador (localStorage). Também há link Pular para o conteúdo, foco visível, navegação por teclado, respeito a prefers-reduced-motion e contraste adequado.

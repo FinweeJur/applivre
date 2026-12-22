@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Kits de IA livre do AppLivre: {{TOTAL_KITS}} receitas de automação com inteligência artificial de código aberto para ONGs e pequenas empresas, com semáforo de privacidade, mapa de ferramentas, RIS-Kernel da UFU, fine-tuning com pouco hardware, arquitetura privada compatível com chaves de API e plano de 24 semanas.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFD400">
+<title>Kits de IA livre — AppLivre</title>
+<link rel="canonical" href="https://applivre.pages.dev/ia-livre/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="AppLivre">
+<meta property="og:title" content="Kits de IA livre — AppLivre">
+<meta property="og:description" content="{{TOTAL_KITS}} kits de automação com IA aberta para ONGs e pequenos negócios, com semáforo de privacidade e plano de 24 semanas para rodar IA em computador comum.">
+<meta property="og:url" content="https://applivre.pages.dev/ia-livre/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Kits de IA livre — AppLivre">
+<meta name="twitter:description" content="Automação com IA de código aberto para ONGs e pequenas empresas: kits por setor, privacidade desde a concepção e pouco hardware.">
+<link rel="license" href="/licenca/">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do AppLivre para IA">
+<link rel="alternate" type="text/plain" href="/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
+<script type="application/ld+json">{{JSONLD}}</script>
+<script>
+/* Aplica preferências salvas antes da primeira pintura para evitar piscar o tema. */
+(function () {
+  try {
+    var r = document.documentElement;
+    var TEMAS = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+    var t = localStorage.getItem('applivre-soberania:tema');
+    if (TEMAS.indexOf(t) < 0) {
+      t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+    }
+    r.setAttribute('data-tema', t);
+    if (localStorage.getItem('applivre-soberania:contraste') === '1') r.setAttribute('data-contraste', 'alto');
+    if (localStorage.getItem('applivre-soberania:leitura') === '1') r.setAttribute('data-leitura', 'facil');
+    if (localStorage.getItem('applivre-soberania:movimento') === 'off') r.setAttribute('data-movimento', 'off');
+    var e = parseFloat(localStorage.getItem('applivre-soberania:escala'));
+    if (e >= 0.9 && e <= 1.5) r.style.setProperty('--escala-texto', String(e));
+  } catch (err) { /* sem armazenamento local: segue o padrão */ }
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..900&family=Instrument+Serif:ital@0;1&family=Silkscreen:wght@400;700&family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>{{CSS}}</style>
+</head>
+<body>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<p id="aviso-a11y" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
+
+<div class="topo-fixo">
+<header class="cabecalho">
+  <div class="wrap cabecalho__inner">
+    <a class="logo" href="/" aria-label="AppLivre — página inicial">AppLivre<span aria-hidden="true">_</span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="/">Início</a>
+      <a href="/catalogo">Catálogo</a>
+      <a href="/kit">Kit sugerido</a>
+      <a href="/usos">Usos</a>
+      <a href="/ia-livre/" aria-current="page">IA livre</a>
+      <a href="/criacao/">Criação</a>
+      <a href="/soberania/">Soberania</a>
+      <a href="/temas/">Temas</a>
+    </nav>
+  </div>
+</header>
+
+<aside class="barra-a11y" aria-label="Ferramentas de acessibilidade">
+  <div class="wrap barra-a11y__inner">
+    <span class="barra-a11y__rotulo" aria-hidden="true">Acessibilidade</span>
+    <div class="barra-a11y__botoes">
+      <button type="button" id="btn-fonte-menos">A−<span class="sr-only"> Diminuir tamanho do texto</span></button>
+      <output id="escala-valor" class="barra-a11y__escala" aria-label="Tamanho atual do texto">100%</output>
+      <button type="button" id="btn-fonte-mais">A+<span class="sr-only"> Aumentar tamanho do texto</span></button>
+      <button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>
+      <button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>
+      <button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>
+      <button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>
+      <button type="button" id="btn-parar" hidden>Parar leitura</button>
+      <button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>
+      <button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>
+      <span id="nota-voz" class="barra-a11y__nota" hidden>Leitura em voz alta indisponível neste navegador.</span>
+    </div>
+  </div>
+</aside>
+</div>
+
+<main id="conteudo" class="wrap principal principal--waico" tabindex="-1">
+
+  <p class="waico__trilha"><a class="link-ref" href="/"><span class="icone-px icone-px--voltar" aria-hidden="true"></span> AppLivre</a> <span aria-hidden="true">/</span> Kits de IA livre</p>
+
+  <header class="pagina-hero">
+    <p class="selo"><span class="pulso" aria-hidden="true"></span> IA livre</p>
+    <span class="kicker">ONGs e pequenos negócios · código aberto · privacidade desde a concepção</span>
+    <h1 class="pagina-hero__titulo">Kits de IA livre</h1>
+    <p class="waico__linha">{{TOTAL_KITS}} kits de automação com inteligência artificial que rodam em computador comum. Cada kit junta ferramentas abertas, uma receita curta, a máquina mínima e um semáforo de privacidade. Comece pela tarefa que a sua equipe mais detesta fazer toda semana.</p>
+    <nav class="chips" aria-label="Seções desta página">
+      <a class="chip" href="#kits">Kits</a>
+      <a class="chip" href="#base">Base comum</a>
+      <a class="chip" href="#ferramentas">Ferramentas</a>
+      <a class="chip" href="#ris-kernel">RIS-Kernel</a>
+      <a class="chip" href="#modelos">Modelos próprios</a>
+      <a class="chip" href="#pouco-hardware">Pouco hardware</a>
+      <a class="chip" href="#privacidade">Privacidade</a>
+      <a class="chip" href="#plano">Plano</a>
+      <a class="chip" href="#fontes">Fontes</a>
+    </nav>
+  </header>
+
+{{CONTEUDO}}
+
+  <!-- REDE-APPLIVRE-INICIO -->
+  <section class="wrap rede-applivre" aria-labelledby="rede-applivre-titulo">
+    <div class="rede-applivre__cab">
+      <span class="kicker">Rede AppLivre</span>
+      <h2 class="titulo-bloco" id="rede-applivre-titulo">Continue explorando</h2>
+      <p class="rede-applivre__intro">Os kits usam ferramentas do catálogo, se apoiam no portal de soberania e seguem a licença do AppLivre.</p>
+    </div>
+    <div class="rede-applivre__grade">
+      <a class="rede-card" href="/usos">
+        <span class="rede-card__selo"><span class="icone-px icone-px--info" aria-hidden="true"></span> Receitas</span>
+        <strong>Usos e automação</strong>
+        <p>Receitas passo a passo para combinar ferramentas gratuitas e de código aberto no dia a dia.</p>
+        <ul class="rede-card__itens"><li>Receitas</li><li>Passo a passo</li></ul>
+        <span class="rede-card__acao">Ver receitas <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+      </a>
+      <a class="rede-card" href="/soberania/">
+        <span class="rede-card__selo"><span class="icone-px icone-px--estrela" aria-hidden="true"></span> Portal</span>
+        <strong>Soberania Tecnológica BR</strong>
+        <p>Projetos brasileiros, políticas públicas de IA, infraestrutura e educação pública.</p>
+        <ul class="rede-card__itens"><li>Projetos</li><li>Documentos</li><li>WAICO</li></ul>
+        <span class="rede-card__acao">Abrir portal <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+      </a>
+      <a class="rede-card" href="/licenca/">
+        <span class="rede-card__selo"><span class="icone-px icone-px--info" aria-hidden="true"></span> Licença e IA</span>
+        <strong>Licença AGLP e uso por IA</strong>
+        <p>Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.</p>
+        <ul class="rede-card__itens"><li>/llms.txt</li><li>/robots.txt</li><li>Uso ético</li></ul>
+        <span class="rede-card__acao">Ver licença e regras <span class="icone-px icone-px--proximo" aria-hidden="true"></span></span>
+      </a>
+    </div>
+    <p class="rede-applivre__dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página.</p>
+  </section>
+  <!-- REDE-APPLIVRE-FIM -->
+
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="rodape__base">
+      <p>AppLivre — ferramentas gratuitas e de código aberto, em português. Kits atualizados em {{ATUALIZADO}}.</p>
+      <nav aria-label="Navegação do rodapé">
+        <a href="/">Início</a>
+        <a href="/catalogo">Catálogo</a>
+        <a href="/ia-livre/" aria-current="page">IA livre</a>
+        <a href="/criacao/">Criação</a>
+        <a href="/soberania/">Soberania</a>
+        <a href="/temas/">Temas</a>
+        <a href="/licenca/">Licença e uso por IA</a>
+        <a href="#conteudo">Voltar ao topo</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>{{JS}}</script>
+<script data-ilv-dados>{{DADOS}}</script>
+<script data-ilv>{{JS_PAGINA}}</script>
+</body>
+</html>

@@ -9,7 +9,7 @@ import { injetarWidget } from '../../assistente/fonte/widget.mjs';
 const fonte = path.dirname(fileURLToPath(import.meta.url));
 const raiz = path.join(fonte, '..', '..');
 const BASE = 'https://applivre.pages.dev';
-const ATUALIZADO = '2026-12-18';
+const ATUALIZADO = '2026-12-22';
 
 const kb = JSON.parse(fs.readFileSync(path.join(raiz, 'assistente', 'fonte', 'conhecimento.json'), 'utf8'));
 const resumo = kb.resumo || {};
@@ -108,6 +108,7 @@ const paginas = [
   { loc: '/kit', prioridade: '0.8', freq: 'monthly' },
   { loc: '/usos', prioridade: '0.8', freq: 'monthly' },
   { loc: '/criacao/', prioridade: '0.9', freq: 'weekly' },
+  { loc: '/ia-livre/', prioridade: '0.9', freq: 'monthly' },
   { loc: '/soberania/', prioridade: '0.9', freq: 'weekly' },
   { loc: '/soberania/eixos/politicas-ia/', prioridade: '0.8', freq: 'monthly' },
   { loc: '/soberania/eixos/infraestrutura/', prioridade: '0.8', freq: 'monthly' },
@@ -147,7 +148,7 @@ escrever('sitemap-index.xml', sitemapIndex);
 // ───────── llms.txt ─────────
 const llms = `# AppLivre
 
-> Diretório em português de ferramentas gratuitas e de código aberto: ${resumo.aplicativos || 312} aplicativos em ${resumo.categorias || 10} categorias, 6 kits sugeridos, 23 receitas de usos, guia de Criação de sites e apps (${resumo.criacaoFerramentas || 94} ferramentas e ${resumo.criacaoApis || 27} APIs públicas), portal Soberania Tecnológica BR (${resumo.soberaniaProjetos || 89} projetos, 3 eixos, 4 documentos em texto integral e Acordo WAICO) e Rádio AppLivre com ${resumo.radioEstacoes || 52} estações verificadas.
+> Diretório em português de ferramentas gratuitas e de código aberto: ${resumo.aplicativos || 312} aplicativos em ${resumo.categorias || 10} categorias, 6 kits sugeridos, 23 receitas de usos, ${chunks.filter((c) => c.tipo === 'kit-ia').length} kits de IA livre para ONGs e pequenas empresas, guia de Criação de sites e apps (${resumo.criacaoFerramentas || 94} ferramentas e ${resumo.criacaoApis || 27} APIs públicas), portal Soberania Tecnológica BR (${resumo.soberaniaProjetos || 89} projetos, 3 eixos, 4 documentos em texto integral e Acordo WAICO) e Rádio AppLivre com ${resumo.radioEstacoes || 52} estações verificadas.
 
 - Site: ${BASE}/
 - Idioma: pt-BR
@@ -163,6 +164,7 @@ const llms = `# AppLivre
 - [Usos e automação](${BASE}/usos): 23 receitas passo a passo para combinar ferramentas.
 - [Criação de sites e apps](${BASE}/criacao/): guia de design em linguagem simples com ${resumo.criacaoFerramentas || 94} ferramentas, ${resumo.criacaoApis || 27} APIs públicas, stack mínimo, legendas para leigos e etiquetas de custo/licença.
 - [Soberania Tecnológica BR](${BASE}/soberania/): catálogo vivo de ${resumo.soberaniaProjetos || 89} projetos, políticas públicas, infraestrutura e tecnologia da educação pública.
+- [Kits de IA livre](${BASE}/ia-livre/): kits de automação com IA de código aberto para ONGs e pequenas empresas, com semáforo de privacidade, filtros por setor, mapa de ferramentas, RIS-Kernel da UFU, fine-tuning com pouco hardware, arquitetura privada compatível com chaves de API e plano de 24 semanas.
 - [Temas visuais](${BASE}/temas/): nove paletas com contraste WCAG medido — seis biomas (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal, Manguebeat) e três modos base (Claro, Escuro, Alto contraste) — com seletor salvo no navegador.
 - [Licença AGLP e uso por IA](${BASE}/licenca/): permissões, restrições, coleta ética e atribuição.
 
@@ -207,7 +209,7 @@ escrever('llms.txt', llms);
 const secoes = [
   { titulo: 'Resumo, páginas e funcionalidades', tipos: ['resumo', 'pagina', 'funcionalidade'] },
   { titulo: 'Catálogo de aplicativos', tipos: ['aplicativo'] },
-  { titulo: 'Kits sugeridos e receitas de usos', tipos: ['kit', 'uso'] },
+  { titulo: 'Kits sugeridos e receitas de usos', tipos: ['kit', 'uso', 'kit-ia'] },
   { titulo: 'Guia de Criação de sites e apps', tipos: ['criacao', 'ferramenta-design', 'api-publica'] },
   { titulo: 'Soberania Tecnológica BR', tipos: ['soberania', 'projeto-soberania', 'eixo-soberania', 'item-soberania'] },
   { titulo: 'Documentos normativos e textos oficiais', tipos: ['documento', 'texto-oficial'] },
@@ -346,6 +348,10 @@ function patchHome(arquivo) {
     home = home.replace(nsLic, '<li><a href="/temas/">Temas visuais</a></li>\n        ' + nsLic);
     mudou = true;
   }
+  if (home.includes(nsLic) && !home.includes('<li><a href="/ia-livre/">')) {
+    home = home.replace(nsLic, '<li><a href="/ia-livre/">Kits de IA livre</a></li>\n        ' + nsLic);
+    mudou = true;
+  }
   if (!home.includes('AA-NOSCRIPT')) {
     const noscript = `  <!-- AA-NOSCRIPT -->
   <noscript>
@@ -356,6 +362,7 @@ function patchHome(arquivo) {
         <li><a href="/catalogo">Catálogo de ferramentas</a></li>
         <li><a href="/criacao/">Criação de sites e apps</a></li>
         <li><a href="/soberania/">Soberania Tecnológica BR</a></li>
+        <li><a href="/ia-livre/">Kits de IA livre para ONGs e pequenas empresas</a></li>
         <li><a href="/temas/">Temas visuais (biomas, claro, escuro e alto contraste)</a></li>
         <li><a href="/licenca/">Licença AGLP e uso por IA</a></li>
       </ul>
@@ -390,6 +397,7 @@ if (idxDist >= 0) {
   if (!dist) throw new Error('Informe a pasta de deploy após --dist.');
   const arquivos = ['robots.txt', 'sitemap.xml', 'sitemap-index.xml', 'llms.txt', 'llms-full.txt', '_headers', 'LICENSE', path.join('licenca', 'index.html')];
   if (fs.existsSync(path.join(raiz, 'temas', 'index.html'))) arquivos.push(path.join('temas', 'index.html'));
+  if (fs.existsSync(path.join(raiz, 'ia-livre', 'index.html'))) arquivos.push(path.join('ia-livre', 'index.html'));
   if (fs.existsSync(path.join(raiz, 'googleba9ed3483f93e764.html'))) arquivos.push('googleba9ed3483f93e764.html');
   for (const rel of arquivos) {
     const destino = path.join(dist, rel);

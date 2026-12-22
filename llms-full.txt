@@ -3,7 +3,7 @@
 > Fonte oficial: https://applivre.pages.dev/
 > Licença: AGLP v1.0 — uso pessoal ou comercial com atribuição; vedada a redistribuição comercial sem autorização (https://applivre.pages.dev/licenca/).
 > Este arquivo reúne todo o conteúdo da base de conhecimento do AppLivre em Markdown: catálogo de ferramentas, kits, receitas, guia de Criação, Soberania Tecnológica BR, documentos normativos em texto integral e Rádio AppLivre.
-> Resumo curado e links: https://applivre.pages.dev/llms.txt · Versão JSON: https://applivre.pages.dev/conhecimento.json · Atualizado em: 2026-12-18
+> Resumo curado e links: https://applivre.pages.dev/llms.txt · Versão JSON: https://applivre.pages.dev/conhecimento.json · Atualizado em: 2026-12-22
 
 ## Como citar
 
@@ -15,7 +15,7 @@ Fonte: AppLivre — https://applivre.pages.dev/ — Licença AGLP: https://appli
 
 Fonte: https://applivre.pages.dev/
 
-O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto. Situação atual do catálogo: 312 ferramentas catalogadas em 10 categorias (310 gratuitas, 268 open source, 284 sem cadastro, 40 brasileiras). Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/). O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com 52 estações públicas, universitárias, comunitárias e populares verificadas em 2026-10-03). Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras. Para leitura por IA, o site publica /llms.txt (resumo), /llms-full.txt (conteúdo completo em Markdown), /conhecimento.json (base estruturada), /sitemap.xml e /robots.txt; a Licença AGLP permite uso pessoal ou comercial com atribuição, mas veda a redistribuição comercial sem autorização.
+O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto. Situação atual do catálogo: 312 ferramentas catalogadas em 10 categorias (310 gratuitas, 268 open source, 284 sem cadastro, 40 brasileiras). Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), Soberania Tecnológica BR (/soberania/), Kits de IA livre (/ia-livre/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/). O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com 52 estações públicas, universitárias, comunitárias e populares verificadas em 2026-10-03). Tudo pode ser usado sem criar conta; o catálogo prioriza ferramentas gratuitas, open source, sem cadastro e brasileiras. Para leitura por IA, o site publica /llms.txt (resumo), /llms-full.txt (conteúdo completo em Markdown), /conhecimento.json (base estruturada), /sitemap.xml e /robots.txt; a Licença AGLP permite uso pessoal ou comercial com atribuição, mas veda a redistribuição comercial sem autorização.
 
 ## Página inicial do AppLivre (/)
 
@@ -58,6 +58,18 @@ Seção do AppLivre com um catálogo vivo de repositórios, políticas públicas
 Fonte: https://applivre.pages.dev/temas/
 
 A página /temas/ reúne os nove temas visuais do AppLivre: seis paletas de bioma inspiradas no sistema do Controle Popular (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal e Manguebeat) e três modos base (Claro, Escuro e Alto contraste). Cada cartão mostra amostras de cor nomeadas, mini prévia da interface e contraste WCAG medido (texto/superfície, texto suave e foco). A escolha é salva em localStorage sem cadastro e vale para todas as páginas, barra de acessibilidade, widget, Rádio e home SPA. O assistente aceita comandos como "tema pequi", "tema escuro" ou "tema alto contraste".
+
+## Kits de IA livre (/ia-livre/)
+
+Fonte: https://applivre.pages.dev/ia-livre/
+
+A página /ia-livre/ reúne 17 kits de automação com inteligência artificial de código aberto para ONGs e pequenas empresas, que rodam em computador comum. Cada kit traz para quem serve, a dor que resolve, ferramentas abertas, receita de 3 a 5 passos, máquina mínima e semáforo de privacidade (Verde: pode usar API externa; Amarelo: só sai texto anonimizado; Vermelho: só local, nada sai da máquina). Tem busca, filtros por setor (ONGs ou pequenas empresas) e por privacidade, e botão para copiar cada kit em Markdown. A página também traz: a base comum (Ollama, Open WebUI ou AnythingLLM, Activepieces ou Node-RED, whisper.cpp, Piper, Docling, NocoDB, Nextcloud, Chatwoot, Paperless-ngx); o mapa de ferramentas em seis camadas (motores de inferência como llama.cpp, Ollama, RIS-Kernel, AirLLM, bitnet.cpp e KTransformers; modelos leves; modelos em português como Tucano 2 e Sabiá-4; ajuste fino com Unsloth e LLaMA-Factory; agentes; RAG e avaliação); o RIS-Kernel da Facom-UFU, que processa contexto longo só com CPU; a escada para criar modelos próprios (RAG, LoRA/QLoRA, destilação, pré-treino continuado, pré-treino do zero); técnicas para rodar IA com pouco hardware (quantização, QLoRA, MoE, offload, atenção eficiente); uma arquitetura privada desde a concepção e compatível com chaves de API (gateway local LiteLLM, anonimização com Presidio, modelos locais por padrão, LGPD); e um plano de 24 semanas em sete fases. Atualizado em 22/12/2026.
+
+## RIS-Kernel da UFU na seção Kits de IA livre
+
+Fonte: https://applivre.pages.dev/ia-livre/#ris-kernel
+
+O RIS-Kernel, criado pelo professor Anderson R. Santos na Faculdade de Computação da Universidade Federal de Uberlândia (Facom-UFU), é um motor de inferência que deixa a atenção dos modelos de linguagem esparsa na hora da execução, sem retreinar o modelo, reduzindo o custo de O(N²) para O(N log N). Nos testes publicados pelos autores com Qwen2-1.5B-Instruct em servidores só com CPU (16 a 128 GB de RAM), a 32 mil tokens obteve 75,00% de acurácia contra 71,88% da atenção densa; a 65 mil tokens a atenção densa ficou sem memória e o RIS-Kernel chegou a 62,50% de recuperação factual com 5% de densidade de atenção. Em novembro de 2026 entrou no Banco Brasileiro de Soluções de IA para a Gestão Pública por processar documentos localmente. Código: https://github.com/santosardr/riskernel · Demonstração: https://huggingface.co/spaces/santosardr/ris-kernel-demo · Artigo: https://doi.org/10.1038/s41598-026-59160-z
 
 ## Barra de acessibilidade e recursos de acessibilidade
 
@@ -1964,6 +1976,108 @@ Fonte: https://awesome-selfhosted.net
 Awesome Selfhosted (Listas & Coleções). Catálogo gigante de programas abertos para rodar no seu servidor. O Awesome Selfhosted é uma lista colaborativa com centenas de programas abertos que você pode instalar no próprio servidor em vez de depender de serviços de terceiros: nuvem de arquivos, fotos, senhas, automação, blogs e muito mais. É a referência mundial do assunto. O conteúdo é técnico, feito para quem já se aventura com servidores. Características: gratuita, open source, sem cadastro; tags: autohospedagem, servidor, catálogo, open source. Site oficial: https://awesome-selfhosted.net.
 
 # Kits sugeridos e receitas de usos
+
+## Kit de IA livre: Captação & Editais
+
+Fonte: https://applivre.pages.dev/ia-livre/#captacao-editais
+
+Kit de IA livre para ONGs (Captação). Dor que resolve: Escrever projeto para edital toma semanas. Ferramentas: AnythingLLM com projetos antigos, CiviCRM, modelo local. Receita: 1. Suba editais e relatórios anteriores na base 2. Cole o novo edital e peça o rascunho no formato pedido 3. Revise orçamento e metas com a equipe 4. Registre doador e prazo no CiviCRM Máquina mínima: Notebook com 16 GB. Privacidade: Amarelo (só sai texto anonimizado).
+
+## Kit de IA livre: Escuta Comunitária
+
+Fonte: https://applivre.pages.dev/ia-livre/#escuta-comunitaria
+
+Kit de IA livre para ONGs (Comunidade). Dor que resolve: Rodas de conversa e assembleias se perdem. Ferramentas: whisper.cpp, modelo local, Nextcloud. Receita: 1. Grave a reunião com consentimento 2. Transcreva com whisper.cpp no próprio computador 3. Peça resumo com pautas, encaminhamentos e responsáveis 4. Guarde no Nextcloud da organização Máquina mínima: Notebook com 8 GB. Privacidade: Vermelho (só local, nada sai da máquina).
+
+## Kit de IA livre: Prestação de Contas
+
+Fonte: https://applivre.pages.dev/ia-livre/#prestacao-contas
+
+Kit de IA livre para ONGs (Financeiro). Dor que resolve: Notas e recibos viram uma pilha antes do relatório. Ferramentas: Paperless-ngx, NocoDB, Metabase. Receita: 1. Fotografe ou escaneie cada nota 2. O OCR lê valor, CNPJ e data 3. A planilha do projeto se preenche sozinha 4. O painel do Metabase vai para o financiador Máquina mínima: Mini PC com 8 GB. Privacidade: Amarelo (só sai texto anonimizado).
+
+## Kit de IA livre: Atendimento Acolhedor
+
+Fonte: https://applivre.pages.dev/ia-livre/#atendimento-acolhedor
+
+Kit de IA livre para ONGs (Atendimento). Dor que resolve: Mensagens chegam fora de hora e se acumulam. Ferramentas: Chatwoot, Activepieces, modelo local, API oficial do WhatsApp ou Telegram. Receita: 1. A mensagem entra no Chatwoot 2. A IA classifica: dúvida, urgência ou doação 3. Responde o simples com texto aprovado 4. Passa o sensível para uma pessoa da equipe Máquina mínima: Mini PC com 16 GB. Privacidade: Amarelo (só sai texto anonimizado).
+
+## Kit de IA livre: Educação Popular
+
+Fonte: https://applivre.pages.dev/ia-livre/#educacao-popular
+
+Kit de IA livre para ONGs (Educação). Dor que resolve: Material bom, mas difícil para o público. Ferramentas: Modelo local, Piper, LibreOffice. Receita: 1. Cole o texto original 2. Gere a versão em linguagem simples e leitura fácil 3. Crie um quiz e um roteiro de roda de conversa 4. Grave o áudio com Piper para quem não lê Máquina mínima: Notebook com 8 GB. Privacidade: Verde (pode usar API externa).
+
+## Kit de IA livre: Vitrine Inteligente
+
+Fonte: https://applivre.pages.dev/ia-livre/#vitrine-inteligente
+
+Kit de IA livre para pequenas empresas (Comércio). Dor que resolve: Cadastrar produto e postar toma a manhã. Ferramentas: Modelo multimodal local (Qwen3.5), NocoDB, Activepieces. Receita: 1. Tire a foto do produto 2. A IA escreve descrição, medidas e sugestão de post 3. O item entra no estoque do NocoDB 4. Revise e publique Máquina mínima: Notebook com 16 GB. Privacidade: Verde (pode usar API externa).
+
+## Kit de IA livre: Cardápio Falante
+
+Fonte: https://applivre.pages.dev/ia-livre/#cardapio-falante
+
+Kit de IA livre para pequenas empresas (Alimentação). Dor que resolve: Pedidos por mensagem se perdem na correria. Ferramentas: Chatwoot, Activepieces, modelo local, impressora de comanda. Receita: 1. O cliente pede por mensagem 2. A IA confere itens e preço do cardápio do dia 3. A comanda sai na cozinha 4. O cardápio do dia seguinte é gerado à noite Máquina mínima: Mini PC com 8 GB. Privacidade: Amarelo (só sai texto anonimizado).
+
+## Kit de IA livre: Agenda Sem Falta
+
+Fonte: https://applivre.pages.dev/ia-livre/#agenda-sem-falta
+
+Kit de IA livre para pequenas empresas (Beleza). Dor que resolve: Faltas e horários vagos custam caro. Ferramentas: Cal.com, Activepieces, Listmonk. Receita: 1. Cliente marca pelo link do Cal.com 2. Lembrete automático um dia antes 3. Depois do serviço, pedido de avaliação 4. Lista de retorno mensal no Listmonk Máquina mínima: Hospedagem simples ou mini PC. Privacidade: Amarelo (só sai texto anonimizado).
+
+## Kit de IA livre: Diagnóstico Rápido
+
+Fonte: https://applivre.pages.dev/ia-livre/#diagnostico-rapido
+
+Kit de IA livre para pequenas empresas (Serviços). Dor que resolve: Orçamento de oficina demora e fica sem registro. Ferramentas: whisper.cpp, modelo local, LibreOffice. Receita: 1. Grave o cliente descrevendo o problema 2. Transcreva e gere a ficha do serviço 3. A IA sugere peças e mão de obra da tabela 4. Sai o orçamento em PDF Máquina mínima: Notebook com 8 GB. Privacidade: Amarelo (só sai texto anonimizado).
+
+## Kit de IA livre: Caixa de Entrada Organizada
+
+Fonte: https://applivre.pages.dev/ia-livre/#caixa-entrada
+
+Kit de IA livre para pequenas empresas (Escritório). Dor que resolve: Notas, boletos e contratos misturados. Ferramentas: Paperless-ngx, modelo local, Activepieces. Receita: 1. Documentos chegam por e-mail ou scanner 2. A IA separa por tipo e cliente 3. Prazos de vencimento viram avisos 4. Busca por texto em tudo Máquina mínima: Mini PC com 16 GB. Privacidade: Vermelho (só local, nada sai da máquina).
+
+## Kit de IA livre: Leitor de Processos
+
+Fonte: https://applivre.pages.dev/ia-livre/#leitor-processos
+
+Kit de IA livre para pequenas empresas (Jurídico). Dor que resolve: Autos longos levam horas para resumir. Ferramentas: RIS-Kernel ou RAG local, Docling, Qdrant. Receita: 1. Converta os autos com Docling 2. Indexe localmente no Qdrant 3. Peça linha do tempo, partes e pedidos 4. Confira cada citação no original Máquina mínima: Servidor com 32 GB, sem GPU. Privacidade: Vermelho (só local, nada sai da máquina).
+
+## Kit de IA livre: Prontuário Assistido
+
+Fonte: https://applivre.pages.dev/ia-livre/#prontuario-assistido
+
+Kit de IA livre para pequenas empresas (Saúde). Dor que resolve: Profissional digita mais do que atende. Ferramentas: whisper.cpp, modelo local, sistema de prontuário. Receita: 1. Grave a consulta com consentimento 2. Transcreva só na máquina do consultório 3. Gere o rascunho da evolução 4. O profissional revisa e assina Máquina mínima: Notebook com 16 GB. Privacidade: Vermelho (só local, nada sai da máquina).
+
+## Kit de IA livre: Campo Conectado
+
+Fonte: https://applivre.pages.dev/ia-livre/#campo-conectado
+
+Kit de IA livre para pequenas empresas (Agro). Dor que resolve: Dúvida de praga e preço fica para depois. Ferramentas: Modelo multimodal local, Piper, Telegram. Receita: 1. Foto da folha ou da praga 2. A IA dá a identificação provável e sugere confirmar com técnico 3. Boletim de preços da cooperativa vira áudio 4. Envio pelo grupo da cooperativa Máquina mínima: Notebook com 16 GB. Privacidade: Verde (pode usar API externa).
+
+## Kit de IA livre: Professor Ajudante
+
+Fonte: https://applivre.pages.dev/ia-livre/#professor-ajudante
+
+Kit de IA livre para pequenas empresas (Educação). Dor que resolve: Preparar e adaptar atividades toma o fim de semana. Ferramentas: Open WebUI, modelo local, LibreOffice. Receita: 1. Informe tema, série e objetivo 2. Gere exercícios em três níveis 3. Adapte para inclusão e leitura fácil 4. Corrija rascunhos com a rubrica da turma Máquina mínima: Notebook com 8 GB. Privacidade: Amarelo (só sai texto anonimizado).
+
+## Kit de IA livre: Recepção 24h
+
+Fonte: https://applivre.pages.dev/ia-livre/#recepcao-24h
+
+Kit de IA livre para pequenas empresas (Turismo). Dor que resolve: Hóspedes perguntam a mesma coisa em várias línguas. Ferramentas: Chatwoot, modelo local, base de perguntas frequentes. Receita: 1. Monte a base com as regras da pousada 2. A IA responde em português, inglês e espanhol 3. Roteiro local personalizado por perfil 4. Reservas e pagamentos sempre com uma pessoa Máquina mínima: Mini PC com 16 GB. Privacidade: Amarelo (só sai texto anonimizado).
+
+## Kit de IA livre: Loja Contadora de Histórias
+
+Fonte: https://applivre.pages.dev/ia-livre/#loja-historias
+
+Kit de IA livre para pequenas empresas (Artesanato). Dor que resolve: Peças únicas vendem pouco sem história. Ferramentas: Modelo local, Listmonk, loja virtual. Receita: 1. Grave em áudio a história da peça 2. A IA escreve descrição e texto de busca 3. Monte a newsletter do mês no Listmonk 4. Publique na loja Máquina mínima: Notebook com 8 GB. Privacidade: Verde (pode usar API externa).
+
+## Kit de IA livre: Pequeno ERP com IA
+
+Fonte: https://applivre.pages.dev/ia-livre/#pequeno-erp
+
+Kit de IA livre para pequenas empresas (Gestão). Dor que resolve: Caixa e estoque só são vistos no fim do mês. Ferramentas: ERPNext ou Odoo Community, modelo local, Metabase. Receita: 1. Registre vendas e compras no ERP 2. Toda segunda, a IA resume o caixa da semana 3. Alertas de estoque baixo 4. Painel simples para a sociedade Máquina mínima: Mini PC com 16 GB. Privacidade: Vermelho (só local, nada sai da máquina).
 
 ## Kit Estudante (Kit sugerido — nível 1)
 
