@@ -27,7 +27,7 @@ a landing nova entra em um endereço separado.
 ### Caminho 2 — fazer sozinho pelo painel (sem programar)
 
 1. Entre em `dash.cloudflare.com` e faça login.
-2. No menu, abra **Workers & Pages** e clique em **Criar** / **Create**.
+2. No menu, abra **Trabalhadores e Páginas (Workers & Pages)** e clique em **Criar** / **Create**.
 3. Escolha **Pages** e depois a opção de **enviar arquivos** (Upload assets).
 4. Dê um nome novo ao projeto, por exemplo: `applivre-apresentacao`.
    **Não use o nome `applivre`** — esse é o site atual e não deve ser trocado.
@@ -52,7 +52,7 @@ Não é obrigatório saber o que cada botão faz.
 - **Deploy / publicar**: colocar a página na internet para qualquer pessoa abrir.
 - **Domínio**: o endereço da página (ex.: `applivre.pages.dev`).
 - **HTTPS / cadeado**: conexão segura; aparece um cadeado no navegador.
-- **Hospedagem**: o serviço que mantém a página no ar; aqui usamos Cloudflare Pages.
+- **Hospedagem**: o serviço que mantém a página no ar; aqui usamos Cloudflare Pages (serviço gratuito de hospedagem).
 - **Repositório**: pasta do projeto guardada no GitHub; não é necessário para publicar pelo painel.
 
 ## O que não fazer
