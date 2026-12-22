@@ -458,10 +458,11 @@ html[data-contraste="alto"] .destaque { outline: 2px solid #FFFFFF; }
 .hero__linha {
   margin-top: 1.5rem;
   max-width: 38rem;
-  font-family: var(--fonte-serif);
-  font-style: italic;
-  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
-  line-height: 1.5;
+  font-family: var(--fonte-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.6;
 }
 .hero__acoes {
   display: flex;
@@ -1943,10 +1944,22 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
 .waico__linha {
   margin-top: 1.25rem;
   max-width: 46rem;
+  font-family: var(--fonte-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.6;
+}
+/* Número ou palavra inicial em destaque: a serifa fica só aqui, em tamanho grande. */
+.numero-abertura {
+  display: block;
+  margin-bottom: .1em;
   font-family: var(--fonte-serif);
-  font-style: italic;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.5;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 9vw, 5.5rem);
+  line-height: .95;
+  color: var(--ink);
 }
 .waico__meta {
   display: flex;
