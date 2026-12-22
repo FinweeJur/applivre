@@ -506,10 +506,11 @@ html[data-contraste="alto"] .destaque { outline: 2px solid #FFFFFF; }
 .hero__linha {
   margin-top: 1.5rem;
   max-width: 38rem;
-  font-family: var(--fonte-serif);
-  font-style: italic;
-  font-size: clamp(1.2rem, 2.3vw, 1.5rem);
-  line-height: 1.5;
+  font-family: var(--fonte-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  line-height: 1.6;
 }
 .hero__acoes {
   display: flex;
@@ -1991,10 +1992,22 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
 .waico__linha {
   margin-top: 1.25rem;
   max-width: 46rem;
+  font-family: var(--fonte-sans);
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.6;
+}
+/* Número ou palavra inicial em destaque: a serifa fica só aqui, em tamanho grande. */
+.numero-abertura {
+  display: block;
+  margin-bottom: .1em;
   font-family: var(--fonte-serif);
-  font-style: italic;
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
-  line-height: 1.5;
+  font-style: normal;
+  font-weight: 400;
+  font-size: clamp(3.5rem, 9vw, 5.5rem);
+  line-height: .95;
+  color: var(--ink);
 }
 .waico__meta {
   display: flex;
@@ -2929,7 +2942,7 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
     <p class="selo"><span class="pulso" aria-hidden="true"></span> IA livre</p>
     <span class="kicker">ONGs e pequenos negócios · código aberto · privacidade desde a concepção</span>
     <h1 class="pagina-hero__titulo">Kits de IA livre</h1>
-    <p class="waico__linha">17 kits de automação com inteligência artificial que rodam em computador comum. Cada kit junta ferramentas abertas, uma receita curta, a máquina mínima e um semáforo de privacidade. Comece pela tarefa que a sua equipe mais detesta fazer toda semana.</p>
+    <p class="waico__linha"><span class="numero-abertura">17</span> kits de automação com inteligência artificial que rodam em computador comum. Cada kit junta ferramentas abertas, uma receita curta, a máquina mínima e um semáforo de privacidade. Comece pela tarefa que a sua equipe mais detesta fazer toda semana.</p>
     <nav class="chips" aria-label="Seções desta página">
       <a class="chip" href="#kits">Kits</a>
       <a class="chip" href="#base">Base comum</a>
