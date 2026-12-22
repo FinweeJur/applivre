@@ -33,10 +33,11 @@
     <div class="wrap site-header__inner">
       <a class="brand" href="#top" aria-label="AppLivre — início">APPLIVRE_</a>
       <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#frentes">O que tem</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#secoes">Seções</a>
         <a href="#vitrine">Vitrine</a>
         <a href="#acessibilidade">Acessibilidade</a>
-        <a class="nav-cta" href="/catalogo">Abrir catálogo <span aria-hidden="true">→</span></a>
+        <a class="nav-cta" href="/catalogo" data-magnetic="0.18">Catálogo completo <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -57,10 +58,10 @@
           <h1 id="hero-title" data-reveal="up">Ferramentas <span class="mark">gratuitas</span> <em>em português.</em></h1>
           <p class="lead" data-reveal="blur">Um diretório catalogado de aplicativos de código aberto e gratuitos — para quem quer resolver sem pagar e sem criar conta.</p>
           <div class="hero__actions" data-reveal="up">
-            <a class="btn btn--primary" href="/catalogo" data-magnetic="0.25">Explorar o catálogo <span aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost" href="/criacao/">Ver guia de criação</a>
+            <a class="btn btn--primary" href="#catalogo" data-magnetic="0.22">Explorar o catálogo <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="/criacao/" data-magnetic="0.16">Ver guia de criação</a>
           </div>
-          <p class="hero__note" data-reveal="fade">Sem cadastro para navegar. Sem cobrança para ler. Preferências ficam no seu navegador.</p>
+          <p class="hero__note" data-reveal="fade">Sem cadastro para navegar. Sem cobrança para ler. As partículas do fundo reagem ao mouse.</p>
         </div>
 
         <aside class="hero__panel" data-reveal="up" aria-label="Resumo do acervo">
@@ -82,46 +83,62 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>GRÁTIS</span><i></i><span>CÓDIGO ABERTO</span><i></i><span>EM PORTUGUÊS</span><i></i><span>SEM CADASTRO</span><i></i><span>SoberanIA TecnologIA</span><i></i><span>312 APLICATIVOS</span><i></i><span>17 KITS DE IA LIVRE</span><i></i>
-        <span>GRÁTIS</span><i></i><span>CÓDIGO ABERTO</span><i></i><span>EM PORTUGUÊS</span><i></i><span>SEM CADASTRO</span><i></i><span>SoberanIA TecnologIA</span><i></i><span>312 APLICATIVOS</span><i></i><span>17 KITS DE IA LIVRE</span><i></i>
+        <span>GRÁTIS</span><i></i><span>CÓDIGO ABERTO</span><i></i><span>EM PORTUGUÊS</span><i></i><span>SEM CADASTRO</span><i></i><span>SoberanIA TecnologIA</span><i></i><span>312 APLICATIVOS</span><i></i><span>17 KITS DE IA LIVRE</span><i></i><span>52 RÁDIOS</span><i></i>
+        <span>GRÁTIS</span><i></i><span>CÓDIGO ABERTO</span><i></i><span>EM PORTUGUÊS</span><i></i><span>SEM CADASTRO</span><i></i><span>SoberanIA TecnologIA</span><i></i><span>312 APLICATIVOS</span><i></i><span>17 KITS DE IA LIVRE</span><i></i><span>52 RÁDIOS</span><i></i>
       </div>
     </div>
 
-    <section class="section" id="frentes" aria-labelledby="frentes-title">
+    <section class="section catalog-home" id="catalogo" aria-labelledby="catalogo-title">
+      <div class="wrap">
+        <header class="section-head section-head--split" data-reveal="up">
+          <div>
+            <p class="eyebrow">Catálogo na home</p>
+            <h2 id="catalogo-title">Explore o catálogo sem sair da página.</h2>
+            <p class="section-lead">Busque por nome, tema ou descrição, filtre por categoria e abra o site oficial de cada aplicativo. São 312 opções gratuitas ou de código aberto.</p>
+          </div>
+          <a class="text-link" href="/catalogo">Ver catálogo completo <span aria-hidden="true">→</span></a>
+        </header>
+
+        <div class="catalog-tools" data-catalogo>
+          <div class="catalog-search">
+            <label for="catalogo-busca">Buscar aplicativo</label>
+            <input id="catalogo-busca" type="search" placeholder="Ex.: planilha, foto, privacidade..." autocomplete="off">
+          </div>
+          <div class="catalog-chips" id="catalogo-chips" role="group" aria-label="Filtrar por categoria"></div>
+        </div>
+        <p class="catalog-count" id="catalogo-contagem" aria-live="polite">Carregando o catálogo…</p>
+        <div class="catalog-grid" id="catalogo-grade" aria-live="polite"></div>
+        <div class="catalog-more">
+          <button type="button" class="btn btn--ghost" id="catalogo-mais" data-magnetic="0.14">Mostrar mais aplicativos</button>
+          <a class="btn btn--ink" href="/catalogo" data-magnetic="0.18">Abrir catálogo completo <span aria-hidden="true">→</span></a>
+        </div>
+        <noscript><p class="catalog-fallback">O filtro desta seção precisa de JavaScript. Você pode <a href="/catalogo">abrir o catálogo completo</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section--subpages" id="secoes" aria-labelledby="secoes-title">
       <div class="wrap">
         <header class="section-head" data-reveal="up">
-          <p class="eyebrow">Quatro frentes</p>
-          <h2 id="frentes-title">Um portal, quatro camadas de utilidade.</h2>
-          <p class="section-lead">O AppLivre reúne o catálogo de aplicativos gratuitos e de código aberto, um guia visual para criar sites e aplicativos, kits de IA livre para ONGs e pequenas empresas e o acervo de SoberanIA TecnologIA BR. Tudo em linguagem comum e aberto no navegador.</p>
+          <p class="eyebrow">Subpáginas e ferramentas</p>
+          <h2 id="secoes-title">Seis lugares para continuar.</h2>
+          <p class="section-lead">Criação, IA livre, SoberanIA TecnologIA BR, Temas visuais, Rádio AppLivre e Assistente AppLivre — todos com acesso direto e destaque nesta página.</p>
         </header>
 
         <div class="frentes-grid" data-stagger>
-          <article class="frent-card frent-card--catalogo" data-reveal="up" data-tilt="3">
-            <div class="frent-card__top"><span class="index">01</span><span class="tag">Catálogo</span></div>
-            <h3>312 aplicativos para resolver sem pagar</h3>
-            <p>Aplicativos gratuitos e de código aberto para desenvolvimento, criação visual, produtividade, áudio, vídeo, dados, educação e mais. Cada item mostra descrição curta, descrição técnica, licença e se funciona sem cadastro.</p>
-            <ul class="mini-list">
-              <li><strong>312</strong> aplicativos catalogados</li>
-              <li><strong>06</strong> kits prontos</li>
-              <li><strong>23</strong> receitas de uso</li>
-            </ul>
-            <a class="text-link" href="/catalogo">Explorar o catálogo <span aria-hidden="true">→</span></a>
-          </article>
-
           <article class="frent-card frent-card--criacao" data-reveal="up" data-tilt="3">
-            <div class="frent-card__top"><span class="index">02</span><span class="tag">Criação</span></div>
+            <div class="frent-card__top"><span class="index">01</span><span class="tag">Subpágina</span></div>
             <h3>Guia visual para criar sites e aplicativos</h3>
-            <p>94 ferramentas em 15 categorias e 27 conexões públicas com outros sistemas em 7 grupos, com um conjunto básico de ferramentas recomendado, legenda em linguagem simples e orientação de acessibilidade.</p>
+            <p>94 ferramentas em 15 categorias e 27 conexões públicas com outros sistemas em 7 grupos, com conjunto básico recomendado, legenda em linguagem simples e orientação de acessibilidade.</p>
             <ul class="mini-list">
               <li><strong>94</strong> ferramentas de criação visual</li>
               <li><strong>27</strong> conexões públicas com outros sistemas</li>
               <li><strong>15</strong> categorias</li>
             </ul>
-            <a class="text-link" href="/criacao/">Abrir guia de criação <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/criacao/">Abrir Criação <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="frent-card frent-card--ia" data-reveal="up" data-tilt="3">
-            <div class="frent-card__top"><span class="index">03</span><span class="tag">IA livre</span></div>
+            <div class="frent-card__top"><span class="index">02</span><span class="tag">Subpágina</span></div>
             <h3>Kits de IA livre para ONGs e pequenas empresas</h3>
             <p>17 kits de automação com inteligência artificial de código aberto: 5 para ONGs e 12 para pequenas empresas. Cada kit traz a dor que resolve, ferramentas abertas, receita de 3 a 5 passos, máquina mínima e semáforo de privacidade.</p>
             <ul class="mini-list">
@@ -129,11 +146,11 @@
               <li><strong>05</strong> para ONGs</li>
               <li><strong>12</strong> para pequenas empresas</li>
             </ul>
-            <a class="text-link" href="/ia-livre/">Explorar kits de IA livre <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/ia-livre/">Abrir IA livre <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="frent-card frent-card--soberania" data-reveal="up" data-tilt="3">
-            <div class="frent-card__top"><span class="index">04</span><span class="tag">SoberanIA</span></div>
+            <div class="frent-card__top"><span class="index">03</span><span class="tag">Subpágina</span></div>
             <h3>SoberanIA TecnologIA BR</h3>
             <p>89 projetos brasileiros, 3 eixos temáticos e 4 documentos com transcrição integral. Inclui WAICO, PL 2338/2023, políticas de inteligência artificial, infraestrutura, tecnologIA na educação pública e inteligência artificial brasileira em destaque.</p>
             <ul class="mini-list">
@@ -141,7 +158,45 @@
               <li><strong>03</strong> eixos temáticos</li>
               <li><strong>04</strong> documentos com transcrição integral</li>
             </ul>
-            <a class="text-link" href="/soberania/">Explorar SoberanIA <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/soberania/">Abrir SoberanIA <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="frent-card frent-card--temas" data-reveal="up" data-tilt="3">
+            <div class="frent-card__top"><span class="index">04</span><span class="tag">Subpágina</span></div>
+            <h3>Temas visuais para todos os olhos</h3>
+            <p>Nove paletas com contraste medido: seis biomas brasileiros (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal e Manguebeat), modo claro, escuro e alto contraste. A escolha fica salva no navegador.</p>
+            <ul class="mini-list">
+              <li><strong>09</strong> paletas visuais</li>
+              <li><strong>06</strong> biomas brasileiros</li>
+              <li><strong>03</strong> modos base</li>
+            </ul>
+            <a class="text-link" href="/temas/">Abrir Temas <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="frent-card frent-card--radio" data-reveal="up">
+            <div class="frent-card__top"><span class="index">05</span><span class="tag">Ferramenta</span></div>
+            <h3>Rádio AppLivre</h3>
+            <p>52 estações públicas, universitárias, comunitárias e populares em um player que continua tocando enquanto você navega pelo site.</p>
+            <ul class="mini-list">
+              <li><strong>52</strong> estações verificadas</li>
+              <li><strong>04</strong> tipos de rádio</li>
+              <li><strong>01</strong> player contínuo</li>
+            </ul>
+            <button type="button" class="btn tile-action" data-open-radio data-magnetic="0.18">Abrir o rádio <span aria-hidden="true">▶</span></button>
+            <p class="tile-note">O player abre no canto da tela, em qualquer página.</p>
+          </article>
+
+          <article class="frent-card frent-card--assistente" data-reveal="up">
+            <div class="frent-card__top"><span class="index">06</span><span class="tag">Ferramenta</span></div>
+            <h3>Assistente AppLivre</h3>
+            <p>Pergunte sobre ferramentas, normas, rádio e conteúdo do site. As respostas citam as fontes do acervo e podem ser ouvidas em voz alta.</p>
+            <ul class="mini-list">
+              <li><strong>Respostas</strong> com fontes citadas</li>
+              <li><strong>Leitura</strong> em voz alta</li>
+              <li><strong>Atalhos</strong> de acessibilidade</li>
+            </ul>
+            <button type="button" class="btn tile-action" data-open-chat data-magnetic="0.18">Abrir o assistente <span aria-hidden="true">→</span></button>
+            <p class="tile-note">O chat abre no canto da tela, em qualquer página.</p>
           </article>
         </div>
       </div>
@@ -184,11 +239,11 @@
                 <p class="screen-copy__tag">01 / Catálogo</p>
                 <h3>Encontre o aplicativo certo antes de pagar por mais uma assinatura.</h3>
                 <p>312 aplicativos descritos em português, com licença e categoria. Filtre por necessidade, veja o kit sugerido ou siga uma receita de uso.</p>
-                <a class="text-link" href="/catalogo">Abrir catálogo <span aria-hidden="true">→</span></a>
+                <a class="text-link" href="/catalogo">Abrir catálogo completo <span aria-hidden="true">→</span></a>
               </article>
               <article class="screen-copy" data-copy="1">
                 <p class="screen-copy__tag">02 / Criação</p>
-                <h3>Do tema ao deploy, com ferramentas gratuitas.</h3>
+                <h3>Do tema à publicação, com ferramentas gratuitas.</h3>
                 <p>Guia visual em 15 categorias, 27 conexões públicas de dados e um conjunto básico de ferramentas recomendado — com legenda simples e opções de acessibilidade.</p>
                 <a class="text-link" href="/criacao/">Abrir Criação <span aria-hidden="true">→</span></a>
               </article>
@@ -253,7 +308,7 @@
           <h2 id="cta-title">O próximo aplicativo que você precisa já está catalogado.</h2>
         </div>
         <div class="final-cta__actions">
-          <a class="btn btn--ink" href="/catalogo" data-magnetic="0.2">Abrir o catálogo <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ink" href="#catalogo" data-magnetic="0.2">Explorar o catálogo <span aria-hidden="true">↑</span></a>
           <a class="text-link" href="/soberania/">Conhecer SoberanIA TecnologIA BR <span aria-hidden="true">→</span></a>
         </div>
       </div>

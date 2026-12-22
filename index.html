@@ -33,10 +33,11 @@
     <div class="wrap site-header__inner">
       <a class="brand" href="#top" aria-label="AppLivre — início">APPLIVRE_</a>
       <nav class="site-nav" aria-label="Navegação principal">
-        <a href="#frentes">O que tem</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#secoes">Seções</a>
         <a href="#vitrine">Vitrine</a>
         <a href="#acessibilidade">Acessibilidade</a>
-        <a class="nav-cta" href="/catalogo">Abrir catálogo <span aria-hidden="true">→</span></a>
+        <a class="nav-cta" href="/catalogo" data-magnetic="0.18">Catálogo completo <span aria-hidden="true">→</span></a>
       </nav>
     </div>
   </header>
@@ -57,10 +58,10 @@
           <h1 id="hero-title" data-reveal="up">Ferramentas <span class="mark">gratuitas</span> <em>em português.</em></h1>
           <p class="lead" data-reveal="blur">Um diretório catalogado de aplicativos de código aberto e gratuitos — para quem quer resolver sem pagar e sem criar conta.</p>
           <div class="hero__actions" data-reveal="up">
-            <a class="btn btn--primary" href="/catalogo" data-magnetic="0.25">Explorar o catálogo <span aria-hidden="true">→</span></a>
-            <a class="btn btn--ghost" href="/criacao/">Ver guia de criação</a>
+            <a class="btn btn--primary" href="#catalogo" data-magnetic="0.22">Explorar o catálogo <span aria-hidden="true">↓</span></a>
+            <a class="btn btn--ghost" href="/criacao/" data-magnetic="0.16">Ver guia de criação</a>
           </div>
-          <p class="hero__note" data-reveal="fade">Sem cadastro para navegar. Sem cobrança para ler. Preferências ficam no seu navegador.</p>
+          <p class="hero__note" data-reveal="fade">Sem cadastro para navegar. Sem cobrança para ler. As partículas do fundo reagem ao mouse.</p>
         </div>
 
         <aside class="hero__panel" data-reveal="up" aria-label="Resumo do acervo">
@@ -82,46 +83,62 @@
 
     <div class="ticker" aria-hidden="true">
       <div class="ticker__track">
-        <span>GRÁTIS</span><i></i><span>CÓDIGO ABERTO</span><i></i><span>EM PORTUGUÊS</span><i></i><span>SEM CADASTRO</span><i></i><span>SoberanIA TecnologIA</span><i></i><span>312 APLICATIVOS</span><i></i><span>17 KITS DE IA LIVRE</span><i></i>
-        <span>GRÁTIS</span><i></i><span>CÓDIGO ABERTO</span><i></i><span>EM PORTUGUÊS</span><i></i><span>SEM CADASTRO</span><i></i><span>SoberanIA TecnologIA</span><i></i><span>312 APLICATIVOS</span><i></i><span>17 KITS DE IA LIVRE</span><i></i>
+        <span>GRÁTIS</span><i></i><span>CÓDIGO ABERTO</span><i></i><span>EM PORTUGUÊS</span><i></i><span>SEM CADASTRO</span><i></i><span>SoberanIA TecnologIA</span><i></i><span>312 APLICATIVOS</span><i></i><span>17 KITS DE IA LIVRE</span><i></i><span>52 RÁDIOS</span><i></i>
+        <span>GRÁTIS</span><i></i><span>CÓDIGO ABERTO</span><i></i><span>EM PORTUGUÊS</span><i></i><span>SEM CADASTRO</span><i></i><span>SoberanIA TecnologIA</span><i></i><span>312 APLICATIVOS</span><i></i><span>17 KITS DE IA LIVRE</span><i></i><span>52 RÁDIOS</span><i></i>
       </div>
     </div>
 
-    <section class="section" id="frentes" aria-labelledby="frentes-title">
+    <section class="section catalog-home" id="catalogo" aria-labelledby="catalogo-title">
+      <div class="wrap">
+        <header class="section-head section-head--split" data-reveal="up">
+          <div>
+            <p class="eyebrow">Catálogo na home</p>
+            <h2 id="catalogo-title">Explore o catálogo sem sair da página.</h2>
+            <p class="section-lead">Busque por nome, tema ou descrição, filtre por categoria e abra o site oficial de cada aplicativo. São 312 opções gratuitas ou de código aberto.</p>
+          </div>
+          <a class="text-link" href="/catalogo">Ver catálogo completo <span aria-hidden="true">→</span></a>
+        </header>
+
+        <div class="catalog-tools" data-catalogo>
+          <div class="catalog-search">
+            <label for="catalogo-busca">Buscar aplicativo</label>
+            <input id="catalogo-busca" type="search" placeholder="Ex.: planilha, foto, privacidade..." autocomplete="off">
+          </div>
+          <div class="catalog-chips" id="catalogo-chips" role="group" aria-label="Filtrar por categoria"></div>
+        </div>
+        <p class="catalog-count" id="catalogo-contagem" aria-live="polite">Carregando o catálogo…</p>
+        <div class="catalog-grid" id="catalogo-grade" aria-live="polite"></div>
+        <div class="catalog-more">
+          <button type="button" class="btn btn--ghost" id="catalogo-mais" data-magnetic="0.14">Mostrar mais aplicativos</button>
+          <a class="btn btn--ink" href="/catalogo" data-magnetic="0.18">Abrir catálogo completo <span aria-hidden="true">→</span></a>
+        </div>
+        <noscript><p class="catalog-fallback">O filtro desta seção precisa de JavaScript. Você pode <a href="/catalogo">abrir o catálogo completo</a>.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section--subpages" id="secoes" aria-labelledby="secoes-title">
       <div class="wrap">
         <header class="section-head" data-reveal="up">
-          <p class="eyebrow">Quatro frentes</p>
-          <h2 id="frentes-title">Um portal, quatro camadas de utilidade.</h2>
-          <p class="section-lead">O AppLivre reúne o catálogo de aplicativos gratuitos e de código aberto, um guia visual para criar sites e aplicativos, kits de IA livre para ONGs e pequenas empresas e o acervo de SoberanIA TecnologIA BR. Tudo em linguagem comum e aberto no navegador.</p>
+          <p class="eyebrow">Subpáginas e ferramentas</p>
+          <h2 id="secoes-title">Seis lugares para continuar.</h2>
+          <p class="section-lead">Criação, IA livre, SoberanIA TecnologIA BR, Temas visuais, Rádio AppLivre e Assistente AppLivre — todos com acesso direto e destaque nesta página.</p>
         </header>
 
         <div class="frentes-grid" data-stagger>
-          <article class="frent-card frent-card--catalogo" data-reveal="up" data-tilt="3">
-            <div class="frent-card__top"><span class="index">01</span><span class="tag">Catálogo</span></div>
-            <h3>312 aplicativos para resolver sem pagar</h3>
-            <p>Aplicativos gratuitos e de código aberto para desenvolvimento, criação visual, produtividade, áudio, vídeo, dados, educação e mais. Cada item mostra descrição curta, descrição técnica, licença e se funciona sem cadastro.</p>
-            <ul class="mini-list">
-              <li><strong>312</strong> aplicativos catalogados</li>
-              <li><strong>06</strong> kits prontos</li>
-              <li><strong>23</strong> receitas de uso</li>
-            </ul>
-            <a class="text-link" href="/catalogo">Explorar o catálogo <span aria-hidden="true">→</span></a>
-          </article>
-
           <article class="frent-card frent-card--criacao" data-reveal="up" data-tilt="3">
-            <div class="frent-card__top"><span class="index">02</span><span class="tag">Criação</span></div>
+            <div class="frent-card__top"><span class="index">01</span><span class="tag">Subpágina</span></div>
             <h3>Guia visual para criar sites e aplicativos</h3>
-            <p>94 ferramentas em 15 categorias e 27 conexões públicas com outros sistemas em 7 grupos, com um conjunto básico de ferramentas recomendado, legenda em linguagem simples e orientação de acessibilidade.</p>
+            <p>94 ferramentas em 15 categorias e 27 conexões públicas com outros sistemas em 7 grupos, com conjunto básico recomendado, legenda em linguagem simples e orientação de acessibilidade.</p>
             <ul class="mini-list">
               <li><strong>94</strong> ferramentas de criação visual</li>
               <li><strong>27</strong> conexões públicas com outros sistemas</li>
               <li><strong>15</strong> categorias</li>
             </ul>
-            <a class="text-link" href="/criacao/">Abrir guia de criação <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/criacao/">Abrir Criação <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="frent-card frent-card--ia" data-reveal="up" data-tilt="3">
-            <div class="frent-card__top"><span class="index">03</span><span class="tag">IA livre</span></div>
+            <div class="frent-card__top"><span class="index">02</span><span class="tag">Subpágina</span></div>
             <h3>Kits de IA livre para ONGs e pequenas empresas</h3>
             <p>17 kits de automação com inteligência artificial de código aberto: 5 para ONGs e 12 para pequenas empresas. Cada kit traz a dor que resolve, ferramentas abertas, receita de 3 a 5 passos, máquina mínima e semáforo de privacidade.</p>
             <ul class="mini-list">
@@ -129,11 +146,11 @@
               <li><strong>05</strong> para ONGs</li>
               <li><strong>12</strong> para pequenas empresas</li>
             </ul>
-            <a class="text-link" href="/ia-livre/">Explorar kits de IA livre <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/ia-livre/">Abrir IA livre <span aria-hidden="true">→</span></a>
           </article>
 
           <article class="frent-card frent-card--soberania" data-reveal="up" data-tilt="3">
-            <div class="frent-card__top"><span class="index">04</span><span class="tag">SoberanIA</span></div>
+            <div class="frent-card__top"><span class="index">03</span><span class="tag">Subpágina</span></div>
             <h3>SoberanIA TecnologIA BR</h3>
             <p>89 projetos brasileiros, 3 eixos temáticos e 4 documentos com transcrição integral. Inclui WAICO, PL 2338/2023, políticas de inteligência artificial, infraestrutura, tecnologIA na educação pública e inteligência artificial brasileira em destaque.</p>
             <ul class="mini-list">
@@ -141,7 +158,45 @@
               <li><strong>03</strong> eixos temáticos</li>
               <li><strong>04</strong> documentos com transcrição integral</li>
             </ul>
-            <a class="text-link" href="/soberania/">Explorar SoberanIA <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="/soberania/">Abrir SoberanIA <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="frent-card frent-card--temas" data-reveal="up" data-tilt="3">
+            <div class="frent-card__top"><span class="index">04</span><span class="tag">Subpágina</span></div>
+            <h3>Temas visuais para todos os olhos</h3>
+            <p>Nove paletas com contraste medido: seis biomas brasileiros (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal e Manguebeat), modo claro, escuro e alto contraste. A escolha fica salva no navegador.</p>
+            <ul class="mini-list">
+              <li><strong>09</strong> paletas visuais</li>
+              <li><strong>06</strong> biomas brasileiros</li>
+              <li><strong>03</strong> modos base</li>
+            </ul>
+            <a class="text-link" href="/temas/">Abrir Temas <span aria-hidden="true">→</span></a>
+          </article>
+
+          <article class="frent-card frent-card--radio" data-reveal="up">
+            <div class="frent-card__top"><span class="index">05</span><span class="tag">Ferramenta</span></div>
+            <h3>Rádio AppLivre</h3>
+            <p>52 estações públicas, universitárias, comunitárias e populares em um player que continua tocando enquanto você navega pelo site.</p>
+            <ul class="mini-list">
+              <li><strong>52</strong> estações verificadas</li>
+              <li><strong>04</strong> tipos de rádio</li>
+              <li><strong>01</strong> player contínuo</li>
+            </ul>
+            <button type="button" class="btn tile-action" data-open-radio data-magnetic="0.18">Abrir o rádio <span aria-hidden="true">▶</span></button>
+            <p class="tile-note">O player abre no canto da tela, em qualquer página.</p>
+          </article>
+
+          <article class="frent-card frent-card--assistente" data-reveal="up">
+            <div class="frent-card__top"><span class="index">06</span><span class="tag">Ferramenta</span></div>
+            <h3>Assistente AppLivre</h3>
+            <p>Pergunte sobre ferramentas, normas, rádio e conteúdo do site. As respostas citam as fontes do acervo e podem ser ouvidas em voz alta.</p>
+            <ul class="mini-list">
+              <li><strong>Respostas</strong> com fontes citadas</li>
+              <li><strong>Leitura</strong> em voz alta</li>
+              <li><strong>Atalhos</strong> de acessibilidade</li>
+            </ul>
+            <button type="button" class="btn tile-action" data-open-chat data-magnetic="0.18">Abrir o assistente <span aria-hidden="true">→</span></button>
+            <p class="tile-note">O chat abre no canto da tela, em qualquer página.</p>
           </article>
         </div>
       </div>
@@ -184,11 +239,11 @@
                 <p class="screen-copy__tag">01 / Catálogo</p>
                 <h3>Encontre o aplicativo certo antes de pagar por mais uma assinatura.</h3>
                 <p>312 aplicativos descritos em português, com licença e categoria. Filtre por necessidade, veja o kit sugerido ou siga uma receita de uso.</p>
-                <a class="text-link" href="/catalogo">Abrir catálogo <span aria-hidden="true">→</span></a>
+                <a class="text-link" href="/catalogo">Abrir catálogo completo <span aria-hidden="true">→</span></a>
               </article>
               <article class="screen-copy" data-copy="1">
                 <p class="screen-copy__tag">02 / Criação</p>
-                <h3>Do tema ao deploy, com ferramentas gratuitas.</h3>
+                <h3>Do tema à publicação, com ferramentas gratuitas.</h3>
                 <p>Guia visual em 15 categorias, 27 conexões públicas de dados e um conjunto básico de ferramentas recomendado — com legenda simples e opções de acessibilidade.</p>
                 <a class="text-link" href="/criacao/">Abrir Criação <span aria-hidden="true">→</span></a>
               </article>
@@ -253,7 +308,7 @@
           <h2 id="cta-title">O próximo aplicativo que você precisa já está catalogado.</h2>
         </div>
         <div class="final-cta__actions">
-          <a class="btn btn--ink" href="/catalogo" data-magnetic="0.2">Abrir o catálogo <span aria-hidden="true">→</span></a>
+          <a class="btn btn--ink" href="#catalogo" data-magnetic="0.2">Explorar o catálogo <span aria-hidden="true">↑</span></a>
           <a class="text-link" href="/soberania/">Conhecer SoberanIA TecnologIA BR <span aria-hidden="true">→</span></a>
         </div>
       </div>
@@ -277,5 +332,2626 @@
 
   <script type="module" src="/landing/assets/motion.js"></script>
   <script defer src="/landing/assets/landing.js"></script>
+<!-- AA-WIDGET-INICIO -->
+<style data-assistente>/* Assistente AppLivre + Rádio AppLivre — CSS autocontido.
+   Visual do design system AppLivre: creme #FFF5EE, tinta #111, amarelo #FFD400,
+   bordas duras, sombra sólida; ícones Pixelarticons (MIT) em máscaras inline. */
+
+/* Esconde o chatbot antigo embutido na home (substituído por este widget global). */
+[aria-label="Abrir chat"] { display: none !important; }
+
+/* Tokens dos temas visuais (usados pelo widget, pelo Rádio e pela home).
+   As seis paletas de bioma seguem a mesma família de cores do Controle Popular;
+   os contrastes são medidos no gerador de /temas. */
+html[data-tema="claro"] {
+  --aa-t-bg: #FFF5EE; --aa-t-surface: #FFFFFF; --aa-t-ink: #111111; --aa-t-muted: #453F39;
+  --aa-t-yellow: #FFD400; --aa-t-focus: #0044CC; --aa-t-shadow: #111111;
+}
+html[data-tema="escuro"] {
+  --aa-t-bg: #141210; --aa-t-surface: #1D1A17; --aa-t-ink: #FFF5EE; --aa-t-muted: #D9D0C6;
+  --aa-t-yellow: #FFD400; --aa-t-focus: #FFD400; --aa-t-shadow: #FFF5EE;
+}
+html[data-tema="pequi"] {
+  --aa-t-bg: #0d0b08; --aa-t-surface: #171310; --aa-t-ink: #f7f0e6; --aa-t-muted: #cbbda9;
+  --aa-t-yellow: #e4b33c; --aa-t-focus: #e4b33c; --aa-t-shadow: #f7f0e6;
+}
+html[data-tema="cerrado"] {
+  --aa-t-bg: #1a1208; --aa-t-surface: #231a0f; --aa-t-ink: #f5e6d0; --aa-t-muted: #c4a882;
+  --aa-t-yellow: #ffc300; --aa-t-focus: #ffc300; --aa-t-shadow: #f5e6d0;
+}
+html[data-tema="mata-atlantica"] {
+  --aa-t-bg: #0a1208; --aa-t-surface: #111a0f; --aa-t-ink: #e8f0e4; --aa-t-muted: #a8c4a0;
+  --aa-t-yellow: #ffd700; --aa-t-focus: #ffd700; --aa-t-shadow: #e8f0e4;
+}
+html[data-tema="caatinga"] {
+  --aa-t-bg: #161007; --aa-t-surface: #1e170c; --aa-t-ink: #f7ede1; --aa-t-muted: #cbb696;
+  --aa-t-yellow: #eab308; --aa-t-focus: #eab308; --aa-t-shadow: #f7ede1;
+}
+html[data-tema="pantanal"] {
+  --aa-t-bg: #071318; --aa-t-surface: #0e1e24; --aa-t-ink: #e0f2fe; --aa-t-muted: #93c5fd;
+  --aa-t-yellow: #f59e0b; --aa-t-focus: #38bdf8; --aa-t-shadow: #e0f2fe;
+}
+html[data-tema="manguebeat"] {
+  --aa-t-bg: #0c1310; --aa-t-surface: #161f19; --aa-t-ink: #f5f0e4; --aa-t-muted: #cdbfa8;
+  --aa-t-yellow: #f2b705; --aa-t-focus: #ffcb47; --aa-t-shadow: #f5f0e4;
+}
+html[data-contraste="alto"] {
+  --aa-t-bg: #000000; --aa-t-surface: #000000; --aa-t-ink: #FFFFFF; --aa-t-muted: #FFFFFF;
+  --aa-t-yellow: #FFFF00; --aa-t-focus: #00FFFF; --aa-t-shadow: #FFFFFF;
+}
+
+#aa-root {
+  --aa-bg: #FFF5EE;
+  --aa-surface: #FFFFFF;
+  --aa-ink: #111111;
+  --aa-muted: #453F39;
+  --aa-yellow: #FFD400;
+  --aa-focus: #0044CC;
+  --aa-shadow: #111111;
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--aa-ink);
+}
+html[data-tema="escuro"] #aa-root,
+html[data-tema="pequi"] #aa-root,
+html[data-tema="cerrado"] #aa-root,
+html[data-tema="mata-atlantica"] #aa-root,
+html[data-tema="caatinga"] #aa-root,
+html[data-tema="pantanal"] #aa-root,
+html[data-tema="manguebeat"] #aa-root {
+  --aa-bg: var(--aa-t-bg);
+  --aa-surface: var(--aa-t-surface);
+  --aa-ink: var(--aa-t-ink);
+  --aa-muted: var(--aa-t-muted);
+  --aa-yellow: var(--aa-t-yellow);
+  --aa-focus: var(--aa-t-focus);
+  --aa-shadow: var(--aa-t-shadow);
+}
+html[data-contraste="alto"] #aa-root {
+  --aa-bg: #000000;
+  --aa-surface: #000000;
+  --aa-ink: #FFFFFF;
+  --aa-muted: #FFFFFF;
+  --aa-yellow: #FFFF00;
+  --aa-focus: #00FFFF;
+  --aa-shadow: #FFFFFF;
+}
+#aa-root [hidden] { display: none !important; }
+#aa-root *, #aa-root *::before, #aa-root *::after { box-sizing: border-box; }
+#aa-root .aa-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+:where(#aa-root) button, :where(#aa-root) input { font: inherit; color: inherit; }
+#aa-root button { cursor: pointer; }
+#aa-root :focus-visible { outline: 3px solid var(--aa-focus); outline-offset: 2px; }
+
+/* Ícones Pixelarticons (MIT) */
+.aa-pi {
+  display: inline-block; flex: none; width: 1em; height: 1em;
+  vertical-align: -0.14em; background-color: currentColor;
+  -webkit-mask-position: center; -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat;
+  mask-position: center; mask-size: contain; mask-repeat: no-repeat;
+  mask-image: var(--aa-ic, none); -webkit-mask-image: var(--aa-ic, none);
+}
+.aa-i--chat { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M4%206h16v2H4zm0%2014h16v2H4zM2%208h2v12H2zm18%200h2v12h-2z%22%2F%3E%3Cpath%20d%3D%22M11%204h2v4h-2zm-3%206h2v2H8zm6%200h2v2h-2zm-1-8h4v2h-4zM0%2012h2v2H0zm22%200h2v2h-2zM7%2014h10v2H7zm2%202h6v2H9z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.aa-i--robot { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M4%206h16v2H4zm0%2014h16v2H4zM2%208h2v12H2zm18%200h2v12h-2z%22%2F%3E%3Cpath%20d%3D%22M11%204h2v4h-2zm-3%206h2v2H8zm6%200h2v2h-2zm-1-8h4v2h-4zM0%2012h2v2H0zm22%200h2v2h-2zM7%2014h10v2H7zm2%202h6v2H9z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.aa-i--radio { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M11%209h2v2h-2zm0%204h2v2h-2zm-2-2h2v2H9zm4%200h2v2h-2zm6-2h-2v6h2zM5%209h2v6H5zm18-2h-2v10h2zM1%207h2v10H1zm16%200h-2v2h2zM7%207h2v2H7zm14-2h-2v2h2zM3%205h2v2H3zm14%2010h-2v2h2zM7%2015h2v2H7zm14%202h-2v2h2zM3%2017h2v2H3z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--close { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M7%2019H5v-2h2zm12%200h-2v-2h2zM9%2015v2H7v-2zm8%202h-2v-2h2zm-6-2H9v-2h2zm4%200h-2v-2h2zm-2-2h-2v-2h2zm-2-2H9V9h2zm4%200h-2V9h2zM9%209H7V7h2zm8%200h-2V7h2zM7%207H5V5h2zm12%200h-2V5h2z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--send { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M4%2019h4v2H2v-8h2zm8%200H8v-2h4zm4-2h-4v-2h4zm4-2h-4v-2h4zm-10-2H4v-2h6zm12%200h-2v-2h2zM8%205H4v6H2V3h6zm12%206h-4V9h4zm-4-2h-4V7h4zm-4-2H8V5h4z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--play { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M15%2011h-2V9h2zm0%204h-2v-2h2zm-2%202h-2v-2h2zm0-8h-2V7h2zm-2-2H9V5h2zM9%2021H7V3h2zm6-8h2v-2h-2zm-6%204h2v2H9z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--pause { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M10%2020H4V4h6zm8-16v16h-6V4zm-4%202v12h2V6zM6%2018h2V6H6z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--prev { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M20%2011v2H4v-2zM8%2013v2H6v-2zm2%202v2H8v-2zm2%202v2h-2v-2zm-4-6V9H6v2z%22%2F%3E%3Cpath%20d%3D%22M10%2015V7H8v8zm2%202V5h-2v12z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.aa-i--next { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M4%2011v2h16v-2zm12%202v2h2v-2zm-2%202v2h2v-2zm-2%202v2h2v-2zm4-6V9h2v2z%22%2F%3E%3Cpath%20d%3D%22M14%2015V7h2v8zm-2%202V5h2v12z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.aa-i--volume { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M13%2022h-2v-2H9v-2h2V6H9V4h2V2h2zm-4-4H7v-2h2zm10%200h-4v-2h4zM7%2010H5v4h2v2H3V8h4zm14%206h-2V8h2zm-4-2h-2v-4h2zM9%208H7V6h2zm10%200h-4V6h4z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--mute { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M13%2022h-2v-2H9v-2h2V6H9V4h2V2h2zm-4-4H7v-2h2zm-2-8H5v4h2v2H3V8h4zm10.001%205.224h-2v-2H17v-2h-1.999v-2h2v2H19v2h-1.999zm3.999%200h-2v-2h2zm0-4h-2v-2h2zM9%208H7V6h2z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--external { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M11%205H5v2h6zM5%207H3v12h2zm12%2012H5v2h12zm2-6h-2v6h2zm-8%200H9v2h2zm2-2h-2v2h2zm2-2h-2v2h2zm2-2h-2v2h2zm2-2h-2v2h2zm2-2h-2v8h2z%22%2F%3E%3Cpath%20d%3D%22M21%203h-8v2h8z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.aa-i--source { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M20%202H4v2h16zm0%2014H6v2h14zm2-12h-2v12h2zM4%204H2v18h2zm2%2014H4v2h2zm0-6h4v2H6zm0-4h8v2H6z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--headphones { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M14%2013h7v2h-7zm2%206h3v2h-3z%22%2F%3E%3Cpath%20d%3D%22M14%2013h2v8h-2zm5-6h2v12h-2zM3%2013h7v2H3zm2%206h3v2H5z%22%2F%3E%3Cpath%20d%3D%22M3%207h2v12H3zm5%206h2v8H8zM7%203h10v2H7zM5%205h2v2H5zm12%200h2v2h-2z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.aa-i--spark { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cg%3E%3Cpath%20d%3D%22M11%201h2v4h-2zm0%2022h2v-4h-2zM9%205h2v4H9zm0%2014h2v-4H9zm4-14h2v4h-2zm0%2014h2v-4h-2zM5%209h4v2H5zm14%200h-4v2h4zM1%2011h4v2H1zm22%200h-4v2h4zM5%2013h4v2H5zm14%200h-4v2h4zm0-12h2v6h-2z%22%2F%3E%3Cpath%20d%3D%22M17%203h6v2h-6zM3%2017h2v2H3zm-2%202h2v2H1zm2%202h2v2H3zm2-2h2v2H5z%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E"); }
+.aa-i--info { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M4%202h16v2H4zm0%2018h16v2H4zM2%204h2v16H2zm18%200h2v16h-2zm-9%205h2V7h-2zm0%208h2v-6h-2z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--check { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M10%2018H8v-2h2zm-2-2H6v-2h2zm4-2v2h-2v-2zm-6%200H4v-2h2zm8%200h-2v-2h2zm2-2h-2v-2h2zm2-2h-2V8h2zm2-2h-2V6h2z%22%2F%3E%3C%2Fsvg%3E"); }
+.aa-i--warning { --aa-ic: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%3E%3Cpath%20d%3D%22M2%2010h2v2H2zm0%204h2v-2H2zm20-4h-2v2h2zm0%204h-2v-2h2zM4%208h2v2H4zm0%208h2v-2H4zm16-8h-2v2h2zm0%208h-2v-2h2zM6%206h2v2H6zm0%2012h2v-2H6zM18%206h-2v2h2zm0%2012h-2v-2h2zM8%204h2v2H8zm0%2016h2v-2H8zm8-16h-2v2h2zm0%2016h-2v-2h2zM10%202h2v2h-2zm0%2020h2v-2h-2zm4-20h-2v2h2zm0%2020h-2v-2h2zm-3-5h2v-2h-2zm0-4h2V7h-2z%22%2F%3E%3C%2Fsvg%3E"); }
+
+/* Botões flutuantes */
+.aa-fab {
+  position: fixed; right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  z-index: 1400; width: 56px; height: 56px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 2px solid var(--aa-ink); border-radius: 999px;
+  background: var(--aa-yellow); color: #111111;
+  box-shadow: 4px 4px 0 var(--aa-shadow);
+  font-size: 25px; line-height: 1;
+  transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.aa-fab:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--aa-shadow); }
+.aa-fab:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--aa-shadow); }
+.aa-fab--radio { bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 68px); background: var(--aa-surface); color: var(--aa-ink); }
+.aa-fab .aa-pi { width: 1em; height: 1em; }
+.aa-radio-indicator {
+  position: absolute; top: 3px; right: 3px; width: 11px; height: 11px;
+  border-radius: 999px; background: var(--aa-yellow); border: 2px solid var(--aa-ink);
+  animation: aa-pulse 1.2s ease-in-out infinite;
+}
+@keyframes aa-pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.72); opacity: .55; } }
+
+/* Painéis */
+.aa-panel {
+  position: fixed; right: max(1rem, env(safe-area-inset-right));
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 76px);
+  z-index: 1390; display: flex; flex-direction: column;
+  width: min(31rem, calc(100vw - 1.25rem));
+  max-height: calc(100dvh - 7rem);
+  border: 2px solid var(--aa-ink); background: var(--aa-bg); color: var(--aa-ink);
+  box-shadow: 6px 6px 0 var(--aa-shadow);
+  overflow: hidden;
+}
+.aa-chat, .aa-radio-panel { height: min(46rem, calc(100dvh - 12rem)); }
+#aa-root.aa-painel-aberto .aa-fab--radio { display: none; }
+
+.aa-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: .65rem;
+  padding: .75rem .9rem; border-bottom: 2px solid var(--aa-ink); background: var(--aa-surface);
+  flex: none;
+}
+.aa-head__marca { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.aa-selo {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 34px; height: 34px; border: 2px solid var(--aa-ink); background: var(--aa-yellow);
+  color: #111111; font-size: 19px; box-shadow: 2px 2px 0 var(--aa-shadow);
+}
+.aa-head__texto { min-width: 0; }
+.aa-kicker {
+  display: block; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .6875rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  line-height: 1.35; color: var(--aa-muted);
+}
+.aa-head h2 {
+  margin: .15rem 0 0; font-family: 'Silkscreen', 'Courier New', monospace;
+  font-size: .875rem; font-weight: 700; line-height: 1.35; text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+.aa-fechar {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 38px; height: 38px; padding: 0; border: 1px solid var(--aa-ink);
+  background: var(--aa-bg); color: var(--aa-ink); font-size: 17px;
+}
+.aa-fechar:hover { background: var(--aa-yellow); color: #111111; }
+
+/* Chat */
+.aa-msgs {
+  flex: 1 1 auto; overflow-y: auto; display: flex; flex-direction: column; gap: .7rem;
+  padding: .9rem; background: var(--aa-bg); scrollbar-width: thin; overscroll-behavior: contain;
+}
+.aa-msg { display: flex; }
+.aa-msg--user { justify-content: flex-end; }
+.aa-bolha {
+  max-width: 92%; min-width: 0; padding: .7rem .8rem;
+  border: 1px solid var(--aa-ink); background: var(--aa-surface);
+  box-shadow: 3px 3px 0 var(--aa-shadow);
+  font-size: .875rem; line-height: 1.58; overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.aa-msg--user .aa-bolha { background: var(--aa-ink); color: var(--aa-bg); }
+.aa-msg__meta {
+  margin-top: .5rem; padding-top: .4rem; border-top: 1px dashed var(--aa-ink);
+  font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: .675rem;
+  line-height: 1.45; color: var(--aa-muted); white-space: normal;
+}
+.aa-cit {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; height: 24px; padding: 0 .32rem; margin: 0 .12rem;
+  border: 1px solid var(--aa-ink); background: var(--aa-yellow); color: #111111;
+  font-family: 'IBM Plex Mono', monospace; font-size: .7rem; font-weight: 700;
+  vertical-align: -0.18rem; text-decoration: none; white-space: nowrap;
+}
+.aa-cit:hover { background: var(--aa-ink); color: var(--aa-bg); }
+.aa-fontes { margin-top: .55rem; font-size: .75rem; line-height: 1.5; white-space: normal; }
+.aa-fontes summary {
+  cursor: pointer; font-family: 'IBM Plex Mono', monospace; font-size: .7rem;
+  font-weight: 600; letter-spacing: .03em; text-transform: uppercase; min-height: 30px;
+  display: inline-flex; align-items: center; gap: .3rem;
+}
+.aa-fontes ol { margin: .45rem 0 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: .4rem; }
+.aa-fontes li { padding-bottom: .35rem; border-bottom: 1px dashed var(--aa-ink); }
+.aa-fontes a { color: var(--aa-ink); font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.aa-fontes a:hover { background: var(--aa-yellow); color: #111111; }
+.aa-fontes small { display: block; margin-top: .15rem; color: var(--aa-muted); font-size: .7rem; overflow-wrap: anywhere; }
+.aa-msg__acoes { margin-top: .5rem; display: flex; flex-wrap: wrap; gap: .35rem; }
+.aa-btn-mini {
+  display: inline-flex; align-items: center; gap: .3rem; min-height: 34px; padding: .25rem .55rem;
+  border: 1px solid var(--aa-ink); background: var(--aa-bg); color: var(--aa-ink);
+  font-family: 'IBM Plex Mono', monospace; font-size: .6875rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .02em;
+}
+.aa-btn-mini:hover { background: var(--aa-yellow); color: #111111; }
+.aa-carregando { display: inline-flex; align-items: center; gap: .4rem; font-size: .8125rem; color: var(--aa-muted); }
+.aa-carregando::before {
+  content: ""; width: 12px; height: 12px; border: 2px solid var(--aa-ink); border-right-color: transparent;
+  border-radius: 999px; animation: aa-spin .8s linear infinite;
+}
+@keyframes aa-spin { to { transform: rotate(360deg); } }
+
+.aa-sugestoes {
+  flex: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: max-content; align-content: start; gap: .25rem;
+  max-height: 8.5rem; overflow-y: auto; overflow-x: hidden; padding: .35rem .65rem .4rem;
+  border-top: 1px solid var(--aa-ink); background: var(--aa-surface);
+  scrollbar-width: thin; overscroll-behavior: contain;
+}
+.aa-sug-titulo {
+  grid-column: 1 / -1; font-family: 'IBM Plex Mono', monospace; font-size: .6rem;
+  font-weight: 600; letter-spacing: .05em; line-height: 1.3; text-transform: uppercase;
+  color: var(--aa-muted);
+}
+.aa-sug {
+  width: 100%; min-width: 0; display: inline-flex; align-items: flex-start; gap: .2rem;
+  min-height: 34px; padding: .26rem .42rem; border: 1px solid var(--aa-ink);
+  background: var(--aa-bg); color: var(--aa-ink); white-space: normal; text-align: left;
+  font-family: 'IBM Plex Mono', monospace; font-size: .625rem; font-weight: 500; line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+.aa-sug:hover { background: var(--aa-yellow); color: #111111; }
+.aa-sug:disabled { opacity: .55; cursor: wait; }
+.aa-form {
+  flex: none; display: flex; gap: .4rem; padding: .6rem .9rem .7rem;
+  border-top: 1px solid var(--aa-ink); background: var(--aa-surface);
+}
+.aa-form input {
+  flex: 1 1 auto; min-width: 0; min-height: 44px; padding: .5rem .65rem;
+  border: 2px solid var(--aa-ink); background: var(--aa-bg); color: var(--aa-ink);
+  font-size: .85rem;
+}
+.aa-form input::placeholder { color: var(--aa-muted); opacity: 1; }
+.aa-form button {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  min-width: 46px; min-height: 44px; padding: .35rem .7rem;
+  border: 2px solid var(--aa-ink); background: var(--aa-yellow); color: #111111;
+  font-family: 'IBM Plex Mono', monospace; font-size: .72rem; font-weight: 700; text-transform: uppercase;
+  box-shadow: 2px 2px 0 var(--aa-shadow);
+}
+.aa-form button:hover { background: var(--aa-ink); color: var(--aa-bg); }
+.aa-form button:disabled { opacity: .55; cursor: wait; }
+.aa-nota {
+  flex: none; margin: 0; padding: .45rem .9rem .55rem; border-top: 1px solid var(--aa-ink);
+  background: var(--aa-surface); font-size: .675rem; line-height: 1.45; color: var(--aa-muted);
+}
+.aa-nota a { color: inherit; font-weight: 600; }
+
+/* Rádio — Índice de rádios no desenho do player do Controle Popular:
+   duas colunas (lista agrupada por categoria + medidor de volume com líquido),
+   canto arredondado, borda fina, hover com barra de proximidade e dica com a
+   descrição. A paleta é a do AppLivre (creme, tinta, amarelo) e as fontes são
+   Archivo, Silkscreen e IBM Plex Mono; ícones Pixelarticons. */
+.aa-radio-panel,
+.aa-radio-tip {
+  --ar-bg: var(--aa-bg);
+  --ar-surface: var(--aa-surface);
+  --ar-surface-2: var(--aa-bg);
+  --ar-text: var(--aa-ink);
+  --ar-text-soft: var(--aa-muted);
+  --ar-primary: var(--aa-yellow);
+  --ar-primary-ink: #111111;
+  --ar-primary-soft: #FFF4BF;
+  --ar-link: var(--aa-ink);
+  --ar-border: var(--aa-ink);
+  --ar-focus: var(--aa-focus);
+}
+html[data-tema="escuro"] #aa-root .aa-radio-panel,
+html[data-tema="escuro"] #aa-root .aa-radio-tip {
+  --ar-surface: var(--aa-surface);
+  --ar-surface-2: var(--aa-bg);
+  --ar-text: var(--aa-ink);
+  --ar-text-soft: var(--aa-muted);
+  --ar-primary: var(--aa-yellow);
+  --ar-primary-ink: #111111;
+  --ar-primary-soft: #3A3312;
+  --ar-link: var(--aa-yellow);
+  --ar-border: var(--aa-ink);
+  --ar-focus: var(--aa-focus);
+}
+html[data-tema="pequi"] #aa-root .aa-radio-panel,
+html[data-tema="cerrado"] #aa-root .aa-radio-panel,
+html[data-tema="mata-atlantica"] #aa-root .aa-radio-panel,
+html[data-tema="caatinga"] #aa-root .aa-radio-panel,
+html[data-tema="pantanal"] #aa-root .aa-radio-panel,
+html[data-tema="manguebeat"] #aa-root .aa-radio-panel,
+html[data-tema="pequi"] #aa-root .aa-radio-tip,
+html[data-tema="cerrado"] #aa-root .aa-radio-tip,
+html[data-tema="mata-atlantica"] #aa-root .aa-radio-tip,
+html[data-tema="caatinga"] #aa-root .aa-radio-tip,
+html[data-tema="pantanal"] #aa-root .aa-radio-tip,
+html[data-tema="manguebeat"] #aa-root .aa-radio-tip {
+  --ar-surface: var(--aa-surface);
+  --ar-surface-2: var(--aa-bg);
+  --ar-text: var(--aa-ink);
+  --ar-text-soft: var(--aa-muted);
+  --ar-primary: var(--aa-yellow);
+  --ar-primary-ink: #111111;
+  --ar-primary-soft: color-mix(in srgb, var(--aa-yellow) 22%, var(--aa-surface));
+  --ar-link: var(--aa-yellow);
+  --ar-border: var(--aa-ink);
+  --ar-focus: var(--aa-focus);
+}
+html[data-contraste="alto"] #aa-root .aa-radio-panel,
+html[data-contraste="alto"] #aa-root .aa-radio-tip {
+  --ar-surface: #000000;
+  --ar-surface-2: #1A1A00;
+  --ar-text: #ffffff;
+  --ar-text-soft: #ffffff;
+  --ar-primary: var(--aa-yellow);
+  --ar-primary-ink: #000000;
+  --ar-primary-soft: #333300;
+  --ar-link: var(--aa-yellow);
+  --ar-border: #ffffff;
+  --ar-focus: #00ffff;
+}
+#aa-root .aa-panel.aa-radio-panel {
+  width: min(23rem, calc(100vw - 1rem));
+  height: min(34.5rem, calc(100dvh - 7.5rem));
+  max-height: calc(100dvh - 7.5rem);
+  border: 1px solid var(--ar-border);
+  border-radius: 1rem;
+  background: var(--ar-surface);
+  color: var(--ar-text);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+  overflow: hidden;
+}
+.aa-radio-shell { display: flex; flex-direction: row; width: 100%; height: 100%; min-height: 0; }
+.aa-radio-col { display: flex; flex-direction: column; flex: 1 1 auto; min-width: 0; min-height: 0; }
+.aa-radio-head {
+  flex: none; display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+  padding: .55rem .82rem; border-bottom: 1px solid var(--ar-border);
+  background: var(--ar-primary-soft);
+}
+.aa-radio-head__titulo {
+  display: flex; align-items: center; gap: .375rem; margin: 0; min-width: 0;
+  font-family: 'Silkscreen', 'Courier New', monospace; font-size: .7rem; font-weight: 700;
+  letter-spacing: .01em; line-height: 1.4; text-transform: uppercase; color: var(--ar-text); white-space: nowrap;
+}
+.aa-radio-head__ic { display: inline-flex; align-items: center; justify-content: center; flex: none; font-size: 14px; line-height: 1; }
+.aa-radio-head__conta {
+  margin-left: auto; flex: none; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .625rem; font-weight: 600; letter-spacing: .04em; line-height: 1.4;
+  text-transform: uppercase; color: var(--ar-link); white-space: nowrap;
+}
+.aa-radio-fechar {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--ar-text-soft); font-size: 15px; line-height: 1;
+  transition: background-color .15s ease, color .15s ease;
+}
+.aa-radio-fechar:hover { background: var(--ar-surface-2); color: var(--ar-text); }
+
+.aa-radio-tools {
+  flex: none; display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .82rem; border-bottom: 1px solid var(--ar-border); background: var(--ar-surface);
+}
+.aa-radio-atual { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .1rem; }
+.aa-radio-nome {
+  font-size: .75rem; font-weight: 700; line-height: 1.35; color: var(--ar-text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.aa-radio-meta {
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .65rem; line-height: 1.45; color: var(--ar-text-soft);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.aa-radio-ctrl { flex: none; display: flex; align-items: center; gap: .25rem; }
+.aa-rbtn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: 32px; height: 32px; padding: 0; border: 1px solid var(--ar-border); border-radius: 999px;
+  background: var(--ar-surface); color: var(--ar-text); font-size: 15px; line-height: 1;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, opacity .15s ease;
+}
+.aa-rbtn:hover { background: var(--ar-surface-2); color: var(--ar-text); }
+.aa-rbtn--play { width: 36px; height: 36px; border-color: var(--ar-primary); background: var(--ar-primary); color: var(--ar-primary-ink); font-size: 16px; }
+.aa-rbtn--play:hover { background: var(--ar-primary); color: var(--ar-primary-ink); opacity: .88; }
+.aa-radio-panel .aa-rbtn:focus-visible,
+.aa-radio-panel .aa-radio-fechar:focus-visible,
+.aa-radio-panel .aa-estacao:focus-visible,
+.aa-radio-panel .aa-radio-mute:focus-visible { outline: 3px solid var(--ar-focus); outline-offset: 2px; }
+
+.aa-radio-lista {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: .5rem; background: var(--ar-surface); scrollbar-width: thin;
+}
+.aa-radio-grupo { margin-bottom: .375rem; }
+.aa-radio-grupo:last-child { margin-bottom: 0; }
+.aa-radio-grupo__titulo {
+  margin: 0; padding: .25rem; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .65rem; font-weight: 700; line-height: 1.5;
+  letter-spacing: .05em; text-transform: uppercase; color: var(--ar-text-soft);
+}
+.aa-radio-grupo__lista { list-style: none; margin: 0; padding: 0; }
+.aa-radio-item { position: relative; }
+.aa-radio-item[data-aa-prox] { --aa-prox: 0; }
+.aa-radio-item[data-aa-prox] > .aa-estacao { transform: translateX(calc(var(--aa-prox) * 4px)); }
+.aa-radio-item[data-aa-prox]::after {
+  content: ""; position: absolute; left: 1px; top: 22%; bottom: 22%; width: 2px; border-radius: 1px;
+  background: var(--ar-primary); opacity: calc(var(--aa-prox) * .9);
+  transform: scaleY(calc(.25 + var(--aa-prox) * .75)); transform-origin: center;
+  pointer-events: none; z-index: 1;
+}
+.aa-estacao {
+  width: 100%; display: flex; align-items: center; gap: .5rem; text-align: left;
+  min-height: 35px; padding: .4rem .375rem; border: 0; border-radius: .5rem;
+  background: transparent; color: var(--ar-text); font-size: .75rem; line-height: 1.4;
+  transition: background-color .15s ease;
+}
+.aa-estacao:hover { background: var(--ar-surface-2); }
+.aa-estacao.is-ativa { background: var(--ar-primary-soft); }
+.aa-estacao__logo {
+  flex: none; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--ar-border); border-radius: .5rem; background: var(--ar-surface);
+  color: var(--ar-text); font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .5625rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; text-transform: uppercase;
+}
+.aa-estacao__nome {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-weight: 500;
+}
+.aa-estacao__status {
+  flex: none; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .625rem; font-weight: 600; letter-spacing: .01em; color: var(--ar-link); white-space: nowrap;
+}
+.aa-estacao__local {
+  flex: none; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .625rem; font-weight: 500; line-height: 1.3; color: var(--ar-text-soft);
+  white-space: nowrap; letter-spacing: .01em;
+}
+.aa-estacao__acao { flex: none; font-size: 12px; color: var(--ar-text-soft); }
+.aa-estacao.is-tocando .aa-estacao__acao { color: var(--ar-link); }
+.aa-radio-vazio { margin: 0; padding: .8rem .6rem; font-size: .75rem; color: var(--ar-text-soft); }
+
+.aa-radio-side {
+  flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .75rem; padding: .5rem; border-left: 1px solid var(--ar-border); background: var(--ar-surface);
+}
+.aa-radio-mute {
+  flex: none; display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--ar-text-soft); font-size: 16px; line-height: 1;
+  transition: color .15s ease, background-color .15s ease;
+}
+.aa-radio-mute:hover { color: var(--ar-text); background: var(--ar-surface-2); }
+.aa-radio-vol-label {
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .65rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums;
+  color: var(--ar-text-soft);
+}
+.aa-slosh {
+  position: relative; width: 56px; height: 300px; border-radius: 14px; overflow: clip;
+  isolation: isolate; background: var(--ar-surface-2); color: var(--ar-text);
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .7rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1;
+  outline: none; user-select: none; -webkit-user-select: none; touch-action: none;
+  -webkit-tap-highlight-color: transparent; cursor: ns-resize;
+}
+.aa-slosh:focus-visible { outline: 3px solid var(--ar-focus); outline-offset: 2px; }
+.aa-slosh__valor {
+  position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none;
+  color: var(--ar-text-soft);
+}
+.aa-slosh__liquido { position: absolute; inset: 0; background: var(--ar-primary); clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%); }
+.aa-slosh__liquido .aa-slosh__valor { color: var(--ar-primary-ink); }
+.aa-slosh__marcas {
+  position: absolute; right: 0; bottom: 0; width: 22%; height: 100%;
+  background-image: linear-gradient(to top, color-mix(in srgb, var(--ar-text) 22%, transparent) 0 1px, transparent 1px);
+  background-size: 100% calc(100% / 4); background-repeat: repeat-y; background-position: bottom;
+  pointer-events: none;
+}
+.aa-slosh__marca {
+  position: absolute; top: 0; right: 10%; left: 10%; height: 2px; margin-top: -1px; border-radius: 1px;
+  background: currentColor; opacity: 0; transition: opacity .15s ease; pointer-events: none;
+}
+.aa-slosh[data-held="true"] .aa-slosh__marca { opacity: 1; }
+
+.aa-radio-tip {
+  position: fixed; z-index: 1500; width: 13rem; max-width: calc(100vw - 1rem);
+  padding: .4rem .55rem; border: 1px solid var(--ar-border); border-radius: .5rem;
+  background: var(--ar-surface); color: var(--ar-text); font-size: .75rem; line-height: 1.45;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, .1), 0 4px 6px -4px rgba(0, 0, 0, .1);
+  pointer-events: none;
+}
+
+/* Alto contraste / leitura fácil / movimento reduzido */
+html[data-contraste="alto"] #aa-root .aa-fab,
+html[data-contraste="alto"] #aa-root .aa-selo,
+html[data-contraste="alto"] #aa-root .aa-form button { color: #000000; }
+html[data-contraste="alto"] #aa-root .aa-estacao.is-ativa { outline: 2px solid var(--ar-primary); outline-offset: -2px; }
+html[data-contraste="alto"] #aa-root .aa-radio-item[data-aa-prox]::after,
+html[data-movimento="off"] #aa-root .aa-radio-item[data-aa-prox]::after { display: none; }
+html[data-contraste="alto"] #aa-root .aa-radio-item[data-aa-prox] > .aa-estacao,
+html[data-movimento="off"] #aa-root .aa-radio-item[data-aa-prox] > .aa-estacao { transform: none; }
+html[data-leitura="facil"] #aa-root .aa-bolha { line-height: 1.72; letter-spacing: .01em; }
+
+@media (max-height: 560px) {
+  .aa-slosh { height: 170px; }
+}
+@media (max-width: 520px) {
+  .aa-panel { right: .5rem; width: calc(100vw - 1rem); bottom: calc(max(.75rem, env(safe-area-inset-bottom)) + 62px); }
+  .aa-chat { height: min(46rem, calc(100dvh - 10rem)); }
+  #aa-root .aa-panel.aa-radio-panel { width: min(23rem, calc(100vw - 1rem)); height: min(34.5rem, calc(100dvh - 8.5rem)); max-height: calc(100dvh - 8.5rem); }
+  .aa-sugestoes { max-height: 8.5rem; gap: .25rem; padding-inline: .55rem; }
+  .aa-sug { font-size: .6rem; padding: .24rem .38rem; }
+  .aa-fab { right: .75rem; width: 52px; height: 52px; }
+  .aa-fab--radio { bottom: calc(max(.75rem, env(safe-area-inset-bottom)) + 62px); }
+  .aa-radio-tools { padding: .5rem .65rem; gap: .35rem; }
+  .aa-rbtn { width: 28px; height: 28px; font-size: 14px; }
+  .aa-rbtn--play { width: 32px; height: 32px; font-size: 15px; }
+  .aa-head h2 { font-size: .8rem; }
+  .aa-bolha { font-size: .84rem; }
+}
+@media (max-width: 480px) {
+  .aa-radio-head__conta { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #aa-root *, #aa-root *::before, #aa-root *::after { animation: none !important; transition: none !important; }
+  #aa-root .aa-radio-item[data-aa-prox]::after { display: none; }
+  #aa-root .aa-radio-item[data-aa-prox] > .aa-estacao { transform: none; }
+}
+html[data-movimento="off"] #aa-root *, html[data-movimento="off"] #aa-root *::before { animation: none !important; transition: none !important; }
+
+/* ═══════════ Barra de acessibilidade da home SPA (mesmo padrão das páginas estáticas) ═══════════ */
+.aa-a11y-barra {
+  background: #111111; color: #FFF5EE; border-bottom: 1px solid #111111;
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+}
+.aa-a11y-barra .aa-a11y-inner {
+  display: flex; flex-wrap: nowrap; overflow-x: auto; align-items: center;
+  gap: .25rem .45rem; padding: .25rem .5rem; scrollbar-width: thin; max-width: none;
+}
+.aa-a11y-barra .aa-a11y-rotulo {
+  white-space: nowrap; font-size: .75rem; font-weight: 600; letter-spacing: .14em;
+  text-transform: uppercase; color: #FFD400; flex: none; display: inline-flex; align-items: center; gap: .4rem;
+}
+.aa-a11y-barra .aa-a11y-rotulo .aa-pi { font-size: 1em; }
+.aa-a11y-barra .aa-a11y-botoes { display: flex; flex-wrap: nowrap; align-items: center; gap: .25rem; flex: 0 0 auto; }
+.aa-a11y-barra button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .3rem;
+  min-height: 34px; min-width: 34px; padding: .25rem .48rem; white-space: nowrap; flex: none;
+  border: 1px solid currentColor; border-radius: 0; background: transparent; color: inherit;
+  font-family: inherit; font-size: .68rem; font-weight: 500; letter-spacing: .03em;
+  line-height: 1.15; text-transform: uppercase; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.aa-a11y-barra button:hover { background: #FFD400; color: #111111; border-color: #111111; }
+.aa-a11y-barra button[aria-pressed="true"] { background: #FFD400; color: #111111; border-color: #111111; font-weight: 600; }
+.aa-a11y-barra button:disabled { cursor: not-allowed; opacity: .5; }
+.aa-a11y-barra button:focus-visible { outline: 3px solid #FFD400; outline-offset: 2px; box-shadow: 0 0 0 2px #111111; }
+.aa-a11y-barra .aa-a11y-escala { min-width: 3.1rem; text-align: center; font-family: inherit; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.aa-a11y-barra .aa-a11y-nota { font-family: inherit; font-size: .75rem; line-height: 1.3; }
+html[data-contraste="alto"] .aa-a11y-barra { background: #000000; color: #FFFFFF; border-bottom-color: #FFFFFF; }
+html[data-contraste="alto"] .aa-a11y-barra .aa-a11y-rotulo { color: #FFFF00; }
+
+/* Home SPA: navbar e barra de acessibilidade fixas, uma abaixo da outra */
+html.aa-pagina-home { font-size: calc(100% * var(--escala-texto, 1)); }
+html.aa-pagina-home #root > div > header { position: sticky; top: 0; z-index: 1001; }
+html.aa-pagina-home .aa-a11y-barra { position: sticky; top: var(--aa-home-header-h, 0px); z-index: 1000; }
+@media (max-width: 720px) {
+  .aa-a11y-barra .aa-a11y-rotulo { display: none; }
+}
+
+/* Temas e recursos de acessibilidade aplicados à home SPA (Tailwind compilado).
+   Qualquer tema escuro (Escuro ou biomas) usa os mesmos tokens --aa-t-*. */
+html.aa-pagina-home {
+  --hi-bg: var(--aa-t-bg, #FFF5EE);
+  --hi-surface: var(--aa-t-surface, #FFFFFF);
+  --hi-ink: var(--aa-t-ink, #111111);
+  --hi-muted: var(--aa-t-muted, #453F39);
+  --hi-yellow: var(--aa-t-yellow, #FFD400);
+  --hi-shadow: var(--aa-t-shadow, #111111);
+  --hi-focus: var(--aa-t-focus, #0044CC);
+}
+html.aa-pagina-home:not([data-tema="claro"]) {
+  --background: 20 13% 7%; --foreground: 35 50% 96%; --card: 30 9% 10%; --card-foreground: 35 50% 96%;
+  --popover: 30 9% 10%; --popover-foreground: 35 50% 96%; --primary: 35 50% 96%; --primary-foreground: 0 0% 7%;
+  --secondary: 51 100% 50%; --secondary-foreground: 0 0% 7%; --muted: 25 12% 14%; --muted-foreground: 25 25% 82%;
+  --accent: 51 100% 50%; --accent-foreground: 0 0% 7%; --border: 35 50% 96%; --input: 35 50% 96%; --ring: 51 100% 50%;
+  color-scheme: dark;
+}
+html.aa-pagina-home:not([data-tema="claro"]),
+html.aa-pagina-home:not([data-tema="claro"]) body { background-color: var(--hi-bg) !important; color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-creme"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-white"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-card"],
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-background"] { background-color: var(--hi-surface) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-ink"],
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-foreground"],
+html.aa-pagina-home:not([data-tema="claro"]) [class*="text-black"] { color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class*="border-ink"],
+html.aa-pagina-home:not([data-tema="claro"]) .border-border { border-color: var(--hi-ink) !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-amarelo"] { background-color: var(--hi-yellow) !important; color: #111111 !important; border-color: #111111 !important; }
+html.aa-pagina-home:not([data-tema="claro"]) [class~="bg-amarelo"] * { color: #111111 !important; }
+html.aa-pagina-home[data-contraste="alto"],
+html.aa-pagina-home[data-contraste="alto"] body { background-color: #000000 !important; color: #FFFFFF !important; }
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-creme"],
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-white"],
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-card"],
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-background"] { background-color: #000000 !important; }
+html.aa-pagina-home[data-contraste="alto"] [class*="text-ink"],
+html.aa-pagina-home[data-contraste="alto"] [class*="text-foreground"],
+html.aa-pagina-home[data-contraste="alto"] [class*="text-black"] { color: #FFFFFF !important; }
+html.aa-pagina-home[data-contraste="alto"] [class*="border-ink"],
+html.aa-pagina-home[data-contraste="alto"] .border-border { border-color: #FFFFFF !important; }
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-amarelo"] { background-color: #FFFF00 !important; color: #000000 !important; border-color: #000000 !important; }
+html.aa-pagina-home[data-contraste="alto"] [class~="bg-amarelo"] * { color: #000000 !important; }
+html.aa-pagina-home[data-leitura="facil"] #root p,
+html.aa-pagina-home[data-leitura="facil"] #root li { line-height: 1.8 !important; letter-spacing: .015em !important; }
+html.aa-pagina-home[data-movimento="off"] *,
+html.aa-pagina-home[data-movimento="off"] *::before,
+html.aa-pagina-home[data-movimento="off"] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* ═══════════ Navegação persistente (iframe mantém o rádio tocando) ═══════════ */
+#aa-nav-frame {
+  position: fixed; inset: 0; width: 100%; height: 100%; border: 0;
+  background: #FFF5EE; z-index: 1000; display: block;
+}
+html.aa-com-iframe, html.aa-com-iframe body { overflow: hidden !important; }
+html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(style):not(link):not(template) { display: none !important; }
+
+/* ═══════════ Rede AppLivre na home SPA ═══════════ */
+#aa-home-integra {
+  --hi-bg: var(--aa-t-bg, #FFF5EE);
+  --hi-surface: var(--aa-t-surface, #FFFFFF);
+  --hi-ink: var(--aa-t-ink, #111111);
+  --hi-muted: var(--aa-t-muted, #453F39);
+  --hi-yellow: var(--aa-t-yellow, #FFD400);
+  --hi-shadow: var(--aa-t-shadow, #111111);
+  --hi-focus: var(--aa-t-focus, #0044CC);
+  border-top: 1px solid var(--hi-ink);
+  background: var(--hi-bg);
+  color: var(--hi-ink);
+  font-family: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+#aa-home-integra .aa-hi-inner { max-width: 1024px; width: 100%; margin: 0 auto; padding: 2.25rem 1rem 3rem; }
+#aa-home-integra .aa-hi-cab { display: flex; flex-direction: column; gap: .35rem; margin-bottom: 1.15rem; }
+#aa-home-integra .aa-hi-kicker {
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; font-size: .7rem;
+  font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--hi-muted);
+}
+#aa-home-integra h2 {
+  margin: 0; font-family: 'Silkscreen', 'Courier New', monospace; font-size: 1.05rem;
+  font-weight: 700; line-height: 1.4; text-transform: uppercase; color: var(--hi-ink);
+}
+#aa-home-integra .aa-hi-cab p { margin: 0; max-width: 72ch; font-size: .92rem; line-height: 1.55; color: var(--hi-muted); }
+#aa-home-integra .aa-hi-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+#aa-home-integra .aa-hi-card {
+  display: flex; flex-direction: column; gap: .45rem; padding: 1rem 1.05rem;
+  border: 2px solid var(--hi-ink); background: var(--hi-surface); color: var(--hi-ink);
+  text-decoration: none; box-shadow: 4px 4px 0 var(--hi-shadow);
+  transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+#aa-home-integra .aa-hi-card:hover,
+#aa-home-integra .aa-hi-card:focus-visible {
+  background: var(--hi-yellow); color: #111111; transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--hi-shadow);
+}
+#aa-home-integra .aa-hi-card:focus-visible { outline: 3px solid var(--hi-focus); outline-offset: 2px; }
+#aa-home-integra .aa-hi-selo {
+  display: inline-flex; align-items: center; gap: .3rem; align-self: flex-start;
+  padding: .12rem .4rem; border: 1px solid currentColor;
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; font-size: .65rem;
+  font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+}
+#aa-home-integra .aa-hi-selo .aa-pi { font-size: .95em; }
+#aa-home-integra .aa-hi-card strong {
+  font-family: 'Silkscreen', 'Courier New', monospace; font-size: .82rem; line-height: 1.45; text-transform: uppercase;
+}
+#aa-home-integra .aa-hi-card p { margin: 0; font-size: .82rem; line-height: 1.5; color: var(--hi-muted); }
+#aa-home-integra .aa-hi-card:hover p,
+#aa-home-integra .aa-hi-card:hover ul li { color: #111111; }
+#aa-home-integra .aa-hi-card ul { list-style: none; display: flex; flex-wrap: wrap; gap: .3rem; margin: .15rem 0 0; padding: 0; }
+#aa-home-integra .aa-hi-card ul li {
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; font-size: .62rem;
+  line-height: 1.4; padding: .08rem .35rem; border: 1px solid currentColor;
+}
+#aa-home-integra .aa-hi-acao {
+  margin-top: auto; padding-top: .55rem; display: inline-flex; align-items: center; gap: .3rem;
+  font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace; font-size: .7rem;
+  font-weight: 600; letter-spacing: .02em; text-transform: uppercase;
+}
+#aa-home-integra .aa-hi-acao .aa-pi { font-size: .95em; }
+#aa-home-integra .aa-hi-dica {
+  margin: 1rem 0 0; font-family: 'IBM Plex Mono', ui-monospace, 'Courier New', monospace;
+  font-size: .7rem; line-height: 1.55; color: var(--hi-muted);
+}
+#aa-home-integra .aa-hi-dica a { color: var(--hi-ink); font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 2px; }
+#aa-home-integra .aa-hi-dica a:hover { background: var(--hi-yellow); color: #111111; }
+@media (max-width: 820px) { #aa-home-integra .aa-hi-grade { grid-template-columns: 1fr; } }
+
+@media print { #aa-root, #aa-nav-frame, .aa-a11y-barra, #aa-home-integra { display: none !important; } }
+</style>
+<script data-assistente-dados>window.__AA_ESTACOES=[{"id":"radio-nacional-rio","nome":"Rádio Nacional do Rio de Janeiro","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"1130 AM","programacao":"MPB, samba, jornalismo e esporte","descricao":"Rádio pública da EBC, no ar desde 1936; serviço ao cidadão e música brasileira.","stream":"https://radionacionalrio-stream.ebc.com.br/ebc/radionacionalriodejaneiro/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-amazonia","nome":"Rádio Nacional da Amazônia","tipo":"federal","regiao":"Norte","pais":"BR","paisNome":"Brasil","cidade":"Brasília","frequencia":"6180 kHz (onda curta)","programacao":"Jornalismo, música regional e cidadania","descricao":"Leva informação e serviço às comunidades ribeirinhas e rurais da Amazônia.","stream":"https://radionacionalamazonia-stream.ebc.com.br/ebc/radionacionalamazonia/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-brasilia","nome":"Rádio Nacional de Brasília","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"96.1 FM","programacao":"MPB, jornalismo e prestação de serviço","descricao":"Emissora pública da EBC na capital federal.","stream":"https://radionacionalfm-stream.ebc.com.br/ebc/radionacionalfm/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-alto-solimoes","nome":"Rádio Nacional do Alto Solimões","tipo":"federal","regiao":"Norte","pais":"BR","paisNome":"Brasil","uf":"AM","cidade":"Tabatinga","frequencia":"670 kHz","programacao":"Jornalismo regional e cultura amazônica","descricao":"Emissora pública da EBC na tríplice fronteira Brasil, Colômbia e Peru.","stream":"https://radionacionalaltosolimoes-stream.ebc.com.br/ebc/radionacionalaltosolimoes/playlist.m3u8","formato":"hls","site":"https://radionacional.ebc.com.br/","logo":"https://radionacional.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-mec-fm","nome":"Rádio MEC FM","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"99.3 FM","programacao":"Música clássica, instrumental e jazz","descricao":"Rádio pública da EBC dedicada à música de concerto e à cultura.","stream":"https://radiomecfm-stream.ebc.com.br/ebc/radiomecfm/playlist.m3u8","formato":"hls","site":"https://radiomec.ebc.com.br/","logo":"https://radiomec.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-mec-am","nome":"Rádio MEC AM","tipo":"federal","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","frequencia":"800 AM","programacao":"Música, educação e radiodramaturgia","descricao":"A mais antiga emissora do Brasil (1923), hoje gerida pela EBC.","stream":"https://radiomec-stream.ebc.com.br/ebc/radiomec/playlist.m3u8","formato":"hls","site":"https://radiomec.ebc.com.br/","logo":"https://radiomec.ebc.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-camara","nome":"Rádio Câmara","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"96.9 FM","programacao":"Jornalismo legislativo e música brasileira","descricao":"Emissora da Câmara dos Deputados; acompanha o trabalho legislativo.","stream":"https://stream3.camara.gov.br/radiocamara1t64/manifest.m3u8","formato":"hls","site":"https://www.camara.leg.br/radio/","logo":"https://www.camara.leg.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-senado","nome":"Rádio Senado","tipo":"federal","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"DF","cidade":"Brasília","frequencia":"91.9 FM","programacao":"Jornalismo legislativo e música","descricao":"Emissora do Senado Federal; cobre votações, comissões e audiências.","stream":"https://www12.senado.leg.br/radiosenado/fmaac/playlist.m3u8","formato":"hls","site":"https://www12.senado.leg.br/radiosenado","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufmg-educativa","nome":"Rádio UFMG Educativa","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Belo Horizonte","frequencia":"104.5 FM","programacao":"Música brasileira, cultura e educação","descricao":"Emissora da Universidade Federal de Minas Gerais, ligada à formação cidadã.","stream":"https://www3.ufmg.br/streamingradioaovivo/aovivo.mp3","formato":"mp3","site":"https://www.ufmg.br/comunicacao/radio-ufmg-educativa/","logo":"https://www.ufmg.br/favicon.ico","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufrj","nome":"Rádio UFRJ","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Rio de Janeiro","programacao":"Música, ciência e cultura","descricao":"Emissora da Universidade Federal do Rio de Janeiro.","stream":"https://servidor21.brlogic.com:7712/live","formato":"mp3","site":"https://radio.ufrj.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-usp","nome":"Rádio USP","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"São Paulo","frequencia":"93.7 FM","programacao":"Música clássica, jazz e cultura","descricao":"Emissora da Universidade de São Paulo.","stream":"https://flow.emm.usp.br:8008/radiousp-128.mp3","formato":"mp3","site":"https://jornal.usp.br/radio/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufvjm","nome":"Rádio Universitária 99.7 FM (UFVJM)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Diamantina","frequencia":"99.7 FM","programacao":"Música, cultura regional e extensão","descricao":"Emissora da Universidade Federal dos Vales do Jequitinhonha e Mucuri, no Alto Jequitinhonha.","stream":"https://radio.garden/api/ara/content/listen/NBaC2vIa/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-universitaria-99-7-fm-ufvjm/NBaC2vIa","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufop","nome":"Rádio UFOP 103.5 FM","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Mariana","frequencia":"103.5 FM","programacao":"Música, cultura e jornalismo universitário","descricao":"Emissora da Universidade Federal de Ouro Preto, na região dos Inconfidentes.","stream":"https://radio.garden/api/ara/content/listen/Wze7tSY1/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-ufop-103-5-fm/Wze7tSY1","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufv","nome":"Rádio Universitária 100.7 FM (UFV)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Viçosa","frequencia":"100.7 FM","programacao":"Música, educação e extensão rural","descricao":"Emissora da Universidade Federal de Viçosa, na Zona da Mata mineira.","stream":"https://radio.garden/api/ara/content/listen/pb1zPC0G/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-universitaria-fm-100-7/pb1zPC0G","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-ufu","nome":"Rádio Universitária 107.5 FM (UFU)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Uberlândia","frequencia":"107.5 FM","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal de Uberlândia, no Triângulo Mineiro.","stream":"https://servidor33.brlogic.com:7006/live","formato":"aac","site":"https://www.ufu.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufes","nome":"Universitária 104.7 FM (UFES)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"ES","cidade":"Vitória","frequencia":"104.7 FM","programacao":"Música, cultura e jornalismo","descricao":"Emissora da Universidade Federal do Espírito Santo.","stream":"https://everest.radionanet.com:8990/stream","formato":"mp3","site":"https://www.ufes.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufg","nome":"Rádio Universitária UFG","tipo":"universitaria","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"GO","cidade":"Goiânia","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal de Goiás.","stream":"https://streaming.ufg.br:8443/radiouniversitaria","formato":"aac","site":"https://radio.ufg.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufal","nome":"Rádio UFAL","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"AL","cidade":"Maceió","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal de Alagoas.","stream":"https://directradios.net/proxy/ufal?mp=/stream","formato":"mp3","site":"https://www.ufal.br/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufc","nome":"Rádio Universitária 107.9 FM (UFC)","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"CE","cidade":"Fortaleza","frequencia":"107.9 FM","programacao":"Música, cultura e educação","descricao":"Emissora da Universidade Federal do Ceará.","stream":"https://radio.garden/api/ara/content/listen/CB-dhyZV/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universitaria-fm-107-9/CB-dhyZV","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufdpar","nome":"Rádio Universitária UFDPar","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PI","cidade":"Parnaíba","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal do Delta do Parnaíba, no litoral do Piauí.","stream":"https://radio.garden/api/ara/content/listen/5P4kx2Bu/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universitaria-ufd-par/5P4kx2Bu","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufpb","nome":"Universidade FM 105.1 (UFPB)","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"Patos","frequencia":"105.1 FM","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade Federal da Paraíba, no sertão paraibano.","stream":"https://radio.garden/api/ara/content/listen/QQmPYkiU/channel.mp3","formato":"aac","site":"https://radio.garden/listen/universidade-fm-105-1/QQmPYkiU","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufpel","nome":"Rádio Universidade AM 1160 (UFPel)","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"RS","cidade":"Pelotas","frequencia":"1160 AM","programacao":"Música, cultura e informação","descricao":"Emissora da Universidade Federal de Pelotas.","stream":"https://radio.garden/api/ara/content/listen/mycJhvB2/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-universidade-am-1160/mycJhvB2","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufms","nome":"Rádio Educativa UFMS","tipo":"universitaria","regiao":"Centro-Oeste","pais":"BR","paisNome":"Brasil","uf":"MS","cidade":"Campo Grande","programacao":"Música, educação e cultura","descricao":"Emissora da Universidade Federal de Mato Grosso do Sul.","stream":"https://radio.garden/api/ara/content/listen/vJV74IgR/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-educativa-ufms/vJV74IgR","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufscar","nome":"Rádio UFSCar 95.3 FM","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"São Carlos","frequencia":"95.3 FM","programacao":"Música, ciência e cultura","descricao":"Emissora da Universidade Federal de São Carlos.","stream":"https://radio.garden/api/ara/content/listen/d8BXRQos/channel.mp3","formato":"ogg","site":"https://radio.garden/listen/radio-ufs-car-95-3-fm/d8BXRQos","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufcg","nome":"Web Rádio UFCG Conecta","tipo":"universitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"Campina Grande","programacao":"Música, cultura e produção estudantil","descricao":"Web rádio da Universidade Federal de Campina Grande.","stream":"https://radio.garden/api/ara/content/listen/UufypBoG/channel.mp3","formato":"aac","site":"https://radio.garden/listen/web-radio-ufcg-conecta/UufypBoG","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-uff","nome":"Rádio Pop Goiaba (UFF)","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"RJ","cidade":"Niterói","programacao":"Música independente e produção estudantil","descricao":"Rádio da Universidade Federal Fluminense, feita no curso de Comunicação.","stream":"https://radio.garden/api/ara/content/listen/tTxCph6T/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/radio-pop-goiaba-uff/tTxCph6T","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-udesc","nome":"Rádio UDESC FM 100.1","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"SC","cidade":"Florianópolis","frequencia":"100.1 FM","programacao":"Música, cultura e extensão","descricao":"Emissora da Universidade do Estado de Santa Catarina.","stream":"https://radio.garden/api/ara/content/listen/OoNClJ3c/channel.mp3","formato":"aac","site":"https://radio.garden/listen/radio-udesc-fm-100-1/OoNClJ3c","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-ufabc","nome":"Web Rádio UFABC","tipo":"universitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"SP","cidade":"Santo André","programacao":"Música e produção universitária","descricao":"Web rádio da Universidade Federal do ABC.","stream":"https://radio.garden/api/ara/content/listen/2w6sZC7l/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/web-radio-ufabc-electronic-mix/2w6sZC7l","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-uel","nome":"UEL FM 107.9","tipo":"universitaria","regiao":"Sul","pais":"BR","paisNome":"Brasil","uf":"PR","cidade":"Londrina","frequencia":"107.9 FM","programacao":"Música, jornalismo e cultura","descricao":"Emissora da Universidade Estadual de Londrina.","stream":"https://radio.garden/api/ara/content/listen/Ugy0RBwG/channel.mp3","formato":"mp3","site":"https://radio.garden/listen/uel-fm-107-9/Ugy0RBwG","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-favela","nome":"Autêntica Favela FM (Rádio Favela)","tipo":"comunitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","uf":"MG","cidade":"Belo Horizonte","frequencia":"106.7 FM","programacao":"Funk, rap, samba e música periférica","descricao":"Nasceu em 1981 no Aglomerado da Serra; é uma das rádios comunitárias mais conhecidas do Brasil.","stream":"https://radio.garden/api/ara/content/listen/9nuoTjkL/channel.mp3","formato":"mp3","site":"https://www.autenticafavelafm106-7.com","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-brasil-de-fato","nome":"Rádio Brasil de Fato","tipo":"comunitaria","regiao":"Sudeste","pais":"BR","paisNome":"Brasil","cidade":"Nacional","programacao":"Jornalismo popular, cultura e música","descricao":"Rádio do veículo de comunicação popular Brasil de Fato; já tocava no portal.","stream":"https://s09.hstbr.net:8238/live","formato":"mp3","site":"https://www.brasildefato.com.br/","logo":"https://www.brasildefato.com.br/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-rebelde","nome":"Radio Rebelde","tipo":"popular","regiao":"America Latina","pais":"CU","paisNome":"Cuba","cidade":"Havana","frequencia":"96.7 FM","programacao":"Música cubana, son, notícias","descricao":"Emissora pública cubana, fundada em 1958 na Sierra Maestra.","stream":"https://icecast.teveo.cu/kHKL7tWd","formato":"mp3","site":"https://www.radiorebelde.cu/","logo":"https://www.radiorebelde.cu/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-nacional-argentina","nome":"LRA1 Radio Nacional Argentina","tipo":"popular","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Buenos Aires","frequencia":"870 AM","programacao":"Jornalismo, tango e folclore","descricao":"Emissora pública argentina, a mais antiga do país (1937).","stream":"https://sa.mp3.icecast.magma.edge-access.net/sc_rad1","formato":"mp3","site":"https://www.radionacional.com.ar/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fm-la-tribu","nome":"FM La Tribu","tipo":"comunitaria","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Buenos Aires","frequencia":"88.7 FM","programacao":"Música independente e cultura livre","descricao":"Rádio comunitária cooperativa de Buenos Aires, referência de mídia livre.","stream":"https://icecast.zeclogiccloud.com.de/fmlatribu","formato":"mp3","site":"https://fmlatribu.com/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"radio-cuyum","nome":"Radio Comunitaria Cuyum","tipo":"comunitaria","regiao":"America Latina","pais":"AR","paisNome":"Argentina","cidade":"Mendoza","programacao":"Comunicação popular e música","descricao":"Emissora comunitária da rede Liberaturadio, em Mendoza.","stream":"https://radios.liberaturadio.org/Cuyum","formato":"mp3","site":"https://radios.liberaturadio.org/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-yaravi","nome":"Radio Yaraví","tipo":"comunitaria","regiao":"America Latina","pais":"PE","paisNome":"Peru","cidade":"Arequipa","frequencia":"107.7 FM","programacao":"Música andina, cumbia e cultura","descricao":"Emissora popular de Arequipa, com programação andina.","stream":"https://tupanel.info/stream/radioyaravi/stream","formato":"aac","site":"https://www.radioyaravi.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-cumbia-mix","nome":"Radio Cumbia Mix","tipo":"popular","regiao":"America Latina","pais":"PE","paisNome":"Peru","cidade":"Lima","programacao":"Cumbia, chicha e música tropical","descricao":"Rádio peruana dedicada à cumbia e à música tropical.","stream":"https://mdstrm.com/audio/6598b6ab95a235085823b24f/icecast.audio","formato":"aac","site":"https://radiocumbiamix.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"lm-radio-mocambique","nome":"LM Radio Moçambique","tipo":"popular","regiao":"Africa","pais":"MZ","paisNome":"Moçambique","cidade":"Maputo","frequencia":"105.0 FM","programacao":"Música moçambicana, marrabenta e jornalismo","descricao":"Emissora moçambicana com música local e informação.","stream":"https://edge.iono.fm/xice/392_medium.mp3","formato":"mp3","site":"https://lmradio.co.mz/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"timtimol-fm","nome":"Timtimol FM","tipo":"comunitaria","regiao":"Africa","pais":"SN","paisNome":"Senegal","cidade":"Ourossogui","frequencia":"91.9 FM","programacao":"Música africana, mbalax e informação comunitária","descricao":"Rádio comunitária do norte do Senegal.","stream":"https://stream.zeno.fm/4yx608hnu1duv","formato":"mp3","site":"https://zeno.fm/radio/timtimol-fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"oroko-radio","nome":"Oroko Radio","tipo":"comunitaria","regiao":"Africa","pais":"GH","paisNome":"Gana","cidade":"Acra","programacao":"Afrobeat, música africana e eletrônica","descricao":"Rádio independente de Acra, plataforma de música africana.","stream":"https://oroko-radio.radiocult.fm/stream","formato":"mp3","site":"https://oroko-radio.radiocult.fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"helderberg-fm","nome":"Helderberg FM","tipo":"comunitaria","regiao":"Africa","pais":"ZA","paisNome":"África do Sul","cidade":"Somerset West","frequencia":"93.9 FM","programacao":"Música e programação comunitária","descricao":"Rádio comunitária da região do Cabo Ocidental.","stream":"https://helderberg.highquality.radiostream.co.za/","formato":"mp3","site":"https://www.helderbergfm.co.za/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"lagosjump-radio","nome":"LagosJump Radio","tipo":"popular","regiao":"Africa","pais":"NG","paisNome":"Nigéria","cidade":"Lagos","programacao":"Afrobeats e música africana","descricao":"Rádio nigeriana de música afro contemporânea.","stream":"https://radio.lagosjumpradio.com/listen/lagosjump_radio/radio.mp3","formato":"mp3","site":"https://lagosjumpradio.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-alhara","nome":"Radio Al Hara","tipo":"comunitaria","regiao":"Asia e Caribe","pais":"PS","paisNome":"Palestina","cidade":"Ramallah","programacao":"Música árabe, música livre e cultura","descricao":"Rádio independente palestina, com programação musical e cultural.","stream":"https://n02.radiojar.com/78cxy6wkxtzuv","formato":"mp3","site":"https://www.radioalhara.net/","transcrevivel":false,"verificadoEm":"2026-10-03"},{"id":"irie-fm","nome":"Irie FM","tipo":"popular","regiao":"Asia e Caribe","pais":"JM","paisNome":"Jamaica","cidade":"Ocho Rios","frequencia":"105.1 FM","programacao":"Reggae, dancehall e cultura jamaicana","descricao":"Emissora jamaicana dedicada ao reggae.","stream":"https://stream.iriefm.net:8008/stream","formato":"mp3","site":"https://iriefm.net/","logo":"https://iriefm.net/favicon.ico","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fe-y-alegria-puerto-la-cruz","nome":"Fe y Alegría Puerto La Cruz 101.3 FM","tipo":"comunitaria","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","cidade":"Puerto La Cruz","frequencia":"101.3 FM","programacao":"Educação popular e programação comunitária","descricao":"Emissora da rede Fe y Alegría, de educação popular na Venezuela.","stream":"https://radio.garden/api/ara/content/listen/6L79J6xl/channel.mp3","formato":"mp3","site":"https://radios.feyalegrianoticias.com/puerto-la-cruz/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"fe-y-alegria-maracaibo","nome":"Fe y Alegría Maracaibo 88.1 FM","tipo":"comunitaria","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","cidade":"Maracaibo","frequencia":"88.1 FM","programacao":"Educação popular e programação comunitária","descricao":"Emissora da rede Fe y Alegría, de educação popular na Venezuela.","stream":"https://radio.garden/api/ara/content/listen/oynXOcov/channel.mp3","formato":"mp3","site":"https://radios.feyalegrianoticias.com/maracaibo-fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-folclorllanero","nome":"Radio Folclorllanero","tipo":"popular","regiao":"America Latina","pais":"VE","paisNome":"Venezuela","programacao":"Joropo, música llanera e folclore venezuelano","descricao":"Rádio dedicada ao joropo e à música llanera da Venezuela.","stream":"https://stream.zeno.fm/hcvjvmprjveuv","formato":"mp3","site":"https://www.radiofolclorllanero.com/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-gurupa","nome":"Rádio Comunitária de Gurupá 87.9 FM","tipo":"comunitaria","regiao":"Norte","pais":"BR","paisNome":"Brasil","uf":"PA","cidade":"Gurupá","frequencia":"87.9 FM","programacao":"Programação comunitária ribeirinha","descricao":"Rádio comunitária de Gurupá, no Marajó (PA).","stream":"https://radio.garden/api/ara/content/listen/BDGUBB5D/channel.mp3","formato":"mp3","site":"https://radiocomunitariagurupa87.minharadio.fm","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-voz-popular","nome":"Rádio Comunitária Voz Popular","tipo":"comunitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PB","cidade":"João Pessoa","programacao":"Programação comunitária e popular","descricao":"Rádio comunitária do Instituto Voz Popular, na Paraíba.","stream":"https://radio.garden/api/ara/content/listen/19QyXe1G/channel.mp3","formato":"mp3","site":"https://institutovozpopular.webnode.page","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"portal-roots-reggae","nome":"Portal Roots Reggae","tipo":"popular","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"MA","cidade":"São Luís","programacao":"Reggae, dancehall e cultura jamaicana","descricao":"Rádio de reggae de São Luís (MA), capital do reggae brasileiro.","stream":"https://radio.garden/api/ara/content/listen/xTBSA1nh/channel.mp3","formato":"mp3","site":"https://portalradiorootsreggae.blogspot.com","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-clube-fm-recife","nome":"Rádio Clube de Pernambuco 99.1 FM","tipo":"popular","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PE","cidade":"Recife","frequencia":"99.1 FM","programacao":"Forró, brega e música regional pernambucana","descricao":"Emissora FM do Recife (PE) com música regional e programas de estúdio; publica o sinal ao vivo na internet.","stream":"https://radio.saopaulo01.com.br/8016/stream","formato":"aac","site":"https://clubepe.fm/","transcrevivel":true,"verificadoEm":"2026-10-03"},{"id":"radio-comunitaria-aconchego","nome":"Rádio Comunitária Aconchego","tipo":"comunitaria","regiao":"Nordeste","pais":"BR","paisNome":"Brasil","uf":"PE","cidade":"Recife","programacao":"Comunicação comunitária, saúde integral e cultura local","descricao":"Rádio livre e comunitária do bairro do Engenho do Meio, no Recife (PE); pauta direitos, saúde integral e comunicação popular.","stream":"https://fm.radioaconchego.org","formato":"mp3","site":"https://radioaconchego.org/","logo":"https://radioaconchego.org/files/2015/03/cropped-cropped-5617042203_961643d1a0_o-180x180.jpg","transcrevivel":true,"verificadoEm":"2026-10-03"}];window.__AA_RADIO_VERIFICADO="2026-10-03";</script>
+<script data-assistente>/* Assistente AppLivre + Rádio AppLivre — interações autocontidas, sem dependências.
+   Injeta o widget no fim do <body>, funciona na home SPA e nas páginas estáticas. */
+(function () {
+  'use strict';
+  /* Dentro do iframe de navegação persistente o widget já vive na janela de
+     cima (com o áudio do rádio); não monta uma segunda cópia aqui. */
+  try { if (window.self !== window.top) return; } catch (e) { return; }
+  if (window.__applivreWidgetMontado) return;
+  window.__applivreWidgetMontado = true;
+
+  var doc = document;
+  var navFrame = null;
+  var navAtiva = false;
+  function docAtivo() {
+    try {
+      if (navAtiva && navFrame && navFrame.contentDocument && navFrame.contentDocument.documentElement) {
+        return navFrame.contentDocument;
+      }
+    } catch (e) { /* iframe ainda carregando */ }
+    return doc;
+  }
+  var ESTACOES = Array.isArray(window.__AA_ESTACOES) ? window.__AA_ESTACOES : [];
+  var RADIO_VERIFICADO = window.__AA_RADIO_VERIFICADO || '';
+  var TIPOS = { federal: 'Pública federal', universitaria: 'Universitária', comunitaria: 'Comunitária', popular: 'Popular' };
+  var SUGESTOES = [
+    'O que é o AppLivre e como usar?',
+    'Qual ferramenta gratuita edita vídeo?',
+    'O que é o Rádio AppLivre e quais estações tocam?',
+    'O que é o stack mínimo para criar um site?',
+    'O que é o SoberanIA TecnologIA BR?',
+    'O que diz o PL 2338/2023 sobre IA?',
+    'Qual a diferença entre Criação e SoberanIA?',
+    'Como funciona o Kit Estudante?',
+    'Ativar alto contraste'
+  ];
+
+  function ic(nome) {
+    return '<span class="aa-pi aa-i--' + nome + '" aria-hidden="true"></span>';
+  }
+  function normalizar(s) {
+    return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function criar(tag, classe, texto) {
+    var el = doc.createElement(tag);
+    if (classe) el.className = classe;
+    if (texto !== undefined && texto !== null) el.textContent = texto;
+    return el;
+  }
+  function lerLS(chave, padrao) {
+    try { var v = window.localStorage.getItem(chave); return v === null ? padrao : v; } catch (e) { return padrao; }
+  }
+  function salvarLS(chave, valor) {
+    try { window.localStorage.setItem(chave, String(valor)); } catch (e) { /* modo privado */ }
+  }
+  function dataBR(iso) {
+    var p = String(iso || '').split('-');
+    return p.length === 3 ? p[2] + '/' + p[1] + '/' + p[0] : String(iso || '');
+  }
+
+  var root = doc.createElement('div');
+  root.id = 'aa-root';
+  root.innerHTML =
+    '<button type="button" class="aa-fab aa-fab--chat" id="aa-chat-fab" aria-label="Abrir Assistente AppLivre" aria-haspopup="dialog" aria-expanded="false" aria-controls="aa-chat-panel">' + ic('chat') + '</button>' +
+    '<button type="button" class="aa-fab aa-fab--radio" id="aa-radio-fab" aria-label="Abrir Rádio AppLivre" aria-haspopup="dialog" aria-expanded="false" aria-controls="aa-radio-panel">' + ic('radio') + '<span class="aa-radio-indicator" id="aa-radio-indicator" hidden aria-hidden="true"></span></button>' +
+    '<section class="aa-panel aa-chat" id="aa-chat-panel" role="dialog" aria-labelledby="aa-chat-titulo" hidden>' +
+      '<div class="aa-head"><div class="aa-head__marca"><span class="aa-selo" aria-hidden="true">' + ic('chat') + '</span><div class="aa-head__texto"><span class="aa-kicker">IA · conteúdo do site</span><h2 id="aa-chat-titulo">Assistente AppLivre</h2></div></div><button type="button" class="aa-fechar" id="aa-chat-close" aria-label="Fechar Assistente AppLivre">' + ic('close') + '</button></div>' +
+      '<div class="aa-msgs" id="aa-chat-msgs" role="log" aria-live="polite" aria-relevant="additions text"></div>' +
+      '<div class="aa-sugestoes" id="aa-chat-sugestoes" role="group" aria-label="Perguntas sugeridas"></div>' +
+      '<form class="aa-form" id="aa-chat-form" role="search"><label class="aa-sr" for="aa-chat-input">Pergunte ao Assistente AppLivre</label><input id="aa-chat-input" type="text" maxlength="500" placeholder="Pergunte sobre ferramentas, normas, rádio..." autocomplete="off" enterkeyhint="send"><button type="submit" id="aa-chat-send">' + ic('send') + '<span class="aa-sr">Enviar pergunta</span></button></form>' +
+      '<p class="aa-nota">Respostas de IA a partir do conteúdo do site; a IA pode errar — confira as fontes. <a href="/soberania/sobre/">Sobre o portal</a></p>' +
+    '</section>' +
+    '<section class="aa-panel aa-radio-panel" id="aa-radio-panel" role="dialog" aria-labelledby="aa-radio-titulo" hidden>' +
+      '<div class="aa-radio-shell">' +
+        '<div class="aa-radio-col">' +
+          '<div class="aa-radio-head">' +
+            '<h2 class="aa-radio-head__titulo" id="aa-radio-titulo"><span class="aa-radio-head__ic" aria-hidden="true">' + ic('radio') + '</span>Índice de rádios</h2>' +
+            '<span class="aa-radio-head__conta">' + ESTACOES.length + ' estações</span>' +
+            '<button type="button" class="aa-radio-fechar" id="aa-radio-close" aria-label="Fechar Rádio AppLivre" title="Fechar">' + ic('close') + '</button>' +
+          '</div>' +
+          '<div class="aa-radio-tools">' +
+            '<div class="aa-radio-atual"><span class="aa-radio-nome" id="aa-radio-nome">Carregando estações…</span><span class="aa-radio-meta" id="aa-radio-meta"></span></div>' +
+            '<div class="aa-radio-ctrl">' +
+              '<button type="button" class="aa-rbtn" id="aa-radio-prev" aria-label="Estação anterior" title="Estação anterior">' + ic('prev') + '</button>' +
+              '<button type="button" class="aa-rbtn aa-rbtn--play" id="aa-radio-play" aria-label="Tocar estação" title="Tocar">' + ic('play') + '</button>' +
+              '<button type="button" class="aa-rbtn" id="aa-radio-next" aria-label="Próxima estação" title="Próxima estação">' + ic('next') + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="aa-radio-lista" id="aa-radio-lista" role="region" aria-label="Estações de rádio"></div>' +
+        '</div>' +
+        '<div class="aa-radio-side">' +
+          '<button type="button" class="aa-radio-mute" id="aa-radio-mute" aria-label="Silenciar rádio" aria-pressed="false" title="Silenciar">' + ic('volume') + '</button>' +
+          '<div class="aa-slosh" id="aa-radio-volume" role="slider" tabindex="0" aria-label="Volume da rádio" aria-valuemin="0" aria-valuemax="100" aria-valuenow="80" aria-orientation="vertical">' +
+            '<span class="aa-slosh__valor" aria-hidden="true">80%</span>' +
+            '<div class="aa-slosh__liquido" aria-hidden="true"><span class="aa-slosh__valor">80%</span></div>' +
+            '<div class="aa-slosh__marcas" aria-hidden="true"></div>' +
+            '<div class="aa-slosh__marca" aria-hidden="true"></div>' +
+          '</div>' +
+          '<span class="aa-radio-vol-label" id="aa-radio-vol-label" aria-hidden="true">80%</span>' +
+        '</div>' +
+      '</div>' +
+      '<audio id="aa-audio" preload="none"></audio>' +
+    '</section>' +
+    '<div class="aa-radio-tip" id="aa-radio-tip" role="tooltip" hidden></div>' +
+    '<div class="aa-sr" id="aa-status" role="status" aria-live="polite"></div>';
+
+  if (!doc.body) { doc.addEventListener('DOMContentLoaded', function () { doc.body.appendChild(root); }); }
+  else doc.body.appendChild(root);
+
+  var $ = function (sel) { return root.querySelector(sel); };
+  var statusEl = $('#aa-status');
+  function anunciar(msg) {
+    if (!statusEl) return;
+    statusEl.textContent = '';
+    window.setTimeout(function () { statusEl.textContent = msg; }, 30);
+  }
+
+  /* ═══════════ ASSISTENTE ═══════════ */
+  var chatFab = $('#aa-chat-fab');
+  var chatPanel = $('#aa-chat-panel');
+  var chatClose = $('#aa-chat-close');
+  var chatMsgs = $('#aa-chat-msgs');
+  var chatSug = $('#aa-chat-sugestoes');
+  var chatForm = $('#aa-chat-form');
+  var chatInput = $('#aa-chat-input');
+  var chatSend = $('#aa-chat-send');
+  var carregandoChat = false;
+  var falaAtual = null;
+  var falaBotao = null;
+
+  function pararFala() {
+    if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+    if (falaBotao) {
+      falaBotao.classList.remove('is-falando');
+      falaBotao.textContent = 'Ouvir resposta';
+    }
+    falaAtual = null;
+    falaBotao = null;
+  }
+
+  function rolarMsgs() {
+    if (chatMsgs) chatMsgs.scrollTop = chatMsgs.scrollHeight;
+  }
+
+  function adicionarMensagemUsuario(texto) {
+    var linha = criar('div', 'aa-msg aa-msg--user');
+    var bolha = criar('div', 'aa-bolha', texto);
+    linha.appendChild(bolha);
+    chatMsgs.appendChild(linha);
+    rolarMsgs();
+  }
+
+  function adicionarCarregando() {
+    var linha = criar('div', 'aa-msg aa-msg--bot');
+    linha.id = 'aa-msg-carregando';
+    var bolha = criar('div', 'aa-bolha');
+    var span = criar('span', 'aa-carregando', 'Consultando o conteúdo do site…');
+    bolha.appendChild(span);
+    linha.appendChild(bolha);
+    chatMsgs.appendChild(linha);
+    rolarMsgs();
+    return linha;
+  }
+
+  function adicionarErro(texto) {
+    var linha = criar('div', 'aa-msg aa-msg--bot');
+    var bolha = criar('div', 'aa-bolha');
+    var p = criar('p', '', texto);
+    p.style.margin = '0';
+    bolha.appendChild(p);
+    linha.appendChild(bolha);
+    chatMsgs.appendChild(linha);
+    rolarMsgs();
+  }
+
+  function urlFonte(f) {
+    var u = (f && (f.url || f.rota)) || '#';
+    return String(u);
+  }
+
+  function criarLinkFonte(f, numero, classe) {
+    var url = urlFonte(f);
+    var a = criar('a', classe || '', '');
+    a.href = url;
+    a.textContent = numero !== undefined ? String(numero) : (f.titulo || url);
+    if (/^https?:/i.test(url)) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    if (url === '#radio') {
+      a.addEventListener('click', function (e) { e.preventDefault(); abrirRadio(); });
+    }
+    return a;
+  }
+
+  function limparMarkdown(s) {
+    return String(s || '')
+      .replace(/\r/g, '')
+      .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g, '$1 ($2)')
+      .replace(/^#{1,6}\s*/gm, '')
+      .replace(/\*\*([^*]+)\*\*/g, '$1')
+      .replace(/__([^_]+)__/g, '$1')
+      .replace(/`([^`]+)`/g, '$1')
+      .replace(/\*\*/g, '');
+  }
+
+  function adicionarResposta(j) {
+    var texto = limparMarkdown(j.resposta || 'Sem resposta.');
+    var fontes = Array.isArray(j.fontes) ? j.fontes : [];
+    var linha = criar('div', 'aa-msg aa-msg--bot');
+    var bolha = criar('div', 'aa-bolha');
+
+    var corpo = criar('div', 'aa-resposta');
+    var partes = texto.split(/(\[\d+\])/g);
+    partes.forEach(function (parte) {
+      var m = parte.match(/^\[(\d+)\]$/);
+      if (m) {
+        var n = Number(m[1]);
+        var fonte = fontes.filter(function (f) { return f.indice === n; })[0];
+        if (fonte) {
+          var url = urlFonte(fonte);
+          var a = criar('a', 'aa-cit', String(n));
+          a.href = url;
+          a.title = 'Abrir fonte ' + n + ': ' + (fonte.titulo || url);
+          a.setAttribute('aria-label', 'Abrir fonte ' + n + ': ' + (fonte.titulo || url));
+          if (/^https?:/i.test(url)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          if (url === '#radio') a.addEventListener('click', function (e) { e.preventDefault(); abrirRadio(); });
+          corpo.appendChild(a);
+        } else {
+          corpo.appendChild(doc.createTextNode(parte));
+        }
+      } else if (parte) {
+        corpo.appendChild(doc.createTextNode(parte));
+      }
+    });
+    bolha.appendChild(corpo);
+
+    var meta = criar('div', 'aa-msg__meta');
+    if (j.provedor === 'Comandos de acessibilidade') {
+      meta.textContent = '♿ Acessibilidade do site · recurso aplicado neste navegador.';
+    } else {
+      var quem = j.semIa ? 'Busca local no site (IA indisponível)' : (j.provedor || j.modelo || 'IA') + (j.modelo ? ' · ' + j.modelo : '');
+      meta.textContent = quem + (j.data ? ' · ' + dataBR(j.data) : '') + ' · resposta gerada a partir do conteúdo do AppLivre; confira as fontes.';
+    }
+    bolha.appendChild(meta);
+
+    var acoes = criar('div', 'aa-msg__acoes');
+    if ('speechSynthesis' in window) {
+      var btnOuvir = criar('button', 'aa-btn-mini', 'Ouvir resposta');
+      btnOuvir.type = 'button';
+      btnOuvir.addEventListener('click', function () {
+        if (falaBotao === btnOuvir) { pararFala(); return; }
+        pararFala();
+        var fala = new SpeechSynthesisUtterance(texto.replace(/\[\d+\]/g, ''));
+        fala.lang = 'pt-BR';
+        fala.rate = 1;
+        fala.onend = function () { if (falaBotao === btnOuvir) pararFala(); };
+        falaBotao = btnOuvir;
+        falaAtual = fala;
+        btnOuvir.classList.add('is-falando');
+        btnOuvir.textContent = 'Parar leitura';
+        try { window.speechSynthesis.speak(fala); } catch (e) { pararFala(); }
+      });
+      acoes.appendChild(btnOuvir);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      var btnCopiar = criar('button', 'aa-btn-mini', 'Copiar resposta');
+      btnCopiar.type = 'button';
+      btnCopiar.addEventListener('click', function () {
+        navigator.clipboard.writeText(texto).then(function () {
+          btnCopiar.textContent = 'Copiado!';
+          anunciar('Resposta copiada.');
+          window.setTimeout(function () { btnCopiar.textContent = 'Copiar resposta'; }, 1600);
+        }).catch(function () { /* sem permissão */ });
+      });
+      acoes.appendChild(btnCopiar);
+    }
+    if (acoes.childNodes.length) bolha.appendChild(acoes);
+
+    if (fontes.length) {
+      var details = criar('details', 'aa-fontes');
+      var summary = criar('summary', '', 'Fontes do site (' + fontes.length + ')');
+      details.appendChild(summary);
+      var ol = doc.createElement('ol');
+      fontes.forEach(function (f, i) {
+        var li = doc.createElement('li');
+        var a = criarLinkFonte(f, undefined, '');
+        a.textContent = '[' + (f.indice || i + 1) + '] ' + (f.titulo || urlFonte(f));
+        li.appendChild(a);
+        if (f.texto) {
+          var small = criar('small', '', f.texto);
+          li.appendChild(small);
+        }
+        ol.appendChild(li);
+      });
+      details.appendChild(ol);
+      bolha.appendChild(details);
+    }
+
+    linha.appendChild(bolha);
+    chatMsgs.appendChild(linha);
+    rolarMsgs();
+  }
+
+  function travarChat(travar) {
+    carregandoChat = travar;
+    if (chatSend) chatSend.disabled = travar;
+    Array.prototype.slice.call(chatSug.querySelectorAll('button')).forEach(function (b) { b.disabled = travar; });
+  }
+
+  function enviarPerguntaAPI(pergunta) {
+    var urls = ['/api/chat', '/api/chat/'];
+    var maxTentativas = 3;
+    function esperar(i) {
+      return new Promise(function (resolve) { window.setTimeout(resolve, 600 + i * 900); });
+    }
+    function tentar(i) {
+      var ctrl = new AbortController();
+      var timer = window.setTimeout(function () { ctrl.abort(); }, 35000);
+      return fetch(urls[i % urls.length], {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ pergunta: pergunta, pathname: location.pathname }),
+        cache: 'no-store',
+        credentials: 'same-origin',
+        signal: ctrl.signal
+      }).then(function (resp) {
+        return resp.json().catch(function () {
+          return { erro: 'Resposta inválida do servidor.' };
+        }).then(function (dados) {
+          window.clearTimeout(timer);
+          if (resp.status >= 500 && i + 1 < maxTentativas) {
+            return esperar(i).then(function () { return tentar(i + 1); });
+          }
+          return { ok: resp.ok, dados: dados };
+        });
+      }).catch(function (err) {
+        window.clearTimeout(timer);
+        if (err && err.name === 'AbortError') throw err;
+        if (i + 1 < maxTentativas) {
+          return esperar(i).then(function () { return tentar(i + 1); });
+        }
+        throw err;
+      });
+    }
+    return tentar(0);
+  }
+
+  function perguntar(pergunta) {
+    pergunta = String(pergunta || '').replace(/\s+/g, ' ').trim();
+    if (!pergunta || pergunta.length < 3 || carregandoChat) return;
+    if (chatSug && !chatSug.hidden) chatSug.hidden = true;
+    pararFala();
+    var respostaA11y = executarComandoAcessibilidade(pergunta);
+    if (respostaA11y) {
+      adicionarMensagemUsuario(pergunta);
+      adicionarResposta({
+        resposta: respostaA11y,
+        fontes: [],
+        modelo: '',
+        provedor: 'Comandos de acessibilidade',
+        semIa: false,
+        data: new Date().toISOString().slice(0, 10)
+      });
+      anunciar('Comando de acessibilidade aplicado.');
+      return;
+    }
+    travarChat(true);
+    adicionarMensagemUsuario(pergunta);
+    var carregando = adicionarCarregando();
+    enviarPerguntaAPI(pergunta).then(function (r) {
+      if (carregando && carregando.parentNode) carregando.parentNode.removeChild(carregando);
+      if (!r.ok || r.dados.erro) {
+        adicionarErro(r.dados.erro || 'Não consegui responder agora. Tente de novo em instantes.');
+      } else {
+        adicionarResposta(r.dados);
+        anunciar('Resposta recebida.');
+      }
+    }).catch(function (err) {
+      if (carregando && carregando.parentNode) carregando.parentNode.removeChild(carregando);
+      adicionarErro(err && err.name === 'AbortError'
+        ? 'A consulta demorou demais. Tente uma pergunta mais curta ou de novo em instantes.'
+        : '🔌 Não consegui conectar ao assistente agora (falha de rede). Já tentei 3 vezes. Isso costuma ser temporário: tente de novo em alguns segundos ou recarregue a página com Ctrl+F5.');
+    }).finally(function () {
+      travarChat(false);
+    });
+  }
+
+  function montarSugestoes() {
+    chatSug.appendChild(criar('span', 'aa-sug-titulo', 'Perguntas sugeridas'));
+    SUGESTOES.forEach(function (q) {
+      var b = criar('button', 'aa-sug', q);
+      b.type = 'button';
+      b.addEventListener('click', function () { perguntar(q); });
+      chatSug.appendChild(b);
+    });
+  }
+
+  function boasVindas() {
+    var linha = criar('div', 'aa-msg aa-msg--bot');
+    var bolha = criar('div', 'aa-bolha');
+    bolha.appendChild(criar('div', '', 'Oi! 👋 Sou o Assistente AppLivre, seu guia para usar o site.'));
+    var p = criar('p', '', 'Conheço o catálogo de 312 ferramentas gratuitas, os kits, as receitas de usos, o guia de Criação de sites e apps, o SoberanIA TecnologIA BR e o Rádio AppLivre. Escolha uma pergunta sugerida abaixo ou escreva a sua. 💡 Você também pode pedir aqui "ativar alto contraste", "aumentar o texto" ou "pausar animações".');
+    p.style.margin = '.45rem 0 0';
+    bolha.appendChild(p);
+    linha.appendChild(bolha);
+    chatMsgs.appendChild(linha);
+  }
+
+  function sincronizarPainelAberto() {
+    root.classList.toggle('aa-painel-aberto', !chatPanel.hidden || !radioPanel.hidden);
+  }
+  function abrirChat() {
+    fecharRadio(false);
+    chatPanel.hidden = false;
+    sincronizarPainelAberto();
+    chatFab.setAttribute('aria-expanded', 'true');
+    chatFab.setAttribute('aria-label', 'Fechar Assistente AppLivre');
+    try { chatInput.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function fecharChat(devolverFoco) {
+    if (chatPanel.hidden) return;
+    chatPanel.hidden = true;
+    sincronizarPainelAberto();
+    chatFab.setAttribute('aria-expanded', 'false');
+    chatFab.setAttribute('aria-label', 'Abrir Assistente AppLivre');
+    pararFala();
+    if (devolverFoco) { try { chatFab.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  chatFab.addEventListener('click', function () { if (chatPanel.hidden) abrirChat(); else fecharChat(true); });
+  chatClose.addEventListener('click', function () { fecharChat(true); });
+  chatForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var q = chatInput.value.trim();
+    if (!q) return;
+    chatInput.value = '';
+    perguntar(q);
+  });
+  chatSug.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    var botoes = Array.prototype.slice.call(chatSug.querySelectorAll('button'));
+    var atual = botoes.indexOf(doc.activeElement);
+    if (atual === -1) return;
+    e.preventDefault();
+    var proximo = e.key === 'ArrowRight' ? atual + 1 : atual - 1;
+    if (proximo < 0) proximo = botoes.length - 1;
+    if (proximo >= botoes.length) proximo = 0;
+    botoes[proximo].focus();
+  });
+
+  /* ═══════════ RÁDIO ═══════════
+     Índice no mesmo desenho do player do Controle Popular: cabeçalho, lista
+     agrupada por categoria (com efeito de proximidade e dica no hover) e
+     coluna de volume com medidor de líquido. Mantém play e anterior/próxima. */
+  var radioFab = $('#aa-radio-fab');
+  var radioPanel = $('#aa-radio-panel');
+  var radioClose = $('#aa-radio-close');
+  var radioNome = $('#aa-radio-nome');
+  var radioMetaEl = $('#aa-radio-meta');
+  var radioPlay = $('#aa-radio-play');
+  var radioPrev = $('#aa-radio-prev');
+  var radioNext = $('#aa-radio-next');
+  var radioMute = $('#aa-radio-mute');
+  var radioVolLabel = $('#aa-radio-vol-label');
+  var radioLista = $('#aa-radio-lista');
+  var radioTip = $('#aa-radio-tip');
+  var audio = $('#aa-audio');
+  var radioIndicador = $('#aa-radio-indicator');
+  var estacaoAtualId = null;
+  var tocandoRadio = false;
+  var sintonizando = false;
+  var hlsPlayer = null;
+  var hlsCarregandoPromise = null;
+  var timerSintonizando = null;
+  var ESTACAO_PADRAO = 'radio-brasil-de-fato';
+  var volumeRadio = parseFloat(lerLS('applivre-radio:volume', '0.8'));
+  if (!(volumeRadio >= 0 && volumeRadio <= 1)) volumeRadio = 0.8;
+  var mudoRadio = lerLS('applivre-radio:mudo', '0') === '1';
+  var estacaoSalva = lerLS('applivre-radio:estacao', '');
+  var linhasRadio = {};
+  var ORDEM_TIPOS = ['federal', 'universitaria', 'comunitaria', 'popular'];
+  var ROTULO_GRUPO = { federal: 'Pública federal', universitaria: 'Universitária', comunitaria: 'Comunitária', popular: 'Popular' };
+  var ORDEM_REGIOES = ['Norte', 'Nordeste', 'Centro-Oeste', 'Sudeste', 'Sul', 'America Latina', 'Africa', 'Asia e Caribe'];
+  var NOME_ESTADO = {
+    AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará',
+    DF: 'Distrito Federal', ES: 'Espírito Santo', GO: 'Goiás', MA: 'Maranhão',
+    MT: 'Mato Grosso', MS: 'Mato Grosso do Sul', MG: 'Minas Gerais', PA: 'Pará',
+    PB: 'Paraíba', PR: 'Paraná', PE: 'Pernambuco', PI: 'Piauí', RJ: 'Rio de Janeiro',
+    RN: 'Rio Grande do Norte', RS: 'Rio Grande do Sul', RO: 'Rondônia', RR: 'Roraima',
+    SC: 'Santa Catarina', SP: 'São Paulo', SE: 'Sergipe', TO: 'Tocantins'
+  };
+
+  function acharEstacao(id) {
+    for (var i = 0; i < ESTACOES.length; i++) if (ESTACOES[i].id === id) return ESTACOES[i];
+    return null;
+  }
+  function localEstacao(e) {
+    return [e.cidade, e.uf, e.paisNome].filter(Boolean).join(', ');
+  }
+  function localCurto(e) {
+    var pais = String(e.pais || '').toUpperCase();
+    if (pais === 'BR') {
+      var uf = e.uf ? String(e.uf).toUpperCase() : '';
+      return uf ? 'BR · ' + uf : 'BR';
+    }
+    return pais || String(e.paisNome || '').slice(0, 2).toUpperCase();
+  }
+  function iniciaisEstacao(nome) {
+    var limpo = String(nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9\s]/g, ' ');
+    var palavras = limpo.split(/\s+/).filter(function (p) {
+      return p.length > 0 && !/^(de|da|do|das|dos|fm|am|radio)$/i.test(p);
+    });
+    var letras = palavras.length === 1
+      ? palavras[0].slice(0, 2).toUpperCase()
+      : palavras.slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('');
+    if (!letras) letras = limpo.replace(/\s+/g, '').slice(0, 2).toUpperCase();
+    return letras || 'R';
+  }
+  function nomeDoEstado(e) {
+    var uf = e.uf ? String(e.uf).trim().toUpperCase() : '';
+    return uf ? (NOME_ESTADO[uf] || uf) : '\uffff';
+  }
+  function compararEstacoes(a, b) {
+    var ra = ORDEM_REGIOES.indexOf(a.regiao), rb = ORDEM_REGIOES.indexOf(b.regiao);
+    if (ra !== rb) return ra - rb;
+    if (a.pais === 'BR' && b.pais === 'BR') {
+      var ea = nomeDoEstado(a), eb = nomeDoEstado(b);
+      if (ea !== eb) return ea.localeCompare(eb, 'pt-BR');
+    } else if (a.pais !== b.pais) {
+      return String(a.paisNome || a.pais).localeCompare(String(b.paisNome || b.pais), 'pt-BR');
+    }
+    return String(a.nome).localeCompare(String(b.nome), 'pt-BR');
+  }
+  var ESTACOES_ORDENADAS = ESTACOES.slice().sort(function (a, b) {
+    var ta = ORDEM_TIPOS.indexOf(a.tipo), tb = ORDEM_TIPOS.indexOf(b.tipo);
+    if (ta !== tb) return (ta === -1 ? 99 : ta) - (tb === -1 ? 99 : tb);
+    return compararEstacoes(a, b);
+  });
+
+  /* Dica (hover tip) com a descrição da estação, como no Controle Popular:
+     abre após 1 s no mouse e na hora no teclado; some ao sair, clicar ou rolar. */
+  var tipTimer = null;
+  var tipBotao = null;
+  function posicionarTooltipRadio(botao) {
+    if (!radioTip || !botao) return;
+    var r = botao.getBoundingClientRect();
+    var tw = radioTip.offsetWidth || 208;
+    var th = radioTip.offsetHeight || 48;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.max(8, Math.min(r.left, vw - tw - 8));
+    var top = r.top - th - 6;
+    if (top < 8) top = r.bottom + 6;
+    if (top + th > vh - 8) top = Math.max(8, vh - th - 8);
+    radioTip.style.left = Math.round(left) + 'px';
+    radioTip.style.top = Math.round(top) + 'px';
+  }
+  function esconderTooltipRadio() {
+    if (tipTimer) { window.clearTimeout(tipTimer); tipTimer = null; }
+    if (tipBotao) { tipBotao.removeAttribute('aria-describedby'); tipBotao = null; }
+    if (radioTip) radioTip.hidden = true;
+  }
+  function mostrarTooltipRadio(id, botao) {
+    var e = acharEstacao(id);
+    if (!e || !radioTip || !botao) return;
+    if (tipTimer) { window.clearTimeout(tipTimer); tipTimer = null; }
+    if (tipBotao && tipBotao !== botao) tipBotao.removeAttribute('aria-describedby');
+    tipBotao = botao;
+    radioTip.textContent = e.descricao || e.programacao || e.nome;
+    radioTip.hidden = false;
+    botao.setAttribute('aria-describedby', 'aa-radio-tip');
+    posicionarTooltipRadio(botao);
+  }
+  function agendarTooltipRadio(id, botao) {
+    if (tipTimer) window.clearTimeout(tipTimer);
+    tipTimer = window.setTimeout(function () {
+      tipTimer = null;
+      mostrarTooltipRadio(id, botao);
+    }, 1000);
+  }
+
+  function renderListaRadio() {
+    radioLista.textContent = '';
+    linhasRadio = {};
+    if (!ESTACOES_ORDENADAS.length) {
+      radioLista.appendChild(criar('p', 'aa-radio-vazio', 'Nenhuma estação disponível.'));
+      return;
+    }
+    ORDEM_TIPOS.forEach(function (tipo) {
+      var grupo = ESTACOES_ORDENADAS.filter(function (e) { return e.tipo === tipo; });
+      if (!grupo.length) return;
+      var bloco = criar('div', 'aa-radio-grupo');
+      bloco.appendChild(criar('p', 'aa-radio-grupo__titulo', ROTULO_GRUPO[tipo] || TIPOS[tipo] || tipo));
+      var ul = doc.createElement('ul');
+      ul.className = 'aa-radio-grupo__lista';
+      grupo.forEach(function (e) {
+        var li = doc.createElement('li');
+        li.className = 'aa-radio-item';
+        li.setAttribute('data-aa-prox', '');
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'aa-estacao';
+        b.setAttribute('data-id', e.id);
+        b.setAttribute('aria-label', e.nome + ' — ' + localEstacao(e));
+        var logo = criar('span', 'aa-estacao__logo', iniciaisEstacao(e.nome));
+        logo.setAttribute('aria-hidden', 'true');
+        var nome = criar('span', 'aa-estacao__nome', e.nome);
+        var status = criar('span', 'aa-estacao__status', 'Sintonizando…');
+        status.hidden = true;
+        var local = criar('span', 'aa-estacao__local', localCurto(e));
+        local.setAttribute('aria-hidden', 'true');
+        var acao = criar('span', 'aa-estacao__acao aa-pi aa-i--play');
+        acao.setAttribute('aria-hidden', 'true');
+        b.appendChild(logo);
+        b.appendChild(nome);
+        b.appendChild(status);
+        b.appendChild(local);
+        b.appendChild(acao);
+        b.addEventListener('pointerdown', esconderTooltipRadio);
+        b.addEventListener('mouseenter', function () { agendarTooltipRadio(e.id, b); });
+        b.addEventListener('mouseleave', esconderTooltipRadio);
+        b.addEventListener('focus', function () { mostrarTooltipRadio(e.id, b); });
+        b.addEventListener('blur', esconderTooltipRadio);
+        b.addEventListener('click', function () { esconderTooltipRadio(); tocarEstacao(e.id); });
+        li.appendChild(b);
+        ul.appendChild(li);
+        linhasRadio[e.id] = { botao: b, status: status, acao: acao };
+      });
+      bloco.appendChild(ul);
+      radioLista.appendChild(bloco);
+    });
+  }
+  function atualizarSelecaoRadio() {
+    Object.keys(linhasRadio).forEach(function (id) {
+      var linha = linhasRadio[id];
+      var ativa = id === estacaoAtualId;
+      linha.botao.classList.toggle('is-ativa', ativa);
+      if (ativa) linha.botao.setAttribute('aria-current', 'true');
+      else linha.botao.removeAttribute('aria-current');
+    });
+  }
+  function atualizarAcoesLinhas() {
+    Object.keys(linhasRadio).forEach(function (id) {
+      var linha = linhasRadio[id];
+      var ativa = id === estacaoAtualId;
+      var tocando = ativa && tocandoRadio;
+      var carregando = ativa && sintonizando;
+      linha.status.hidden = !carregando;
+      linha.botao.classList.toggle('is-tocando', tocando);
+      linha.botao.classList.toggle('is-sintonizando', carregando);
+      linha.acao.className = 'aa-estacao__acao aa-pi ' + (tocando ? 'aa-i--pause' : 'aa-i--play');
+    });
+  }
+  function garantirLinhaVisivel(id) {
+    var linha = linhasRadio[id];
+    if (!linha) return;
+    var lr = radioLista.getBoundingClientRect();
+    var br = linha.botao.getBoundingClientRect();
+    if (br.top < lr.top + 4) radioLista.scrollTop -= (lr.top + 4 - br.top) + 26;
+    else if (br.bottom > lr.bottom - 4) radioLista.scrollTop += (br.bottom - lr.bottom + 4) + 26;
+  }
+  function atualizarBotoesRadio(estado) {
+    // estado: 'parado' | 'carregando' | 'tocando' | 'pausado'
+    tocandoRadio = estado === 'tocando';
+    sintonizando = estado === 'carregando';
+    var e = acharEstacao(estacaoAtualId);
+    radioIndicador.hidden = !tocandoRadio;
+    if (!e) {
+      radioPlay.innerHTML = ic('play');
+      radioPlay.setAttribute('aria-label', 'Tocar estação');
+      radioPlay.setAttribute('title', 'Tocar');
+      radioNome.textContent = 'Escolha uma estação';
+      radioNome.removeAttribute('title');
+      radioMetaEl.textContent = ESTACOES.length + ' estações verificadas' + (RADIO_VERIFICADO ? ' em ' + dataBR(RADIO_VERIFICADO) : '') + '.';
+      radioMetaEl.removeAttribute('title');
+      atualizarAcoesLinhas();
+      return;
+    }
+    radioNome.textContent = e.nome;
+    radioNome.setAttribute('title', e.nome);
+    var meta = (TIPOS[e.tipo] || e.tipo) + ' · ' + localEstacao(e) + (e.frequencia ? ' · ' + e.frequencia : '');
+    if (estado === 'carregando') meta = 'Sintonizando… · ' + meta;
+    else if (estado === 'parado' && radioMetaEl.getAttribute('data-erro') === '1') meta = 'Não foi possível tocar esta estação. Tente outra.';
+    else if (e.programacao) meta += ' · ' + e.programacao;
+    radioMetaEl.textContent = meta;
+    radioMetaEl.setAttribute('title', meta);
+    radioPlay.innerHTML = ic(tocandoRadio ? 'pause' : 'play');
+    radioPlay.setAttribute('aria-label', tocandoRadio ? 'Pausar ' + e.nome : 'Tocar ' + e.nome);
+    radioPlay.setAttribute('title', tocandoRadio ? 'Pausar' : 'Tocar');
+    radioFab.setAttribute('aria-label', tocandoRadio ? 'Rádio AppLivre: tocando ' + e.nome + ' — abrir player' : 'Abrir Rádio AppLivre');
+    atualizarAcoesLinhas();
+  }
+  function selecionarEstacao(id, salvar, rolarLinha) {
+    var e = acharEstacao(id);
+    if (!e) return;
+    estacaoAtualId = e.id;
+    radioMetaEl.setAttribute('data-erro', '0');
+    if (salvar !== false) salvarLS('applivre-radio:estacao', e.id);
+    atualizarSelecaoRadio();
+    atualizarBotoesRadio(tocandoRadio ? 'tocando' : 'parado');
+    if (rolarLinha) garantirLinhaVisivel(e.id);
+  }
+  function destruirHls() {
+    if (hlsPlayer) {
+      try { hlsPlayer.destroy(); } catch (e) {}
+      hlsPlayer = null;
+    }
+  }
+  function pararAudioRadio() {
+    destruirHls();
+    try { audio.pause(); } catch (e) {}
+    try { audio.removeAttribute('src'); audio.load(); } catch (e) {}
+    audio.onplaying = null;
+    audio.onpause = null;
+    audio.onerror = null;
+  }
+  function limparTimerSintonizando() {
+    if (timerSintonizando) { window.clearTimeout(timerSintonizando); timerSintonizando = null; }
+  }
+  function falhaRadio(e) {
+    limparTimerSintonizando();
+    sintonizando = false;
+    tocandoRadio = false;
+    if (estacaoAtualId === (e && e.id)) pararAudioRadio();
+    radioMetaEl.setAttribute('data-erro', '1');
+    atualizarBotoesRadio('parado');
+    anunciar('Não foi possível tocar ' + (e ? e.nome : 'a estação') + '. Tente outra estação.');
+  }
+  function suportaHlsNativo() {
+    return !!(audio.canPlayType && audio.canPlayType('application/vnd.apple.mpegurl'));
+  }
+  function carregarHlsJs() {
+    if (window.Hls) return Promise.resolve(window.Hls);
+    if (hlsCarregandoPromise) return hlsCarregandoPromise;
+    hlsCarregandoPromise = new Promise(function (resolve, reject) {
+      var s = doc.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/hls.js@1/dist/hls.min.js';
+      s.async = true;
+      s.onload = function () {
+        hlsCarregandoPromise = null;
+        if (window.Hls) resolve(window.Hls); else reject(new Error('Hls ausente'));
+      };
+      s.onerror = function () { hlsCarregandoPromise = null; reject(new Error('Falha ao carregar hls.js')); };
+      doc.head.appendChild(s);
+    });
+    return hlsCarregandoPromise;
+  }
+  function tocarEstacao(id, rolarLinha) {
+    var e = acharEstacao(id);
+    if (!e) return;
+    if (estacaoAtualId === e.id && tocandoRadio) {
+      audio.pause();
+      atualizarBotoesRadio('pausado');
+      anunciar('Rádio pausada.');
+      return;
+    }
+    if (estacaoAtualId === e.id && sintonizando) return;
+    estacaoAtualId = e.id;
+    salvarLS('applivre-radio:estacao', e.id);
+    radioMetaEl.setAttribute('data-erro', '0');
+    atualizarSelecaoRadio();
+    atualizarBotoesRadio('carregando');
+    if (rolarLinha) garantirLinhaVisivel(e.id);
+    anunciar('Sintonizando ' + e.nome + '.');
+    pararAudioRadio();
+    limparTimerSintonizando();
+    timerSintonizando = window.setTimeout(function () {
+      if (estacaoAtualId === e.id && sintonizando) falhaRadio(e);
+    }, 12000);
+    audio.volume = volumeRadio;
+    audio.muted = mudoRadio;
+
+    audio.onplaying = function () {
+      limparTimerSintonizando();
+      radioMetaEl.setAttribute('data-erro', '0');
+      atualizarBotoesRadio('tocando');
+      anunciar('Tocando ' + e.nome + '.');
+    };
+    audio.onpause = function () {
+      if (audio.ended) return;
+      if (estacaoAtualId === e.id && !sintonizando) atualizarBotoesRadio('pausado');
+    };
+    audio.onerror = function () {
+      if (estacaoAtualId === e.id) falhaRadio(e);
+    };
+
+    if (e.formato === 'hls' && !suportaHlsNativo()) {
+      carregarHlsJs().then(function (Hls) {
+        if (estacaoAtualId !== e.id) return;
+        if (!Hls || !Hls.isSupported || !Hls.isSupported()) { falhaRadio(e); return; }
+        hlsPlayer = new Hls({ enableWorker: true, lowLatencyMode: false });
+        hlsPlayer.loadSource(e.stream);
+        hlsPlayer.attachMedia(audio);
+        hlsPlayer.on(Hls.Events.MANIFEST_PARSED, function () {
+          if (estacaoAtualId !== e.id) return;
+          audio.play().catch(function (err) {
+            if (err && err.name === 'AbortError') return;
+            falhaRadio(e);
+          });
+        });
+        hlsPlayer.on(Hls.Events.ERROR, function (ev, data) {
+          if (data && data.fatal && estacaoAtualId === e.id) falhaRadio(e);
+        });
+      }).catch(function () { if (estacaoAtualId === e.id) falhaRadio(e); });
+    } else {
+      audio.src = e.stream;
+      try { audio.load(); } catch (err) {}
+      var p = audio.play();
+      if (p && p.catch) p.catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        if (estacaoAtualId === e.id) falhaRadio(e);
+      });
+    }
+  }
+  function pausarRadio() {
+    if (tocandoRadio) {
+      audio.pause();
+      atualizarBotoesRadio('pausado');
+      anunciar('Rádio pausada.');
+    }
+  }
+  function abrirRadio() {
+    fecharChat(false);
+    radioPanel.hidden = false;
+    sincronizarPainelAberto();
+    radioFab.setAttribute('aria-expanded', 'true');
+    try { radioClose.focus({ preventScroll: true }); } catch (e) {}
+  }
+  function fecharRadio(devolverFoco) {
+    if (radioPanel.hidden) return;
+    esconderTooltipRadio();
+    radioPanel.hidden = true;
+    sincronizarPainelAberto();
+    radioFab.setAttribute('aria-expanded', 'false');
+    if (devolverFoco) { try { radioFab.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  radioFab.addEventListener('click', function () { if (radioPanel.hidden) abrirRadio(); else fecharRadio(true); });
+  radioClose.addEventListener('click', function () { fecharRadio(true); });
+  radioPlay.addEventListener('click', function () {
+    if (!estacaoAtualId) {
+      var primeira = ESTACOES_ORDENADAS[0];
+      if (primeira) tocarEstacao(primeira.id, true);
+      return;
+    }
+    if (tocandoRadio) {
+      audio.pause();
+      atualizarBotoesRadio('pausado');
+      anunciar('Rádio pausada.');
+    } else {
+      tocarEstacao(estacaoAtualId);
+    }
+  });
+  function vizinha(delta) {
+    var lista = ESTACOES_ORDENADAS;
+    if (!lista.length) return null;
+    var idx = -1;
+    for (var i = 0; i < lista.length; i++) if (lista[i].id === estacaoAtualId) { idx = i; break; }
+    if (idx === -1) idx = delta > 0 ? -1 : 0;
+    var prox = (idx + delta + lista.length) % lista.length;
+    return lista[prox];
+  }
+  radioPrev.addEventListener('click', function () { var e = vizinha(-1); if (e) tocarEstacao(e.id, true); });
+  radioNext.addEventListener('click', function () { var e = vizinha(1); if (e) tocarEstacao(e.id, true); });
+
+  /* Volume com medidor de líquido (adaptação do Slosh Gauge do Controle Popular). */
+  function nivelVolumeAtual() {
+    return mudoRadio ? 0 : Math.round(volumeRadio * 100);
+  }
+  function atualizarUIvolume() {
+    var n = Math.round(volumeRadio * 100);
+    var exib = (mudoRadio || volumeRadio === 0) ? 'mudo' : n + '%';
+    if (radioVolLabel) radioVolLabel.textContent = exib;
+    audio.volume = volumeRadio;
+    audio.muted = mudoRadio;
+    if (radioMute) {
+      radioMute.setAttribute('aria-pressed', mudoRadio ? 'true' : 'false');
+      radioMute.setAttribute('aria-label', mudoRadio ? 'Reativar som da rádio' : 'Silenciar rádio');
+      radioMute.setAttribute('title', mudoRadio ? 'Ativar som' : 'Silenciar');
+      var nomeIcone = (mudoRadio || volumeRadio === 0) ? 'mute' : 'volume';
+      if (radioMute.getAttribute('data-icone') !== nomeIcone) {
+        radioMute.innerHTML = ic(nomeIcone);
+        radioMute.setAttribute('data-icone', nomeIcone);
+      }
+    }
+  }
+  function aoMudarVolume(n) {
+    n = Math.max(0, Math.min(100, Math.round(n)));
+    volumeRadio = n / 100;
+    if (n > 0) mudoRadio = false;
+    atualizarUIvolume();
+    if (sloshVolume) sloshVolume.definir(nivelVolumeAtual());
+    salvarLS('applivre-radio:volume', volumeRadio.toFixed(2));
+    salvarLS('applivre-radio:mudo', mudoRadio ? '1' : '0');
+  }
+  var sloshVolume = (function () {
+    var raiz = $('#aa-radio-volume');
+    if (!raiz) return null;
+    var liquido = raiz.querySelector('.aa-slosh__liquido');
+    var marca = raiz.querySelector('.aa-slosh__marca');
+    var textos = raiz.querySelectorAll('.aa-slosh__valor');
+    var passoH = 1 / 120, dtMax = 0.05, ganhoInclinacao = 0.07, inclinacaoMax = 30;
+    var repousoPos = 0.05, repousoVel = 2, passo = 2, grande = 10, faixa = 10;
+    var viscosidade = 0.15, salpicos = 0.42, inclinacao = 0.45;
+    var sim = { x: 0, v: 0, L: 0, raf: 0, ultimo: 0 };
+    var pegada = null;
+    function limitar(v, a, b) { return Math.min(b, Math.max(a, v)); }
+    function reduzido() {
+      var porPref = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      return porPref || doc.documentElement.getAttribute('data-movimento') === 'off';
+    }
+    function pintar() {
+      var W = raiz.offsetWidth || 56;
+      var Hh = raiz.offsetHeight || 300;
+      var th = reduzido() ? 0 : limitar(inclinacao * sim.v * ganhoInclinacao, -inclinacaoMax, inclinacaoMax);
+      var inclinar = (Math.tan((th * Math.PI) / 180) * W) / 2;
+      var topo = 100 - sim.x;
+      if (liquido) liquido.style.clipPath = 'polygon(0 calc(' + topo + '% + ' + inclinar + 'px), 100% calc(' + topo + '% - ' + inclinar + 'px), 100% 100%, 0 100%)';
+      if (marca) marca.style.transform = 'translateY(' + ((100 - sim.L) * Hh) / 100 + 'px)';
+    }
+    function anunciar() {
+      var n = Math.round(sim.L);
+      var s = n + '%';
+      raiz.setAttribute('aria-valuenow', String(n));
+      Array.prototype.slice.call(textos).forEach(function (t) { t.textContent = s; });
+    }
+    function bater(agora) {
+      var s = sim;
+      var dt = s.ultimo ? Math.min((agora - s.ultimo) / 1000, dtMax) : passoH;
+      s.ultimo = agora;
+      if (reduzido()) {
+        s.x = s.L;
+        s.v = 0;
+      } else {
+        var k = 1224 - 1044 * viscosidade;
+        var zeta = 0.26 - 0.17 * viscosidade;
+        var c = 2 * zeta * Math.sqrt(k);
+        var nPassos = Math.ceil(dt / passoH), h = dt / nPassos;
+        for (; nPassos > 0; nPassos -= 1) {
+          s.v = s.v * Math.exp(-c * h) + k * (s.L - s.x) * h;
+          s.x += s.v * h;
+          if (s.x > 100) { s.x = 100; s.v = -s.v * salpicos; }
+          else if (s.x < 0) { s.x = 0; s.v = -s.v * salpicos; }
+        }
+        if (!pegada && Math.abs(s.L - s.x) < repousoPos && Math.abs(s.v) < repousoVel) {
+          s.x = s.L;
+          s.v = 0;
+        }
+      }
+      pintar();
+      var estacionado = !pegada && s.x === s.L && s.v === 0;
+      if (estacionado) {
+        s.raf = 0;
+        s.ultimo = 0;
+      } else {
+        s.raf = window.requestAnimationFrame(bater);
+      }
+    }
+    function acordar() {
+      if (!sim.raf) sim.raf = window.requestAnimationFrame(bater);
+    }
+    function definir(L, instantaneo) {
+      var s = sim;
+      s.L = limitar(L, 0, 100);
+      if (instantaneo) { s.x = s.L; s.v = 0; }
+      anunciar();
+      pintar();
+      acordar();
+    }
+    function nivelEm(clientY, g) {
+      var h = raiz.offsetHeight || g.rect.height;
+      return limitar(((g.rect.bottom - clientY) / g.escala / h) * 100, 0, 100);
+    }
+    function reportar() {
+      var g = pegada;
+      var n = Math.round(sim.L);
+      if (g && n !== g.enviado) {
+        g.enviado = n;
+        aoMudarVolume(n);
+      }
+    }
+    function pressionar(e) {
+      if (pegada || e.button !== 0) return;
+      var rect = raiz.getBoundingClientRect();
+      var escala = rect.height / (raiz.offsetHeight || rect.height) || 1;
+      var yMarca = rect.top + ((100 - sim.L) / 100) * rect.height;
+      var g = {
+        id: e.pointerId, rect: rect, escala: escala,
+        faixa: Math.abs(e.clientY - yMarca) <= faixa * escala,
+        agarre: null, inicio: sim.L, enviado: NaN
+      };
+      pegada = g;
+      try { raiz.setPointerCapture(e.pointerId); } catch (err) {}
+      raiz.setAttribute('data-held', 'true');
+      if (g.faixa) {
+        acordar();
+      } else {
+        definir(nivelEm(e.clientY, g));
+        reportar();
+      }
+    }
+    function mover(e) {
+      var g = pegada;
+      if (!g || g.id !== e.pointerId) return;
+      var em = nivelEm(e.clientY, g);
+      if (g.faixa && g.agarre === null) {
+        g.agarre = sim.L - em;
+        return;
+      }
+      definir(em + (g.agarre || 0));
+      reportar();
+    }
+    function soltar(e, motivo) {
+      var g = pegada;
+      if (!g || g.id !== e.pointerId) return;
+      pegada = null;
+      try { raiz.releasePointerCapture(e.pointerId); } catch (err) {}
+      raiz.removeAttribute('data-held');
+      if (motivo === 'escape') {
+        definir(g.inicio, true);
+        aoMudarVolume(Math.round(g.inicio));
+      } else {
+        acordar();
+      }
+    }
+    function tecla(e) {
+      if (e.key === 'Escape') {
+        if (pegada) soltar({ pointerId: pegada.id }, 'escape');
+        return;
+      }
+      var L = sim.L;
+      var d = e.shiftKey ? grande : passo;
+      var mapa = {
+        ArrowUp: L + d, ArrowRight: L + d, ArrowDown: L - d, ArrowLeft: L - d,
+        PageUp: L + grande, PageDown: L - grande, Home: 0, End: 100
+      };
+      if (!(e.key in mapa)) return;
+      e.preventDefault();
+      var proximo = mapa[e.key];
+      definir(proximo, true);
+      aoMudarVolume(Math.round(proximo));
+    }
+    raiz.addEventListener('pointerdown', pressionar);
+    raiz.addEventListener('pointermove', mover);
+    raiz.addEventListener('pointerup', function (e) { soltar(e); });
+    raiz.addEventListener('pointercancel', function (e) { soltar(e, 'cancelar'); });
+    raiz.addEventListener('lostpointercapture', function (e) { soltar(e, 'cancelar'); });
+    raiz.addEventListener('keydown', tecla);
+    window.addEventListener('resize', pintar);
+    return { definir: definir, acordar: acordar };
+  })();
+
+  radioMute.addEventListener('click', function () {
+    mudoRadio = !mudoRadio;
+    atualizarUIvolume();
+    if (sloshVolume) sloshVolume.definir(nivelVolumeAtual());
+    salvarLS('applivre-radio:mudo', mudoRadio ? '1' : '0');
+    anunciar(mudoRadio ? 'Rádio sem som.' : 'Som da rádio ativado.');
+  });
+
+  /* Efeito de proximidade na lista (LineSidebar do Controle Popular): o item
+     sob o ponteiro acende a barra de acento e desliza 4 px. Desligado no
+     toque, em prefers-reduced-motion e quando as animações estão pausadas. */
+  function iniciarProximidadeRadio() {
+    if (!radioLista || !window.matchMedia) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var cont = radioLista;
+    var itens = [], atuais = [], alvos = [];
+    var ponteiro = null, raf = 0, ultimo = 0;
+    var raio = 100, tau = 0.1;
+    function curva(p) { return p * p * (3 - 2 * p); }
+    function movimentoPausado() {
+      return doc.documentElement.getAttribute('data-movimento') === 'off';
+    }
+    function medir() {
+      var agora = Array.prototype.slice.call(cont.querySelectorAll('[data-aa-prox]'));
+      if (agora.length !== itens.length || agora.some(function (el, i) { return el !== itens[i]; })) {
+        atuais = agora.map(function (_, i) { return atuais[i] || 0; });
+        alvos = agora.map(function (_, i) { return alvos[i] || 0; });
+        itens = agora;
+      }
+    }
+    function quadro(agora) {
+      var dt = Math.min((agora - ultimo) / 1000, 0.05);
+      ultimo = agora;
+      var k = 1 - Math.exp(-dt / tau);
+      medir();
+      if (movimentoPausado()) {
+        for (var z = 0; z < itens.length; z += 1) {
+          atuais[z] = 0; alvos[z] = 0;
+          itens[z].style.setProperty('--aa-prox', '0');
+        }
+        raf = 0;
+        return;
+      }
+      var r = cont.getBoundingClientRect();
+      var dentro = !!ponteiro && ponteiro.x >= r.left && ponteiro.x <= r.right && ponteiro.y >= r.top && ponteiro.y <= r.bottom;
+      if (!dentro || !ponteiro) {
+        for (var i = 0; i < itens.length; i += 1) alvos[i] = 0;
+      } else {
+        var sob = -1;
+        for (var j = 0; j < itens.length; j += 1) {
+          var rj = itens[j].getBoundingClientRect();
+          if (ponteiro.x >= rj.left && ponteiro.x <= rj.right && ponteiro.y >= rj.top && ponteiro.y <= rj.bottom) {
+            sob = j;
+            break;
+          }
+        }
+        for (var q = 0; q < itens.length; q += 1) {
+          if (sob >= 0) { alvos[q] = q === sob ? 1 : 0; continue; }
+          var ri = itens[q].getBoundingClientRect();
+          var dx = Math.max(ri.left - ponteiro.x, 0, ponteiro.x - ri.right);
+          var dy = Math.max(ri.top - ponteiro.y, 0, ponteiro.y - ri.bottom);
+          var dist = Math.sqrt(dx * dx + dy * dy);
+          alvos[q] = curva(Math.max(0, 1 - dist / raio));
+        }
+      }
+      var mexendo = false;
+      for (var m = 0; m < itens.length; m += 1) {
+        var alvo = alvos[m] || 0, atual = atuais[m] || 0;
+        var proximo = atual + (alvo - atual) * k;
+        var parado = Math.abs(alvo - proximo) < 0.0015;
+        var valor = parado ? alvo : proximo;
+        atuais[m] = valor;
+        itens[m].style.setProperty('--aa-prox', valor.toFixed(4));
+        if (!parado) mexendo = true;
+      }
+      raf = mexendo ? window.requestAnimationFrame(quadro) : 0;
+    }
+    function acordar() {
+      if (movimentoPausado()) return;
+      if (!raf) {
+        ultimo = window.performance ? window.performance.now() : Date.now();
+        raf = window.requestAnimationFrame(quadro);
+      }
+    }
+    document.addEventListener('pointermove', function (e) {
+      ponteiro = { x: e.clientX, y: e.clientY };
+      acordar();
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { ponteiro = null; acordar(); });
+    window.addEventListener('blur', function () { ponteiro = null; acordar(); });
+    radioLista.addEventListener('scroll', acordar, { passive: true });
+  }
+
+  radioLista.addEventListener('scroll', function () {
+    if (radioTip && !radioTip.hidden && tipBotao) posicionarTooltipRadio(tipBotao);
+  }, { passive: true });
+  window.addEventListener('resize', function () {
+    if (radioTip && !radioTip.hidden && tipBotao) posicionarTooltipRadio(tipBotao);
+  });
+
+  montarSugestoes();
+  boasVindas();
+  renderListaRadio();
+  if (ESTACOES.length) {
+    var inicial = acharEstacao(estacaoSalva) || acharEstacao(ESTACAO_PADRAO) || ESTACOES_ORDENADAS.filter(function (e) { return e.formato !== 'hls'; })[0] || ESTACOES_ORDENADAS[0];
+    selecionarEstacao(inicial.id, false);
+  } else {
+    atualizarBotoesRadio('parado');
+    radioNome.textContent = 'Nenhuma estação disponível';
+  }
+  atualizarUIvolume();
+  if (sloshVolume) sloshVolume.definir(nivelVolumeAtual(), true);
+  iniciarProximidadeRadio();
+
+  /* Comandos de acessibilidade pelo chat (mesmos recursos da barra do topo).
+     Quando há uma página carregada no iframe persistente, o comando age nela. */
+  function escalaAtual() {
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
+    var v = parseFloat(htmlEl.style.getPropertyValue('--escala-texto'));
+    if (!(v >= 0.9 && v <= 1.5)) {
+      v = parseFloat(lerLS('applivre-soberania:escala', '1'));
+      if (!(v >= 0.9 && v <= 1.5)) v = 1;
+    }
+    return v;
+  }
+  function ajustarEscala(valor) {
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
+    var alvo = Math.max(0.9, Math.min(1.5, Math.round(valor * 10) / 10));
+    var btnMais = d.getElementById('btn-fonte-mais');
+    var btnMenos = d.getElementById('btn-fonte-menos');
+    var guarda = 0;
+    while (Math.abs(escalaAtual() - alvo) > 0.01 && guarda < 8) {
+      guarda += 1;
+      var atual = escalaAtual();
+      if (atual < alvo) {
+        if (btnMais && !btnMais.disabled) btnMais.click();
+        else { htmlEl.style.setProperty('--escala-texto', String(Math.min(1.5, Math.round((atual + 0.1) * 10) / 10))); salvarLS('applivre-soberania:escala', htmlEl.style.getPropertyValue('--escala-texto')); }
+      } else {
+        if (btnMenos && !btnMenos.disabled) btnMenos.click();
+        else { htmlEl.style.setProperty('--escala-texto', String(Math.max(0.9, Math.round((atual - 0.1) * 10) / 10))); salvarLS('applivre-soberania:escala', htmlEl.style.getPropertyValue('--escala-texto')); }
+      }
+    }
+    var saida = d.getElementById('escala-valor');
+    if (saida) saida.textContent = Math.round(escalaAtual() * 100) + '%';
+    return escalaAtual();
+  }
+  function aplicarA11yBooleano(attr, valorAttr, idBotao, chave, ativo, onLS, offLS) {
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
+    var atual = htmlEl.getAttribute(attr) === valorAttr;
+    var btn = d.getElementById(idBotao);
+    if (btn && !btn.disabled && atual !== ativo) {
+      btn.click();
+    } else if (atual !== ativo) {
+      if (ativo) htmlEl.setAttribute(attr, valorAttr); else htmlEl.removeAttribute(attr);
+      salvarLS('applivre-soberania:' + chave, ativo ? onLS : offLS);
+    }
+  }
+  function carregarVlibrasAvulso() {
+    var d = docAtivo();
+    if (window.VLibras && window.VLibras.Widget) {
+      try { new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+      return;
+    }
+    if (d.querySelector('[vw]')) return;
+    var container = d.createElement('div');
+    container.setAttribute('vw', '');
+    container.className = 'enabled';
+    container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+    d.body.appendChild(container);
+    var script = d.createElement('script');
+    script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+    script.async = true;
+    script.onload = function () {
+      try { if (window.VLibras && window.VLibras.Widget) new window.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+    };
+    d.body.appendChild(script);
+  }
+  function ouvirPaginaAvulso() {
+    if (!('speechSynthesis' in window)) return false;
+    var d = docAtivo();
+    var main = d.querySelector('#conteudo') || d.querySelector('main') || d.body;
+    var txt = (main.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 3000);
+    if (!txt) return false;
+    try {
+      window.speechSynthesis.cancel();
+      var fala = new SpeechSynthesisUtterance(txt);
+      fala.lang = 'pt-BR';
+      fala.rate = 1;
+      window.speechSynthesis.speak(fala);
+      return true;
+    } catch (e) { return false; }
+  }
+  function executarComandoAcessibilidade(pergunta) {
+    var d = docAtivo();
+    var htmlEl = d.documentElement;
+    var bruto = String(pergunta || '').trim();
+    var n = normalizar(bruto).replace(/[?!.]+$/g, '').replace(/\s+/g, ' ').trim();
+    if (!n || n.length > 100) return null;
+    if (/^(o que|oq |o que e|qual |quais |como |por que|porque |quando |onde |quem |me explique|explica)/.test(n)) return null;
+
+    if (/(resetar|restaurar|voltar|limpar).*(acessibilidade|padrao|normal)|acessibilidade normal/.test(n)) {
+      aplicarA11yBooleano('data-contraste', 'alto', 'btn-contraste', 'contraste', false, '1', '0');
+      aplicarA11yBooleano('data-leitura', 'facil', 'btn-leitura', 'leitura', false, '1', '0');
+      aplicarA11yBooleano('data-movimento', 'off', 'btn-movimento', 'movimento', false, 'off', 'on');
+      ajustarEscala(1);
+      return '🔄 Recursos de acessibilidade restaurados: alto contraste e leitura fácil desligados, animações ativas e texto em 100%.';
+    }
+
+    if (/parar (a )?leitura|parar de ler|silenciar leitura/.test(n)) {
+      var btnParar = d.getElementById('btn-parar');
+      if (btnParar && !btnParar.hidden) btnParar.click();
+      else if ('speechSynthesis' in window) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+      return '🔇 Leitura em voz alta interrompida.';
+    }
+    if (/(ouvir|ler) (a )?pagina|leitura em voz alta/.test(n)) {
+      var btnOuvir = d.getElementById('btn-ouvir');
+      if (btnOuvir && !btnOuvir.hidden) { btnOuvir.click(); return '🔊 Leitura em voz alta acionada! Toque de novo no botão "Pausar leitura" se quiser interromper.'; }
+      if (ouvirPaginaAvulso()) return '🔊 Comecei a ler o conteúdo da página em voz alta. Para parar, peça "parar leitura".';
+      return '🔇 A leitura em voz alta não está disponível neste navegador.';
+    }
+
+    if (/vlibras|libras/.test(n)) {
+      var btnLibras = d.getElementById('btn-libras');
+      if (btnLibras) {
+        if (btnLibras.getAttribute('aria-pressed') === 'true') return '♿ O VLibras já está ativo (ou carregando). O tradutor aparece no canto da tela.';
+        if (/(desativ|deslig|tirar|remov)/.test(n)) return '♿ Não consegui desligar o VLibras por aqui; recarregue a página para fechá-lo.';
+        btnLibras.click();
+        return '♿ Carregando o VLibras… O tradutor de Libras aparece no canto da tela.';
+      }
+      if (/(desativ|deslig|tirar|remov)/.test(n)) return '♿ Não consegui desligar o VLibras por aqui; recarregue a página para fechá-lo.';
+      carregarVlibrasAvulso();
+      return '♿ Carregando o VLibras… O tradutor de Libras aparece no canto da tela.';
+    }
+
+    if (/alto contraste|contraste/.test(n)) {
+      var ligarContraste = !/(desativ|deslig|tirar|remov|sem |desabilita)/.test(n);
+      aplicarA11yBooleano('data-contraste', 'alto', 'btn-contraste', 'contraste', ligarContraste, '1', '0');
+      return ligarContraste
+        ? '🔆 Alto contraste ativado! O site passa a usar cores mais fortes para facilitar a leitura. Para desligar, peça "desativar alto contraste".'
+        : '🌤️ Alto contraste desativado. As cores voltaram ao padrão do site.';
+    }
+
+    var mTema = n.match(/\btema\s+(claro|escuro|pequi|cerrado|mata atlantica|caatinga|pantanal|manguebeat)\b/) || n.match(/\bmodo\s+(claro|escuro)\b/);
+    if (mTema || /trocar tema|alternar tema|mudar tema|outro tema/.test(n)) {
+      var TEMAS_CMD = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+      var NOMES_CMD = { claro: 'Claro', escuro: 'Escuro', pequi: 'Pequi', cerrado: 'Cerrado', 'mata-atlantica': 'Mata Atlântica', caatinga: 'Caatinga', pantanal: 'Pantanal', manguebeat: 'Manguebeat' };
+      var alvoTema = mTema ? mTema[1].replace(/ /g, '-') : null;
+      if (alvoTema && TEMAS_CMD.indexOf(alvoTema) < 0) alvoTema = null;
+      if (!alvoTema && /(desativ|deslig|tirar|remov)/.test(n)) alvoTema = 'claro';
+      if (!alvoTema) alvoTema = htmlEl.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+      var atualTema = htmlEl.getAttribute('data-tema') || 'claro';
+      var btnTema = d.getElementById('btn-tema');
+      if (btnTema && !btnTema.disabled && (alvoTema === 'claro' || alvoTema === 'escuro') && atualTema !== alvoTema) btnTema.click();
+      else {
+        htmlEl.setAttribute('data-tema', alvoTema);
+        salvarLS('applivre-soberania:tema', alvoTema);
+      }
+      if (btnTema) btnTema.setAttribute('aria-pressed', alvoTema === 'escuro' ? 'true' : 'false');
+      return '🎨 Tema ' + (NOMES_CMD[alvoTema] || alvoTema) + ' ativado! Para trocar, peça "tema claro", "tema escuro" ou o nome de um bioma (pequi, cerrado, mata atlântica, caatinga, pantanal, manguebeat).';
+    }
+
+    if (/leitura facil|leitura simples|modo leitura/.test(n)) {
+      var ligarLeitura = !/(desativ|deslig|tirar|remov|sem |desabilita)/.test(n);
+      aplicarA11yBooleano('data-leitura', 'facil', 'btn-leitura', 'leitura', ligarLeitura, '1', '0');
+      return ligarLeitura
+        ? '📖 Leitura fácil ativada! O texto fica com letras e espaçamento mais confortáveis.'
+        : '📘 Leitura fácil desativada.';
+    }
+
+    if (/animac|movimento/.test(n)) {
+      var pausarAnimacoes;
+      if (/(pausar|parar|desligar|desativar|desabilita|reduzir|sem |tirar|menos)/.test(n)) pausarAnimacoes = true;
+      else if (/(ativar|ligar|reativar|voltar|restaurar|com )/.test(n)) pausarAnimacoes = false;
+      else return null;
+      aplicarA11yBooleano('data-movimento', 'off', 'btn-movimento', 'movimento', pausarAnimacoes, 'off', 'on');
+      return pausarAnimacoes
+        ? '⏸️ Animações pausadas! O site fica mais calmo e sem movimentos automáticos.'
+        : '▶️ Animações reativadas!';
+    }
+
+    if (/(texto|fonte|letra|tamanho)/.test(n)) {
+      if (/(aument|maior|mais| \+|a\+)/.test(n)) {
+        var novo = ajustarEscala(escalaAtual() + 0.1);
+        return '🔎 Texto aumentado para ' + Math.round(novo * 100) + '%. Para diminuir, peça "diminuir o texto".';
+      }
+      if (/(diminu|menor|reduz|menos|a-)/.test(n)) {
+        var novo2 = ajustarEscala(escalaAtual() - 0.1);
+        return '🔎 Texto diminuído para ' + Math.round(novo2 * 100) + '%. Para aumentar, peça "aumentar o texto".';
+      }
+      if (/(normal|padrao|100|resetar|original)/.test(n)) {
+        ajustarEscala(1);
+        return '🔎 Texto de volta a 100%.';
+      }
+    }
+    return null;
+  }
+
+  /* Converte setas/diamantes de texto da home SPA em Pixelarticons (sem mexer na navbar). */
+  function trocarGlifos(raiz) {
+    if (!raiz || !doc.createTreeWalker) return;
+    var caminhante = doc.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, null);
+    var nos = [];
+    var n;
+    while ((n = caminhante.nextNode())) nos.push(n);
+    nos.forEach(function (no) {
+      var txt = no.nodeValue || '';
+      if (txt.indexOf('→') === -1 && txt.indexOf('◆') === -1) return;
+      var pai = no.parentElement;
+      if (!pai || pai.closest('#aa-root')) return;
+      var emBotao = !!pai.closest('a,button,summary');
+      if (txt.indexOf('→') !== -1 && !emBotao) return;
+      var partes = txt.split(/(→|◆)/);
+      var frag = doc.createDocumentFragment();
+      partes.forEach(function (p) {
+        if (!p) return;
+        if (p === '→') {
+          var s = criar('span', 'aa-pi aa-i--next');
+          s.setAttribute('aria-hidden', 'true');
+          frag.appendChild(s);
+        } else if (p === '◆') {
+          var d = criar('span', 'aa-pi aa-i--spark');
+          d.setAttribute('aria-hidden', 'true');
+          frag.appendChild(d);
+        } else {
+          frag.appendChild(doc.createTextNode(p));
+        }
+      });
+      if (no.parentNode) no.parentNode.replaceChild(frag, no);
+    });
+  }
+  var appRoot = doc.getElementById('root');
+  if (appRoot) {
+    trocarGlifos(appRoot);
+    var timerGlifos = null;
+    var agendarGlifos = function () {
+      if (timerGlifos) return;
+      timerGlifos = window.setTimeout(function () {
+        timerGlifos = null;
+        trocarGlifos(appRoot);
+      }, 120);
+    };
+    if (window.MutationObserver) {
+      new MutationObserver(agendarGlifos).observe(appRoot, { childList: true, subtree: true, characterData: true });
+    }
+    doc.addEventListener('click', agendarGlifos);
+    window.addEventListener('popstate', agendarGlifos);
+  }
+
+  /* ═══════════ BARRA DE ACESSIBILIDADE DA HOME SPA ═══════════
+     As páginas estáticas já trazem a barra no HTML; a home (React) não tem.
+     Injetamos a mesma barra logo abaixo da navbar, com as mesmas preferências
+     em localStorage e os mesmos recursos. Serve para a home no topo e para a
+     home carregada dentro do iframe de navegação persistente. */
+  function montarBarraA11yHome(d, win) {
+    if (!d || !d.getElementById('root') || d.querySelector('.barra-a11y')) return;
+    if (d.__aaA11yHomeIniciada) return;
+    d.__aaA11yHomeIniciada = true;
+    var htmlEl = d.documentElement;
+    htmlEl.classList.add('aa-pagina-home');
+
+    function lerPref(chave, padrao) {
+      try { var v = win.localStorage.getItem('applivre-soberania:' + chave); return v === null ? padrao : v; } catch (e) { return padrao; }
+    }
+    function salvarPref(chave, valor) {
+      try { win.localStorage.setItem('applivre-soberania:' + chave, String(valor)); } catch (e) { /* modo privado */ }
+    }
+    try {
+      var tema = lerPref('tema', '');
+      var TEMAS_HOME = ['claro', 'escuro', 'pequi', 'cerrado', 'mata-atlantica', 'caatinga', 'pantanal', 'manguebeat'];
+      if (TEMAS_HOME.indexOf(tema) < 0) {
+        tema = (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) ? 'escuro' : 'claro';
+      }
+      htmlEl.setAttribute('data-tema', tema);
+      if (lerPref('contraste', '0') === '1') htmlEl.setAttribute('data-contraste', 'alto');
+      if (lerPref('leitura', '0') === '1') htmlEl.setAttribute('data-leitura', 'facil');
+      if (lerPref('movimento', '') === 'off') htmlEl.setAttribute('data-movimento', 'off');
+      var escalaSalva = parseFloat(lerPref('escala', '1'));
+      if (escalaSalva >= 0.9 && escalaSalva <= 1.5) htmlEl.style.setProperty('--escala-texto', String(escalaSalva));
+    } catch (err) { /* armazenamento indisponível */ }
+
+    var aviso = d.getElementById('aviso-a11y');
+    if (!aviso) {
+      aviso = d.createElement('p');
+      aviso.id = 'aviso-a11y';
+      aviso.className = 'sr-only';
+      aviso.setAttribute('role', 'status');
+      aviso.setAttribute('aria-live', 'polite');
+      aviso.setAttribute('aria-atomic', 'true');
+      (d.body || d.documentElement).appendChild(aviso);
+    }
+    function anunciarLocal(msg) {
+      try {
+        aviso.textContent = '';
+        win.setTimeout(function () { aviso.textContent = msg; }, 30);
+      } catch (e) {}
+    }
+    function carregarVlibrasLocal() {
+      if (win.VLibras && win.VLibras.Widget) {
+        try { new win.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+        return;
+      }
+      if (d.querySelector('[vw]')) return;
+      var container = d.createElement('div');
+      container.setAttribute('vw', '');
+      container.className = 'enabled';
+      container.innerHTML = '<div vw-access-button class="active"></div><div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>';
+      d.body.appendChild(container);
+      var script = d.createElement('script');
+      script.src = 'https://vlibras.gov.br/app/vlibras-plugin.js';
+      script.async = true;
+      script.onload = function () {
+        try { if (win.VLibras && win.VLibras.Widget) new win.VLibras.Widget('https://vlibras.gov.br/app'); } catch (e) {}
+      };
+      d.body.appendChild(script);
+    }
+
+    var barra = null;
+    var headerObs = null;
+    var falaHome = null;
+
+    function ajustarAlturaTopo() {
+      var cab = d.querySelector('#root header');
+      if (!cab) return;
+      var h = Math.ceil(cab.getBoundingClientRect().height);
+      if (h > 0) htmlEl.style.setProperty('--aa-home-header-h', h + 'px');
+    }
+    function fecharFalaHome() {
+      if (win.speechSynthesis) { try { win.speechSynthesis.cancel(); } catch (e) {} }
+      falaHome = null;
+      if (!barra) return;
+      var bo = barra.querySelector('#btn-ouvir');
+      var bp = barra.querySelector('#btn-parar');
+      if (bo) bo.setAttribute('aria-pressed', 'false');
+      if (bp) bp.hidden = true;
+    }
+    function ligarBarraHome(bar) {
+      barra = bar;
+      var btnMenos = bar.querySelector('#btn-fonte-menos');
+      var btnMais = bar.querySelector('#btn-fonte-mais');
+      var saida = bar.querySelector('#escala-valor');
+      var btnTema = bar.querySelector('#btn-tema');
+      var btnContraste = bar.querySelector('#btn-contraste');
+      var btnLeitura = bar.querySelector('#btn-leitura');
+      var btnOuvir = bar.querySelector('#btn-ouvir');
+      var btnParar = bar.querySelector('#btn-parar');
+      var btnMovimento = bar.querySelector('#btn-movimento');
+      var btnLibras = bar.querySelector('#btn-libras');
+      var notaVoz = bar.querySelector('#nota-voz');
+      var MIN = 0.9, MAX = 1.5, PASSO = 0.1;
+      function escalaAtualHome() {
+        var v = parseFloat(htmlEl.style.getPropertyValue('--escala-texto'));
+        if (!(v >= MIN && v <= MAX)) v = parseFloat(lerPref('escala', '1'));
+        if (!(v >= MIN && v <= MAX)) v = 1;
+        return v;
+      }
+      function aplicarEscalaHome(nova, avisar) {
+        var v = Math.max(MIN, Math.min(MAX, Math.round(nova * 10) / 10));
+        htmlEl.style.setProperty('--escala-texto', String(v));
+        salvarPref('escala', v);
+        if (saida) saida.textContent = Math.round(v * 100) + '%';
+        if (btnMenos) btnMenos.disabled = v <= MIN + 0.001;
+        if (btnMais) btnMais.disabled = v >= MAX - 0.001;
+        if (avisar) anunciarLocal('Tamanho do texto: ' + Math.round(v * 100) + '%');
+      }
+      if (btnMais) btnMais.addEventListener('click', function () { aplicarEscalaHome(escalaAtualHome() + PASSO, true); });
+      if (btnMenos) btnMenos.addEventListener('click', function () { aplicarEscalaHome(escalaAtualHome() - PASSO, true); });
+      aplicarEscalaHome(escalaAtualHome(), false);
+      if (btnTema) {
+        btnTema.addEventListener('click', function () {
+          var escuro = htmlEl.getAttribute('data-tema') !== 'escuro';
+          htmlEl.setAttribute('data-tema', escuro ? 'escuro' : 'claro');
+          btnTema.setAttribute('aria-pressed', escuro ? 'true' : 'false');
+          salvarPref('tema', escuro ? 'escuro' : 'claro');
+          anunciarLocal(escuro ? 'Tema escuro ativado' : 'Tema claro ativado');
+        });
+      }
+      if (btnContraste) {
+        btnContraste.addEventListener('click', function () {
+          var alto = htmlEl.getAttribute('data-contraste') !== 'alto';
+          if (alto) htmlEl.setAttribute('data-contraste', 'alto'); else htmlEl.removeAttribute('data-contraste');
+          btnContraste.setAttribute('aria-pressed', alto ? 'true' : 'false');
+          salvarPref('contraste', alto ? '1' : '0');
+          anunciarLocal(alto ? 'Alto contraste ativado' : 'Alto contraste desativado');
+        });
+      }
+      if (btnLeitura) {
+        btnLeitura.addEventListener('click', function () {
+          var ligada = htmlEl.getAttribute('data-leitura') !== 'facil';
+          if (ligada) htmlEl.setAttribute('data-leitura', 'facil'); else htmlEl.removeAttribute('data-leitura');
+          btnLeitura.setAttribute('aria-pressed', ligada ? 'true' : 'false');
+          salvarPref('leitura', ligada ? '1' : '0');
+          anunciarLocal(ligada ? 'Leitura fácil ativada' : 'Leitura fácil desativada');
+        });
+      }
+      if (btnMovimento) {
+        btnMovimento.addEventListener('click', function () {
+          var pausar = htmlEl.getAttribute('data-movimento') !== 'off';
+          if (pausar) htmlEl.setAttribute('data-movimento', 'off'); else htmlEl.removeAttribute('data-movimento');
+          btnMovimento.setAttribute('aria-pressed', pausar ? 'true' : 'false');
+          salvarPref('movimento', pausar ? 'off' : 'on');
+          anunciarLocal(pausar ? 'Animações pausadas' : 'Animações reativadas');
+        });
+      }
+      if (btnOuvir) {
+        btnOuvir.addEventListener('click', function () {
+          if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) {
+            if (notaVoz) notaVoz.hidden = false;
+            return;
+          }
+          if (falaHome) { fecharFalaHome(); return; }
+          var main = d.querySelector('#root main') || d.querySelector('main') || d.getElementById('root') || d.body;
+          var txt = (main.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 12000);
+          if (!txt) { if (notaVoz) notaVoz.hidden = false; return; }
+          try {
+            win.speechSynthesis.cancel();
+            var fala = new win.SpeechSynthesisUtterance(txt);
+            fala.lang = 'pt-BR';
+            fala.rate = 1;
+            fala.onend = function () { if (falaHome === fala) fecharFalaHome(); };
+            falaHome = fala;
+            btnOuvir.setAttribute('aria-pressed', 'true');
+            if (btnParar) btnParar.hidden = false;
+            win.speechSynthesis.speak(fala);
+          } catch (e) { fecharFalaHome(); }
+        });
+      }
+      if (btnParar) btnParar.addEventListener('click', fecharFalaHome);
+      if (btnLibras) {
+        btnLibras.addEventListener('click', function () {
+          carregarVlibrasLocal();
+          btnLibras.setAttribute('aria-pressed', 'true');
+          anunciarLocal('Carregando o VLibras');
+        });
+      }
+      if (btnTema) btnTema.setAttribute('aria-pressed', htmlEl.getAttribute('data-tema') === 'escuro' ? 'true' : 'false');
+      if (btnContraste) btnContraste.setAttribute('aria-pressed', htmlEl.getAttribute('data-contraste') === 'alto' ? 'true' : 'false');
+      if (btnLeitura) btnLeitura.setAttribute('aria-pressed', htmlEl.getAttribute('data-leitura') === 'facil' ? 'true' : 'false');
+      if (btnMovimento) btnMovimento.setAttribute('aria-pressed', htmlEl.getAttribute('data-movimento') === 'off' ? 'true' : 'false');
+      if (!win.speechSynthesis || !win.SpeechSynthesisUtterance) {
+        if (btnOuvir) btnOuvir.disabled = true;
+        if (notaVoz) notaVoz.hidden = false;
+      }
+    }
+    function criarBarraHome() {
+      if (d.querySelector('.barra-a11y')) return;
+      var cab = d.querySelector('#root header');
+      if (!cab || !cab.parentNode) return;
+      var bar = d.createElement('aside');
+      bar.className = 'barra-a11y aa-a11y-barra';
+      bar.setAttribute('aria-label', 'Ferramentas de acessibilidade');
+      bar.innerHTML =
+        '<div class="aa-a11y-inner">' +
+          '<span class="aa-a11y-rotulo" aria-hidden="true"><span class="aa-pi aa-i--info"></span>Acessibilidade</span>' +
+          '<div class="aa-a11y-botoes">' +
+            '<button type="button" id="btn-fonte-menos">A−<span class="aa-sr"> Diminuir tamanho do texto</span></button>' +
+            '<output id="escala-valor" class="aa-a11y-escala" aria-label="Tamanho atual do texto">100%</output>' +
+            '<button type="button" id="btn-fonte-mais">A+<span class="aa-sr"> Aumentar tamanho do texto</span></button>' +
+            '<button type="button" id="btn-contraste" aria-pressed="false">Alto contraste</button>' +
+            '<button type="button" id="btn-tema" aria-pressed="false">Tema escuro</button>' +
+            '<button type="button" id="btn-leitura" aria-pressed="false">Leitura fácil</button>' +
+            '<button type="button" id="btn-ouvir" aria-pressed="false">Ouvir página</button>' +
+            '<button type="button" id="btn-parar" hidden>Parar leitura</button>' +
+            '<button type="button" id="btn-movimento" aria-pressed="false">Pausar animações</button>' +
+            '<button type="button" id="btn-libras" aria-pressed="false">Ativar VLibras</button>' +
+            '<span id="nota-voz" class="aa-a11y-nota" hidden>Leitura em voz alta indisponível neste navegador.</span>' +
+          '</div>' +
+        '</div>';
+      cab.insertAdjacentElement('afterend', bar);
+      ligarBarraHome(bar);
+      ajustarAlturaTopo();
+    }
+    criarBarraHome();
+    var raiz = d.getElementById('root') || d.body;
+    var agenda = 0;
+    function verificarBarra() {
+      agenda = 0;
+      if (!d.querySelector('.barra-a11y')) { barra = null; criarBarraHome(); }
+      ajustarAlturaTopo();
+    }
+    if (win.MutationObserver) {
+      new win.MutationObserver(function () {
+        if (agenda) return;
+        agenda = win.requestAnimationFrame(verificarBarra);
+      }).observe(raiz, { childList: true, subtree: true });
+    }
+    win.addEventListener('resize', ajustarAlturaTopo);
+    var cabInicial = d.querySelector('#root header');
+    if (win.ResizeObserver && cabInicial) {
+      headerObs = new win.ResizeObserver(ajustarAlturaTopo);
+      headerObs.observe(cabInicial);
+    }
+  }
+
+  /* ═══════════ NAVEGAÇÃO PERSISTENTE (RÁDIO SEM INTERRUPÇÃO) ═══════════
+     Ao clicar num link interno, a página de destino é carregada num iframe
+     em tela cheia sobre a página atual. O documento de cima — que guarda o
+     <audio> do Rádio AppLivre e o assistente — nunca é descarregado, então
+     a rádio continua tocando de uma página para outra. A URL do topo é
+     atualizada com history.pushState e o botão Voltar restaura a página. */
+  function iniciarNavegacaoPersistente() {
+    var htmlEl = doc.documentElement;
+    var ehHomeSpa = !!doc.getElementById('root');
+    var frame = null;
+    var obsFrame = null;
+    var tituloOriginal = doc.title;
+    var metaDesc = doc.querySelector('meta[name="description"]');
+    var descOriginal = metaDesc ? (metaDesc.getAttribute('content') || '') : '';
+    var canonOriginalEl = doc.querySelector('link[rel="canonical"]');
+    var canonOriginal = canonOriginalEl ? (canonOriginalEl.getAttribute('href') || '') : '';
+    var estadoTopoOriginal = null;
+
+    function atributosA11y(el) {
+      return {
+        tema: el.getAttribute('data-tema'),
+        contraste: el.getAttribute('data-contraste'),
+        leitura: el.getAttribute('data-leitura'),
+        movimento: el.getAttribute('data-movimento'),
+        escala: el.style.getPropertyValue('--escala-texto')
+      };
+    }
+    function aplicarAtributosA11y(el, estado) {
+      if (!estado) return;
+      [['data-tema', estado.tema], ['data-contraste', estado.contraste], ['data-leitura', estado.leitura], ['data-movimento', estado.movimento]].forEach(function (par) {
+        if (par[1] === null || par[1] === undefined) el.removeAttribute(par[0]);
+        else el.setAttribute(par[0], par[1]);
+      });
+      if (estado.escala) el.style.setProperty('--escala-texto', estado.escala);
+      else el.style.removeProperty('--escala-texto');
+    }
+    function rotaSpaHome(pathname) {
+      return pathname === '/' || pathname === '/catalogo' || pathname === '/kit' || pathname === '/usos';
+    }
+    function atualizarMeta(d) {
+      try {
+        if (d.title) doc.title = d.title;
+        var dm = d.querySelector('meta[name="description"]');
+        if (dm && metaDesc) metaDesc.setAttribute('content', dm.getAttribute('content') || '');
+        var dc = d.querySelector('link[rel="canonical"]');
+        if (dc && canonOriginalEl) canonOriginalEl.setAttribute('href', dc.getAttribute('href') || '');
+      } catch (e) {}
+    }
+    function prepararDocFrame(d) {
+      if (!d || !d.documentElement) return;
+      if (!d.__aaNavClick) {
+        d.__aaNavClick = true;
+        d.addEventListener('click', function (ev) { tratarClique(ev, true, d); }, true);
+      }
+      atualizarMeta(d);
+      if (d.getElementById('root') && !d.querySelector('.barra-a11y')) {
+        try { montarBarraA11yHome(d, frame.contentWindow); } catch (e) {}
+      }
+      var est = atributosA11y(d.documentElement);
+      aplicarAtributosA11y(htmlEl, est);
+      if (obsFrame) { try { obsFrame.disconnect(); } catch (e) {} }
+      if (window.MutationObserver) {
+        obsFrame = new MutationObserver(function () {
+          try { aplicarAtributosA11y(htmlEl, atributosA11y(d.documentElement)); } catch (e) {}
+        });
+        obsFrame.observe(d.documentElement, { attributes: true });
+      }
+    }
+    function aoCarregarFrame() {
+      if (!frame) return;
+      var d = null;
+      try { d = frame.contentDocument; } catch (e) {}
+      if (!d || !d.documentElement) return;
+      try {
+        if (d.location && d.location.href === 'about:blank') return;
+      } catch (e) {}
+      prepararDocFrame(d);
+      try { frame.focus(); } catch (e) {}
+    }
+    function ativarFrame(url, empilhar) {
+      if (!frame) {
+        estadoTopoOriginal = atributosA11y(htmlEl);
+        frame = doc.createElement('iframe');
+        frame.id = 'aa-nav-frame';
+        frame.title = 'Conteúdo do AppLivre';
+        frame.setAttribute('aria-label', 'Conteúdo da página do AppLivre');
+        frame.addEventListener('load', aoCarregarFrame);
+        doc.body.appendChild(frame);
+        navFrame = frame;
+        navAtiva = true;
+        htmlEl.classList.add('aa-com-iframe');
+      }
+      if (empilhar) {
+        try { history.pushState({ aaNav: true }, '', url); } catch (e) {}
+      }
+      try {
+        frame.contentWindow.location.replace(url);
+      } catch (e) {
+        frame.src = url;
+      }
+    }
+    function desativarFrame() {
+      if (obsFrame) { try { obsFrame.disconnect(); } catch (e) {} obsFrame = null; }
+      if (frame) {
+        frame.removeEventListener('load', aoCarregarFrame);
+        try { frame.remove(); } catch (e) {}
+        frame = null;
+      }
+      navFrame = null;
+      navAtiva = false;
+      htmlEl.classList.remove('aa-com-iframe');
+      try { doc.title = tituloOriginal; } catch (e) {}
+      if (metaDesc) metaDesc.setAttribute('content', descOriginal);
+      if (canonOriginalEl) canonOriginalEl.setAttribute('href', canonOriginal);
+      if (estadoTopoOriginal) aplicarAtributosA11y(htmlEl, estadoTopoOriginal);
+    }
+    function tratarClique(e, dentroFrame, dFrame) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a || a.hasAttribute('download')) return;
+      var target = a.getAttribute('target');
+      if (target && target !== '_self') return;
+      var href = a.getAttribute('href') || '';
+      if (!href || href.charAt(0) === '#') return;
+      var base = dentroFrame && dFrame && dFrame.location ? dFrame.location.href : location.href;
+      var u;
+      try { u = new URL(a.href || href, base); } catch (err) { return; }
+      if (/^(mailto:|tel:|javascript:|data:)/i.test(u.href)) return;
+      if (u.origin !== location.origin) {
+        if (dentroFrame) {
+          e.preventDefault();
+          e.stopPropagation();
+          try { window.open(u.href, '_blank', 'noopener'); } catch (err) {}
+        }
+        return;
+      }
+      if (u.pathname.indexOf('/api/') === 0) return;
+      if (!dentroFrame && ehHomeSpa && rotaSpaHome(u.pathname)) return;
+      var atualPath = dentroFrame && dFrame ? (dFrame.location.pathname + dFrame.location.search) : (location.pathname + location.search);
+      if ((u.pathname + u.search) === atualPath) return; /* âncora na mesma página */
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      e.stopPropagation();
+      ativarFrame(u.href, true);
+    }
+    doc.addEventListener('click', function (e) { tratarClique(e, false, doc); }, true);
+    window.addEventListener('popstate', function () {
+      var est = null;
+      try { est = history.state; } catch (e) {}
+      if (est && est.aaNav) {
+        ativarFrame(location.href, false);
+      } else if (navAtiva) {
+        desativarFrame();
+      }
+    });
+  }
+
+  /* ═══════════ REDE APPLIVRE NA HOME ═══════════
+     Mostra na rota inicial da home SPA os três caminhos do site (Criação,
+     SoberanIA e Licença/IA) com referências cruzadas; nas demais rotas SPA
+     a seção é removida e o React segue dono do conteúdo. */
+  function iniciarIntegracaoHome() {
+    if (!doc.getElementById('root')) return;
+    var secao = null;
+    var agendado = 0;
+    function estaNaHome() {
+      var p = location.pathname;
+      return p === '/' || p === '/index.html';
+    }
+    function cartao(href, selo, icone, titulo, desc, itens, acao) {
+      return '<a class="aa-hi-card" href="' + href + '">' +
+        '<span class="aa-hi-selo">' + ic(icone) + selo + '</span>' +
+        '<strong>' + titulo + '</strong>' +
+        '<p>' + desc + '</p>' +
+        '<ul>' + itens.map(function (i) { return '<li>' + i + '</li>'; }).join('') + '</ul>' +
+        '<span class="aa-hi-acao">' + acao + ic('next') + '</span>' +
+      '</a>';
+    }
+    function montarSecao() {
+      var el = doc.createElement('section');
+      el.id = 'aa-home-integra';
+      el.setAttribute('aria-labelledby', 'aa-home-integra-titulo');
+      el.innerHTML =
+        '<div class="aa-hi-inner">' +
+          '<div class="aa-hi-cab">' +
+            '<span class="aa-hi-kicker">Rede AppLivre</span>' +
+            '<h2 id="aa-home-integra-titulo">Explore o AppLivre</h2>' +
+            '<p>Três caminhos que se conectam: aprenda a criar, entenda a soberania tecnológica e saiba como usar e citar o conteúdo.</p>' +
+          '</div>' +
+          '<div class="aa-hi-grade">' +
+            cartao('/criacao/', 'Guia de design', 'spark', 'Criação de sites e apps', '94 ferramentas gratuitas e 27 APIs públicas, stack mínimo e guia de design em linguagem simples para montar seu site ou app sem pagar caro.', ['94 ferramentas', '27 APIs', 'Stack mínimo'], 'Abrir guia') +
+            cartao('/soberania/', 'Portal', 'info', 'SoberanIA TecnologIA BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
+            cartao('/licenca/', 'Licença e IA', 'check', 'Licença AGLP e uso por IA', 'Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.', ['/llms.txt', '/robots.txt', 'Uso ético'], 'Ver licença e regras') +
+          '</div>' +
+          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página. <a href="/temas/">Escolher tema visual</a> (biomas, escuro ou alto contraste).</p>' +
+        '</div>';
+      return el;
+    }
+    function sincronizar() {
+      agendado = 0;
+      var root = doc.getElementById('root');
+      if (!root) return;
+      var footer = root.querySelector('footer');
+      if (!footer || !footer.parentNode) return;
+      if (!estaNaHome()) {
+        if (secao && secao.parentNode) secao.parentNode.removeChild(secao);
+        return;
+      }
+      if (!secao) secao = montarSecao();
+      if (secao.parentNode !== footer.parentNode || secao.nextElementSibling !== footer) {
+        footer.parentNode.insertBefore(secao, footer);
+      }
+    }
+    function agendar() {
+      if (agendado) return;
+      agendado = window.requestAnimationFrame(sincronizar);
+    }
+    var raiz = doc.getElementById('root');
+    if (window.MutationObserver) new MutationObserver(agendar).observe(raiz, { childList: true, subtree: true });
+    window.addEventListener('popstate', agendar);
+    doc.addEventListener('click', function () { window.setTimeout(agendar, 80); });
+    sincronizar();
+  }
+
+  montarBarraA11yHome(doc, window);
+  iniciarNavegacaoPersistente();
+  iniciarIntegracaoHome();
+
+  /* Fecha painéis com Esc e pausa fala ao sair */
+  doc.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      if (!chatPanel.hidden) { e.preventDefault(); fecharChat(true); }
+      else if (!radioPanel.hidden) { e.preventDefault(); fecharRadio(true); }
+    }
+  });
+  window.addEventListener('pagehide', function () {
+    pararFala();
+    pararAudioRadio();
+  });
+})();
+</script>
+<!-- AA-WIDGET-FIM -->
 </body>
 </html>
