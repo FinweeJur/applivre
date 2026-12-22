@@ -1,8 +1,10 @@
 # Home e landing do AppLivre
 
 A landing virou a página inicial do AppLivre (`X:\DevCoder\applivre\index.html`).
-Ela tem hero, explicação das quatro frentes (Catálogo, Criação, IA livre e
-SoberanIA TecnologIA BR), números do acervo e vitrine com interação ao rolar.
+Ela tem hero com partículas reativas ao mouse, catálogo filtrável na própria
+página, seis seções em destaque (Criação, IA livre, SoberanIA TecnologIA BR,
+Temas, Rádio AppLivre e Assistente AppLivre), números do acervo e vitrine com
+interação ao rolar. Os botões têm hover e efeito magnético.
 
 O catálogo interativo antigo (com rotas `/catalogo`, `/kit` e `/usos`) foi
 preservado em `catalogo/index.html`. O arquivo `_redirects` aponta `/kit` e
@@ -52,4 +54,8 @@ publicação só depois do seu OK e usando uma pasta limpa (sem `.env`, `.git`).
 
 ## Status
 
-Home integrada e testada localmente; **não publicada**. Deploy só depois de OK.
+Home integrada e **publicada** em `https://applivre.pages.dev/` em 22/12/2026
+(Cloudflare Pages, projeto `applivre`, branch `main`; deployment
+`https://237a2a81.applivre.pages.dev`). Testada localmente e conferida em
+produção: `/`, `/catalogo`, `/kit`, `/usos`, `/ia-livre/` e `/soberania/`
+respondem 200.
