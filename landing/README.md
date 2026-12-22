@@ -4,16 +4,22 @@ Página estática de apresentação/portfólio do AppLivre, com conteúdo extra�
 do próprio repositório (`README`, `criacao/LEIAME.md`, `soberania/LEIAME.md`,
 `assistente/LEIAME.md`) e prints das páginas existentes.
 
-## Rodar localmente
+## Ver no seu computador (jeito fácil)
 
-```powershell
-cd X:\DevCoder\applivre\landing
-python -m http.server 8080
-# abra http://localhost:8080
-```
+1. Abra a pasta `X:\DevCoder\applivre\landing`.
+2. Clique duas vezes em **ver-local.bat**.
+3. A página abre no navegador em `http://localhost:8080`.
 
-Ou abra `index.html` direto no navegador (os links externos apontam para
-`https://applivre.pages.dev/`).
+Para parar, feche a janela preta. Se preferir, também dá para abrir
+`index.html` direto no navegador.
+
+## Colocar no ar (publicar) — guia em português simples
+
+Leia **`COMO_PUBLICAR.md`**: explica, sem termos técnicos, como pedir para a
+IA publicar ou como enviar pelo painel do Cloudflare Pages em um endereço
+novo, sem mexer no site atual `applivre.pages.dev`.
+
+Resumo: a página ainda **não está publicada**; publicação só depois do seu OK.
 
 ## Arquivos
 
