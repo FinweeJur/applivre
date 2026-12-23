@@ -2887,6 +2887,12 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 .g-rede__tag { display: inline-block; padding: .16rem .4rem; border: 1px solid var(--ink); background: var(--amarelo); color: var(--tema-primario-ink); font-family: var(--fonte-mono); font-size: .64rem; font-weight: 600; letter-spacing: .06em; line-height: 1.4; text-transform: uppercase; }
 .g-rede__card strong { font-family: var(--fonte-sans); font-size: .92rem; font-weight: 700; line-height: 1.4; }
 .g-rede__acao { margin-top: auto; padding-top: .35rem; font-family: var(--fonte-mono); font-size: .68rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px; }
+.g-orgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; }
+.g-org { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; min-width: 0; padding: .7rem .8rem; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); text-decoration: none; box-shadow: 2px 2px 0 var(--sombra); transition: transform .15s ease, box-shadow .15s ease, background-color .15s ease; }
+.g-org:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--sombra); background: var(--superficie-2); }
+.g-org__tag { display: inline-block; padding: .1rem .35rem; border: 1px solid var(--ink); background: var(--superficie); color: var(--ink); font-family: var(--fonte-mono); font-size: .58rem; font-weight: 600; letter-spacing: .05em; line-height: 1.4; text-transform: uppercase; }
+.g-org strong { font-family: var(--fonte-sans); font-size: .9rem; font-weight: 800; line-height: 1.25; }
+.g-org__acao { margin-top: auto; padding-top: .2rem; font-family: var(--fonte-mono); font-size: .62rem; font-weight: 600; letter-spacing: .03em; text-decoration: underline; text-underline-offset: 3px; text-transform: uppercase; }
 
 .g-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
 .g-chip { display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; padding: .32rem .55rem; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--fonte-mono); font-size: .68rem; font-weight: 500; line-height: 1.4; letter-spacing: .01em; text-align: left; text-decoration: none; overflow-wrap: anywhere; transition: background-color .15s ease, color .15s ease; }
@@ -3016,10 +3022,10 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
   .g-guia { grid-template-columns: 1fr; }
   .g-guia__head, .g-steps, .g-guia .g-chips { grid-column: 1; grid-row: auto; }
   .g-guia .g-chips { margin-top: -.2rem; }
-  .g-rede { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .g-rede, .g-orgs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 600px) {
-  .g-rede { grid-template-columns: 1fr; }
+  .g-rede, .g-orgs { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .g-two { grid-template-columns: 1fr; }
@@ -3059,7 +3065,7 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
       <a href="/criacao/">Criação</a>
       <a href="/ia-livre/">IA livre</a>
       <a href="/soberania/">SoberanIA</a>
-      <a href="/gambiarra/" aria-current="page">GambIArra</a>
+      <a href="/gambiarra/">GambIArra</a>
     </nav>
   </div>
 </header>
@@ -3268,6 +3274,9 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
     <h3 class="g-subh">Outras seções do AppLivre</h3>
     <p class="g-subh__nota">GambIArra é uma parte do AppLivre. Estes são os outros lugares do site ligados a este conteúdo.</p>
     <div class="g-rede"><a class="g-rede__card" href="/criacao/"><span class="g-rede__tag">Criação e Temas</span><strong>94 ferramentas, guia visual e os 9 temas visuais do AppLivre</strong><span class="g-rede__acao">Abrir Criação e Temas <span aria-hidden="true">→</span></span></a><a class="g-rede__card" href="/ia-livre/"><span class="g-rede__tag">IA livre</span><strong>17 kits de automação com IA aberta para ONGs e pequenas empresas</strong><span class="g-rede__acao">Abrir IA livre <span aria-hidden="true">→</span></span></a><a class="g-rede__card" href="/soberania/"><span class="g-rede__tag">SoberanIA</span><strong>89 projetos brasileiros, políticas de IA e documentos na íntegra</strong><span class="g-rede__acao">Abrir SoberanIA <span aria-hidden="true">→</span></span></a><a class="g-rede__card" href="/#catalogo"><span class="g-rede__tag">Catálogo</span><strong>312 aplicativos gratuitos ou de código aberto em português</strong><span class="g-rede__acao">Abrir Catálogo <span aria-hidden="true">→</span></span></a><button type="button" class="g-rede__card" data-open-radio><span class="g-rede__tag">Rádio AppLivre</span><strong>52 estações públicas, universitárias, comunitárias e populares no player do site</strong><span class="g-rede__acao">Abrir o rádio <span aria-hidden="true">▶</span></span></button><button type="button" class="g-rede__card" data-open-chat><span class="g-rede__tag">Assistente AppLivre</span><strong>Tire dúvidas sobre ferramentas, normas, rádio e conteúdo do site com fontes citadas</strong><span class="g-rede__acao">Abrir o assistente <span aria-hidden="true">→</span></span></button></div>
+    <h3 class="g-subh">Ecossistema AppLivre e organizações recomendadas</h3>
+    <p class="g-subh__nota">Projetos parceiros e organizações que o AppLivre recomenda como referência. <a href="/#ecossistema">Veja também a lista completa com resumos na home do AppLivre</a>.</p>
+    <div class="g-orgs"><a class="g-org" href="https://controlepopular.com.br/" target="_blank" rel="noopener"><span class="g-org__tag">Ecossistema</span><strong>Controle Popular</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://sementeiraprojetos.com.br/" target="_blank" rel="noopener"><span class="g-org__tag">Ecossistema</span><strong>Sementeira Projetos</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://boraparaopeba.sementeiraprojetos.com.br/" target="_blank" rel="noopener"><span class="g-org__tag">Sementeira</span><strong>Bora Paraopeba</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://ygg.sementeiraprojetos.com.br/" target="_blank" rel="noopener"><span class="g-org__tag">Sementeira</span><strong>Ygg</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://mutirao.sementeiraprojetos.com.br/" target="_blank" rel="noopener"><span class="g-org__tag">Sementeira</span><strong>Mutirão</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://assessoriajuridicapopular.blogspot.com/" target="_blank" rel="noopener"><span class="g-org__tag">Ecossistema</span><strong>AJP — Assessoria Jurídica Popular</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://rede.ipdms.org.br/" target="_blank" rel="noopener"><span class="g-org__tag">Ecossistema</span><strong>Fediverso da Advocacia Socioambiental</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://www.renap.org.br/" target="_blank" rel="noopener"><span class="g-org__tag">Referência</span><strong>RENAP</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://ipdms.org.br/" target="_blank" rel="noopener"><span class="g-org__tag">Referência</span><strong>IPDMS</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://finweejur.github.io/ampara-site/" target="_blank" rel="noopener"><span class="g-org__tag">Referência</span><strong>AMPARA</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://mab.org.br/" target="_blank" rel="noopener"><span class="g-org__tag">Referência</span><strong>MAB</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://www.instagram.com/institutoesperancamaria/" target="_blank" rel="noopener"><span class="g-org__tag">Referência</span><strong>Instituto Esperança Maria (Instagram)</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a><a class="g-org" href="https://codigonaobinario.org/" target="_blank" rel="noopener"><span class="g-org__tag">Referência</span><strong>Código Não Binário</strong><span class="g-org__acao">Saiba mais sobre <span aria-hidden="true">↗</span></span></a></div>
   </div>
 </section>
 
