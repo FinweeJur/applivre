@@ -175,6 +175,8 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
 .frent-card--temas { grid-column: span 5; border-top-color: #4A5F8F; }
 .frent-card--radio { grid-column: span 6; background: var(--ink); color: var(--paper); border-top-color: var(--yellow); }
 .frent-card--assistente { grid-column: span 6; background: var(--yellow); border-top-color: var(--ink); }
+.frent-card--gambiarra { grid-column: span 12; background: #FFE98A; border-top-color: var(--ink); }
+.frent-card--gambiarra p { max-width: 84ch; }
 .frent-card--radio .index { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 .frent-card--radio .tag { border-bottom-color: var(--paper); }
 .frent-card.frent-card--radio p, .frent-card.frent-card--radio .tile-note { color: #E9DFD6; }
@@ -310,7 +312,7 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
   .catalog-tools { grid-template-columns: 1fr; }
   .section-head--split { align-items: flex-start; }
   .frent-card--catalogo, .frent-card--criacao, .frent-card--ia, .frent-card--soberania,
-  .frent-card--temas, .frent-card--radio, .frent-card--assistente { grid-column: span 12; }
+  .frent-card--temas, .frent-card--radio, .frent-card--assistente, .frent-card--gambiarra { grid-column: span 12; }
   .frent-card__split { grid-template-columns: 1fr; }
   .mini-list--inline { border-left: 0; border-top: 1px dashed var(--ink); padding-left: 0; padding-top: 16px; grid-template-columns: repeat(3, 1fr); }
   .showcase__grid { grid-template-columns: 1fr; }

@@ -393,6 +393,8 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
 .frent-card--temas { grid-column: span 5; border-top-color: #4A5F8F; }
 .frent-card--radio { grid-column: span 6; background: var(--ink); color: var(--paper); border-top-color: var(--yellow); }
 .frent-card--assistente { grid-column: span 6; background: var(--yellow); border-top-color: var(--ink); }
+.frent-card--gambiarra { grid-column: span 12; background: #FFE98A; border-top-color: var(--ink); }
+.frent-card--gambiarra p { max-width: 84ch; }
 .frent-card--radio .index { background: var(--yellow); border-color: var(--yellow); color: var(--ink); }
 .frent-card--radio .tag { border-bottom-color: var(--paper); }
 .frent-card.frent-card--radio p, .frent-card.frent-card--radio .tile-note { color: #E9DFD6; }
@@ -528,7 +530,7 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
   .catalog-tools { grid-template-columns: 1fr; }
   .section-head--split { align-items: flex-start; }
   .frent-card--catalogo, .frent-card--criacao, .frent-card--ia, .frent-card--soberania,
-  .frent-card--temas, .frent-card--radio, .frent-card--assistente { grid-column: span 12; }
+  .frent-card--temas, .frent-card--radio, .frent-card--assistente, .frent-card--gambiarra { grid-column: span 12; }
   .frent-card__split { grid-template-columns: 1fr; }
   .mini-list--inline { border-left: 0; border-top: 1px dashed var(--ink); padding-left: 0; padding-top: 16px; grid-template-columns: repeat(3, 1fr); }
   .showcase__grid { grid-template-columns: 1fr; }
@@ -578,6 +580,7 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
       <nav class="site-nav" aria-label="Navegação principal">
         <a href="#catalogo">Catálogo</a>
         <a href="#secoes">Seções</a>
+        <a href="/gambiarra/">GambIArra</a>
         <a href="#vitrine">Vitrine</a>
         <a href="#acessibilidade">Acessibilidade</a>
         <a class="nav-cta" href="#secoes" data-magnetic="0.18">Seções em destaque <span aria-hidden="true">↓</span></a>
@@ -662,8 +665,8 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
       <div class="wrap">
         <header class="section-head" data-reveal="up">
           <p class="eyebrow">Subpáginas e ferramentas</p>
-          <h2 id="secoes-title">Seis lugares para continuar.</h2>
-          <p class="section-lead">Criação, IA livre, SoberanIA TecnologIA BR, Temas visuais, Rádio AppLivre e Assistente AppLivre — todos com acesso direto e destaque nesta página.</p>
+          <h2 id="secoes-title">Sete lugares para continuar.</h2>
+          <p class="section-lead">Criação, IA livre, SoberanIA TecnologIA BR, Temas visuais, Rádio AppLivre, Assistente AppLivre e GambIArra — a nova seção de tecnologias sociais e mutirões — todos com acesso direto e destaque nesta página.</p>
         </header>
 
         <div class="frentes-grid" data-stagger>
@@ -739,6 +742,18 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
             </ul>
             <button type="button" class="btn tile-action" data-open-chat data-magnetic="0.18">Abrir o assistente <span aria-hidden="true">→</span></button>
             <p class="tile-note">O chat abre no canto da tela, em qualquer página.</p>
+          </article>
+
+          <article class="frent-card frent-card--gambiarra" data-reveal="up">
+            <div class="frent-card__top"><span class="index">07</span><span class="tag">Nova seção</span></div>
+            <h3>GambIArra — tecnologias sociais, mutirões e direitos</h3>
+            <p>Acervo prático das soluções inventadas pelo povo brasileiro: cisternas, mutirões, redes comunitárias, moedas sociais, hortas, energia solar, comunicação popular e mais. Água, energia e dados são direitos, não mercadorias.</p>
+            <ul class="mini-list">
+              <li><strong>33</strong> fichas vivas de tecnologias sociais</li>
+              <li><strong>07</strong> guias práticos passo a passo</li>
+              <li><strong>11</strong> áreas, do saneamento à comunicação popular</li>
+            </ul>
+            <a class="text-link" href="/gambiarra/">Abrir GambIArra <span aria-hidden="true">→</span></a>
           </article>
         </div>
       </div>
@@ -867,6 +882,7 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
         <a href="/ia-livre/">IA livre</a>
         <a href="/soberania/">SoberanIA</a>
         <a href="/temas/">Temas</a>
+        <a href="/gambiarra/">GambIArra</a>
         <a href="/licenca/">Licença</a>
       </nav>
     </div>

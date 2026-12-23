@@ -2,9 +2,11 @@
 
 A landing virou a página inicial do AppLivre (`X:\DevCoder\applivre\index.html`).
 Ela tem hero com partículas reativas ao mouse, catálogo filtrável na própria
-página, seis seções em destaque (Criação, IA livre, SoberanIA TecnologIA BR,
-Temas, Rádio AppLivre e Assistente AppLivre), números do acervo e vitrine com
-interação ao rolar. Os botões têm hover e efeito magnético.
+página, sete seções em destaque (Criação, IA livre, SoberanIA TecnologIA BR,
+Temas, Rádio AppLivre, Assistente AppLivre e GambIArra), números do acervo e
+vitrine com interação ao rolar. Os botões têm hover e efeito magnético.
+A seção **GambIArra** fica em `/gambiarra/`, com 33 fichas de tecnologias
+sociais, 7 guias práticos, linha do tempo, avisos de segurança e fontes.
 
 O catálogo interativo antigo foi preservado em `catalogo/index.html`.
 `/catalogo` agora redireciona para a seção `#catalogo` da home; `/kit` e
