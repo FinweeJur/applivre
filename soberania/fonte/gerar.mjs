@@ -120,7 +120,7 @@ const REDE_APPLIVRE = `<!-- REDE-APPLIVRE-INICIO -->
 `;
 
 function paginaShell({ titulo, descricao, ativo, conteudo, caminho = '/' }) {
-  const urlPagina = 'https://applivre.pages.dev' + caminho;
+  const urlPagina = 'https://applivre-br.pages.dev' + caminho;
   const tituloCompleto = `${titulo} — SoberanIA TecnologIA BR — AppLivre`;
   const jsonLd = JSON.stringify({
     '@context': 'https://schema.org',
@@ -129,8 +129,8 @@ function paginaShell({ titulo, descricao, ativo, conteudo, caminho = '/' }) {
     description: descricao,
     url: urlPagina,
     inLanguage: 'pt-BR',
-    license: 'https://applivre.pages.dev/licenca/',
-    isPartOf: { '@type': 'WebSite', name: 'AppLivre', url: 'https://applivre.pages.dev/' }
+    license: 'https://applivre-br.pages.dev/licenca/',
+    isPartOf: { '@type': 'WebSite', name: 'AppLivre', url: 'https://applivre-br.pages.dev/' }
   }).replace(/</g, '\\u003c');
   return `<!DOCTYPE html>
 <html lang="pt-BR" data-tema="claro">

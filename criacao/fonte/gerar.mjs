@@ -351,13 +351,13 @@ const html = `<!DOCTYPE html>
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FFD400">
-<link rel="canonical" href="https://applivre.pages.dev/criacao/">
+<link rel="canonical" href="https://applivre-br.pages.dev/criacao/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="AppLivre">
 <meta property="og:title" content="Criação de sites e apps — Guia de design — AppLivre">
 <meta property="og:description" content="Guia de ferramentas gratuitas e open source para criação de sites e apps: cores, tipografia, ícones, ilustrações, imagens, mockups, hospedagem e APIs públicas.">
-<meta property="og:url" content="https://applivre.pages.dev/criacao/">
+<meta property="og:url" content="https://applivre-br.pages.dev/criacao/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Criação de sites e apps — Guia de design — AppLivre">
 <meta name="twitter:description" content="Ferramentas gratuitas e open source para criar sites e apps, explicadas em linguagem simples.">
@@ -365,7 +365,7 @@ const html = `<!DOCTYPE html>
 <link rel="alternate" type="text/plain" href="/llms.txt" title="Resumo do AppLivre para IA">
 <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Conteúdo completo do AppLivre para IA">
 <title>Criação de sites e apps — Guia de design — AppLivre</title>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Criação de sites e apps — Guia de design — AppLivre","description":"Guia de ferramentas gratuitas e open source para criação de sites e apps: cores, tipografia, ícones, ilustrações, imagens, mockups, hospedagem e APIs públicas.","url":"https://applivre.pages.dev/criacao/","inLanguage":"pt-BR","license":"https://applivre.pages.dev/licenca/","isPartOf":{"@type":"WebSite","name":"AppLivre","url":"https://applivre.pages.dev/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Criação de sites e apps — Guia de design — AppLivre","description":"Guia de ferramentas gratuitas e open source para criação de sites e apps: cores, tipografia, ícones, ilustrações, imagens, mockups, hospedagem e APIs públicas.","url":"https://applivre-br.pages.dev/criacao/","inLanguage":"pt-BR","license":"https://applivre-br.pages.dev/licenca/","isPartOf":{"@type":"WebSite","name":"AppLivre","url":"https://applivre-br.pages.dev/"}}</script>
 <link rel="icon" href="${FAVICON}">
 ${PREF_SCRIPT}
 <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -62,7 +62,7 @@ const totalCriacaoFerramentas = GUIA.secoes.filter((s) => Array.isArray(s.itens)
 const totalCriacaoApis = GUIA.secoes.find((s) => Array.isArray(s.categorias))?.todosItens.length || 0;
 
 add('resumo', 'Resumo do AppLivre nas condições atuais (18/12/2026)', '/', `
-O AppLivre (applivre.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto.
+O AppLivre (applivre-br.pages.dev) é um diretório em português de ferramentas gratuitas e de código aberto.
 Situação atual do catálogo: ${totalApps} ferramentas catalogadas em 10 categorias (${appsFree} gratuitas, ${appsOpen} open source, ${appsSemCadastro} sem cadastro, ${appsBrasil} brasileiras).
 Seções do site: Início (/), Catálogo (/catalogo), Kit sugerido (/kit), Usos e automação (/usos), Criação de sites e apps (/criacao/), SoberanIA TecnologIA BR (/soberania/), Kits de IA livre (/ia-livre/), Temas visuais (/temas/) e Licença e uso por IA (/licenca/).
 O site tem ainda o Assistente AppLivre (chatbot com IA e respostas baseadas no próprio site) e o Rádio AppLivre (player flutuante com ${ESTACOES.length} estações públicas, universitárias, comunitárias e populares verificadas em ${RADIO_VERIFICADO_EM}).
@@ -129,7 +129,7 @@ O Rádio AppLivre é um player flutuante com ${ESTACOES.length} estações de r�
 `);
 
 add('funcionalidade', 'Licença AGLP, uso por IA e coleta ética', '/licenca/', `
-O AppLivre usa a Licença AGLP (versão 1.0, 18/12/2026): permite ler, acessar, indexar, resumir, citar e usar o site e o conteúdo para fins pessoais ou comerciais, inclusive por sistemas de inteligência artificial, desde que com atribuição ao AppLivre (https://applivre.pages.dev) e link para a licença. É vedada a redistribuição comercial — vender, revender, sublicenciar ou distribuir comercialmente o site, o conteúdo, as bases /llms-full.txt e /conhecimento.json ou obras derivadas substanciais — sem autorização prévia por escrito. A coleta automatizada é bem-vinda quando ética: respeitar robots.txt, usar User-Agent honesto, manter 1 a 2 segundos entre requisições por host e não burlar login, CAPTCHA, limites ou bloqueios. A página /licenca/ traz o resumo e o texto; o repositório tem o arquivo LICENSE. Recursos para IA: /llms.txt, /llms-full.txt, /conhecimento.json, /sitemap.xml e /robots.txt. Ferramentas, marcas e documentos oficiais de terceiros mantêm suas próprias licenças.
+O AppLivre usa a Licença AGLP (versão 1.0, 18/12/2026): permite ler, acessar, indexar, resumir, citar e usar o site e o conteúdo para fins pessoais ou comerciais, inclusive por sistemas de inteligência artificial, desde que com atribuição ao AppLivre (https://applivre-br.pages.dev) e link para a licença. É vedada a redistribuição comercial — vender, revender, sublicenciar ou distribuir comercialmente o site, o conteúdo, as bases /llms-full.txt e /conhecimento.json ou obras derivadas substanciais — sem autorização prévia por escrito. A coleta automatizada é bem-vinda quando ética: respeitar robots.txt, usar User-Agent honesto, manter 1 a 2 segundos entre requisições por host e não burlar login, CAPTCHA, limites ou bloqueios. A página /licenca/ traz o resumo e o texto; o repositório tem o arquivo LICENSE. Recursos para IA: /llms.txt, /llms-full.txt, /conhecimento.json, /sitemap.xml e /robots.txt. Ferramentas, marcas e documentos oficiais de terceiros mantêm suas próprias licenças.
 `);
 
 // ───────── Catálogo de 312 aplicativos ─────────

@@ -35,8 +35,8 @@ publicação (sem arquivos internos nem senhas) para enviar.
 1. Entre em `dash.cloudflare.com` e faça login.
 2. No menu, abra **Trabalhadores e Páginas (Workers & Pages)** e clique em **Criar** / **Create**.
 3. Escolha **Pages** e depois a opção de **enviar arquivos** (Upload assets).
-4. Dê um nome novo ao projeto, por exemplo: `applivre-apresentacao`.
-   **Não use o nome `applivre`** — esse é o site atual e não deve ser trocado.
+4. Dê um nome ao projeto (o site publicado usa `applivre-br`).
+   O nome `applivre` só redireciona para o site novo.
 5. Envie a **pasta de publicação limpa** (peça para a IA preparar).
    Não envie a pasta inteira do projeto: ela tem arquivos internos que não
    devem ir para a internet.
@@ -54,12 +54,12 @@ Não é obrigatório saber o que cada botão faz.
 - Os botões de Criação, IA livre e SoberanIA abrem as páginas certas.
 - **Kit sugerido** e **Usos** abrem pelo catálogo.
 - No celular, o texto fica legível e não aparece rolagem para o lado.
-- O site atual `applivre.pages.dev` continua igual.
+- O endereço antigo `applivre.pages.dev` redireciona para `applivre-br.pages.dev`.
 
 ## Palavras técnicas traduzidas
 
 - **Deploy / publicar**: colocar a página na internet para qualquer pessoa abrir.
-- **Domínio**: o endereço da página (ex.: `applivre.pages.dev`).
+- **Domínio**: o endereço da página (ex.: `applivre-br.pages.dev`).
 - **HTTPS / cadeado**: conexão segura; aparece um cadeado no navegador.
 - **Hospedagem**: o serviço que mantém a página no ar; aqui usamos Cloudflare Pages.
 - **Redirecionamento interno**: faz `/kit` e `/usos` abrirem dentro do catálogo.
@@ -67,7 +67,7 @@ Não é obrigatório saber o que cada botão faz.
 
 ## O que não fazer
 
-- Não envie a página por cima do projeto `applivre` que já existe.
+- Não envie a página por cima do projeto `applivre-br` publicado.
 - Não apague nem substitua a página inicial atual do AppLivre sem confirmar.
 - Não envie `.env`, `.git` ou arquivos internos.
 - Não publique sem confirmar com o dono do projeto.

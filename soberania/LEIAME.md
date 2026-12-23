@@ -1,6 +1,6 @@
 # SoberanIA TecnologIA BR — página integrada ao AppLivre
 
-Página estática servida em `https://applivre.pages.dev/soberania/`.
+Página estática servida em `https://applivre-br.pages.dev/soberania/`.
 
 ## Arquivos
 

@@ -1,19 +1,19 @@
 # ==============================================================================
 # AppLivre — Política de rastreamento, coleta e uso por IA
-# https://applivre.pages.dev/robots.txt
+# https://applivre-br.pages.dev/robots.txt
 # Atualizado em: 2026-12-22
 #
 # RESUMO
 # Leitura, indexação, resumo e uso do AppLivre são bem-vindos para fins
 # pessoais ou comerciais, inclusive por sistemas de inteligência artificial,
-# desde que de forma ética e com atribuição ao AppLivre (https://applivre.pages.dev/).
+# desde que de forma ética e com atribuição ao AppLivre (https://applivre-br.pages.dev/).
 #
 # LICENÇA AGLP (v1.0)
 # Permite uso pessoal ou comercial com atribuição e link para a licença.
 # Veda a redistribuição comercial do site, do conteúdo, da base de
 # conhecimento (/conhecimento.json, /llms-full.txt) ou de obras derivadas
 # substanciais sem autorização prévia por escrito.
-# Texto completo: https://applivre.pages.dev/licenca/ e https://applivre.pages.dev/LICENSE
+# Texto completo: https://applivre-br.pages.dev/licenca/ e https://applivre-br.pages.dev/LICENSE
 #
 # COLETA ÉTICA
 # - Use User-Agent honesto, com nome e contato do agente.
@@ -62,5 +62,5 @@ Allow: /
 Disallow: /api/
 Crawl-delay: 1
 
-Sitemap: https://applivre.pages.dev/sitemap.xml
-Sitemap: https://applivre.pages.dev/sitemap-index.xml
+Sitemap: https://applivre-br.pages.dev/sitemap.xml
+Sitemap: https://applivre-br.pages.dev/sitemap-index.xml

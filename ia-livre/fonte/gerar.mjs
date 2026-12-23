@@ -205,11 +205,11 @@ const jsonld = JSON.stringify({
   '@type': 'WebPage',
   name: 'Kits de IA livre — AppLivre',
   description: `Kits de automação com inteligência artificial de código aberto para ONGs e pequenas empresas: ${KITS.length} receitas com semáforo de privacidade, mapa de ferramentas, RIS-Kernel da UFU, fine-tuning com pouco hardware e plano de 24 semanas.`,
-  url: 'https://applivre.pages.dev/ia-livre/',
+  url: 'https://applivre-br.pages.dev/ia-livre/',
   inLanguage: 'pt-BR',
   dateModified: ATUALIZADO,
-  license: 'https://applivre.pages.dev/licenca/',
-  isPartOf: { '@type': 'WebSite', name: 'AppLivre', url: 'https://applivre.pages.dev/' }
+  license: 'https://applivre-br.pages.dev/licenca/',
+  isPartOf: { '@type': 'WebSite', name: 'AppLivre', url: 'https://applivre-br.pages.dev/' }
 }).replace(/</g, '\\u003c');
 
 const dados = `window.__ILV_KITS=${JSON.stringify(KITS).replace(/</g, '\\u003c')};window.__ILV_PRIV=${JSON.stringify(PRIVACIDADE).replace(/</g, '\\u003c')};`;

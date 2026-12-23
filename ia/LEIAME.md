@@ -31,4 +31,4 @@ Com `--dist`, o gerador copia `robots.txt`, `sitemap.xml`, `llms.txt`, `llms-ful
 - **Vedado:** vender, revender, sublicenciar ou redistribuir comercialmente o site, o conteúdo, `/conhecimento.json`, `/llms-full.txt` ou obras derivadas substanciais sem autorização prévia por escrito.
 - **Terceiros:** ferramentas catalogadas, marcas, logos e documentos oficiais mantêm suas próprias licenças.
 
-O texto completo fica em `LICENSE` e em `https://applivre.pages.dev/licenca/`.
+O texto completo fica em `LICENSE` e em `https://applivre-br.pages.dev/licenca/`.

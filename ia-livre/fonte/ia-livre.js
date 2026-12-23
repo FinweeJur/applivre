@@ -73,7 +73,7 @@
       '**Receita:**\n' + k.passos.map(function (x, i) { return (i + 1) + '. ' + x; }).join('\n') + '\n' +
       '**Máquina mínima:** ' + k.maquina + '\n' +
       '**Privacidade:** ' + p.nome + ' (' + p.texto + ')\n' +
-      'Fonte: https://applivre.pages.dev/ia-livre/#' + k.id;
+      'Fonte: https://applivre-br.pages.dev/ia-livre/#' + k.id;
   }
   function avisar(msg) {
     var s = document.getElementById('aviso-a11y');

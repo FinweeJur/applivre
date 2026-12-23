@@ -23,7 +23,7 @@ Para parar, feche a janela preta. O comando por trás é:
 ## Publicar (colocar no ar) — guia em português simples
 
 Leia **`COMO_PUBLICAR.md`**. Resumo: use uma pasta limpa (sem `.env`, `.git`)
-e publique com Wrangler no projeto Cloudflare Pages `applivre`.
+e publique com Wrangler no projeto Cloudflare Pages `applivre-br`.
 
 ## Arquivos
 
@@ -56,8 +56,11 @@ e publique com Wrangler no projeto Cloudflare Pages `applivre`.
 
 ## Status
 
-Home integrada e **publicada** em `https://applivre.pages.dev/` em 22/12/2026
-(Cloudflare Pages, projeto `applivre`, branch `main`; deployment
-`https://237a2a81.applivre.pages.dev`). Testada localmente e conferida em
-produção: `/`, `/catalogo`, `/kit`, `/usos`, `/ia-livre/` e `/soberania/`
-respondem 200.
+Home integrada e **publicada** em `https://applivre-br.pages.dev/` em 22/12/2026
+(Cloudflare Pages, projeto `applivre-br`, branch `main`; deployment
+`https://cbc8a36a.applivre-br.pages.dev`). O endereço antigo
+`https://applivre.pages.dev/` responde 302 e redireciona para o novo,
+preservando o caminho e a consulta. Testada em produção: `/`, `/catalogo`,
+`/kit`, `/usos`, `/ia-livre/`, `/soberania/` e as páginas antigas de SoberanIA
+respondem 200. A navegação em iframe das páginas antigas foi desativada e
+`/kit` e `/usos` voltaram a abrir o catálogo interativo.

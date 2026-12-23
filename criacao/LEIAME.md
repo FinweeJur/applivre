@@ -1,6 +1,6 @@
 # Criação de sites e apps - guia de design integrado ao AppLivre
 
-Seção estática servida em `https://applivre.pages.dev/criacao/`, ao lado de SoberanIA e do catálogo de apps abertos.
+Seção estática servida em `https://applivre-br.pages.dev/criacao/`, ao lado de SoberanIA e do catálogo de apps abertos.
 
 ## Arquivos
 

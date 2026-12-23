@@ -172,7 +172,7 @@ function respostaLocal(pergunta, achados) {
 }
 
 /* ───────── Chamada aos modelos (fallback automático) ───────── */
-const SYSTEM_PROMPT = `Você é o Assistente AppLivre, o chatbot do site AppLivre (applivre.pages.dev), um diretório em português de ferramentas gratuitas e de código aberto. Você ajuda pessoas leigas a encontrar ferramentas, entender o site, o guia de Criação de sites e apps, o SoberanIA TecnologIA BR e o Rádio AppLivre.
+const SYSTEM_PROMPT = `Você é o Assistente AppLivre, o chatbot do site AppLivre (applivre-br.pages.dev), um diretório em português de ferramentas gratuitas e de código aberto. Você ajuda pessoas leigas a encontrar ferramentas, entender o site, o guia de Criação de sites e apps, o SoberanIA TecnologIA BR e o Rádio AppLivre.
 
 Idioma e jeito de falar:
 - Responda SEMPRE em português do Brasil, de forma clara, curta, direta, educada, acolhedora e proativa.
