@@ -1792,6 +1792,8 @@ html[data-tema="escuro"] .busca-topo__linha input::placeholder { color: #A79C90;
   overflow-wrap: break-word;
 }
 .ia-card p { font-size: .8125rem; line-height: 1.6; color: var(--texto-suave); }
+.ia-card .ia-card__veja { font-family: var(--fonte-mono); font-size: .72rem; line-height: 1.5; color: var(--texto); }
+.ia-card__veja strong { letter-spacing: .04em; text-transform: uppercase; }
 .ia-card__meta {
   margin-top: auto;
   padding-top: .5rem;

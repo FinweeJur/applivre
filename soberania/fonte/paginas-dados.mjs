@@ -233,6 +233,7 @@ export const EIXOS = [
             url: 'https://embrapii.org.br',
             tags: ['LLM', 'Open source', 'PT-BR'],
             texto: 'LLM open source de 4 bilhões de parâmetros para português, adaptado à realidade brasileira e fine-tunável por empresas com dados próprios.',
+            veja: { url: 'https://www.instagram.com/p/DhD2nqTGMyn/', rotulo: 'post da inovabra sobre o Lumi no Instagram (17/12/2026)' },
             meta: 'No ar · universidade e Embrapii'
           },
           {

@@ -251,6 +251,7 @@ function renderEixo(e) {
           <div class="ia-card__topo">${(it.tags || []).map((t) => tag(t)).join('')}</div>
           <h3>${linkExterno(it.url, esc(it.nome))}</h3>
           <p>${esc(it.texto)}</p>
+          ${it.veja ? `<p class="ia-card__veja"><strong>Veja também:</strong> ${linkExterno(it.veja.url, esc(it.veja.rotulo))}</p>` : ''}
           <p class="ia-card__meta">${esc(it.meta)}</p>
         </article>`).join('\n        ');
     return `<section class="secao" aria-labelledby="cat-${e.slug}-${ci + 1}">
