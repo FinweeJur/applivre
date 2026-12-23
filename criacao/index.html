@@ -3008,6 +3008,33 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 .pi--estrela { -webkit-mask-image: var(--pi-estrela); mask-image: var(--pi-estrela); }
 
 </style>
+<style id="av-style">
+
+/* applivre: alternador de visualização em blocos / lista compacta */
+[hidden] { display: none !important; }
+.av-view { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .6rem; margin: .9rem 0 .2rem; }
+.av-view__rotulo { font-family: var(--fonte-mono, monospace); font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave, #453F39); }
+.av-view .view-toggle { display: inline-flex; border: 1px solid var(--ink, #111); background: var(--bg, #FFF5EE); box-shadow: 3px 3px 0 var(--sombra, #111); }
+.av-view .view-btn { appearance: none; border: 0; border-right: 1px solid var(--ink, #111); background: transparent; color: var(--ink, #111); font-family: var(--fonte-mono, monospace); font-size: .68rem; font-weight: 600; letter-spacing: .06em; line-height: 1; padding: .55rem .7rem; min-height: 36px; cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; text-transform: uppercase; }
+.av-view .view-btn:last-child { border-right: 0; }
+.av-view .view-btn:hover { background: var(--amarelo, #FFD400); color: #111; }
+.av-view .view-btn.is-active { background: var(--ink, #111); color: var(--bg, #FFF5EE); }
+.av-view .view-btn:focus-visible { outline: 3px solid var(--foco, #0044CC); outline-offset: 2px; }
+
+.ia-cards.is-list { display: flex; flex-direction: column; gap: .45rem; }
+.ia-cards.is-list .ia-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title topo" "desc meta"; align-items: center; gap: .1rem .7rem; padding: .55rem .7rem; box-shadow: 2px 2px 0 var(--sombra); }
+.ia-cards.is-list .ia-card:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 var(--sombra); }
+.ia-cards.is-list .ia-card__topo { grid-area: topo; justify-content: flex-end; margin: 0; }
+.ia-cards.is-list .ia-card h3 { grid-area: title; margin: 0; font-size: .98rem; line-height: 1.2; }
+.ia-cards.is-list .ia-card > p:not(.ia-card__meta) { grid-area: desc; margin: 0; font-size: .8rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.ia-cards.is-list .ia-card__meta { grid-area: meta; margin: 0; padding: 0; border: 0; font-size: .64rem; line-height: 1.3; text-align: right; }
+@media (max-width: 560px) {
+  .ia-cards.is-list .ia-card { grid-template-columns: 1fr; grid-template-areas: "title" "desc" "meta"; }
+  .ia-cards.is-list .ia-card__topo { display: none; }
+  .ia-cards.is-list .ia-card__meta { text-align: left; }
+}
+
+</style>
 </head>
 <body>
 
@@ -3086,6 +3113,14 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
       </div>
       <p class="busca-topo__dica" id="busca-guia-dica">Digite para filtrar as ferramentas na hora e pressione Buscar para ir até os resultados. A busca acontece no seu navegador.</p>
     </form>
+<div class="av-view" role="group" aria-label="Visualização dos itens">
+  <span class="av-view__rotulo">Visualização</span>
+  <div class="view-toggle">
+    <button type="button" class="view-btn is-active" data-av-view="grid" aria-pressed="true">Blocos</button>
+    <button type="button" class="view-btn" data-av-view="list" aria-pressed="false">Lista compacta</button>
+  </div>
+</div>
+
 
     <div class="marquee" aria-hidden="true">
       <div class="marquee__trilha">
@@ -7237,5 +7272,33 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
 })();
 </script>
 <!-- AA-WIDGET-FIM -->
+<script>
+(function () {
+  'use strict';
+  var alvos = Array.prototype.slice.call(document.querySelectorAll('.ia-cards'));
+  var botoes = Array.prototype.slice.call(document.querySelectorAll('[data-av-view]'));
+  if (!alvos.length || !botoes.length) return;
+  var chave = 'applivre-vista-criacao';
+  function aplicar(vista) {
+    var lista = vista === 'list';
+    alvos.forEach(function (el) { el.classList.toggle('is-list', lista); });
+    botoes.forEach(function (b) {
+      var on = b.getAttribute('data-av-view') === vista;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var salva = 'grid';
+  try { salva = localStorage.getItem(chave) || 'grid'; } catch (e) {}
+  aplicar(salva === 'list' ? 'list' : 'grid');
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var vista = b.getAttribute('data-av-view') === 'list' ? 'list' : 'grid';
+      aplicar(vista);
+      try { localStorage.setItem(chave, vista); } catch (e) {}
+    });
+  });
+})();
+</script>
 </body>
 </html>

@@ -2789,6 +2789,7 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
   .cabecalho .nav { flex-wrap: nowrap; gap: .25rem .35rem; min-width: 0; }
   .cabecalho .nav a { padding: .28rem .48rem; font-size: .78rem; }
 }
+.nav a[href="/gambiarra/"] { --ic-link: var(--ic-pincel); }
 .gamb { display: block; min-width: 0; }
 .gamb .wrap { max-width: 1024px; }
 .gamb a { text-underline-offset: 4px; }
@@ -2835,6 +2836,21 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 .g-quote { margin: 1.7rem 0; max-width: 80ch; padding: 1.25rem 1.4rem; border: 1px solid var(--ink); border-left: 7px solid var(--amarelo); background: var(--superficie); box-shadow: 4px 4px 0 var(--sombra); }
 .g-quote q { display: block; font-family: var(--fonte-serif); font-style: italic; font-size: clamp(1.35rem, 2.5vw, 1.95rem); line-height: 1.12; color: var(--ink); quotes: '"' '"'; }
 .g-quote cite { display: block; margin-top: .8rem; font-family: var(--fonte-mono); font-size: .68rem; font-style: normal; letter-spacing: .06em; line-height: 1.45; text-transform: uppercase; color: var(--texto-suave); }
+/* Manifesto em faixa escura, com destaque lateral e texto em coluna */
+.g-manifesto { background: #111111; color: #FFF5EE; border-bottom: 1px solid var(--ink); }
+.g-manifesto .g-num { border-color: #FFF5EE; }
+.g-manifesto__grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.g-manifesto__title { color: #FFF5EE; font-size: clamp(1.75rem, 3.6vw, 2.75rem); }
+.g-manifesto__sub { color: #D9D0C6; }
+.g-manifesto .g-prose p { color: #E9DFD6; }
+.g-manifesto .g-prose strong { color: #FFF5EE; }
+.g-manifesto .g-prose em { color: #FFD400; }
+.g-quote--manifesto { margin: 1.2rem 0 1.1rem; max-width: none; background: #1C1815; border-color: #4A4038; border-left: 7px solid #FFD400; box-shadow: 5px 5px 0 #FFD400; }
+.g-quote--manifesto q { color: #FFF5EE; font-size: clamp(1.2rem, 2vw, 1.65rem); }
+.g-quote--manifesto cite { color: #BFB3A9; }
+.g-manifesto .g-chip { background: transparent; color: #FFF5EE; border-color: #6B6158; }
+.g-manifesto .g-chip:hover { background: #FFD400; color: #111111; border-color: #FFD400; }
+.g-manifesto__text { display: grid; gap: .15rem; }
 
 .g-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1rem; }
 .g-chip { display: inline-flex; align-items: center; gap: .25rem; max-width: 100%; padding: .32rem .55rem; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); font-family: var(--fonte-mono); font-size: .68rem; font-weight: 500; line-height: 1.4; letter-spacing: .01em; text-align: left; text-decoration: none; overflow-wrap: anywhere; transition: background-color .15s ease, color .15s ease; }
@@ -2880,8 +2896,21 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 .g-busca-wrap { flex: 1 1 240px; max-width: 330px; min-width: 0; }
 .g-busca { width: 100%; min-height: 40px; padding: .5rem .7rem; border: 1px solid var(--ink); border-radius: 0; background: var(--bg); color: var(--ink); font-family: var(--fonte-sans); font-size: .9rem; box-shadow: 3px 3px 0 var(--sombra); }
 .g-busca::placeholder { color: var(--texto-suave); opacity: .9; }
-.g-count { margin: .2rem 0 .9rem; font-family: var(--fonte-mono); font-size: .7rem; letter-spacing: .03em; line-height: 1.45; color: var(--texto-suave); }
+.g-cat-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: .2rem 0 .9rem; }
+.g-count { margin: 0; font-family: var(--fonte-mono); font-size: .7rem; letter-spacing: .03em; line-height: 1.45; color: var(--texto-suave); }
+.g-view { display: inline-flex; border: 1px solid var(--ink); background: var(--bg); box-shadow: 3px 3px 0 var(--sombra); }
+.g-view__btn { appearance: none; border: 0; border-right: 1px solid var(--ink); background: transparent; color: var(--ink); font-family: var(--fonte-mono); font-size: .68rem; font-weight: 600; letter-spacing: .06em; line-height: 1; padding: .55rem .7rem; min-height: 36px; cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; text-transform: uppercase; }
+.g-view__btn:last-child { border-right: 0; }
+.g-view__btn:hover { background: var(--amarelo); color: var(--tema-primario-ink); }
+.g-view__btn.is-active { background: var(--ink); color: var(--bg); }
 .g-fichas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; align-items: stretch; }
+.g-fichas.g-is-list { display: flex; flex-direction: column; gap: 7px; }
+.g-fichas.g-is-list .g-ficha { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 9px 12px; box-shadow: 3px 3px 0 var(--sombra); }
+.g-fichas.g-is-list .g-ficha:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--sombra); }
+.g-fichas.g-is-list .g-ficha__top { justify-content: flex-start; gap: 8px; }
+.g-fichas.g-is-list .g-ficha h3 { font-size: .98rem; line-height: 1.2; }
+.g-fichas.g-is-list .g-perrengue { font-size: .8rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.g-fichas.g-is-list .g-rows, .g-fichas.g-is-list .g-refs { display: none; }
 .g-ficha { display: flex; flex-direction: column; gap: .5rem; min-width: 0; padding: .9rem .9rem 1rem; border: 1px solid var(--ink); background: var(--superficie); box-shadow: 3px 3px 0 var(--sombra); transition: transform .16s ease, box-shadow .16s ease; }
 .g-ficha:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--sombra); }
 .g-ficha__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .5rem; font-family: var(--fonte-mono); font-size: .6rem; letter-spacing: .05em; line-height: 1.35; text-transform: uppercase; }
@@ -2947,6 +2976,7 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
   .g-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g-fichas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .g-cards3 { grid-template-columns: 1fr; }
+  .g-manifesto__grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .g-two { grid-template-columns: 1fr; }
@@ -3042,22 +3072,26 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 </section>
 
 
-<section class="g-sec" id="g-manifesto" aria-labelledby="g-manifesto-title">
+<section class="g-sec g-manifesto" id="g-manifesto" aria-labelledby="g-manifesto-title">
   <div class="wrap">
-    <header class="g-sec__head">
-      <span class="g-num">00 · Manifesto desta página</span>
-      <h2 class="g-h2" id="g-manifesto-title">O que chamam de gambiarra, nós chamamos de tecnologia social sem laboratório.</h2>
-      <p class="g-sub">Esta seção existe para virar a chave: aqui não se lamenta a falta — se documenta a invenção. Cada ficha abaixo conta de onde vem uma solução popular, como ela funciona na prática, para qual perrengue ela serve e quem precisa ser creditado por ela.</p>
-    </header>
-    <div class="g-prose"><p>A escassez brasileira não é acidente natural: é distribuição histórica. Enquanto grandes empresas disputam tarifas, contratos e patentes, a maioria da população aprendeu há séculos a resolver com o que tem à mão — cisterna no quintal, mutirão na laje, rádio no poste, moeda no bairro, antena no barraco. Isso não é improviso pobre: é <strong>engenharia popular</strong>, com método, memória e aperfeiçoamento coletivo.</p>
+    <div class="g-manifesto__grid">
+      <div class="g-manifesto__side">
+        <span class="g-num">00 · Manifesto desta página</span>
+        <h2 class="g-h2 g-manifesto__title" id="g-manifesto-title">O que chamam de gambiarra, nós chamamos de tecnologia social sem laboratório.</h2>
+        <p class="g-sub g-manifesto__sub">Esta seção existe para virar a chave: aqui não se lamenta a falta — se documenta a invenção. Cada ficha abaixo conta de onde vem uma solução popular, como ela funciona na prática, para qual perrengue ela serve e quem precisa ser creditado por ela.</p>
+        <blockquote class="g-quote g-quote--manifesto">
+          <q>Modernizar o passado é uma evolução musical.</q>
+          <cite>Chico Science &amp; Nação Zumbi — “Monólogo ao Pé do Ouvido”, abertura de Da Lama ao Caos, 1994</cite>
+        </blockquote>
+        <div class="g-chips"><a class="g-chip" href="https://teses.usp.br/teses/disponiveis/16/16133/tde-02072013-134355/publico/Fundamentos_Gambiarra_Rodrigo_Boufleur_Revisada.pdf" target="_blank" rel="noopener">Fundamentos da Gambiarra — tese FAU-USP (Boufleur, 2013)</a><a class="g-chip" href="https://veja.abril.com.br/coluna/veja-gente/gambiarra-e-tatica-dos-pobres-diz-professora-ufmg-sobre-desigualdade/" target="_blank" rel="noopener">“Gambiarra é tática dos pobres” — pesquisa UFMG</a><a class="g-chip" href="https://www.nexojornal.com.br/externo/2026/11/22/sao-clemente-samba-enredo-2027-gambiarra-criatividade" target="_blank" rel="noopener">São Clemente anuncia enredo sobre gambiarra para 2027 — Nexo</a></div>
+      </div>
+      <div class="g-manifesto__text">
+        <div class="g-prose"><p>A escassez brasileira não é acidente natural: é distribuição histórica. Enquanto grandes empresas disputam tarifas, contratos e patentes, a maioria da população aprendeu há séculos a resolver com o que tem à mão — cisterna no quintal, mutirão na laje, rádio no poste, moeda no bairro, antena no barraco. Isso não é improviso pobre: é <strong>engenharia popular</strong>, com método, memória e aperfeiçoamento coletivo.</p>
 <p>A academia já reconheceu isso: a gambiarra tem linhagem pesquisada — da “jacuba” dos trabalhadores paulistas analisada por Sabrina Sedlmayer (UFMG) à tese premiada na FAU-USP que propõe os <em>Fundamentos da Gambiarra</em>; a professora da UFMG descreve a prática como “tática dos pobres” diante da desigualdade estrutural. O samba-enredo da São Clemente para 2027 vai levar a gambiarra para a avenida: a criatividade popular devolvendo ao país a autoria das suas soluções.</p>
 <p>Nesta edição, a página assume uma perspectiva explícita: <strong>água, energia e dados são bens comuns e direitos, não mercadorias</strong>. Os números mostram por quê: o semiárido construiu quase um milhão de cisternas comunitárias enquanto a água vira ativo financeiro; o povo instala solar nos telhados enquanto a rede perde bilhões em falhas e furtos; as comunidades montam redes próprias enquanto os dados são extraídos como matéria-prima. Não faltam soluções — falta reconhecimento, crédito e escala.</p></div>
-    <blockquote class="g-quote">
-      <q>Modernizar o passado é uma evolução musical.</q>
-      <cite>Chico Science &amp; Nação Zumbi — “Monólogo ao Pé do Ouvido”, abertura de Da Lama ao Caos, 1994</cite>
-    </blockquote>
-    <div class="g-prose"><p>É essa a linha que seguimos: <strong>modernizar o passado</strong> com técnica e organização, sem abandonar raiz nem território. As fichas são roteiros gerais, nunca receitas para riscos elétricos ou sanitários — práticas perigosas aparecem documentadas, sempre com alerta e caminho legal ao lado. E toda vez que você replicar uma ideia daqui, credite quem veio antes: autoria popular também é direito.</p></div>
-    <div class="g-chips"><a class="g-chip" href="https://teses.usp.br/teses/disponiveis/16/16133/tde-02072013-134355/publico/Fundamentos_Gambiarra_Rodrigo_Boufleur_Revisada.pdf" target="_blank" rel="noopener">Fundamentos da Gambiarra — tese FAU-USP (Boufleur, 2013)</a><a class="g-chip" href="https://veja.abril.com.br/coluna/veja-gente/gambiarra-e-tatica-dos-pobres-diz-professora-ufmg-sobre-desigualdade/" target="_blank" rel="noopener">“Gambiarra é tática dos pobres” — pesquisa UFMG</a><a class="g-chip" href="https://www.nexojornal.com.br/externo/2026/11/22/sao-clemente-samba-enredo-2027-gambiarra-criatividade" target="_blank" rel="noopener">São Clemente anuncia enredo sobre gambiarra para 2027 — Nexo</a></div>
+        <div class="g-prose"><p>É essa a linha que seguimos: <strong>modernizar o passado</strong> com técnica e organização, sem abandonar raiz nem território. As fichas são roteiros gerais, nunca receitas para riscos elétricos ou sanitários — práticas perigosas aparecem documentadas, sempre com alerta e caminho legal ao lado. E toda vez que você replicar uma ideia daqui, credite quem veio antes: autoria popular também é direito.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -3125,7 +3159,13 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
         <input class="g-busca" id="g-busca" type="search" placeholder="Buscar solução… ex.: cisterna, rádio" aria-controls="g-fichas" autocomplete="off">
       </div>
     </div>
-    <p class="g-count" id="g-count" role="status" aria-live="polite">Mostrando 33 de 33 fichas</p>
+    <div class="g-cat-bar">
+      <p class="g-count" id="g-count" role="status" aria-live="polite">Mostrando 33 de 33 fichas</p>
+      <div class="g-view" role="group" aria-label="Visualização das fichas">
+        <button type="button" class="g-view__btn is-active" data-g-view="grid" aria-pressed="true">Blocos</button>
+        <button type="button" class="g-view__btn" data-g-view="list" aria-pressed="false">Lista compacta</button>
+      </div>
+    </div>
     <div class="g-fichas" id="g-fichas">
       <article class="g-ficha" data-g-area="agua"><div class="g-ficha__top"><span class="g-badge">Água &amp; Sanitário</span><span class="g-escala">escala: família/vila</span></div><h3>Cisterna de placas</h3><p class="g-perrengue"><b>Perrengue</b> ter água boa perto de casa onde a chuva é pouca e o carro-pipa demora.</p><dl class="g-rows"><div><dt>Origem</dt><dd>Brasil da convivência com o semiárido: tecnologia social aperfeiçoada por organizações comunitárias e difundida há décadas; passou de 500 mil (até 2011) para 836 mil+ unidades somadas às “segundas águas”.</dd></div><div><dt>Prática</dt><dd>Painéis pré-moldados montam reservatório fechado de cerca de 16 m³; capta a água da chuva do telhado; distribuição por gravidade para torneira e mangueira de quintal. Construção típica em mutirão de troca de dias.</dd></div><div><dt>Cuidados</dt><dd>Limpeza periódica do reservatório, boia/torneira regulada e vedação contra mosquitos. Água guardada há muito tempo deve ser tratada antes de beber.</dd></div></dl><div class="g-refs"><a class="g-chip" href="https://www.conselhoparlamentar.org.br/programa-leva-54-mil-tecnologias-sociais-a-familias-do-semiarido/" target="_blank" rel="noopener">balanço oficial 836 mil +</a><a class="g-chip" href="https://asabrasil.org.br/2011/12/07/agricultora-atesta-valor-da-cisterna-de-placa-na-sua-vida-e-no-confia-na-de-plstico/" target="_blank" rel="noopener">por que placas (ASA)</a><a class="g-chip" href="https://asabrasil.org.br/2025/08/27/programa-cisternas-e-adaptacao-as-mudancas-climaticas-sao-tema-de-debate-no-primeiro-dia-do-semiarido-show/" target="_blank" rel="noopener">cisternas &amp; clima (2025)</a></div></article>
 <article class="g-ficha" data-g-area="agua"><div class="g-ficha__top"><span class="g-badge">Água &amp; Sanitário</span><span class="g-escala">escala: propriedade/associação</span></div><h3>Barragem subterrânea (a caixa d’água do sertão)</h3><p class="g-perrengue"><b>Perrengue</b> produzir comida mesmo quando chove fora de hora, mantendo umidade no solo por semanas.</p><dl class="g-rows"><div><dt>Origem</dt><dd>Desenvolvida para armazenar a água da chuva dentro do próprio solo, em regiões de chuvas concentradas; hoje integra o pacote de convivência com o semiárido junto com a cisterna e o fogão ecológico.</dd></div><div><dt>Prática</dt><dd>Muro subterrâneo construído em curva de nível intercepta o fluxo de água; a lâmina d’água fica sob a terra protegida da evaporação; plantio direto aproveita a úmida durante o verão.</dd></div><div><dt>Cuidados</dt><dd>Exige estudo do relevo e orientação técnica — é obra de comunidade, feita em conjunto e planejada na estação chuvosa.</dd></div></dl><div class="g-refs"><a class="g-chip" href="https://semiaridovivo.org/pt/barragem-subterranea-e-caixa-dagua-do-sertao/" target="_blank" rel="noopener">Semiárido Vivo — barragem subterrânea</a></div></article>
@@ -6904,6 +6944,31 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
   });
   if (busca) busca.addEventListener('input', aplicar);
   aplicar();
+
+  /* Alterna fichas entre blocos e lista compacta */
+  var botoesVista = Array.prototype.slice.call(document.querySelectorAll('[data-g-view]'));
+  if (grade && botoesVista.length) {
+    var chaveVista = 'applivre-vista-gambiarra';
+    function aplicarVista(vista) {
+      var lista = vista === 'list';
+      grade.classList.toggle('g-is-list', lista);
+      botoesVista.forEach(function (b) {
+        var on = b.getAttribute('data-g-view') === vista;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    var salva = 'grid';
+    try { salva = localStorage.getItem(chaveVista) || 'grid'; } catch (e) {}
+    aplicarVista(salva === 'list' ? 'list' : 'grid');
+    botoesVista.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var vista = b.getAttribute('data-g-view') === 'list' ? 'list' : 'grid';
+        aplicarVista(vista);
+        try { localStorage.setItem(chaveVista, vista); } catch (e) {}
+      });
+    });
+  }
 
   /* Índice automático das fontes externas citadas no conteúdo */
   var lista = document.getElementById('g-auto-index');

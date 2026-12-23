@@ -2781,6 +2781,35 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 .tema-card__btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); box-shadow: 3px 3px 0 var(--amarelo); }
 .temas-nota { margin-top: .8rem; font-family: var(--fonte-mono); font-size: .68rem; line-height: 1.55; color: var(--texto-suave); }
 </style>
+<style id="av-style">
+
+/* applivre: alternador de visualização em blocos / lista compacta */
+[hidden] { display: none !important; }
+.av-view { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .6rem; margin: .9rem 0 .2rem; }
+.av-view__rotulo { font-family: var(--fonte-mono, monospace); font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--texto-suave, #453F39); }
+.av-view .view-toggle { display: inline-flex; border: 1px solid var(--ink, #111); background: var(--bg, #FFF5EE); box-shadow: 3px 3px 0 var(--sombra, #111); }
+.av-view .view-btn { appearance: none; border: 0; border-right: 1px solid var(--ink, #111); background: transparent; color: var(--ink, #111); font-family: var(--fonte-mono, monospace); font-size: .68rem; font-weight: 600; letter-spacing: .06em; line-height: 1; padding: .55rem .7rem; min-height: 36px; cursor: pointer; display: inline-flex; align-items: center; gap: .3rem; text-transform: uppercase; }
+.av-view .view-btn:last-child { border-right: 0; }
+.av-view .view-btn:hover { background: var(--amarelo, #FFD400); color: #111; }
+.av-view .view-btn.is-active { background: var(--ink, #111); color: var(--bg, #FFF5EE); }
+.av-view .view-btn:focus-visible { outline: 3px solid var(--foco, #0044CC); outline-offset: 2px; }
+
+.temas-grade.is-list { display: flex; flex-direction: column; gap: .5rem; }
+.temas-grade.is-list .tema-card { display: block; padding: .55rem .75rem; border-width: 1px; box-shadow: 2px 2px 0 var(--sombra); }
+.temas-grade.is-list .tema-preview,
+.temas-grade.is-list .tema-swatches,
+.temas-grade.is-list .tema-medida { display: none; }
+.temas-grade.is-list .tema-card__info { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "kicker btn" "title btn" "desc btn"; gap: .1rem .8rem; align-items: center; }
+.temas-grade.is-list .tema-card__info .kicker { grid-area: kicker; }
+.temas-grade.is-list .tema-card__info h3 { grid-area: title; margin: 0; font-family: var(--fonte-sans); font-size: .98rem; line-height: 1.2; text-transform: none; letter-spacing: -.01em; }
+.temas-grade.is-list .tema-card__info p:not(.tema-medida) { grid-area: desc; margin: 0; font-size: .8rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.temas-grade.is-list .tema-card__btn { grid-area: btn; min-height: 34px; padding: .35rem .7rem; font-size: .7rem; }
+@media (max-width: 560px) {
+  .temas-grade.is-list .tema-card__info { grid-template-columns: 1fr; grid-template-areas: "kicker" "title" "desc" "btn"; }
+  .temas-grade.is-list .tema-card__btn { justify-self: start; margin-top: .25rem; }
+}
+
+</style>
 </head>
 <body>
 
@@ -2838,6 +2867,14 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
   <section class="principio" id="temas" aria-labelledby="temas-titulo">
     <span class="kicker">Escolha o tema</span>
     <h2 class="titulo-bloco" id="temas-titulo">Nove paletas, um só conteúdo</h2>
+<div class="av-view" role="group" aria-label="Visualização dos itens">
+  <span class="av-view__rotulo">Visualização</span>
+  <div class="view-toggle">
+    <button type="button" class="view-btn is-active" data-av-view="grid" aria-pressed="true">Blocos</button>
+    <button type="button" class="view-btn" data-av-view="list" aria-pressed="false">Lista compacta</button>
+  </div>
+</div>
+
     <div class="temas-grade">      <article class="tema-card" data-tema-card="pequi" aria-labelledby="tema-nome-pequi">
         <div class="tema-preview" style="--tp-bg:#0d0b08;--tp-surface:#171310;--tp-ink:#f7f0e6;--tp-soft:#cbbda9;--tp-accent:#e4b33c;--tp-accent-ink:#1a1408;--tp-brand:#f2701d;--tp-border:#3a3129" aria-hidden="true">
           <div class="tema-preview__topo"><span>APPLIVRE_</span><span class="tema-preview__chip">Aa</span></div>
@@ -6671,5 +6708,33 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
 })();
 </script>
 <!-- AA-WIDGET-FIM -->
+<script>
+(function () {
+  'use strict';
+  var alvos = Array.prototype.slice.call([document.querySelector('.temas-grade')].filter(Boolean));
+  var botoes = Array.prototype.slice.call(document.querySelectorAll('[data-av-view]'));
+  if (!alvos.length || !botoes.length) return;
+  var chave = 'applivre-vista-temas';
+  function aplicar(vista) {
+    var lista = vista === 'list';
+    alvos.forEach(function (el) { el.classList.toggle('is-list', lista); });
+    botoes.forEach(function (b) {
+      var on = b.getAttribute('data-av-view') === vista;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+  var salva = 'grid';
+  try { salva = localStorage.getItem(chave) || 'grid'; } catch (e) {}
+  aplicar(salva === 'list' ? 'list' : 'grid');
+  botoes.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var vista = b.getAttribute('data-av-view') === 'list' ? 'list' : 'grid';
+      aplicar(vista);
+      try { localStorage.setItem(chave, vista); } catch (e) {}
+    });
+  });
+})();
+</script>
 </body>
 </html>

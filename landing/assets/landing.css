@@ -251,8 +251,17 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
 }
 .chip:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); background: #FFFDF8; }
 .chip.is-active { background: var(--yellow); font-weight: 800; }
-.catalog-count { margin: 20px 0 14px; font-family: var(--font-mono); font-size: .78rem; color: var(--mute); }
+.catalog-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 20px 0 14px; }
+.catalog-count { margin: 0; font-family: var(--font-mono); font-size: .78rem; color: var(--mute); }
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.catalog-grid.is-list { display: flex; flex-direction: column; gap: 7px; }
+.catalog-grid.is-list .app-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top link" "title link" "desc link"; align-items: center; gap: 2px 14px; padding: 9px 12px; box-shadow: 3px 3px 0 var(--ink); }
+.catalog-grid.is-list .app-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.catalog-grid.is-list .app-card__top { grid-area: top; justify-content: flex-start; gap: 8px; font-size: .6rem; }
+.catalog-grid.is-list .app-card h3 { grid-area: title; font-size: .98rem; line-height: 1.2; }
+.catalog-grid.is-list .app-card__desc { grid-area: desc; font-size: .8rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.catalog-grid.is-list .app-card__flags { display: none; }
+.catalog-grid.is-list .app-card__link { grid-area: link; margin-top: 0; white-space: nowrap; font-size: .8rem; }
 .app-card {
   border: var(--line); background: #FFFDF8; padding: 18px; display: flex; flex-direction: column; gap: 9px;
   transition: transform .16s ease, box-shadow .16s ease; min-width: 0;
@@ -380,6 +389,8 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
   .final-cta__inner { align-items: flex-start; }
   .stage-frame { box-shadow: 4px 4px 0 var(--ink); }
   .catalog-grid { grid-template-columns: 1fr; }
+  .catalog-grid.is-list .app-card { grid-template-columns: 1fr; grid-template-areas: "top" "title" "desc" "link"; gap: 3px; }
+  .catalog-grid.is-list .app-card__link { margin-top: 2px; }
   .catalog-more { align-items: stretch; flex-direction: column; }
   .catalog-more .btn { justify-content: center; }
 }

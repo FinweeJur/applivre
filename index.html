@@ -9,7 +9,7 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="google-site-verification" content="eXd1SoEvDfz5jatVmu3DCPc6n3uGlGSucqg2N5x80FI">
   <link rel="canonical" href="https://applivre-br.pages.dev/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23FFD400'/%3E%3Cpath d='M32 8l6 18 18 6-18 6-6 18-6-18-18-6 18-6z' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FFF5EE'/%3E%3Crect x='4' y='4' width='24' height='24' fill='%23FFD400' stroke='%23111' stroke-width='3'/%3E%3Crect x='11' y='11' width='10' height='10' fill='%23111'/%3E%3C/svg%3E">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="AppLivre">
@@ -469,8 +469,17 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
 }
 .chip:hover { transform: translate(-1px, -1px); box-shadow: 2px 2px 0 var(--ink); background: #FFFDF8; }
 .chip.is-active { background: var(--yellow); font-weight: 800; }
-.catalog-count { margin: 20px 0 14px; font-family: var(--font-mono); font-size: .78rem; color: var(--mute); }
+.catalog-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap; margin: 20px 0 14px; }
+.catalog-count { margin: 0; font-family: var(--font-mono); font-size: .78rem; color: var(--mute); }
 .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.catalog-grid.is-list { display: flex; flex-direction: column; gap: 7px; }
+.catalog-grid.is-list .app-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "top link" "title link" "desc link"; align-items: center; gap: 2px 14px; padding: 9px 12px; box-shadow: 3px 3px 0 var(--ink); }
+.catalog-grid.is-list .app-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); }
+.catalog-grid.is-list .app-card__top { grid-area: top; justify-content: flex-start; gap: 8px; font-size: .6rem; }
+.catalog-grid.is-list .app-card h3 { grid-area: title; font-size: .98rem; line-height: 1.2; }
+.catalog-grid.is-list .app-card__desc { grid-area: desc; font-size: .8rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.catalog-grid.is-list .app-card__flags { display: none; }
+.catalog-grid.is-list .app-card__link { grid-area: link; margin-top: 0; white-space: nowrap; font-size: .8rem; }
 .app-card {
   border: var(--line); background: #FFFDF8; padding: 18px; display: flex; flex-direction: column; gap: 9px;
   transition: transform .16s ease, box-shadow .16s ease; min-width: 0;
@@ -598,6 +607,8 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
   .final-cta__inner { align-items: flex-start; }
   .stage-frame { box-shadow: 4px 4px 0 var(--ink); }
   .catalog-grid { grid-template-columns: 1fr; }
+  .catalog-grid.is-list .app-card { grid-template-columns: 1fr; grid-template-areas: "top" "title" "desc" "link"; gap: 3px; }
+  .catalog-grid.is-list .app-card__link { margin-top: 2px; }
   .catalog-more { align-items: stretch; flex-direction: column; }
   .catalog-more .btn { justify-content: center; }
 }
@@ -639,10 +650,10 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
     <section class="hero" id="top" aria-labelledby="hero-title">
       <canvas id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero__deco hero__deco--one" data-parallax="0.16" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="64" height="64"><path d="M32 2l7 23 23 7-23 7-7 23-7-23-23-7 23-7z" fill="#FFD400" stroke="#111" stroke-width="3"/></svg>
+        <svg viewBox="0 0 64 64" width="64" height="64"><path d="M43 6a15 15 0 0 0-14 20L8 47a6 6 0 0 0 8.5 8.5L37 35a15 15 0 0 0 20-14l-9 9-8-2-2-8 9-9a15 15 0 0 0-4-5z" fill="#FFD400" stroke="#111" stroke-width="3.2" stroke-linejoin="round"/></svg>
       </div>
       <div class="hero__deco hero__deco--two" data-parallax="-0.14" aria-hidden="true">
-        <svg viewBox="0 0 64 64" width="48" height="48"><path d="M32 2l7 23 23 7-23 7-7 23-7-23-23-7 23-7z" fill="#111"/></svg>
+        <svg viewBox="0 0 48 48" width="42" height="42"><rect x="4" y="4" width="16" height="16" fill="#111"/><rect x="28" y="4" width="16" height="16" fill="none" stroke="#111" stroke-width="3"/><rect x="4" y="28" width="16" height="16" fill="none" stroke="#111" stroke-width="3"/><rect x="28" y="28" width="16" height="16" fill="#111"/></svg>
       </div>
 
       <div class="wrap hero__grid">
@@ -699,7 +710,13 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
           </div>
           <div class="catalog-chips" id="catalogo-chips" role="group" aria-label="Filtrar por categoria"></div>
         </div>
-        <p class="catalog-count" id="catalogo-contagem" aria-live="polite">Carregando o catálogo…</p>
+        <div class="catalog-bar">
+          <p class="catalog-count" id="catalogo-contagem" aria-live="polite">Carregando o catálogo…</p>
+          <div class="view-toggle" data-view-group="#catalogo-grade" data-view-key="catalogo" role="group" aria-label="Visualização do catálogo">
+            <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true">Blocos</button>
+            <button type="button" class="view-btn" data-view="list" aria-pressed="false">Lista compacta</button>
+          </div>
+        </div>
         <div class="catalog-grid" id="catalogo-grade" aria-live="polite"></div>
         <div class="catalog-more">
           <button type="button" class="btn btn--ghost" id="catalogo-mais" data-magnetic="0.14">Mostrar mais aplicativos</button>
@@ -717,7 +734,7 @@ h3 { margin: 0 0 12px; font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.
         </header>
 
         <div class="secoes-bar" data-reveal="fade">
-          <div class="view-toggle" role="group" aria-label="Visualização das seções">
+          <div class="view-toggle" data-view-group=".frentes-grid" data-view-key="secoes" role="group" aria-label="Visualização das seções">
             <button type="button" class="view-btn is-active" data-view="grid" aria-pressed="true">Blocos</button>
             <button type="button" class="view-btn" data-view="list" aria-pressed="false">Lista compacta</button>
           </div>
@@ -1729,28 +1746,31 @@ if (typeof document !== 'undefined') {
     });
   }
 
-  /* 6. Alterna a vitrine de seções entre blocos com prévia e lista compacta */
+  /* 6. Alterna grades entre blocos e lista compacta (seções e catálogo) */
   function initViewToggle() {
-    const grid = document.querySelector('.frentes-grid');
-    const buttons = [...document.querySelectorAll('[data-view]')];
-    if (!grid || !buttons.length) return;
-    function apply(view) {
-      const list = view === 'list';
-      grid.classList.toggle('is-list', list);
+    document.querySelectorAll('[data-view-group]').forEach(group => {
+      const target = document.querySelector(group.dataset.viewGroup);
+      const buttons = [...group.querySelectorAll('[data-view]')];
+      if (!target || !buttons.length) return;
+      const key = 'applivre-vista-' + (group.dataset.viewKey || 'grade');
+      function apply(view) {
+        const list = view === 'list';
+        target.classList.toggle('is-list', list);
+        buttons.forEach(btn => {
+          const on = btn.dataset.view === view;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+      let saved = 'grid';
+      try { saved = localStorage.getItem(key) || 'grid'; } catch (e) {}
+      apply(saved === 'list' ? 'list' : 'grid');
       buttons.forEach(btn => {
-        const on = btn.dataset.view === view;
-        btn.classList.toggle('is-active', on);
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    }
-    let saved = 'grid';
-    try { saved = localStorage.getItem('applivre-vista-secoes') || 'grid'; } catch (e) {}
-    apply(saved === 'list' ? 'list' : 'grid');
-    buttons.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const view = btn.dataset.view === 'list' ? 'list' : 'grid';
-        apply(view);
-        try { localStorage.setItem('applivre-vista-secoes', view); } catch (e) {}
+        btn.addEventListener('click', () => {
+          const view = btn.dataset.view === 'list' ? 'list' : 'grid';
+          apply(view);
+          try { localStorage.setItem(key, view); } catch (e) {}
+        });
       });
     });
   }

@@ -2782,6 +2782,16 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 .temas-nota { margin-top: .8rem; font-family: var(--fonte-mono); font-size: .68rem; line-height: 1.55; color: var(--texto-suave); }
 
 </style>
+<style id="av-style-soberania">
+
+.repos-ia.grade--lista { display: flex; flex-direction: column; gap: .5rem; }
+.repos-ia.grade--lista .repo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding: .55rem .7rem; box-shadow: 2px 2px 0 var(--sombra); }
+.repos-ia.grade--lista .repo__topo { justify-content: flex-start; }
+.repos-ia.grade--lista .repo__titulo { margin: 0; font-size: .95rem; line-height: 1.2; }
+.repos-ia.grade--lista .repo__desc { margin: 0; font-size: .8rem; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+.repos-ia.grade--lista .repo__tags, .repos-ia.grade--lista .repo__meta { display: none; }
+
+</style>
 </head>
 <body>
 
@@ -3876,6 +3886,7 @@ window.PROJETOS = [
   function aplicarVisao(visao, avisar, persistir) {
     visaoAtual = visao === 'lista' ? 'lista' : 'blocos';
     if (gradeEl) gradeEl.classList.toggle('grade--lista', visaoAtual === 'lista');
+    var reposIaLista = document.getElementById('repos-ia-grade'); if (reposIaLista) reposIaLista.classList.toggle('grade--lista', visaoAtual === 'lista');
     if (btnVisaoBlocos) btnVisaoBlocos.setAttribute('aria-pressed', visaoAtual === 'blocos' ? 'true' : 'false');
     if (btnVisaoLista) btnVisaoLista.setAttribute('aria-pressed', visaoAtual === 'lista' ? 'true' : 'false');
     if (persistir) guardar('visao', visaoAtual);
