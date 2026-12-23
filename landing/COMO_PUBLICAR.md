@@ -2,8 +2,9 @@
 
 Guia em português simples. Sem terminal, sem código.
 
-A landing agora é a **página inicial** do AppLivre. O catálogo interativo fica
-em `/catalogo`, o kit em `/kit` e as receitas em `/usos`.
+A landing agora é a **página inicial** do AppLivre. O catálogo fica na própria
+página inicial; `/catalogo` leva direto para a seção de catálogo. O kit fica em
+`/kit` e as receitas em `/usos`.
 
 ## Ver a página no seu computador
 
@@ -11,7 +12,7 @@ em `/catalogo`, o kit em `/kit` e as receitas em `/usos`.
 2. Clique duas vezes em **ver-local.bat**.
 3. A página inicial abre no navegador em `http://localhost:8080`.
 
-Para ver o catálogo, clique em **Abrir catálogo** ou vá em
+Para ver o catálogo, role até a seção **Catálogo** na página inicial ou vá em
 `http://localhost:8080/catalogo`.
 
 Para parar, feche a janela preta que abriu.

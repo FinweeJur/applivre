@@ -6,30 +6,32 @@ página, seis seções em destaque (Criação, IA livre, SoberanIA TecnologIA BR
 Temas, Rádio AppLivre e Assistente AppLivre), números do acervo e vitrine com
 interação ao rolar. Os botões têm hover e efeito magnético.
 
-O catálogo interativo antigo (com rotas `/catalogo`, `/kit` e `/usos`) foi
-preservado em `catalogo/index.html`. O arquivo `_redirects` aponta `/kit` e
-`/usos` para ele no Cloudflare Pages; o servidor local faz o mesmo.
+O catálogo interativo antigo foi preservado em `catalogo/index.html`.
+`/catalogo` agora redireciona para a seção `#catalogo` da home; `/kit` e
+`/usos` ainda apontam para `catalogo/index.html` no Cloudflare Pages
+(e o servidor local faz o mesmo).
 
 ## Ver no seu computador (jeito fácil)
 
 1. Abra a pasta `X:\DevCoder\applivre\landing`.
 2. Clique duas vezes em **ver-local.bat**.
-3. A página abre em `http://localhost:8080` (catálogo em `/catalogo`).
+3. A página abre em `http://localhost:8080` (catálogo na própria página).
 
 Para parar, feche a janela preta. O comando por trás é:
 `python landing/servidor-local.py 8080` rodando na raiz do repositório.
 
 ## Publicar (colocar no ar) — guia em português simples
 
-Leia **`COMO_PUBLICAR.md`**. Resumo: a página ainda **não está publicada**;
-publicação só depois do seu OK e usando uma pasta limpa (sem `.env`, `.git`).
+Leia **`COMO_PUBLICAR.md`**. Resumo: use uma pasta limpa (sem `.env`, `.git`)
+e publique com Wrangler no projeto Cloudflare Pages `applivre`.
 
 ## Arquivos
 
-- `index.html` (raiz) — home integrada; cópia de `landing/index.html` com
-  caminhos `/landing/assets/...`.
+- `index.html` (raiz) — home integrada e autocontida (CSS, JS, catálogo,
+  imagens e widget de rádio/chat inline).
 - `catalogo/index.html` — catálogo interativo original preservado.
-- `_redirects` — rotas `/kit` e `/usos` para o catálogo no Pages.
+- `_redirects` — `/catalogo` redireciona para `/#catalogo`; `/kit` e `/usos`
+  vão para `catalogo/index.html`.
 - `landing/index.html` + `landing/assets/` — fonte da landing, CSS/JS, prints
   e kit de animação da skill `animacoes-site`.
 - `landing/ver-local.bat` + `landing/servidor-local.py` — prévia local.

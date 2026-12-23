@@ -202,13 +202,24 @@
         if (!res.ok) throw new Error('HTTP ' + res.status);
         data = await res.json();
       } catch (e) {
-        if (countEl) countEl.textContent = 'Não foi possível carregar o catálogo aqui. Use o botão para abrir o catálogo completo.';
+        if (countEl) countEl.textContent = 'Não foi possível carregar o catálogo aqui. Recarregue a página para tentar de novo.';
         if (moreBtn) moreBtn.hidden = true;
         return;
       }
     }
 
     const items = Array.isArray(data.itens) ? data.itens : [];
+    // Os dados vêm agrupados por categoria; alterna uma de cada para a home mostrar variedade.
+    const buckets = new Map();
+    for (const it of items) {
+      if (!buckets.has(it.categoria)) buckets.set(it.categoria, []);
+      buckets.get(it.categoria).push(it);
+    }
+    const queue = [...buckets.values()];
+    const ordered = [];
+    for (let i = 0; ordered.length < items.length; i++) {
+      for (const b of queue) if (i < b.length) ordered.push(b[i]);
+    }
     let activeCat = 'todas';
     let term = '';
     let limit = 12;
@@ -267,7 +278,7 @@
 
     function apply() {
       const t = term.trim().toLowerCase();
-      const filtered = items.filter(it => {
+      const filtered = ordered.filter(it => {
         const catOk = activeCat === 'todas' || it.categoria === activeCat;
         if (!catOk) return false;
         if (!t) return true;

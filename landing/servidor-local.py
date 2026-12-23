@@ -2,7 +2,8 @@
 
 Uso: python landing/servidor-local.py [porta]
 - Serve os arquivos da raiz do repositório.
-- /catalogo, /kit e /usos entregam catalogo/index.html (o catálogo interativo).
+- /catalogo leva para a seção de catálogo da home.
+- /kit e /usos entregam catalogo/index.html (o catálogo interativo).
 - Não usar em produção: é só para ver a página no seu computador.
 """
 import http.server
@@ -12,7 +13,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8080
-SPA_ROUTES = {'/catalogo', '/catalogo/', '/kit', '/kit/', '/usos', '/usos/'}
+SPA_ROUTES = {'/kit', '/kit/', '/usos', '/usos/'}
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -21,6 +22,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         path = self.path.split('?', 1)[0]
+        if path in ('/catalogo', '/catalogo/'):
+            self.send_response(302)
+            self.send_header('Location', '/#catalogo')
+            self.end_headers()
+            return
         if path in SPA_ROUTES:
             self.path = '/catalogo/index.html'
         return super().do_GET()
