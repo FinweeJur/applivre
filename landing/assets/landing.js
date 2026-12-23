@@ -191,15 +191,21 @@
     const cssLink = document.querySelector('link[rel="stylesheet"][href*="landing.css"]');
     const dataUrl = cssLink ? new URL('catalogo-home.json', cssLink.href).href : 'assets/catalogo-home.json';
 
-    let data;
-    try {
-      const res = await fetch(dataUrl);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      data = await res.json();
-    } catch (e) {
-      if (countEl) countEl.textContent = 'Não foi possível carregar o catálogo aqui. Use o botão para abrir o catálogo completo.';
-      if (moreBtn) moreBtn.hidden = true;
-      return;
+    let data = null;
+    const embedded = document.getElementById('catalogo-dados');
+    if (embedded) {
+      try { data = JSON.parse(embedded.textContent); } catch (_) { data = null; }
+    }
+    if (!data) {
+      try {
+        const res = await fetch(dataUrl);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = await res.json();
+      } catch (e) {
+        if (countEl) countEl.textContent = 'Não foi possível carregar o catálogo aqui. Use o botão para abrir o catálogo completo.';
+        if (moreBtn) moreBtn.hidden = true;
+        return;
+      }
     }
 
     const items = Array.isArray(data.itens) ? data.itens : [];
