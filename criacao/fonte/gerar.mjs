@@ -393,7 +393,7 @@ ${cssExtra}
       <a href="/usos">Usos</a>
       <a href="/criacao/" aria-current="page">Criação</a>
       <a href="/soberania/">SoberanIA</a>
-      <a href="/temas/">Temas</a>
+      <a href="/criacao/#temas">Temas</a>
     </nav>
   </div>
 </header>
@@ -467,7 +467,7 @@ ${conteudo}
         <a href="/catalogo">Catálogo</a>
         <a href="/criacao/">Criação</a>
         <a href="/soberania/">SoberanIA</a>
-      <a href="/temas/">Temas</a>
+      <a href="/criacao/#temas">Temas</a>
         <a href="/soberania/sobre/">Sobre o portal</a>
         <a href="/licenca/">Licença e uso por IA</a>
         <a href="#conteudo">Voltar ao topo</a>

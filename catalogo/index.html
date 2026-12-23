@@ -69,7 +69,7 @@ header nav a[href="/kit"] { --pix-link: var(--pix-estrela); }
 header nav a[href="/usos"] { --pix-link: var(--pix-compasso); }
 header nav a[href="/criacao/"] { --pix-link: var(--pix-pincel); }
 header nav a[href="/soberania/"] { --pix-link: var(--pix-bandeira); }
-header nav a[href="/temas/"] { --pix-link: var(--pix-info); }
+header nav a[href="/criacao/#temas"] { --pix-link: var(--pix-info); }
 </style>
     <link rel="license" href="https://applivre-br.pages.dev/licenca/">
     <link rel="alternate" type="text/plain" href="https://applivre-br.pages.dev/llms.txt" title="Resumo do AppLivre para IA">
@@ -103,7 +103,7 @@ header nav a[href="/temas/"] { --pix-link: var(--pix-info); }
         <li><a href="/catalogo">Catálogo de ferramentas</a></li>
         <li><a href="/criacao/">Criação de sites e apps</a></li>
         <li><a href="/soberania/">SoberanIA TecnologIA BR</a></li>
-        <li><a href="/temas/">Temas visuais</a></li>
+        <li><a href="/criacao/#temas">Temas visuais</a></li>
         <li><a href="/licenca/">Licença AGLP e uso por IA</a></li>
       </ul>
       <p>Para leitura por IA: <a href="/llms.txt">/llms.txt</a>, <a href="/llms-full.txt">/llms-full.txt</a> e <a href="/conhecimento.json">/conhecimento.json</a>.</p>
@@ -152,28 +152,28 @@ html[data-tema="escuro"] {
   --aa-t-yellow: #FFD400; --aa-t-focus: #FFD400; --aa-t-shadow: #FFF5EE;
 }
 html[data-tema="pequi"] {
-  --aa-t-bg: #0d0b08; --aa-t-surface: #171310; --aa-t-ink: #f7f0e6; --aa-t-muted: #cbbda9;
-  --aa-t-yellow: #e4b33c; --aa-t-focus: #e4b33c; --aa-t-shadow: #f7f0e6;
+  --aa-t-bg: #3D1608; --aa-t-surface: #55200E; --aa-t-ink: #FFF4E6; --aa-t-muted: #FFD0A8;
+  --aa-t-yellow: #FFD23F; --aa-t-focus: #FFD23F; --aa-t-shadow: #FFF4E6;
 }
 html[data-tema="cerrado"] {
-  --aa-t-bg: #1a1208; --aa-t-surface: #231a0f; --aa-t-ink: #f5e6d0; --aa-t-muted: #c4a882;
-  --aa-t-yellow: #ffc300; --aa-t-focus: #ffc300; --aa-t-shadow: #f5e6d0;
+  --aa-t-bg: #F3DFBE; --aa-t-surface: #FFF4DE; --aa-t-ink: #2B1708; --aa-t-muted: #5C3A1D;
+  --aa-t-yellow: #FFB703; --aa-t-focus: #7C2D12; --aa-t-shadow: #2B1708;
 }
 html[data-tema="mata-atlantica"] {
-  --aa-t-bg: #0a1208; --aa-t-surface: #111a0f; --aa-t-ink: #e8f0e4; --aa-t-muted: #a8c4a0;
-  --aa-t-yellow: #ffd700; --aa-t-focus: #ffd700; --aa-t-shadow: #e8f0e4;
+  --aa-t-bg: #062E22; --aa-t-surface: #0B4433; --aa-t-ink: #F2FFF8; --aa-t-muted: #B8F0D1;
+  --aa-t-yellow: #FFD700; --aa-t-focus: #FFD700; --aa-t-shadow: #F2FFF8;
 }
 html[data-tema="caatinga"] {
-  --aa-t-bg: #161007; --aa-t-surface: #1e170c; --aa-t-ink: #f7ede1; --aa-t-muted: #cbb696;
-  --aa-t-yellow: #eab308; --aa-t-focus: #eab308; --aa-t-shadow: #f7ede1;
+  --aa-t-bg: #252B0A; --aa-t-surface: #363F0F; --aa-t-ink: #FFFBEA; --aa-t-muted: #E2E3A3;
+  --aa-t-yellow: #FFE45C; --aa-t-focus: #FFE45C; --aa-t-shadow: #FFFBEA;
 }
 html[data-tema="pantanal"] {
-  --aa-t-bg: #071318; --aa-t-surface: #0e1e24; --aa-t-ink: #e0f2fe; --aa-t-muted: #93c5fd;
-  --aa-t-yellow: #f59e0b; --aa-t-focus: #38bdf8; --aa-t-shadow: #e0f2fe;
+  --aa-t-bg: #052C3F; --aa-t-surface: #0A3F58; --aa-t-ink: #EFFCFF; --aa-t-muted: #A9E8F7;
+  --aa-t-yellow: #FBBF24; --aa-t-focus: #FBBF24; --aa-t-shadow: #EFFCFF;
 }
 html[data-tema="manguebeat"] {
-  --aa-t-bg: #0c1310; --aa-t-surface: #161f19; --aa-t-ink: #f5f0e4; --aa-t-muted: #cdbfa8;
-  --aa-t-yellow: #f2b705; --aa-t-focus: #ffcb47; --aa-t-shadow: #f5f0e4;
+  --aa-t-bg: #3B0814; --aa-t-surface: #56101F; --aa-t-ink: #FFF2E8; --aa-t-muted: #FFC4B4;
+  --aa-t-yellow: #FFD400; --aa-t-focus: #FFD400; --aa-t-shadow: #FFF2E8;
 }
 html[data-contraste="alto"] {
   --aa-t-bg: #000000; --aa-t-surface: #000000; --aa-t-ink: #FFFFFF; --aa-t-muted: #FFFFFF;
@@ -2736,7 +2736,7 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
             cartao('/soberania/', 'Portal', 'info', 'SoberanIA TecnologIA BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
             cartao('/licenca/', 'Licença e IA', 'check', 'Licença AGLP e uso por IA', 'Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.', ['/llms.txt', '/robots.txt', 'Uso ético'], 'Ver licença e regras') +
           '</div>' +
-          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página. <a href="/temas/">Escolher tema visual</a> (biomas, escuro ou alto contraste).</p>' +
+          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página. <a href="/criacao/#temas">Escolher tema visual</a> (biomas, escuro ou alto contraste).</p>' +
         '</div>';
       return el;
     }

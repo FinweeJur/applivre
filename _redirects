@@ -1,5 +1,7 @@
 /catalogo /#catalogo 302
 /catalogo/ /#catalogo 302
+/temas /criacao/#temas 302
+/temas/ /criacao/#temas 302
 /kit /catalogo/app 200
 /kit/ /catalogo/app 200
 /usos /catalogo/app 200

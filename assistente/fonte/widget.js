@@ -1870,7 +1870,7 @@
             cartao('/soberania/', 'Portal', 'info', 'SoberanIA TecnologIA BR', '89 projetos catalogados, 3 eixos de políticas públicas e infraestrutura, 4 documentos em texto integral e o Acordo WAICO.', ['89 projetos', 'Documentos', 'WAICO'], 'Abrir portal') +
             cartao('/licenca/', 'Licença e IA', 'check', 'Licença AGLP e uso por IA', 'Uso pessoal ou comercial com atribuição; redistribuição comercial vedada. Fontes prontas para IA: llms.txt, llms-full.txt, robots.txt e sitemap.', ['/llms.txt', '/robots.txt', 'Uso ético'], 'Ver licença e regras') +
           '</div>' +
-          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página. <a href="/temas/">Escolher tema visual</a> (biomas, escuro ou alto contraste).</p>' +
+          '<p class="aa-hi-dica">O Rádio AppLivre e o Assistente AppLivre ficam nos botões flutuantes do canto inferior direito, em qualquer página. <a href="/criacao/#temas">Escolher tema visual</a> (biomas, escuro ou alto contraste).</p>' +
         '</div>';
       return el;
     }

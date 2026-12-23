@@ -344,8 +344,8 @@ function patchHome(arquivo) {
     mudou = true;
   }
   const nsLic = '<li><a href="/licenca/">Licença AGLP e uso por IA</a></li>';
-  if (home.includes(nsLic) && !home.includes('<li><a href="/temas/">Temas visuais')) {
-    home = home.replace(nsLic, '<li><a href="/temas/">Temas visuais</a></li>\n        ' + nsLic);
+  if (home.includes(nsLic) && !home.includes('<li><a href="/criacao/#temas">Temas visuais')) {
+    home = home.replace(nsLic, '<li><a href="/criacao/#temas">Temas visuais</a></li>\n        ' + nsLic);
     mudou = true;
   }
   if (home.includes(nsLic) && !home.includes('<li><a href="/ia-livre/">')) {
@@ -363,7 +363,7 @@ function patchHome(arquivo) {
         <li><a href="/criacao/">Criação de sites e apps</a></li>
         <li><a href="/soberania/">SoberanIA TecnologIA BR</a></li>
         <li><a href="/ia-livre/">Kits de IA livre para ONGs e pequenas empresas</a></li>
-        <li><a href="/temas/">Temas visuais (biomas, claro, escuro e alto contraste)</a></li>
+        <li><a href="/criacao/#temas">Temas visuais (biomas, claro, escuro e alto contraste)</a></li>
         <li><a href="/licenca/">Licença AGLP e uso por IA</a></li>
       </ul>
       <p>Para leitura por IA: <a href="/llms.txt">/llms.txt</a>, <a href="/llms-full.txt">/llms-full.txt</a> e <a href="/conhecimento.json">/conhecimento.json</a>.</p>

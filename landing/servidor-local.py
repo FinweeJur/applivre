@@ -1,4 +1,4 @@
-"""Servidor local simples para a home integrada do AppLivre.
+﻿"""Servidor local simples para a home integrada do AppLivre.
 
 Uso: python landing/servidor-local.py [porta]
 - Serve os arquivos da raiz do repositório.
@@ -27,6 +27,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_header('Location', '/#catalogo')
             self.end_headers()
             return
+        if path in ('/temas', '/temas/'):
+            self.send_response(302)
+            self.send_header('Location', '/criacao/#temas')
+            self.end_headers()
+            return
         if path in SPA_ROUTES:
             self.path = '/catalogo/index.html'
         return super().do_GET()
@@ -42,3 +47,4 @@ if __name__ == '__main__':
             httpd.serve_forever()
         except KeyboardInterrupt:
             pass
+

@@ -14,10 +14,9 @@
 - [Catálogo](https://applivre-br.pages.dev/catalogo): as 312 ferramentas, com busca, filtros por categoria, dificuldade e características (grátis, open source, sem cadastro, brasileira).
 - [Kit sugerido](https://applivre-br.pages.dev/kit): 6 kits prontos (Estudante, Escritório & Produtividade, Criador de Conteúdo, Desenvolvedor, Privacidade & Segurança, Vida Digital BR).
 - [Usos e automação](https://applivre-br.pages.dev/usos): 23 receitas passo a passo para combinar ferramentas.
-- [Criação de sites e apps](https://applivre-br.pages.dev/criacao/): guia de design em linguagem simples com 94 ferramentas, 27 APIs públicas, stack mínimo, legendas para leigos e etiquetas de custo/licença.
+- [Criação de sites e apps](https://applivre-br.pages.dev/criacao/): guia de design em linguagem simples com 94 ferramentas, 27 APIs públicas, stack mínimo, legendas para leigos e etiquetas de custo/licença. Inclui a seção de Temas visuais com nove paletas de contraste medido — seis biomas (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal, Manguebeat) e três modos base (Claro, Escuro, Alto contraste) — salvas no navegador.
 - [SoberanIA TecnologIA BR](https://applivre-br.pages.dev/soberania/): catálogo vivo de 89 projetos, políticas públicas, infraestrutura e tecnologia da educação pública.
 - [Kits de IA livre](https://applivre-br.pages.dev/ia-livre/): kits de automação com IA de código aberto para ONGs e pequenas empresas, com semáforo de privacidade, filtros por setor, mapa de ferramentas, RIS-Kernel da UFU, fine-tuning com pouco hardware, arquitetura privada compatível com chaves de API e plano de 24 semanas.
-- [Temas visuais](https://applivre-br.pages.dev/temas/): nove paletas com contraste WCAG medido — seis biomas (Pequi, Cerrado, Mata Atlântica, Caatinga, Pantanal, Manguebeat) e três modos base (Claro, Escuro, Alto contraste) — com seletor salvo no navegador.
 - [GambIArra](https://applivre-br.pages.dev/gambiarra/): 33 fichas de tecnologias sociais e gambiarras brasileiras (cisternas, mutirões, redes comunitárias, moedas sociais, hortas, energia solar, comunicação popular), 7 guias práticos, linha do tempo, avisos de segurança e fontes abertas.
 - [Licença AGLP e uso por IA](https://applivre-br.pages.dev/licenca/): permissões, restrições, coleta ética e atribuição.
 
