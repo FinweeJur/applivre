@@ -1870,7 +1870,7 @@
   }
 
   montarBarraA11yHome(doc, window);
-  iniciarNavegacaoPersistente();
+  /* Navegação normal: links abrem a página inteira (sem iframe persistente). */
   iniciarIntegracaoHome();
 
   /* Fecha painéis com Esc e pausa fala ao sair */

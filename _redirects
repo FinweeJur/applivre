@@ -1,6 +1,6 @@
 /catalogo /#catalogo 302
 /catalogo/ /#catalogo 302
-/kit /catalogo/index.html 200
-/kit/ /catalogo/index.html 200
-/usos /catalogo/index.html 200
-/usos/ /catalogo/index.html 200
+/kit /catalogo/app 200
+/kit/ /catalogo/app 200
+/usos /catalogo/app 200
+/usos/ /catalogo/app 200
