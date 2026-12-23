@@ -1656,6 +1656,8 @@
     var ehHomeSpa = !!doc.getElementById('root');
     var frame = null;
     var obsFrame = null;
+    var timerFrame = 0;
+    var urlFrame = '';
     var tituloOriginal = doc.title;
     var metaDesc = doc.querySelector('meta[name="description"]');
     var descOriginal = metaDesc ? (metaDesc.getAttribute('content') || '') : '';
@@ -1717,10 +1719,29 @@
       if (!frame) return;
       var d = null;
       try { d = frame.contentDocument; } catch (e) {}
-      if (!d || !d.documentElement) return;
-      try {
-        if (d.location && d.location.href === 'about:blank') return;
-      } catch (e) {}
+      if (!d || !d.documentElement) {
+        if (urlFrame) {
+          var destino = urlFrame;
+          urlFrame = '';
+          if (timerFrame) { clearTimeout(timerFrame); timerFrame = 0; }
+          try { window.location.assign(destino); } catch (e) {}
+        }
+        return;
+      }
+      var hrefAtual = '';
+      try { hrefAtual = d.location ? String(d.location.href || '') : ''; } catch (e) {}
+      if (!hrefAtual || hrefAtual.indexOf('chrome-error://') === 0) {
+        if (urlFrame) {
+          var destinoErro = urlFrame;
+          urlFrame = '';
+          if (timerFrame) { clearTimeout(timerFrame); timerFrame = 0; }
+          try { window.location.assign(destinoErro); } catch (e) {}
+        }
+        return;
+      }
+      if (hrefAtual === 'about:blank') return;
+      urlFrame = '';
+      if (timerFrame) { clearTimeout(timerFrame); timerFrame = 0; }
       prepararDocFrame(d);
       try { frame.focus(); } catch (e) {}
     }
@@ -1740,6 +1761,14 @@
       if (empilhar) {
         try { history.pushState({ aaNav: true }, '', url); } catch (e) {}
       }
+      urlFrame = url;
+      if (timerFrame) clearTimeout(timerFrame);
+      timerFrame = window.setTimeout(function () {
+        timerFrame = 0;
+        if (!urlFrame || urlFrame !== url) return;
+        urlFrame = '';
+        try { window.location.assign(url); } catch (e) {}
+      }, 6000);
       try {
         frame.contentWindow.location.replace(url);
       } catch (e) {
@@ -1747,6 +1776,8 @@
       }
     }
     function desativarFrame() {
+      if (timerFrame) { clearTimeout(timerFrame); timerFrame = 0; }
+      urlFrame = '';
       if (obsFrame) { try { obsFrame.disconnect(); } catch (e) {} obsFrame = null; }
       if (frame) {
         frame.removeEventListener('load', aoCarregarFrame);
@@ -1870,7 +1901,7 @@
   }
 
   montarBarraA11yHome(doc, window);
-  /* Navegação normal: links abrem a página inteira (sem iframe persistente). */
+  iniciarNavegacaoPersistente();
   iniciarIntegracaoHome();
 
   /* Fecha painéis com Esc e pausa fala ao sair */

@@ -2779,6 +2779,23 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
 .temas-nota { margin-top: .8rem; font-family: var(--fonte-mono); font-size: .68rem; line-height: 1.55; color: var(--texto-suave); }
 
 </style>
+<style id="applivre-cabecalho-unificado">
+
+/* Cabeçalho unificado do AppLivre (mesma linguagem visual da home) */
+.cabecalho__inner { min-height: 72px; flex-wrap: wrap; gap: .4rem 1.1rem; padding-block: .55rem; }
+.cabecalho .logo { font-family: var(--fonte-pixel); font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; }
+.cabecalho .nav { display: flex; align-items: center; gap: .2rem 1.1rem; }
+.cabecalho .nav a { min-height: 0; padding: 6px 0; border: 0; border-radius: 0; background: transparent !important; box-shadow: none; font-family: var(--fonte-sans); font-size: .88rem; font-weight: 600; line-height: 1.2; letter-spacing: 0; color: var(--ink); border-bottom: 2px solid transparent; }
+.cabecalho .nav a::before { display: none !important; }
+.cabecalho .nav a:hover { background: transparent !important; color: var(--ink); border-bottom-color: var(--ink); }
+.cabecalho .nav a[aria-current="page"] { background: transparent !important; color: var(--ink); border: 0; border-bottom: 2px solid var(--ink); font-weight: 700; }
+@media (max-width: 820px) {
+  .cabecalho__inner { flex-direction: row; flex-wrap: nowrap; align-items: center; gap: .5rem; }
+  .cabecalho .nav { flex-wrap: nowrap; overflow-x: auto; min-width: 0; flex: 1 1 auto; padding-bottom: 2px; scrollbar-width: thin; }
+  .cabecalho .nav a { flex: none; white-space: nowrap; }
+}
+
+</style>
 </head>
 <body>
 
@@ -2796,8 +2813,10 @@ html[data-contraste="alto"] .rede-card:hover, html[data-contraste="alto"] .rede-
       <a href="/kit">Kit sugerido</a>
       <a href="/usos">Usos</a>
       <a href="/criacao/">Criação</a>
+      <a href="/ia-livre/">IA livre</a>
       <a href="/soberania/" aria-current="page">SoberanIA</a>
       <a href="/temas/">Temas</a>
+      <a href="/gambiarra/">GambIArra</a>
     </nav>
   </div>
 </header>
@@ -6405,6 +6424,8 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
     var ehHomeSpa = !!doc.getElementById('root');
     var frame = null;
     var obsFrame = null;
+    var timerFrame = 0;
+    var urlFrame = '';
     var tituloOriginal = doc.title;
     var metaDesc = doc.querySelector('meta[name="description"]');
     var descOriginal = metaDesc ? (metaDesc.getAttribute('content') || '') : '';
@@ -6466,10 +6487,29 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
       if (!frame) return;
       var d = null;
       try { d = frame.contentDocument; } catch (e) {}
-      if (!d || !d.documentElement) return;
-      try {
-        if (d.location && d.location.href === 'about:blank') return;
-      } catch (e) {}
+      if (!d || !d.documentElement) {
+        if (urlFrame) {
+          var destino = urlFrame;
+          urlFrame = '';
+          if (timerFrame) { clearTimeout(timerFrame); timerFrame = 0; }
+          try { window.location.assign(destino); } catch (e) {}
+        }
+        return;
+      }
+      var hrefAtual = '';
+      try { hrefAtual = d.location ? String(d.location.href || '') : ''; } catch (e) {}
+      if (!hrefAtual || hrefAtual.indexOf('chrome-error://') === 0) {
+        if (urlFrame) {
+          var destinoErro = urlFrame;
+          urlFrame = '';
+          if (timerFrame) { clearTimeout(timerFrame); timerFrame = 0; }
+          try { window.location.assign(destinoErro); } catch (e) {}
+        }
+        return;
+      }
+      if (hrefAtual === 'about:blank') return;
+      urlFrame = '';
+      if (timerFrame) { clearTimeout(timerFrame); timerFrame = 0; }
       prepararDocFrame(d);
       try { frame.focus(); } catch (e) {}
     }
@@ -6489,6 +6529,14 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
       if (empilhar) {
         try { history.pushState({ aaNav: true }, '', url); } catch (e) {}
       }
+      urlFrame = url;
+      if (timerFrame) clearTimeout(timerFrame);
+      timerFrame = window.setTimeout(function () {
+        timerFrame = 0;
+        if (!urlFrame || urlFrame !== url) return;
+        urlFrame = '';
+        try { window.location.assign(url); } catch (e) {}
+      }, 6000);
       try {
         frame.contentWindow.location.replace(url);
       } catch (e) {
@@ -6496,6 +6544,8 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
       }
     }
     function desativarFrame() {
+      if (timerFrame) { clearTimeout(timerFrame); timerFrame = 0; }
+      urlFrame = '';
       if (obsFrame) { try { obsFrame.disconnect(); } catch (e) {} obsFrame = null; }
       if (frame) {
         frame.removeEventListener('load', aoCarregarFrame);
@@ -6619,7 +6669,7 @@ html.aa-com-iframe body > *:not(#aa-root):not(#aa-nav-frame):not(script):not(sty
   }
 
   montarBarraA11yHome(doc, window);
-  /* Navegação normal: links abrem a página inteira (sem iframe persistente). */
+  iniciarNavegacaoPersistente();
   iniciarIntegracaoHome();
 
   /* Fecha painéis com Esc e pausa fala ao sair */
