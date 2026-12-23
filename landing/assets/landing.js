@@ -416,12 +416,39 @@
     });
   }
 
+  /* 6. Alterna a vitrine de seções entre blocos com prévia e lista compacta */
+  function initViewToggle() {
+    const grid = document.querySelector('.frentes-grid');
+    const buttons = [...document.querySelectorAll('[data-view]')];
+    if (!grid || !buttons.length) return;
+    function apply(view) {
+      const list = view === 'list';
+      grid.classList.toggle('is-list', list);
+      buttons.forEach(btn => {
+        const on = btn.dataset.view === view;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    let saved = 'grid';
+    try { saved = localStorage.getItem('applivre-vista-secoes') || 'grid'; } catch (e) {}
+    apply(saved === 'list' ? 'list' : 'grid');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.dataset.view === 'list' ? 'list' : 'grid';
+        apply(view);
+        try { localStorage.setItem('applivre-vista-secoes', view); } catch (e) {}
+      });
+    });
+  }
+
   function init() {
     initHeroCanvas();
     initCatalogoHome();
     initCounters();
     initShowcase();
     initWidgetActions();
+    initViewToggle();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init, { once: true });
   else init();
