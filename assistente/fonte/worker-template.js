@@ -4,6 +4,8 @@
    com chave genérica AI_API_KEY + AI_BASE_URL e fallback local determinístico. */
 
 const KB = /*__KB__*/ null;
+/*__RAG__*/
+const BUSCADOR = criarIndice(KB.chunks);
 
 const DEFS = {
   ling: {
@@ -64,87 +66,6 @@ function listarProvedores(env) {
   return ordem.map((id) => provedorConfigurado(id, env)).filter(Boolean);
 }
 
-/* ───────── Busca local (RAG determinístico) ───────── */
-const STOPWORDS = new Set(('a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela para com sem sobre entre e ou que qual quais quem como onde quando porque se nao sim eh e sao ser esta estao estar tem tem ha foi era isso isto esse essa este esta aquele aquela voce voces meu minha meu seus suas nosso nossa nos ja mais muito pouco pode podem posso consigo quero preciso gostaria favor me te lhe aqui ali entao tambem apenas so').split(' '));
-
-function normalizar(s) {
-  return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-}
-function tokenizar(pergunta) {
-  const base = normalizar(pergunta).replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter(Boolean);
-  const termos = [];
-  for (let t of base) {
-    if (t.length < 2) continue;
-    if (STOPWORDS.has(t)) continue;
-    if (t.length > 4 && t.endsWith('s')) t = t.slice(0, -1);
-    if (t === 'artigo') t = 'art';
-    if (!termos.includes(t)) termos.push(t);
-  }
-  return termos;
-}
-
-function pontuarChunk(chunk, termos, frase) {
-  const titulo = normalizar(chunk.titulo);
-  const texto = normalizar(chunk.texto);
-  const blob = titulo + ' ' + texto;
-  let score = 0;
-  for (const t of termos) {
-    if (titulo.includes(t)) score += 5;
-    if (texto.includes(t)) {
-      const pos = texto.indexOf(t);
-      let n = 0;
-      let i = pos;
-      while (i >= 0 && n < 4) { n++; i = texto.indexOf(t, i + t.length); }
-      score += n >= 2 ? 2.5 : 1.6;
-    }
-  }
-  if (frase && frase.length > 8 && blob.includes(frase)) score += 8;
-  if (score > 0 && (chunk.tipo === 'resumo' || chunk.tipo === 'pagina' || chunk.tipo === 'funcionalidade')) score *= 1.12;
-  return score;
-}
-
-function recuperar(pergunta, limite = 7) {
-  const frase = normalizar(pergunta).replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
-  const termos = tokenizar(pergunta);
-  if (!termos.length && !frase) return [];
-  const ranqueados = [];
-  for (const chunk of KB.chunks) {
-    const score = pontuarChunk(chunk, termos, frase);
-    if (score > 0) ranqueados.push({ chunk, score });
-  }
-  ranqueados.sort((a, b) => b.score - a.score);
-  // Evita repetir o mesmo título em excesso.
-  const vistos = new Map();
-  const escolhidos = [];
-  for (const r of ranqueados) {
-    const k = r.chunk.titulo;
-    if ((vistos.get(k) || 0) >= 1) continue;
-    vistos.set(k, 1);
-    escolhidos.push(r);
-    if (escolhidos.length >= limite) break;
-  }
-  return escolhidos;
-}
-
-function montarFontes(achados) {
-  return achados.map((r, i) => ({
-    indice: i + 1,
-    id: r.chunk.id,
-    tipo: r.chunk.tipo,
-    titulo: r.chunk.titulo,
-    url: r.chunk.url,
-    texto: r.chunk.texto.slice(0, 420),
-    score: Math.round(Math.min(0.99, r.score / 20) * 100) / 100
-  }));
-}
-
-function montarContexto(achados) {
-  return achados.map((r, i) => {
-    const c = r.chunk;
-    return `[Fonte ${i + 1}] (${c.titulo}) (${c.url})\n${c.texto.slice(0, 1500)}`;
-  }).join('\n\n');
-}
-
 function respostaLocal(pergunta, achados) {
   const fontes = montarFontes(achados);
   if (!achados.length) {
@@ -159,7 +80,7 @@ function respostaLocal(pergunta, achados) {
     };
   }
   const principais = achados.slice(0, 3);
-  const linhas = principais.map((r, i) => `[${i + 1}] ${r.chunk.titulo}: ${r.chunk.texto.slice(0, 360)}${r.chunk.texto.length > 360 ? '…' : ''}`);
+  const linhas = principais.map((r, i) => `[${i + 1}] ${r.trecho.titulo}: ${r.trecho.texto.slice(0, 360)}${r.trecho.texto.length > 360 ? '…' : ''}`);
   return {
     resposta: `🤖 Não consegui usar a IA agora, mas encontrei isto no próprio site:\n\n${linhas.join('\n\n')}\n\n📚 Veja as fontes abaixo para abrir os links.`,
     fontes,
@@ -194,12 +115,12 @@ Acessibilidade:
 - Quando a pessoa pedir para ativar ou desativar um desses recursos, responda de forma breve confirmando a ação e diga o que mudou; o próprio chat aplica o comando automaticamente.
 - Se a pessoa perguntar como usar um recurso de acessibilidade, explique em passos simples e ofereça ativar.`;
 
-async function chamarProvedor(provedor, modelo, pergunta, contexto, revisao) {
+async function chamarProvedor(provedor, modelo, pergunta, contexto) {
   const baseUrl = provedor.baseUrl.replace(/\/$/, '');
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), provedor.id === 'ling' ? 8000 : 24000);
   try {
-    const pedido = `CONTEXTO (dados do site AppLivre):\n${contexto}\n\nPERGUNTA: ${pergunta}\n\nResponda usando apenas o contexto. Cite com [n], indique os links das fontes e revise os fatos e as citações antes de responder.${revisao ? '\n\n' + revisao : ''}`;
+    const pedido = `CONTEXTO (dados do site AppLivre):\n${contexto}\n\nPERGUNTA: ${pergunta}\n\nResponda usando apenas o contexto. Cite com [n], indique os links das fontes e revise os fatos e as citações antes de responder.`;
     const corpo = {
       model: modelo,
       temperature: 0.2,
@@ -267,13 +188,10 @@ async function gerarComModelo(pergunta, contexto, env, totalFontes) {
     let falhouPorIndisponibilidade = 0;
     for (const modelo of modelos) {
       try {
-        let texto = await chamarProvedor(provedor, modelo, pergunta, contexto);
+        const texto = await chamarProvedor(provedor, modelo, pergunta, contexto);
         if (!citacoesValidas(texto, totalFontes)) {
-          const revisao = `REVISÃO OBRIGATÓRIA DE CITAÇÕES E FATOS: a resposta anterior não citou corretamente as fontes disponíveis (use apenas marcadores [1] a [${totalFontes}], cada um ligado ao trecho certo). Confira os fatos e os links, reescreva a resposta em português claro, curto, educado e proativo, e cite corretamente.`;
-          texto = await chamarProvedor(provedor, modelo, pergunta, contexto, revisao);
-        }
-        if (!citacoesValidas(texto, totalFontes)) {
-          throw new Error(`${provedor.rotulo} (${modelo}): resposta sem citações válidas após revisão`);
+          console.warn(`[assistente] ${provedor.rotulo} (${modelo}): citações inválidas; usando resposta local.`);
+          return null;
         }
         return { texto, provedor: { ...provedor, modelo } };
       } catch (e) {
@@ -336,7 +254,7 @@ async function tratarChat(request, env) {
   if (pergunta.length < 3) return json({ erro: 'Escreva uma pergunta com pelo menos 3 caracteres.' }, 400);
   if (pergunta.length > 500) pergunta = pergunta.slice(0, 500);
 
-  const achados = recuperar(pergunta, 7);
+  const achados = BUSCADOR.recuperar(pergunta, 7);
   const fontes = montarFontes(achados);
   const contexto = montarContexto(achados) || '(nenhum trecho do site encontrado para esta pergunta)';
   const gerado = await gerarComModelo(pergunta, contexto, env, fontes.length);
